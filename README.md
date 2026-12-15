@@ -14,4 +14,9 @@ Jogo de direção em mundo aberto (Three.js) pela Ilha do Governador, Rio de Jan
 - **Carros**: carrocerias mais arredondadas, rodas com calota, placa Mercosul na frente, maçanetas e táxis amarelos com faixa azul no trânsito.
 - **Som**: motor passa por filtro que abre com o giro e o acelerador; ruídos de pneu, buraco e derrapagem bem mais baixos; volume geral menor e botão SOM/MUDO (tecla N).
 
+## Versão 4: favelas
+- **Morro do Dendê, Guarabu, Parque Royal e Vila Joaniza** aparecem como comunidades: casas mais densas e coladas umas nas outras ao longo dos becos, de tijolo aparente ou reboco pintado em cores fortes, com puxadinhos, lajes com caixa d'água, ferros de espera, antenas, varais e escadas externas. O chão entre as casas é cimentado e quase não há coqueiros.
+- Ao entrar em uma comunidade aparece um cartão com informações, e o nome dela vai para o topo da tela. No mapa, as áreas ficam marcadas em tom de tijolo.
+- As áreas são aproximadas: o mapa do OpenStreetMap usado no jogo não traz os limites das favelas, então foram desenhadas a partir do relevo e do traçado das ruas.
+
 Controles: WASD/setas, C câmera, M mapa, G garagem, P pausa, R reposiciona, N liga/desliga o som.

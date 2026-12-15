@@ -1,4 +1,4 @@
-<!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>Ilha GT • Rio de Janeiro</title><meta name="claude:search" content="Jogo de direção 3D em mundo aberto pela Ilha do Governador, no Rio de Janeiro, com ruas reais do OpenStreetMap. O jogador escolhe um carro e dirige entre casas com muros e caixas d'água, praias com quiosques, a barca do Cocotá e aviões pousando no Galeão. Estilo arcade colorido, parecido com jogos de corrida de mundo aberto.">
+<!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>Ilha GT • Rio de Janeiro</title><meta name="claude:search" content="Jogo de direção 3D em mundo aberto pela Ilha do Governador, no Rio de Janeiro, com ruas reais do OpenStreetMap. O jogador escolhe um carro e dirige por bairros com muros e caixas d'água, morros com casas de tijolo e lajes, praias com quiosques, a barca do Cocotá e aviões pousando no Galeão. Estilo arcade colorido, parecido com jogos de corrida de mundo aberto.">
 <style>
 *{box-sizing:border-box;user-select:none;touch-action:none}body{margin:0;background:#273133;color:#fff;font:600 14px Arial,sans-serif;overflow:hidden}canvas{display:block}body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,#09131d27),linear-gradient(#10213066,transparent 20%,transparent 76%,#0e192363)}header,footer,#panel,#tip{position:fixed;z-index:2}header,footer{left:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:3vw;gap:1vw;text-shadow:0 1px 6px #121e2799}
 header{top:0}footer{bottom:0}button{font:bold 13px Arial;cursor:pointer;border:1px solid #ffffff59;color:white;background:#0d161f91;border-radius:9px;padding:13px 16px;backdrop-filter:blur(7px)}button.on,button:hover,#start{color:#15191a;background:#ffb22e;border-color:transparent}#start{padding:18px 26px;font-size:14px;margin-top:25px}#start:hover{background:white}#start:after{content:' →';margin-left:26px}
@@ -176,6 +176,161 @@ for(let r of streets){
  for(let i of new Set([cell(X-2,Z-2),cell(X-2,Z+2),cell(X+2,Z-2),cell(X+2,Z+2)]))bucket(i).pits.push(p)
  }
 }
+// ===== Favelas / comunidades da ilha (áreas aproximadas) =====
+const favelas=[
+ {name:'Morro do Dendê',fact:'Uma das maiores comunidades da Ilha do Governador, no morro entre o Jardim Carioca e o Tauá.',
+  poly:[[430,760],[520,1000],[760,1110],[1050,1090],[1230,960],[1200,760],[1000,650],[700,620],[520,650]]},
+ {name:'Guarabu',fact:'Comunidade em um dos morros do Jardim Carioca.',
+  poly:[[600,180],[640,420],[820,470],[1020,380],[1010,170],[820,110]]},
+ {name:'Parque Royal',fact:'Comunidade à beira da baía, na Portuguesa. Foi uma das primeiras urbanizadas pelo programa Favela-Bairro, nos anos 1990.',
+  poly:[[-1120,1570],[-1070,1800],[-1000,1990],[-930,1900],[-860,1760],[-760,1600],[-760,1555],[-1000,1550]]},
+ {name:'Vila Joaniza',fact:'Comunidade no bairro do Galeão, nos morros próximos à área do aeroporto.',
+  poly:[[-3330,-620],[-3330,-150],[-3050,-60],[-2880,-250],[-2860,-480],[-3050,-640]]}
+]
+function inPoly(X,Z,poly){
+ let inside=false
+ for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+ let [a,b]=poly[i],[c,d]=poly[j]
+ if((b>Z)!==(d>Z)&&X<(c-a)*(Z-b)/(d-b)+a)inside=!inside
+ }
+ return inside
+}
+function favelaAt(X,Z){
+ for(let k=0;k<favelas.length;k++){let f=favelas[k];if(X>f.x0&&X<f.x1&&Z>f.z0&&Z<f.z1&&inPoly(X,Z,f.poly))return k+1}
+ return 0
+}
+{
+ let state=seed;seed=90731
+ const occ=new Map,key=(i,j)=>i*100003+j
+ function add(h){let r=hypot(h[2],h[3])/2;h.r=r;let i=floor(h[0]/10),j=floor(h[1]/10);if(!occ.has(key(i,j)))occ.set(key(i,j),[]);occ.get(key(i,j)).push(h)}
+ function free(X,Z,r){
+ for(let i=floor(X/10)-2;i<=floor(X/10)+2;i++)for(let j=floor(Z/10)-2;j<=floor(Z/10)+2;j++)
+ for(let h of occ.get(key(i,j))||[])if(hypot(h[0]-X,h[1]-Z)<(h.r+r)*.7)return false
+ return true
+ }
+ for(let f of favelas){
+ f.x0=min(...f.poly.map(p=>p[0]));f.x1=max(...f.poly.map(p=>p[0]));f.z0=min(...f.poly.map(p=>p[1]));f.z1=max(...f.poly.map(p=>p[1]))
+ }
+ for(let h of city.homes){
+ let k=favelaAt(h[0],h[1])
+ if(k){h[6]=h[6]||0;h[7]=k;h[5]=min(h[5],4);add(h)}
+ else if(h[0]>-3400&&h[0]<1300&&h[1]>-700&&h[1]<2050)add(h)
+ }
+ const extra=[]
+ function tryHouse(X,Z,w,d,a,k){
+ let r=hypot(w,d)/2
+ if(base(X,Z)<.8||!free(X,Z,r))return false
+ let q=near(X,Z);if(q.dist<q.s?.w+min(w,d)*.5+.5)return false
+ for(let [u,v] of [[1,1],[1,-1],[-1,1],[-1,-1]]){let cx=X+(u*w*cos(a)-v*d*sin(a))/2,cz=Z+(u*w*sin(a)+v*d*cos(a))/2;if(near(cx,cz).edge<.35)return false}
+ let n=1+floor(rand()**1.25*4),h=[X,Z,w,d,a,n,areaFromDistrict(X,Z),k];extra.push(h);add(h);return true
+ }
+ function areaFromDistrict(X,Z){
+ for(let k=0;k<city.districts.length;k++){if(inPoly(X,Z,city.districts[k][3]))return k}
+ return 0
+ }
+ for(let [k,f] of favelas.entries()){
+ for(let r of streets){
+ let mx=(r.x+r.X)/2,mz=(r.z+r.Z)/2
+ if(!inPoly(mx,mz,f.poly))continue
+ let a=atan2(r.cos,r.sin)
+ for(let side of [-1,1])for(let l=1.5+rand()*2;l<r.len-1;){
+ let w=3.6+rand()*3,d=4.6+rand()*3.6,off=r.w+.45+d/2
+ let X=r.x+r.sin*(l+w/2)+r.cos*off*side,Z=r.z+r.cos*(l+w/2)-r.sin*off*side
+ if(inPoly(X,Z,f.poly))tryHouse(X,Z,w,d,a+(rand()-.5)*.08,k+1)
+ l+=w+.15+rand()*.9
+ }
+ }
+ let area=(f.x1-f.x0)*(f.z1-f.z0)
+ for(let t=0;t<area/9;t++){
+ let X=f.x0+rand()*(f.x1-f.x0),Z=f.z0+rand()*(f.z1-f.z0)
+ if(!inPoly(X,Z,f.poly))continue
+ let q=near(X,Z),a=q.s?atan2(q.s.cos,q.s.sin):rand()*PI
+ tryHouse(X,Z,3.8+rand()*3.2,4.4+rand()*3.8,a+(rand()-.5)*.25,k+1)
+ }
+ }
+ city.homes.push(...extra)
+ seed=state
+}
+// Texturas de favela: tijolo aparente ou reboco pintado, com janelas pequenas
+function favTexture(plaster){
+ let t=canvas(256,256,b=>{
+ if(plaster){b.fillStyle='#f1ede6';b.fillRect(0,0,256,256);for(let k=0;k<40;k++){b.fillStyle=['#7d6c5c18','#5c4a3a12','#ffffff30'][k%3];b.fillRect(rand()*256,rand()*256,10+rand()*70,4+rand()*40)}
+ b.fillStyle='#6d665c40';b.fillRect(0,236,256,20)}
+ else{
+ b.fillStyle='#9a8b78';b.fillRect(0,0,256,256)
+ for(let r=0;r<20;r++)for(let c=-1;c<6;c++){let x=c*52+(r%2)*26;b.fillStyle=['#b5603a','#a85432','#c2724a','#9b4a2c','#b86a44','#a95e3b'][(r*5+c*3+60)%6];b.fillRect(x+2,r*13+2,48,10)}
+ for(let k=0;k<16;k++){b.fillStyle='#d8cdbd38';b.fillRect(rand()*256,rand()*256,8+rand()*30,3+rand()*20)}
+ }
+ let wx=70+floor(rand()*60),wy=62
+ b.fillStyle='#b8b2a8';b.fillRect(wx-6,wy-6,92,84)
+ b.fillStyle='#22282c';b.fillRect(wx,wy,80,72)
+ b.fillStyle='#3e5563';b.fillRect(wx+4,wy+4,34,64)
+ b.fillStyle='#d7d4cc';b.fillRect(wx+42,wy+4,34,64);for(let k=0;k<64;k+=6){b.fillStyle='#aeaba3';b.fillRect(wx+42,wy+4+k,34,2)}
+ b.fillStyle='#1d2124';for(let k=wx;k<wx+80;k+=11)b.fillRect(k,wy,3,72)
+ b.fillStyle='#8f8a82';b.fillRect(wx-8,wy+76,96,8)
+ })
+ t.wrapS=t.wrapT=T.RepeatWrapping;return t
+}
+function favMaterial(map){
+ let m=new T.MeshLambertMaterial({map})
+ m.onBeforeCompile=q=>{q.vertexShader=q.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
+ vec3 sc=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
+ float wd=abs(normal.z)>.5?sc.x:sc.z;
+ vMapUv=abs(normal.y)>.5?vec2(.01,.01):vec2(uv.x*max(1.,floor(wd/2.6+.5))+fract(instanceMatrix[3].x*.173),uv.y*max(1.,floor(sc.y/3.07+.5))+.18);`)}
+ return m
+}
+const favBrick=favMaterial(favTexture(false)),favPaint=favMaterial(favTexture(true))
+const favColors=[0xf2c94c,0x7fb8d6,0xe8806e,0x93c48b,0xf4f1e8,0xe39cc0,0xf0a04b,0xffffff,0xb7d36a,0x6fa6e0]
+const clothes=[0xd8342b,0x2b62c2,0xf2d43c,0xffffff,0x2f9e57,0xf08ab0,0x222222]
+function favHouse(obj,x,z,w,d,a,n,k){
+ let y=base(x,z)-.35,f=cos(a),s=sin(a),high=n*3.07,brickHouse=rand()<.58,m=brickHouse?favBrick:favPaint,c=brickHouse?[0xffffff,0xf3e7dc,0xffeede][floor(rand()*3)]:favColors[floor(rand()*favColors.length)]
+ function box(mat,col,u,v,kk,W,H,D,g=brick){obj(mat,col,x+f*u-s*kk,y+v,z+s*u+f*kk,W,H,D,a,g)}
+ box(solid,0x8a8378,0,-1.3,0,w+.1,3,d+.1)
+ let top=n>=2&&rand()<.45,full=top?n-1:n,fh=full*3.07
+ box(m,c,0,fh/2-.15,0,w,fh+.3,d)
+ box(solid,0x9c968c,0,fh+.07,0,w+.35,.16,d+.35)
+ let roofY=fh
+ if(top){
+ let tw=w*(.55+rand()*.3),td=d*(.55+rand()*.35),tu=(w-tw)/2*(rand()<.5?-1:1),tk=(d-td)/2*(rand()<.5?-1:1)
+ let m2=rand()<.7?favBrick:m
+ box(m2,m2===m?c:0xffffff,tu,fh+1.53,tk,tw,3.07,td)
+ box(solid,0x9c968c,tu,fh+3.1,tk,tw+.3,.14,td+.3)
+ }
+ if(rand()<.5)for(let e of [-1,1]){box(m,c,0,roofY+.45,e*(d/2-.07),w,.6,.14);box(m,c,e*(w/2-.07),roofY+.45,0,.14,.6,d)}
+ if(rand()<.6)for(let cx of [-1,1])for(let ck of [-1,1])for(let r=0;r<2;r++)box(solid,0x5a4638,cx*(w/2-.2)+r*.1,roofY+.75,ck*(d/2-.2),.04,1.1,.04)
+ if(rand()<.8){
+ let tu=(rand()-.5)*(w-1.5),tk=(rand()-.5)*(d-1.5)
+ obj(solid,0x1d5ea8,x+f*tu-s*tk,y+roofY+.75,z+s*tu+f*tk,1.15,1.05,1.15,0,tube)
+ obj(solid,0x3277c4,x+f*tu-s*tk,y+roofY+1.33,z+s*tu+f*tk,1.3,.12,1.3,0,tube)
+ }
+ if(rand()<.22){
+ let tu=(rand()-.5)*(w-1.2),tk=(rand()-.5)*(d-1.2)
+ obj(solid,0xe8e8e6,x+f*tu-s*tk,y+roofY+.9,z+s*tu+f*tk,.85,.08,.85,a,tube,1.0)
+ }
+ if(rand()<.3){
+ let kk=(rand()-.5)*(d-1.5)
+ for(let e of [-1,1])box(solid,0x6f6a62,e*(w/2-.4),roofY+.8,kk,.05,1.6,.05)
+ box(solid,0x2a2a2a,0,roofY+1.55,kk,w-.8,.015,.015)
+ for(let p=-w/2+.8;p<w/2-.8;p+=.55+rand()*.3)box(solid,clothes[floor(rand()*clothes.length)],p,roofY+1.25,kk,.38,.55,.03)
+ }
+ let qq=near(x,z)
+ if(qq.s){
+ let lu=(qq.X-x)*f+(qq.Z-z)*s,lk=-(qq.X-x)*s+(qq.Z-z)*f,onK=abs(lk)/(d/2)>abs(lu)/(w/2),sg=(onK?lk:lu)<0?-1:1
+ let pos=(rand()-.5)*((onK?w:d)-1.6),door=[0x3b3a38,0x6a4a33,0x2f5f8a,0x8c8d8a][floor(rand()*4)]
+ if(onK)box(solid,door,pos,1.05,sg*(d/2+.03),.95,2.1,.06);else box(solid,door,sg*(w/2+.03),1.05,pos,.06,2.1,.95)
+ if(n>=2&&rand()<.35){
+ let st=onK?w*.5-.6:d*.5-.6
+ for(let i=0;i<8;i++){let h=(i+1)*fh/8.5;if(onK)box(solid,0x9a958c,-st+i*.32,h-.12,sg*(d/2+.45),.34,.22,.8);else box(solid,0x9a958c,sg*(w/2+.45),h-.12,-st+i*.32,.8,.22,.34)}
+ }
+ }
+}
+function favGround(ctx){
+ for(let f of favelas){
+ if(f.x1<gx-300||f.x0>gx+300||f.z1<gz-300||f.z0>gz+300)continue
+ ctx.beginPath();for(let [X,Z] of f.poly)ctx.lineTo(X,Z);ctx.closePath();ctx.fillStyle='#2c3a00';ctx.fill()
+ }
+}
+
 for(let home of city.homes)bucket(cell(...home)).homes.push(home)
 const sea=new T.Mesh(new T.PlaneGeometry(1700,1700),new T.MeshPhongMaterial({color:0x146b89,fog:false,shininess:63,specular:0xb9e2e0}))
 sea.rotation.x=-PI/2;sea.receiveShadow=true;scene.add(sea)
@@ -236,7 +391,7 @@ function terrain(X,Z){
  if(abs(X-gx)<66&&abs(Z-gz)<66)return
  gx=Math.round(X/32)*32;gz=Math.round(Z/32)*32
  let b=mask.image.getContext('2d'),scale=res/size
- b.setTransform(scale,0,0,-scale,res/2-scale*gx,res/2+scale*gz);b.fillStyle='black';b.fillRect(gx-257,gz-257,514,514);airfield(b)
+ b.setTransform(scale,0,0,-scale,res/2-scale*gx,res/2+scale*gz);b.fillStyle='black';b.fillRect(gx-257,gz-257,514,514);airfield(b);favGround(b)
  let paths=new Set,pits=new Set
  region(X,Z,326,c=>{for(let s of c.paths)paths.add(s);for(let p of c.pits)pits.add(p)})
  let list=[...paths].sort((a,b)=>a.quality-b.quality)
@@ -712,8 +867,9 @@ function createBlock(I,J){
  for(let i=0;i<2;i++)for(let j=0;j<2;j++){
  let q=at(X+48*i,Z+48*j)
  if(!q)continue
- for(let [x,z,w,d,a,n,zone=0] of q.homes){
+ for(let [x,z,w,d,a,n,zone=0,fav=0] of q.homes){
  if(reserved(x,z))continue
+ if(fav){favHouse(obj,x,z,w,d,a,n,fav);continue}
  let historical=[4,8,11,13].includes(zone),port=zone===5,avenue=near(x,z).s?.quality>=2
  let commercial=avenue&&[2,6,9,12].includes(zone),modern=[0,7,10].includes(zone)
  if(historical)n=min(n,3)
@@ -722,7 +878,7 @@ function createBlock(I,J){
  if(zone===9&&z>870)n=min(6,n+1)
  
  let y=base(x,z)-.35,f=cos(a),s=sin(a),high=n*3.07,c=choose(styles[zone]),shop=rand()<(commercial?.85:avenue?.52:modern?.08:.19)
- let hill=!shop&&!avenue&&w*d<170&&base(x,z)>9&&[1,2,3,4,6,7,8,12,13].includes(zone)&&rand()<.6
+ let hill=!shop&&!avenue&&w*d<170&&base(x,z)>9&&[1,2,3,4,6,7,8,12,13].includes(zone)&&rand()<.22
  if(hill){n=min(n,1+floor(rand()*3));high=n*3.07}
  function box(m,color,u,v,k,W,H,D){
  obj(m,color,x+f*u-s*k,y+v,z+s*u+f*k,W,H,D,a)
@@ -809,7 +965,7 @@ function createBlock(I,J){
  if(floor(x/96)!==I||floor(z/96)!==J||near(x,z).edge<.69)continue
  let y=base(x,z)
  if(y<.1)continue
- furniture(obj,e,u,x,y,z,a,side);if(beach||rand()<.51){
+ furniture(obj,e,u,x,y,z,a,side);if(beach||rand()<(favelaAt(x,z)?.07:.51)){
  let h=4.3+rand()*5.2
  obj(solid,0x92765b,x,y+h*.5-.17,z,.38,h+.49,.38,0,tube)
  for(let k=0;k<9;k++)obj(palmMat,0xffffff,x,y+h,z,1.66,2.8,3.7,k*2.4,frond,rand()*.85-.44)
@@ -1582,6 +1738,7 @@ function redraw(){
  b.save();b.translate(X,Z);let ang=atan2(-r.cos,r.sin);b.rotate(abs(ang)>PI/2?ang+PI:ang);label(r.name,0,0,'#fff',11);b.restore()
  }
  }
+ for(let f of favelas){let cx=0,cz=0;f.poly.forEach(p=>{cx+=p[0];cz+=p[1]});label(f.name,sx(cx/f.poly.length),sy(cz/f.poly.length),'#ffc49a',10)}
  for(let i=0;i<stops.length;i++){
  let [,X,Z]=stops[i];if(mapView.zoom<2&&i>7)continue
  b.beginPath();b.arc(sx(X),sy(Z),10*scale,0,PI*2);b.fillStyle='#ffb33b';b.fill();b.fillStyle='#13282e';b.font='bold '+12*scale+'px Arial';b.fillText(i+1,sx(X),sy(Z))
@@ -1802,7 +1959,7 @@ let cardStyle=document.createElement('style');cardStyle.textContent=`
 body:has(#panel:not([hidden])) #areaCard,body:has(#atlas:not([hidden])) #areaCard{display:none}
 @media(max-width:760px),(pointer:coarse){#areaCard{top:auto;bottom:24vh;left:3vw;padding:8px 12px}#areaCard b{font-size:15px}#areaCard p{font-size:11px}}`
 document.head.append(cardStyle)
-let cardTimer=0,cardArea='',cardPlace=-1,cardSeen=new Set
+let cardTimer=0,cardArea='',cardPlace=-1,cardSeen=new Set,cardFav=0
 function showCard(kind,name,text){
  card.children[0].textContent=kind;card.children[1].textContent=name;card.children[2].textContent=text
  card.classList.add('show');cardTimer=7
@@ -1814,6 +1971,9 @@ function infoTick(dt){
  let first=!cardArea;cardArea=locationLabel
  showCard(first?'VOCÊ ESTÁ EM':'BEM-VINDO A',locationLabel,areaFacts[locationLabel]||areaFacts['Ilha do Governador'])
  }
+ let fk=favelaAt(x,t)
+ if(fk!==cardFav){cardFav=fk;if(fk)showCard('COMUNIDADE',favelas[fk-1].name,favelas[fk-1].fact)}
+ if(fk)$('loc').firstElementChild.textContent=(favelas[fk-1].name+'  •  '+locationLabel).toUpperCase()
  for(let i=0;i<placesOfInterest.length;i++){
  let [name,X,Z]=placesOfInterest[i]
  if(hypot(X-x,Z-t)<110){if(cardPlace!==i&&!cardSeen.has(i)){cardPlace=i;cardSeen.add(i);showCard('PONTO DE INTERESSE',name.replace(/\s+/g,' '),placeFacts[i])}}
@@ -2037,9 +2197,13 @@ function ferryTick(dt){
 }
 
 {let b=chart.getContext('2d');airfieldMap(b,(X,Z)=>[X,Z],3)
+ for(let f of favelas){b.beginPath();for(let [X,Z] of f.poly)b.lineTo(X,Z);b.closePath();b.fillStyle='#a8603e66';b.fill()}
  b.beginPath();for(let [X,Z] of ferryRoute)b.lineTo(X,Z);b.setLineDash([40,30]);b.strokeStyle='#8fd3ec';b.lineWidth=12;b.stroke();b.setLineDash([])}
 
 function atlasExtras(b,sx,sy,k){
+ for(let f of favelas){
+ b.beginPath();for(let [X,Z] of f.poly)b.lineTo(sx(X),sy(Z));b.closePath();b.fillStyle='#b8653a55';b.fill();b.strokeStyle='#e9925f';b.lineWidth=1.2*k;b.stroke()
+ }
  airfieldMap(b,(X,Z)=>[sx(X),sy(Z)],k)
  b.beginPath();for(let [X,Z] of ferryRoute)b.lineTo(sx(X),sy(Z));b.setLineDash([6*k,5*k]);b.strokeStyle='#8fd3ec';b.lineWidth=1.6*k;b.stroke();b.setLineDash([])
 }

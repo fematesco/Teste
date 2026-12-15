@@ -2,6 +2,11 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Infinite World">
+<meta name="theme-color" content="#091526">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Pokémon Infinite World v6 — Aetheria</title>
 <meta name="description" content="Fangame experimental estilo Poketibia: Pokémon correndo pelo mapa, duelos em tempo real, captura e evolução no navegador.">
@@ -495,6 +500,45 @@ button.learn-move:hover,button.learn-move:focus-visible{border-color:#ff8a7a;bac
  #player-plate{padding:4px 9px;gap:1px 10px;top:6px;left:6px}#hud-name{font-size:18px}#hud-biome{font-size:11px}
  #story-dlg{bottom:92px}
  #chapter-card b{font-size:30px}#chapter-card small{font-size:12px}#chapter-card{top:30%}
+}
+
+/* v7.3: smartphone */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+button,canvas,#joystick{touch-action:manipulation}
+.panel-card{max-height:calc(100dvh - 16px);-webkit-overflow-scrolling:touch}
+.panel-screen{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+.menu-mon img{width:104px;height:104px;margin:-24px -18px;flex:none}
+@media(max-width:850px),(max-height:560px){
+ #menu-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:3px;margin-bottom:9px}
+ #menu-tabs::-webkit-scrollbar{display:none}
+ #menu-tabs button{flex:none}
+ .panel-card{padding:12px 13px}
+ #newgame .starter-card img{width:56px;height:56px}
+}
+@media(max-height:500px){
+ .hot-slot .mname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:9.5px}
+ .hot-slot .icon{margin-bottom:1px}
+}
+@media(max-height:500px) and (min-width:640px){
+ .hot-slot{width:64px;height:56px}.act-btn{height:56px}
+ #story-dlg{bottom:62px;padding:6px 10px;gap:8px;max-height:60vh;overflow:auto}
+ #sd-text{min-height:0;font-size:13px;line-height:1.35}
+ #sd-name{font-size:16px;margin-bottom:3px}
+ #sd-portrait{width:52px;height:62px}
+ #sd-next{margin-top:2px;padding:4px 12px}
+ #sd-choices{margin-top:5px;gap:4px}.sd-choice{padding:5px 9px;font-size:13px}
+ #hint{font-size:11px;padding:4px 10px}
+}
+@media(max-width:500px){
+ #story-dlg{bottom:178px;padding:8px 10px}
+ #sd-text{font-size:13.5px}
+}
+@supports(padding:env(safe-area-inset-left)){
+ #player-plate,#quest,#filter,#joystick,#log-toggle{margin-left:env(safe-area-inset-left)}
+ #right-col,#btn-interact{margin-right:env(safe-area-inset-right)}
+ #bottom-bar{margin-bottom:env(safe-area-inset-bottom)}
+ #player-plate,#right-col{margin-top:env(safe-area-inset-top)}
 }
 </style>
 <!--
@@ -3389,12 +3433,14 @@ function followStep(ent,goal,dt,speed){
   moveEnt(ent,(tileOf(ent.x)+.5)*TILE-ent.x,(tileOf(ent.y)+.5)*TILE-ent.y,dt,speed)
  }
 }
+const TOUCH=matchMedia('(pointer:coarse)').matches||'ontouchstart' in window;
 function showHint(){
  const obj=nearestInteractable(),hint=$('hint');
  let msg='';
  if(targetEnt&&!targetEnt.dead)msg=targetEnt.kind==='wild'&&targetEnt.mon.hp/maxHp(targetEnt.mon)<=.5?'<strong>B</strong>　Lançar Poké Bola':'<strong>1 – 4</strong>　Usar golpe';
  else if(obj)msg='<strong>E</strong>　'+(obj.npc?'Falar com '+obj.npc.def.name:obj.building.name);
  else if(!state.firstStrike&&!auto&&tileOf(player.x)<46)msg='<strong>Tab</strong>　Mirar em um selvagem';
+ if(TOUCH&&msg)msg=msg.replace('<strong>B</strong>','<strong>Poké</strong>').replace('<strong>1 – 4</strong>','<strong>Golpes</strong>').replace('<strong>E</strong>','<strong>A</strong>').replace('<strong>Tab</strong>','<strong>Alvo</strong>');
  if(msg!==hint.innerHTML)hint.innerHTML=msg;
 }
 $('hint').onclick=()=>{
@@ -4997,5 +5043,7 @@ requestAnimationFrame(frame);
 })();
 
 </script>
+<script>/* v7.3: guarda uma cópia para abrir sem internet (só quando hospedado) */
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>

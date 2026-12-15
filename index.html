@@ -1142,7 +1142,7 @@ function collide(ox,oz,V){
   if(abs(vtan)>2){scrape=max(scrape,abs(vtan));let R=reach(nx,nz);scrapeAt=[x+nx*R,t+nz*R,-vtan*tx,-vtan*tz];damage=min(1,damage+abs(vtan)*.00004)}
   touch=true
  }
- if(!touch)km+=hypot(x-ox,t-oz)*.001
+ km+=hypot(x-ox,t-oz)*.001
 }
 function impact(imp,px,pz,dx,dz){
  hitPower=cl(max(hitPower,imp*.09),0,1);roadShock=max(roadShock,min(.9,imp*.05))
@@ -1188,7 +1188,13 @@ function fxInit(){
  let bar=document.createElement('div');bar.id='dmg';bar.innerHTML='<span>LATARIA</span><i><b></b></i>';$('hud').append(bar)
  let st=document.createElement('style');st.textContent='#dmg{display:flex;align-items:center;gap:7px;justify-content:inherit;font-size:9px;letter-spacing:2px;margin-top:6px;opacity:0;transition:opacity .4s}#dmg i{display:block;width:78px;height:5px;background:#ffffff3a}#dmg b{display:block;height:100%;width:0;background:#7bd389}@media(min-width:760px) and (pointer:fine){#dmg{justify-content:flex-end}}'
  document.head.append(st)
- return v5fx={sparks,smoke,marks,next:0,last:[null,null],smokeT:0,bar,shown:-1}
+ let odo=document.createElement('div');odo.id='odo';odo.title='Toque para zerar o trecho'
+ odo.innerHTML='<span>HODÔMETRO</span><i></i><em>TRECHO <b>0,00</b> km</em>';$('hud').append(odo)
+ let os=document.createElement('style');os.textContent='#odo{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;justify-content:center;font-size:9px;letter-spacing:2px;margin-top:7px;cursor:pointer;pointer-events:auto;user-select:none}#odo i{display:flex;gap:1px;font:bold 13px/1 monospace;letter-spacing:0}#odo i u{text-decoration:none;background:#0c1116;color:#f4f4f0;border:1px solid #ffffff30;padding:2px 2px;min-width:9px;text-align:center}#odo i u.d{background:#f4f4f0;color:#b3261e}#odo em{flex-basis:100%;text-align:inherit;color:#ffffffc0;font-style:normal;letter-spacing:1px}#odo em b{font:inherit;color:#fff;letter-spacing:0}@media(min-width:760px) and (pointer:fine){#odo{justify-content:flex-end}#odo em{text-align:right}}'
+ document.head.append(os)
+ let stored=0;try{stored=+localStorage.getItem('ilhagt-km')||0}catch(e){}
+ odo.onclick=e=>{e.stopPropagation();v5fx.tripStart=km;v5fx.odoShown=''}
+ return v5fx={sparks,smoke,marks,next:0,last:[null,null],smokeT:0,bar,shown:-1,odo,stored,tripStart:0,odoShown:'',saveT:0}
 }
 function burst(px,pz,py,imp){
  let f=fxInit(),n=min(22,4+imp*1.2|0)
@@ -1241,6 +1247,11 @@ function v5Tick(dt){
  let pct=Math.round(damage*100)
  if(pct!==f.shown){f.shown=pct;f.bar.style.opacity=pct>0?1:0;let b=f.bar.querySelector('b');b.style.width=pct+'%';b.style.background=damage<.35?'#7bd389':damage<.7?'#ffc457':'#ff5a4a'}
  if(running&&damage>.6&&vista<0&&!$('tip').textContent)$('tip').textContent='Carro avariado  •  G para consertar na garagem'
+ // hodômetro: total guardado no navegador e trecho zerável
+ let total=f.stored+km,trip=max(0,km-f.tripStart),txt=(min(99999.9,total).toFixed(1)).padStart(7,'0')
+ let key=txt+'|'+trip.toFixed(2);if(key!==f.odoShown){f.odoShown=key;let [a,b]=txt.split('.');f.odo.querySelector('i').innerHTML=[...a].map(c=>'<u>'+c+'</u>').join('')+'<u class=d>'+b+'</u>';f.odo.querySelector('em b').textContent=trip.toFixed(2).replace('.',',')}
+ $('time').textContent=trip.toFixed(2).replace('.',',')+' km'
+ f.saveT-=dt;if(f.saveT<=0||!running&&f.saveT<4.5){f.saveT=5;try{localStorage.setItem('ilhagt-km',total.toFixed(3))}catch(e){}}
  // qualidade adaptativa (resolução)
  if(running&&dt>0){fpsAcc+=dt;fpsN++
   if(fpsAcc>2.5){let avg=fpsAcc/fpsN,old=gq;fpsAcc=fpsN=0

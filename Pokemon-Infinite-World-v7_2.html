@@ -481,6 +481,21 @@ button.learn-move:hover,button.learn-move:focus-visible{border-color:#ff8a7a;bac
 .tier-ladder div.cur{opacity:1;border-color:#ffd23e;box-shadow:0 0 0 1px #ffd23e}
 .tier-ladder b{display:block;margin-top:4px}.tier-ladder span,.tier-ladder small{display:block;color:#b3cbd9}
 @media(max-width:640px){.tier-ladder{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* v7.2: HUD compacto — mensagens não cobrem a tela */
+#quest.mini{width:auto;max-width:38vw;padding:4px 9px;opacity:.9}
+#quest.mini span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+#quest.mini small{margin-top:1px}
+#toast{transition:opacity .2s}
+@media(max-height:560px){
+ #toast{top:6px;font-size:12px;padding:4px 12px;max-width:46vw;border-width:1px;border-radius:8px;opacity:.93}
+ #quest{top:92px;width:220px;max-width:34vw;font-size:11px;padding:5px 8px}#quest b{font-size:13px}
+ #quest.mini{max-width:30vw}#quest small{font-size:10px}
+ #filter{top:66px;font-size:11px;padding:1px 9px}
+ #player-plate{padding:4px 9px;gap:1px 10px;top:6px;left:6px}#hud-name{font-size:18px}#hud-biome{font-size:11px}
+ #story-dlg{bottom:92px}
+ #chapter-card b{font-size:30px}#chapter-card small{font-size:12px}#chapter-card{top:30%}
+}
 </style>
 <!--
 Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
@@ -1526,6 +1541,7 @@ const radii={'earthquake':4,'magnitude':3,'surf':4,'blizzard':4.5,'rock-slide':3
 function rangeFor(move){
   if(radii[move?.name])return radii[move.name];
   if(!move)return 1.35;
+  if(isAoE(move))return Math.round(Math.max(2.5,Math.min(5,2.3+move.power/70))*2)/2;
   if(move.target==='user')return 0;
   if(move.name==='earthquake'||move.name==='magnitude'||move.name==='bulldoze')return 3.2;
   if(move.name==='surf'||move.name==='blizzard'||move.name==='heat-wave'||move.name==='discharge')return 4.5;
@@ -1534,7 +1550,8 @@ function rangeFor(move){
   if(RANGED_PHYSICAL.has(move.name))return 5.5;
   return 1.35;}
 function isContact(move){return rangeFor(move)<=1.5;}
-function isAoE(move){return !!radii[move?.name]}
+const AREA_TARGETS=new Set(['all-other-pokemon','all-opponents','entire-field','opponents-field']);
+function isAoE(move){return !!radii[move?.name]||!!(move&&move.power>0&&AREA_TARGETS.has(move.target))}
 function projectileSpeed(move){ /* px/s no mapa (tile=48) */
   if(!move)return 420;
   if(move.type==='electric')return 760;
@@ -1784,7 +1801,8 @@ function toggleLog(force){
  const btn=$('log-toggle');if(btn)btn.textContent=logExpanded?'✕':'☷';}
 let toastTimer=null;
 function toast(msg,ms){const t=$('toast');t.textContent=msg;t.classList.remove('hidden');
- clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hidden'),ms||3400);}
+ const short=innerHeight<560;
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hidden'),Math.min(ms||3400,short?2400:3400));}
 function showDialog(text,cb){$('dialog-text').textContent=text;$('dialog').classList.remove('hidden');
  dialogCb=cb||null;paused=true;}
 function closeDialog(){$('dialog').classList.add('hidden');paused=false;
@@ -1833,7 +1851,11 @@ function tickTimers(){
  const due=timers.filter(t=>t.due<=nowSec);timers=timers.filter(t=>t.due>nowSec);
  for(const entry of due)entry.fn()
 }
-function scar(x,y,move,secondary=false){
+function forceOf(src,move){ /* poder do Pokémon: nível + Ataque/Ataque Esp. */
+ if(!src?.mon)return 1;const st=P.statsOf(src.mon);
+ const s=move.damageClass==='special'?st['special-attack']:st.attack;
+ return clamp(.45+s/170+src.mon.level/250,.5,2.8)}
+function scar(x,y,move,secondary=false,cls='phys',ang=0){
  if(x<0||y<0||x>=W.W||y>=W.H||W.buildingAt(x,y))return;
  const prev=markAt(x,y),base=land(x,y),object=prop(x,y)?.kind;
  let kind=surfaces[move.type]||(/scratch|slash|claw|swipes/.test(move.name)?'cut':'dent');
@@ -1845,25 +1867,36 @@ function scar(x,y,move,secondary=false){
  }
  const cleared=prev?.cleared||kind==='burn'&&['tree','bush','pine','palm'].includes(object)||kind==='crater'&&object==='rock';
  if(object&&object!=='bush'&&!cleared)return;
- if(secondary&&kind==='burn'&&!cleared&&base!=='tallgrass'&&move.power<70)return;
- state.terrain[y*W.W+x]={kind,n:Math.min(3,(prev?.n||0)+1),cleared:!!cleared,small:secondary,power:move.power||25};
+ if(secondary&&cls!=='trail'&&kind==='burn'&&!cleared&&base!=='tallgrass'&&move.power<70)return;
+ const np=Math.round(move.power||25),stronger=prev&&(prev.power||0)>np;
+ if(stronger&&(prev.power||0)>np*1.25&&kind!=='mud')kind=prev.kind; /* golpe fraco não apaga marca forte */
+ state.terrain[y*W.W+x]={kind,n:Math.min(3,(prev?.n||0)+1),cleared:!!cleared,
+  small:prev?!!(prev.small&&secondary):secondary,power:Math.max(prev?.power||0,np),
+  cls:stronger?(prev.cls||'phys'):cls,ang:stronger?(prev.ang||0):Math.round(ang*100)/100};
  if(kind==='ice'||prev?.kind==='ice'||/grass/.test(base))delete chunkCache[Math.floor(x/CHUNK)+','+Math.floor(y/CHUNK)];
 }
 function mist(x,y,n,col){
  for(let i=0;i<n;i++)particles.push({x:x+(Math.random()-.5)*32,y:y+Math.random()*12,vx:Math.random()*20,vy:-35-Math.random()*45,t:0,life:1+Math.random(),color:col,size:6+Math.random()*9,smoke:true,ambient:true})
 }
-function impact(x,y,move,angle,crit=false,damage=0){
+function scarTrail(x0,y0,x1,y1,move,pw){ /* rastro de golpes especiais direcionados */
+ const len=Math.hypot(x1-x0,y1-y0),steps=Math.floor(len/26),ang=Math.atan2(y1-y0,x1-x0);let last=-1;
+ for(let i=2;i<steps-1;i++){const t=i/steps,tx=tileOf(x0+(x1-x0)*t),ty=tileOf(y0+(y1-y0)*t),k=ty*W.W+tx;
+  if(k===last)continue;last=k;scar(tx,ty,{...move,power:Math.round(pw*.5*(.55+.45*t))},true,'trail',ang)}}
+function impact(x,y,move,angle,crit=false,damage=0,src=null){
  const tx=tileOf(x),ty=tileOf(y),type=move.type,heavy=move.power>=80||crit,area=B.isAoE(move);
  const color=({water:'#38c3ff',grass:'#92ef45',fire:'#ff7015',electric:'#ffed55',ice:'#80edff',ground:'#efb460',normal:'#fff1c5'})[type]||typeColor(type);
  if(dist({x,y},player)<10*TILE){
   shake=Math.max(shake,heavy?10:4);slow=heavy?.075:.032;
   A.sfx.impact(type,heavy);
  }
- const strength=clamp(.33+(move.power||15)/110+Math.min(damage,80)/220+(crit?.18:0),.44,1.95);
+ const pw=(move.power||15)*forceOf(src,move)*(crit?1.25:1)+Math.min(damage,80)/4;
+ const strength=clamp(.3+pw/120,.4,2.4);
  if(!area){
-  const r=Math.floor(strength*1.35);
+  const directed=move.damageClass==='special'&&B.rangeFor(move)>1.5;
+  const r=Math.floor(strength*(directed?1.05:1.4));
   for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++)if(a*a+b*b<=r*r)
-   scar(tx+a,ty+b,{...move,power:Math.round(strength*70)},!!(a||b))
+   scar(tx+a,ty+b,{...move,power:Math.round(strength*70)},!!(a||b),directed?'spec':'phys',angle);
+  if(directed&&src)scarTrail(src.x,src.y-10,x,y,move,pw);
  }
  effects.push({kind:'hit',x,y,type,color,angle,t:0,dur:heavy?.94:.72,scale:strength,seed:Math.floor(Math.random()*999)});
  if(type==='fire'||type==='ground'||type==='rock')mist(x,y,qualityHigh?13:5,type==='fire'?'#453337':'#b58453');
@@ -1875,10 +1908,11 @@ function impact(x,y,move,angle,crit=false,damage=0){
 function drawScars(c,x0,y0,x1,y1){
  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
   const m=markAt(x,y);if(!m)continue;
-  const {kind:k,n}=m,r=(m.small?16:29)*clamp(.42+(m.power||58)/100,.54,1.56)+n*3;
+  const {kind:k,n}=m,r=(m.small?16:29)*clamp(.42+(m.power||58)/100,.54,1.9)+n*3;
   let seed=Math.floor(W.hash(x,y)*988231)+4;
   const rand=()=>((seed=seed*16807%2147483647)/2147483647);
   c.save();c.translate(x*48+24,y*48+24);c.scale(1,.66);
+  if(m.cls==='trail'&&k!=='vines'){c.rotate(m.ang||0);c.scale(1.75,.42)}
   const pool=(rad,color,alpha)=>{
    c.globalAlpha=alpha;c.fillStyle=color;c.beginPath();
    for(let j=0;j<21;j++){let a=j*.30,d=rad*(.77+rand()*.31);c.lineTo(Math.cos(a)*d,Math.sin(a)*d)}
@@ -1910,6 +1944,12 @@ function drawScars(c,x0,y0,x1,y1){
    }
    if(k==='cut'){c.strokeStyle='#26181e';c.lineWidth=4;for(let j=-1;j<=1;j++){c.beginPath();c.moveTo(j*8-12,19);c.lineTo(j*8+12,-19);c.stroke()}}
   }
+  if(!m.small&&(m.cls||'phys')==='phys'&&!wet&&!plant){ /* físico: detritos lançados */
+   c.globalAlpha=.9;for(let i=0;i<7;i++){const a=rand()*6.283,d=r*(1.02+rand()*.4),s=2+rand()*4;
+    c.fillStyle=rand()<.5?'#6b5141':'#a98b6b';c.fillRect(Math.cos(a)*d,Math.sin(a)*d,s,s*.8)}}
+  if(m.cls==='area'&&!m.small){ /* área: anéis da onda de choque */
+   c.globalAlpha=.32;c.lineWidth=2;c.strokeStyle=wet||ice?'#e8fbff':burn?'#140f18':'#3b2a22';
+   for(let q=1;q<=2;q++){c.beginPath();c.arc(0,0,r*(.5+q*.32),0,6.283);c.stroke()}}
   c.restore()
  }
 }
@@ -2534,7 +2574,7 @@ function applyResult(atk,def,slotName,res){
   if(move.type==='electric'&&['mud','wet'].includes(field?.kind)){
    res.damage=Math.ceil(res.damage*1.35);floater(def.x,def.y-def.size-34,'CONDUÇÃO','#ffe465',true)
   }
-  impact(def.x,def.y,move,Math.atan2(def.y-atk.y,def.x-atk.x),res.crit,res.damage);
+  impact(def.x,def.y,move,Math.atan2(def.y-atk.y,def.x-atk.x),res.crit,res.damage,atk);
   def.mon.hp=Math.max(0,def.mon.hp-res.damage);
   def.flash=.22;
   const dx=def.x-atk.x,dy=def.y-atk.y,d=Math.hypot(dx,dy)||1;
@@ -2580,7 +2620,7 @@ function checkFaint(ent,killer){
  if(ent.kind==='wild'){
   if(ent.boss){state.bossTimes[ent.mon.speciesId]=state.playTime+120;const prize=5000+ent.mon.level*200;state.money+=prize;toast('Chefe derrotado • ₽'+prize)}
   log(monName(ent.mon)+' selvagem desmaiou!','good');
-  gainRewards(ent,false);storyEvent('wildKO',ent);
+  if(!killer||killer.kind==='active'){gainRewards(ent,false);storyEvent('wildKO',ent);}
   if(ent.zone)zoneState[ent.zone.id].lastSpawn=nowSec;
   later(()=>{wilds=wilds.filter(e=>e!==ent);},900);
  }else if(ent.kind==='trainer-mon'){
@@ -2643,8 +2683,13 @@ function moveEffectPt(mv){
  if(mv.healing>0)out.push('recupera '+mv.healing+'% do HP');
  if(mv.critRate>0)out.push('alta chance de crítico');
  if(mv.flinchChance)out.push(mv.flinchChance+'% de chance de fazer o alvo hesitar');
- if(B.isAoE(mv))out.push('golpe em área ('+B.rangeFor(mv)+' casas)');
+ if(mv.power)out.push(moveShape(mv));
  return out;}
+function moveShape(mv){
+ if(B.isAoE(mv))return 'ÁREA: cobre '+B.rangeFor(mv)+' casas ao redor e atinge todos na região'+(mv.target==='all-other-pokemon'||mv.target==='entire-field'?' (inclusive aliados)':'');
+ if(mv.damageClass==='special'&&B.rangeFor(mv)>1.5)return 'DIRECIONADO: rastro até o alvo e marca no impacto';
+ if(B.rangeFor(mv)>1.5)return 'FÍSICO à distância: impacto concentrado no alvo';
+ return 'FÍSICO corpo a corpo: cratera concentrada no alvo';}
 function moveCard(name,slot,isNew){
  const mv=B.moveData(name),esc=t=>String(t).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
  const fx=moveEffectPt(mv),desc=(window.PIW_MOVE_TEXT||{})[name];
@@ -3066,7 +3111,7 @@ function profile(m){
  pane.innerHTML='<div class="portrait"><img src="'+P.spriteUrl(m.speciesId,m.shiny)+'"><div><h2></h2>Nv. '+m.level+' · '+tierBadge(m,true)+' · '+(100+3*(5-tier)+(m.shiny?8:0))+'% dos atributos base'+(m.shiny?' · ✦ Shiny':'')+'<p>'+typeChips(P.species(m.speciesId))+'</p>'+C.pretty(m.ability)+' · '+C.pretty(m.nature)+'</div></div>'+
  '<table><tr><th>Atributo</th><th>IV / 31</th><th>EV / 252</th><th>Total</th></tr>'+C.STAT_KEYS.map(k=>'<tr><td>'+C.STAT_PT[k]+'</td><td>'+m.ivs[k]+'</td><td>'+m.evs[k]+'</td><td>'+stats[k]+'</td></tr>').join('')+'</table>'+
  '<p>EV acumulado · '+Object.values(m.evs).reduce((a,b)=>a+b,0)+' / 510</p>'+
- m.moves.map(s=>{const mv=B.moveData(s.name);return '<div class="skill">'+C.pretty(s.name)+' · '+C.TYPE_PT[mv.type]+(B.isAoE(mv)?' · Área de '+B.rangeFor(mv)+' casas':'')+' · PP '+s.pp+'/'+s.maxpp+'</div>'}).join('')+
+ m.moves.map(s=>{const mv=B.moveData(s.name);return '<div class="skill">'+C.pretty(s.name)+' · '+C.TYPE_PT[mv.type]+(B.isAoE(mv)?' · Área de '+B.rangeFor(mv)+' casas':mv.power?(mv.damageClass==='special'&&B.rangeFor(mv)>1.5?' · Direcionado':' · Físico'):'')+' · PP '+s.pp+'/'+s.maxpp+'</div>'}).join('')+
  (m.shiny?'<p>✦ Força Shiny · A cada 10 s, raio de poder 15 × 1,2 a 1,5 com até 8 rebotes.</p>':'')+
  '<div class="tier-ladder">'+[1,2,3,4,5].map(t=>'<div class="'+(t===tier?'cur':'')+'">'+tierBadge({tier:t})+'<b>'+TIERS[t].name+'</b><span>+'+(5-t)*3+'% atributos</span><small>'+TIERS[t].chance+'% de chance</small></div>').join('')+'</div>'+
  '<small>O tier é sorteado quando o Pokémon nasce e não muda com nível ou evolução. Shiny tem chance independente de 0,8% e soma mais 8%.</small>';
@@ -3230,7 +3275,7 @@ function fieldCast(ent,goal,mv){
  }else{
   effects.push({kind:'beam',x1:ent.x,y1:ent.y-25,x2:x,y2:y,t:0,dur:.42,color:typeColor(mv.type),width:10})
  }
- later(()=>{if(ent===activeEnt&&!ent.dead)impact(x,y,mv,angle)},330)
+ later(()=>{if(ent===activeEnt&&!ent.dead)impact(x,y,mv,angle,false,0,ent)},330)
 }
 
 function playerUseMove(idx){
@@ -3529,8 +3574,12 @@ function areas(body){
   d.innerHTML='<b>'+C.pretty(m.name)+'</b><span>'+C.TYPE_PT[m.type]+' · Poder '+m.power+' · Raio '+B.rangeFor(m)+' casas</span>';body.append(d)
  }
 }
+function zoneTargets(ent,m){
+ const all=wilds.concat(trainerMons,activeEnt?[activeEnt]:[]).filter(e=>e!==ent&&!e.dead&&!e.captured);
+ if(m.target==='all-other-pokemon'||m.target==='entire-field')return all; /* atinge até aliados */
+ return all.filter(e=>isFoe(ent,e));}
 function wave(ent,m){
- const x=ent.x,y=ent.y,r=B.rangeFor(m)*48;
+ const F=forceOf(ent,m),x=ent.x,y=ent.y,r=B.rangeFor(m)*48*clamp(.8+.15*F,.85,1.3);
  const color=typeColor(m.type);
  effects.push({kind:'zone',x,y,color,type:m.type,t:0,dur:1.15,r});
  ent.castLock=ent.waitHit=nowSec+.53;
@@ -3539,10 +3588,13 @@ function wave(ent,m){
   A.sfx.impact(m.type,true);shake=9;
   for(let j=tileOf(y-r);j<=tileOf(y+r);j++)for(let i=tileOf(x-r);i<=tileOf(x+r);i++){
    const d=Math.hypot(i*48+24-x,j*48+24-y)/r;
-   if(d<=1)scar(i,j,{...m,power:m.power*(1-.6*d)},d>.65)
+   if(d<=1)scar(i,j,{...m,power:Math.round(m.power*F*(1-.55*d))},d>.65,'area')
   }
-  for(const f of foeListFor(ent))if(dist({x,y},f)<=r)
+  for(const f of zoneTargets(ent,m))if(dist({x,y},f)<=r+(f.size||0)*.25)
    applyResult(ent,f,m.name,B.resolveMove(ent,f,m.name,{now:nowSec}));
+  if(/^(explosion|self-destruct|misty-explosion|mind-blown)$/.test(m.name)&&!ent.dead){
+   if(m.name==='mind-blown')ent.mon.hp=Math.max(0,ent.mon.hp-Math.ceil(maxHp(ent.mon)/2));else ent.mon.hp=0;
+   checkFaint(ent,null);refreshHudSoon();}
   saveTimer=8.85
  },500)
 }
@@ -4346,7 +4398,8 @@ $('btn-target').onclick=()=>autoTarget(12);
 $('btn-ball').onclick=()=>throwBall();
 $('btn-recall').onclick=()=>{if(activeEnt)recallActive();else releaseActive(true);refreshHotbar();};
 $('btn-menu').onclick=()=>openMenu('equipe');
-$('quest').onclick=()=>{if(started&&!paused)openMenu('diario')};
+$('quest').onclick=()=>{if(!started||paused)return;
+ if($('quest').classList.contains('mini')){questOpenUntil=nowSec+8;refreshQuest();setTimeout(refreshQuest,8100);}else openMenu('diario')};
 $('log-toggle').onclick=()=>toggleLog();
 $('btn-interact').onclick=()=>interact();
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeMenu);
@@ -4720,15 +4773,19 @@ function storyTick(dt){
  daily();refreshQuest();}
 /* ----- rastreador de objetivo ----- */
 const DIRS=['Leste','Sudeste','Sul','Sudoeste','Oeste','Noroeste','Norte','Nordeste'];
+let questKey='',questOpenUntil=0;
 function refreshQuest(){
  const el=$('quest');if(!el||!S)return;const st=curStep();
+ const key=st.ch+'|'+st.goal;if(key!==questKey){questKey=key;questOpenUntil=nowSec+7;setTimeout(refreshQuest,7100);}
  const t=nearestTarget(),prog=stepProgress(st);
  let where='';
  if(t){if(t.d<2.5)where='Você chegou!';else{const a=Math.atan2(t.y+.5-player.y/TILE,t.x+.5-player.x/TILE);
   where='➜ '+Math.round(t.d)+' casas · '+DIRS[(Math.round(a/(Math.PI/4))+8)%8]+(t.d>60?' · Diário → Ir até lá':'');}}
  let timed='';
  if(S.timed){const def=TIMED.find(x=>x.id===S.timed.id);timed='<em>⏱ '+def.name+' '+Math.max(0,Math.ceil(S.timed.end-state.playTime))+' s · '+Math.min(def.goal,statValue(def.stat)-S.timed.start)+'/'+def.goal+'</em>';}
- const html='<b>'+st.ch+'</b><span>'+st.goal+(prog?' <i>'+prog+'</i>':'')+'</span>'+(where?'<small>'+where+'</small>':'')+timed;
+ const mini=nowSec>questOpenUntil&&!S.timed;el.classList.toggle('mini',mini);
+ const html=mini?'<span>📜 '+st.goal+(prog?' <i>'+prog+'</i>':'')+'</span>'+(where?'<small>'+where.replace(' · Diário → Ir até lá','')+'</small>':'')
+  :'<b>'+st.ch+'</b><span>'+st.goal+(prog?' <i>'+prog+'</i>':'')+'</span>'+(where?'<small>'+where+'</small>':'')+timed;
  if(el.innerHTML!==html)el.innerHTML=html;}
 /* ----- desenho no mundo ----- */
 function storyDrawables(list,tx0,ty0,tx1,ty1){

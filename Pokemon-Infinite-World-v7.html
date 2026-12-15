@@ -422,6 +422,52 @@ button.learn-move:hover,button.learn-move:focus-visible{border-color:#ff8a7a;bac
 .lm-forget{display:block;margin-top:8px;font-size:12px;color:#ff9c8f;font-weight:700}
 .learn-hint{margin:12px 0 6px;color:#ffda79;font-weight:700}
 #learn-skip{margin-top:12px}
+
+#quest{position:absolute;left:10px;top:128px;width:270px;max-width:46vw;pointer-events:auto;cursor:pointer;text-align:left;z-index:13;
+ background:linear-gradient(#1b3045ee,#0b172aee);color:var(--cream);border:2px solid #d5af73;border-radius:9px;padding:7px 10px;font:13px/1.3 system-ui,sans-serif;box-shadow:0 0 0 2px #071523}
+#quest b{display:block;font:17px/1 Jersey;color:#ffda79;letter-spacing:.3px;margin-bottom:3px}
+#quest span{display:block;font-weight:700}
+#quest i{font-style:normal;color:#9fe6b0;margin-left:4px}
+#quest small{display:block;color:#b3cbd9;margin-top:3px}
+#quest em{display:block;font-style:normal;color:#ffb35c;font-weight:800;margin-top:4px}
+#log-box{top:232px}
+@media(max-width:850px){#quest{top:106px;font-size:11.5px;width:46vw}#quest b{font-size:14px}#log-box{top:204px}}
+#story-dlg{position:absolute;left:50%;bottom:112px;transform:translateX(-50%);width:min(740px,95vw);z-index:60;display:flex;gap:14px;align-items:flex-end;
+ background:linear-gradient(#1b3045fa,#0b172afa);color:var(--cream);border:2px solid #d5af73;border-radius:12px;padding:12px 16px;box-shadow:0 0 0 2px #071523,0 10px 30px #0008;pointer-events:auto}
+#story-dlg.narrator{background:linear-gradient(#20183cf5,#0c0b1ef5);border-color:#8f7be0}
+#sd-portrait{width:96px;height:113px;flex:none;background:radial-gradient(#2c4a66,#0b1a2e 70%);border:1px solid #455973;border-radius:8px;image-rendering:pixelated}
+#sd-portrait.none{display:none}
+.sd-body{flex:1;min-width:0}
+#sd-name{display:inline-block;font:21px/1 Jersey;color:#ffda79;background:#0b1a2e;border:1px solid #d5af73;border-radius:5px;padding:2px 9px;margin-bottom:6px}
+#sd-text{margin:0;font:15.5px/1.45 system-ui,sans-serif;min-height:46px;cursor:pointer}
+#story-dlg.narrator #sd-text{font-style:italic;color:#e7ddff}
+#sd-choices{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+.sd-choice{text-align:left;font:700 14px system-ui,sans-serif;color:#fff4cd;background:#0b1a2e;border:1px solid #455973;border-radius:7px;padding:7px 10px;cursor:pointer}
+.sd-choice:hover,.sd-choice:focus-visible{border-color:#ffd23e;background:#2a2418;outline:none}
+.sd-choice span{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:4px;background:#f8be59;color:#242136;margin-right:8px;font-size:12px}
+#sd-next{float:right;margin-top:6px;background:#f8be59;color:#242136;border:none;border-radius:5px;font:800 13px system-ui;padding:6px 14px;cursor:pointer}
+@media(max-width:850px){#story-dlg{bottom:150px;padding:9px 10px;gap:8px}#sd-portrait{width:64px;height:76px}#sd-text{font-size:13.5px}}
+#chapter-card{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%);z-index:40;text-align:center;pointer-events:none;color:#ffeab0;text-shadow:0 3px 0 #0b1626,0 0 24px #000}
+#chapter-card small{display:block;font:16px Jersey;letter-spacing:3px;color:#b9a8ff}
+#chapter-card b{display:block;font:46px/1.05 Jersey;max-width:90vw}
+#chapter-card.show{animation:chapterIn 4.2s ease both}
+@keyframes chapterIn{0%{opacity:0;transform:translate(-50%,-40%)}12%,78%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-56%)}}
+.journal section{background:#0b1a2e;border:1px solid #455973;border-radius:8px;padding:10px 12px;margin:8px 0}
+.journal h3{margin:0 0 6px;color:#ffda79}
+.j-goal{font-size:15px;font-weight:700;margin:4px 0}
+.j-meta{font-size:12px;color:#b3cbd9}
+.journal details{margin-top:8px;font-size:12px;color:#b3cbd9}
+.j-ch{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;border-top:1px solid #23384f;padding:7px 0}
+.j-ch b{grid-column:1}.j-ch span{grid-column:1;font-size:12.5px;color:#d8e4ec}
+.j-ch small{grid-column:1;font-size:11.5px;color:#f8be59}
+.j-ch button{grid-column:2;grid-row:1/4}
+.j-ch.done{opacity:.6}.j-ch.done b{color:#9fe6b0}
+.j-bar{grid-column:1;position:relative;height:15px;background:#16263a;border-radius:6px;overflow:hidden;margin:3px 0}
+.j-bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#4caf3f,#9be06b)}
+.j-bar em{position:relative;font:700 10.5px/15px system-ui;font-style:normal;padding-left:6px;color:#fff}
+.j-eco{border-top:1px solid #23384f;padding:7px 0}
+.j-eco b{color:#8a9bb0}.j-eco.found b{color:#8ff6ff}
+.j-eco p{margin:3px 0 0;font-size:12.5px;color:#9fb1c3}.j-eco.found p{font-style:italic;color:#e8f1f7}
 </style>
 <!--
 Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
@@ -630,7 +676,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <canvas id="minimap" width="150" height="112"></canvas>
       <div id="party-list"></div>
     </div>
-    <button id="hint"></button><button id="filter">Filtro</button><div id="log-box">
+    <button id="quest" class="hidden" title="Diário (J)"></button><button id="hint"></button><button id="filter">Filtro</button><div id="log-box">
       <button id="log-toggle" title="Expandir/recolher o log (L)" aria-label="Expandir ou recolher o log">☷</button>
       <div id="log-lines"></div>
     </div>
@@ -714,6 +760,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div id="menu-body"></div>
   </div></section>
 
+  <div id="story-dlg" class="hidden"><canvas id="sd-portrait" width="112" height="132"></canvas><div class="sd-body"><b id="sd-name"></b><p id="sd-text"></p><div id="sd-choices"></div><button id="sd-next" class="hidden">Continuar ▸</button></div></div>
+  <div id="chapter-card" class="hidden"><small>A Noite de Aetheria</small><b></b></div>
   <section id="learn" class="panel-screen hidden"><div class="panel-card learn-card">
     <h2>Novo golpe!</h2><p id="learn-text"></p>
     <div id="learn-new"></div>
@@ -2214,7 +2262,7 @@ right:[
 '   ##BB##TTSSSSS#   ',
 '     ###########    ']};
 function drawCharacter(c,x,y,dir,animT,moving,appIdx,scale){
- const a=APPEARANCES[appIdx]||APPEARANCES[0],s=scale*2,side=dir==='right'||dir==='left',rear=dir==='up';
+ const a=(appIdx&&typeof appIdx==='object')?appIdx:(APPEARANCES[appIdx]||APPEARANCES[0]),s=scale*2,side=dir==='right'||dir==='left',rear=dir==='up';
  const stride=moving?Math.sin(animT*Math.PI):0,bob=Math.round(Math.abs(stride)*1.5);
  const ink='#141427',leather='#8f4929',light='#dd9250',blue='#344566',sky='#6a81a3',cloth=a.shirt,hi=shade(cloth,48),lo=shade(cloth,-53);
  drawShadow(c,x,y,17*scale,.42);
@@ -2511,7 +2559,7 @@ function checkFaint(ent,killer){
  if(ent.kind==='wild'){
   if(ent.boss){state.bossTimes[ent.mon.speciesId]=state.playTime+120;const prize=5000+ent.mon.level*200;state.money+=prize;toast('Chefe derrotado • ₽'+prize)}
   log(monName(ent.mon)+' selvagem desmaiou!','good');
-  gainRewards(ent,false);
+  gainRewards(ent,false);storyEvent('wildKO',ent);
   if(ent.zone)zoneState[ent.zone.id].lastSpawn=nowSec;
   later(()=>{wilds=wilds.filter(e=>e!==ent);},900);
  }else if(ent.kind==='trainer-mon'){
@@ -2519,7 +2567,7 @@ function checkFaint(ent,killer){
   gainRewards(ent,true);
   later(()=>{trainerMons=trainerMons.filter(e=>e!==ent);nextTrainerMon(ent.trainer);},900);
  }else if(ent.kind==='active'){
-  log(monName(ent.mon)+' desmaiou!','bad');pendingMove=null;
+  log(monName(ent.mon)+' desmaiou!','bad');pendingMove=null;duelFaints++;
   const next=state.party.findIndex(m=>m.hp>0);
   later(()=>{activeEnt=null;
    if(next>=0){state.activeIndex=next;releaseActive(true);
@@ -2674,6 +2722,7 @@ function finishCapture(fx){
  if(fx.caught){
   if(foe.boss)state.bossTimes[foe.mon.speciesId]=state.playTime+120;A.sfx.capture();burst(foe.x,foe.y-30,'#ffd23e',40,230,1.1,5);
   floater(foe.x,foe.y-90,'CAPTURADO!','#ffd23e',true);
+  const lowHp=mon.hp<=maxHp(mon)*.1;
   gainRewards(foe,false,true); /* v6.4: capturar também dá XP e EVs */
   state.caught[mon.speciesId]=true;state.seen[mon.speciesId]=true;
   mon.friendship=Math.min(255,mon.friendship+(fx.ball==='luxury-ball'?30:10));
@@ -2685,7 +2734,7 @@ function finishCapture(fx){
   if(foe.zone)zoneState[foe.zone.id].lastSpawn=nowSec;
   wilds=wilds.filter(e=>e!==foe);
   if(targetEnt===foe)setTarget(null);
-  refreshParty();
+  refreshParty();storyEvent('capture',{mon,foe,low:lowHp});
  }else{
   foe.captured=false;foe.aggro=true;foe.foe=activeEnt;foe.state='combat';
   burst(foe.x,foe.y-30,'#ffffff',22,200,.7,5);A.sfx.run();
@@ -2701,7 +2750,7 @@ function startTrainerDuel(npc){
  
  if(npcs.some(n=>n.dueling))return toast('Termine o duelo atual primeiro.');
  if(!activeEnt){toast('Solte seu Pokémon primeiro (R)!');return;}
- npc.dueling=true;npc.queue=npc.def.party.map(p=>P.create(p[0],p[1]));
+ npc.dueling=true;duelFaints=0;npc.queue=npc.def.party.map(p=>P.create(p[0],p[1]));
  showDialog(npc.def.name+': “'+npc.def.dialog+'”',()=>nextTrainerMon(npc));}
 function nextTrainerMon(npc){
  if(!npc.dueling)return;
@@ -2724,6 +2773,7 @@ function finishTrainerDuel(npc){
   state.badges.push(npc.def.badge);
   setTimeout(()=>toast('🏅 Você conquistou a '+npc.def.badge+'!',5000),600);
   log('Insígnia conquistada: '+npc.def.badge,'gold');}
+ storyEvent('defeat',npc);
  refreshHudSoon();autosave();}
 
 /* ================= IA / ATUALIZAÇÃO ================= */
@@ -3435,7 +3485,7 @@ function drawNpc(c,npc){
  const label=npc.def.name+(npc.def.gym?' 👑':'');
  c.strokeText(label,npc.x,npc.y-90);c.fillStyle='#bfe3ff';
  c.fillText(label,npc.x,npc.y-90);c.restore();
- if(!state.defeatedTrainers[npc.def.id]&&!npc.dueling){
+ if(npc.def.talk?S&&curStep()?.npc===npc.def.id:!state.defeatedTrainers[npc.def.id]&&!npc.dueling){
   const bobY=Math.sin(nowSec*4+npc.x)*3;
   c.fillStyle='#ffd23e';c.beginPath();c.arc(npc.x,npc.y-112+bobY,11,0,7);c.fill();
   c.strokeStyle='#8a6d1f';c.lineWidth=2;c.stroke();
@@ -3672,6 +3722,7 @@ function render(){
   if(e.captured&&ballsFx.some(f=>f.foe===e))continue;
   drawables.push({y:e.y,fn:((e2)=>()=>drawMon(ctx,e2))(e)});}
  if(activeEnt)drawables.push({y:activeEnt.y,fn:()=>drawMon(ctx,activeEnt)});
+ storyDrawables(drawables,tx0,ty0,tx1,ty1);
  drawables.push({y:player.y,fn:()=>{
   drawCharacter(ctx,player.x,player.y,player.dir,player.animT,player.moving,
    state?state.appearance:0,1.14);
@@ -3681,6 +3732,7 @@ function render(){
   ctx.strokeText(nm,player.x,player.y-85);ctx.fillStyle='#ffffff';
   ctx.fillText(nm,player.x,player.y-85);}});
  drawables.sort((a,b)=>a.y-b.y).forEach(d=>d.fn());
+ drawStoryMarker(ctx);
  /* grama alta em primeiro plano (profundidade) */
  ctx.strokeStyle='rgba(40,96,42,.92)';ctx.lineWidth=2.8;ctx.beginPath();
  for(let ty=ty0;ty<=ty1;ty++)for(let tx=tx0;tx<=tx1;tx++){
@@ -3874,6 +3926,7 @@ function paintMap(cv,ox,oy,size,step=1){
   c.beginPath();c.arc((x-ox)*s,(y-oy)*s,r,0,7);c.lineWidth=1.6;c.strokeStyle='#182139';c.fillStyle=col;c.fill();c.stroke()
  }
  for(const n of npcs)if(n.def.gym)dot(n.x/TILE,n.y/TILE,4,'#ffdb43');
+ storyMapDots(dot);
  for(const e of wilds)if(!e.dead)dot(e.x/TILE,e.y/TILE,2,e.aggro?'#ff3734':'#ffba7d');
  dot(player.x/TILE,player.y/TILE,4,'#fff')
 }
@@ -3969,7 +4022,7 @@ function interact(){
     (activeEnt.cooldowns[i]||0)<=nowSec&&B.moveData(s.name).power);
    if(idx>=0)playerUseMove(idx);}
   return;}
- if(it.kind==='npc'){startTrainerDuel(it.npc);return;}
+ if(it.kind==='npc'){if(!storyInteract(it.npc))startTrainerDuel(it.npc);return;}
  const b=it.building;
  if(b.type==='center'){openMenu('centro');
  }else if(b.type==='shop'){openMenu('loja');}
@@ -3984,7 +4037,7 @@ function openMenu(tab){if(paused&&!menuOpen)return;$('toast').classList.add('hid
  $('menu').classList.remove('hidden');renderMenu();}
 function closeMenu(){keys={};menuOpen=false;paused=false;$('menu').classList.add('hidden');}
 function renderMenu(){
- const tabs=[['equipe','Equipe'],['mochila','Mochila'],['pokedex','Pokédex'],
+ const tabs=[['diario','Diário'],['equipe','Equipe'],['mochila','Mochila'],['pokedex','Pokédex'],
   ['mapa','Mapa'],['auto','Auto'],['areas','Áreas'],['config','Config']];
  if(['centro','box'].includes(menuTab))tabs.splice(0,tabs.length,['centro','Centro'],['box','Box'],['equipe','Equipe']);if(menuTab==='loja')tabs.splice(2,0,['loja','Poké Mart']);
  $('menu-title').textContent=menuTab==='loja'?'Poké Mart — ₽ '+state.money:'Menu — '+state.name;
@@ -3995,6 +4048,7 @@ function renderMenu(){
  const body=$('menu-body');body.innerHTML='';
  if(menuTab==='centro')center(body);else if(menuTab==='box')box(body);else if(menuTab==='auto')filters(body);
  else if(menuTab==='areas')areas(body);
+ else if(menuTab==='diario')renderJournal(body);
  else if(menuTab==='equipe')renderTeam(body);
  else if(menuTab==='mochila')renderBag(body);
  else if(menuTab==='loja')renderShop(body);
@@ -4225,6 +4279,7 @@ window.addEventListener('keydown',e=>{
   else interact();}
  else if(k==='escape'){if(menuOpen)closeMenu();else if(started)openMenu('equipe');}
  else if(k==='m')openMenu('mapa');
+ else if(k==='j')openMenu('diario');
  else if(k==='l')toggleLog();
  else if(k==='q')autoTarget(12);});
 window.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
@@ -4246,7 +4301,7 @@ function clickMap(e){
  const wx=camX+e.clientX/zoom,wy=camY+e.clientY/zoom;
  const npc=npcs.find(n=>Math.abs(n.x-wx)<20&&n.y-wy>-6&&n.y-wy<75);
  if(npc){
-   if(dist(npc,player)<2.6*TILE)startTrainerDuel(npc);
+   if(dist(npc,player)<2.6*TILE){if(!storyInteract(npc))startTrainerDuel(npc);}
    else goTo(tileOf(npc.x),tileOf(npc.y)+1);
    return
  }
@@ -4260,6 +4315,7 @@ $('btn-target').onclick=()=>autoTarget(12);
 $('btn-ball').onclick=()=>throwBall();
 $('btn-recall').onclick=()=>{if(activeEnt)recallActive();else releaseActive(true);refreshHotbar();};
 $('btn-menu').onclick=()=>openMenu('equipe');
+$('quest').onclick=()=>{if(started&&!paused)openMenu('diario')};
 $('log-toggle').onclick=()=>toggleLog();
 $('btn-interact').onclick=()=>interact();
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeMenu);
@@ -4286,6 +4342,435 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeMenu);
 document.addEventListener('touchmove',e=>{
  if(started&&!paused)e.preventDefault();},{passive:false});
 document.addEventListener('gesturestart',e=>e.preventDefault());
+/* ================= HISTÓRIA • A NOITE DE AETHERIA (v7) =================
+   Enredo ligado à jogabilidade: capítulos com objetivos (falar, capturar,
+   vencer, descobrir, explorar), vilões da Ordem do Eclipse, o rival Caio com
+   escolhas que mudam o final, 12 inscrições antigas e desafios com recompensas. */
+const LOOKS={
+ lumen:{skin:'#f1c8a4',hair:'#d9d4cc',shirt:'#eef1f4',pants:'#4b5563',cap:'#5ec8c0',shoes:'#30343b'},
+ caio:{skin:'#d9a77c',hair:'#2a1a10',shirt:'#f08a24',pants:'#2b3445',cap:'#1d1d22',shoes:'#e9e9e9'},
+ eclipse:{skin:'#e3b994',hair:'#1a1426',shirt:'#2b1f42',pants:'#15121c',cap:'#6b3fd1',shoes:'#0e0c12'},
+ nyx:{skin:'#c79d7c',hair:'#4a2a6e',shirt:'#3a1f55',pants:'#16121e',cap:'#9a5cf0',shoes:'#0e0c12'},
+ brasa:{skin:'#b77a55',hair:'#7a1d0c',shirt:'#5c1f1a',pants:'#1a1414',cap:'#e2552b',shoes:'#0e0c12'},
+ vesper:{skin:'#e6c3a5',hair:'#e8e2ff',shirt:'#120c1e',pants:'#0b0812',cap:'#c9a227',shoes:'#c9a227'}};
+const SPEAKERS={
+ lumen:{name:'Professora Lúmen',look:LOOKS.lumen},caio:{name:'Caio',look:LOOKS.caio},
+ recruta:{name:'Recruta do Eclipse',look:LOOKS.eclipse},nyx:{name:'Comandante Nyx',look:LOOKS.nyx},
+ brasa:{name:'Comandante Brasa',look:LOOKS.brasa},vesper:{name:'Vesper',look:LOOKS.vesper},
+ flora:{name:'Líder Flora',look:{skin:'#e8bf98',hair:'#3f7a2a',shirt:'#5aa83c',pants:'#2f4a26',cap:'#a3e06b',shoes:'#3b2a1a'}},
+ narrador:{name:'',look:null},eco:{name:'Inscrição antiga',look:null,eco:true}};
+/* Personagens da história (aparecem só quando a trama precisa deles). */
+const STORY_NPCS=[
+ {id:'lumen',name:'Professora Lúmen',x:39,y:40,talk:true,look:LOOKS.lumen},
+ {id:'s_grunt1',name:'Recruta do Eclipse',x:36,y:28,look:LOOKS.eclipse,reward:600,dialog:'Pela noite eterna!',party:[[261,5],[41,6]]},
+ {id:'s_caio1',name:'Rival Caio',x:50,y:37,look:LOOKS.caio,reward:900,dialog:'Vou mostrar quem manda em Aurora!',party:[]},
+ {id:'s_grunt2',name:'Recruta do Eclipse',x:16,y:46,look:LOOKS.eclipse,reward:1100,dialog:'A inscrição é da Ordem!',party:[[198,9],[261,10]]},
+ {id:'s_brasa',name:'Comandante Brasa',x:128,y:204,look:LOOKS.brasa,reward:4000,dialog:'Que as chamas consumam a luz!',party:[[228,14],[218,15],[58,16]]},
+ {id:'s_caio2',name:'Rival Caio',x:71,y:33,look:LOOKS.caio,reward:3000,dialog:'Agora é sério!',party:[]},
+ {id:'s_nyx',name:'Comandante Nyx',x:82,y:60,look:LOOKS.nyx,reward:6000,dialog:'Durma para sempre…',party:[[42,24],[262,25],[93,27]]},
+ {id:'s_caio3',name:'Rival Caio',x:82,y:19,look:LOOKS.caio,reward:6000,dialog:'Tudo ou nada!',party:[]},
+ {id:'s_vesper',name:'Vesper',x:86,y:9,look:LOOKS.vesper,reward:12000,dialog:'Contemple o fim do dia.',party:[[430,34],[359,35],[229,35],[94,37]]}];
+for(const d of STORY_NPCS){d.story=true;W.TRAINERS.push(d);}
+{const ace=W.TRAINERS.find(t=>t.id==='rival');if(ace){ace.name='Ás Davi';ace.dialog='Sou o ás de Aurora. Mostre o que aprendeu com a Professora!'}}
+/* Inscrições antigas (descobertas). As 5 primeiras contam a trama; as outras são extras. */
+const TABLETS=[
+ {id:'eco1',x:20,y:47,area:'Floresta Sul',title:'Eco I • O Pacto',text:'“Quando o primeiro sol tocou Aetheria, os Pokémon guardaram sua luz em cristais nas profundezas. Enquanto os cristais cantarem, o dia terá voz.”',reward:{items:{'great-ball':3}}},
+ {id:'eco2',x:15,y:29,area:'Floresta Profunda',title:'Eco II • A Sombra',text:'“Houve uma era em que os cristais calaram. Do silêncio nasceu a noite que não terminava, e um ser de pesadelos tomou o céu como seu trono.”',reward:{items:{'super-potion':3}}},
+ {id:'eco3',x:73,y:49,area:'Lago Cristal',title:'Eco III • O Laço',text:'“Não foi a força que trouxe a aurora de volta, mas treinadores e Pokémon lado a lado. A luz responde ao laço, não à ambição.”',reward:{items:{'ultra-ball':3}}},
+ {id:'eco4',x:57,y:12,area:'Pico Cinzento',title:'Eco IV • O Preço',text:'“Quem drenar os cristais para chamar a noite pagará o preço: a sombra não serve a ninguém. Ela apenas devora.”',reward:{items:{'rare-candy':1}}},
+ {id:'eco5',x:79,y:64,area:'Ruínas Antigas',title:'Eco V • A Cratera',text:'“No coração do vulcão, onde a terra respira fogo, o selo da noite repousa. Que ninguém o desperte.”',reward:{items:{'revive':2}},after:'s_nyx'},
+ {id:'eco6',x:12,y:13,area:'Picos Gelados',title:'Eco VI • O Inverno',text:'“O gelo conserva o que o tempo esquece. Aqui dormem as canções dos primeiros cristais.”',reward:{items:{'ultra-ball':5}}},
+ {id:'eco7',x:67,y:64,area:'Pântano Nebuloso',title:'Eco VII • A Névoa',text:'“A névoa esconde os caminhos para quem tem pressa e os revela para quem tem paciência.”',reward:{items:{'full-heal':3}}},
+ {id:'eco8',x:79,y:31,area:'Praia Coral',title:'Eco VIII • As Marés',text:'“Assim como a maré volta, a luz sempre volta. Basta alguém esperar por ela.”',reward:{money:4000}},
+ {id:'eco9',x:85,y:19,area:'Deserto Dourado',title:'Eco IX • A Areia',text:'“Grãos de areia foram montanhas. Todo grande treinador já foi um iniciante.”',reward:{items:{'rare-candy':2}}},
+ {id:'eco10',x:27,y:54,area:'Clareira Sombria',title:'Eco X • Os Olhos',text:'“Na clareira, os fantasmas não assustam: apenas observam quem tem coragem de ficar.”',reward:{items:{'dusk-ball':5}}},
+ {id:'eco11',x:31,y:64,area:'Mata do Sul',title:'Eco XI • As Raízes',text:'“Toda árvore de Aetheria cresce de uma mesma raiz. Toda jornada começa em Aurora.”',reward:{items:{'max-potion':2}}},
+ {id:'eco12',x:126,y:190,area:'Gruta de Aetheria',title:'Eco XII • O Coração',text:'“O cristal mais antigo bate como um coração. Ouça-o, e saberá que nunca esteve sozinho.”',reward:{items:{'master-ball':1}}}];
+const tabletById=Object.fromEntries(TABLETS.map(t=>[t.id,t]));
+const L=(who,text)=>({who,text});
+/* Capítulos e objetivos */
+const STORY=[
+ {ch:'Prólogo • Um Eco em Aurora',goal:'Fale com a Professora Lúmen, perto da casa dela, ao sul da praça',type:'talk',npc:'lumen',
+  intro:[L('narrador','Aetheria. Há séculos, os Cristais-Eco escondidos nas grutas guardam a luz desta terra.'),L('narrador','Ninguém se lembra mais por quê. Até hoje.'),L('lumen','{name}! Que bom que chegou. Passe na minha casa, ao sul da praça de Aurora. Tenho um pedido importante.')],
+  talk:[L('lumen','Os cristais das grutas estão perdendo o brilho, {name}. Meus aparelhos captam “ecos”: vozes antigas que eles emitem antes de apagar.'),
+   L('lumen','Preciso de alguém que registre os Pokémon da região. Eles reagem aos cristais antes de qualquer máquina.'),
+   {who:'lumen',text:'Você aceita me ajudar?',choices:[
+    {t:'Pode contar comigo!',fx:s=>s.flags.eager=true,reply:[L('lumen','Esse é o espírito! Tome estas Poké Balls.')]},
+    {t:'Por que eu?',reply:[L('lumen','Porque seu parceiro confia em você. Os ecos respondem a laços assim. Tome estas Poké Balls.')]}]}],
+  reward:{items:{'poke-ball':5,'potion':2}}},
+ {ch:'Prólogo • Um Eco em Aurora',goal:'Capture 2 Pokémon selvagens',type:'capture',n:2,
+  intro:[L('lumen','Capture dois Pokémon. Use a Poké Ball (B) quando o HP deles estiver baixo, ou ligue a captura automática no Filtro.')],
+  done:[L('lumen','Os dados chegaram! Espere… há um sinal estranho vindo da Planície Oeste. Parece… uma máquina drenando energia.')]},
+ {ch:'Prólogo • Um Eco em Aurora',goal:'Investigue o sinal na Planície Oeste',type:'defeat',npc:'s_grunt1',
+  talk:[L('recruta','Ei, pirralho! A Ordem do Eclipse está medindo os ecos daqui. Dê o fora!'),
+   {who:'recruta',text:'(Ele segura um aparelho que zumbe e brilha em roxo.)',choices:[
+    {t:'Que Ordem?',reply:[L('recruta','Logo toda Aetheria vai saber. Quando o sol se apagar, só os fortes vão brilhar!')]},
+    {t:'Desligue essa máquina!',fx:s=>s.rep++,reply:[L('recruta','Vai ter que me obrigar!')]}]}],
+  done:[L('recruta','Tsc… Vesper não vai gostar nada disso!'),L('narrador','O recruta foge e deixa cair um mapa. Todas as grutas de Aetheria estão marcadas com um X.')]},
+ {ch:'Prólogo • Um Eco em Aurora',goal:'Leve o mapa à Professora Lúmen',type:'talk',npc:'lumen',
+  talk:[L('lumen','Um mapa das grutas… e esse símbolo de lua negra. A Ordem do Eclipse.'),
+   L('lumen','O líder deles se chama Vesper. Ele foi meu assistente. Acreditava que, sem o sol, os Pokémon ficariam mais fortes e obedientes.'),
+   {who:'lumen',text:'Eu o expulsei do laboratório. Agora ele quer drenar os cristais…',choices:[
+    {t:'Vou detê-los.',fx:s=>s.rep++,reply:[L('lumen','Então fique mais forte primeiro. E tome cuidado.')]},
+    {t:'Por que drenar os cristais?',reply:[L('lumen','As lendas dizem que, quando os cristais calam, uma noite eterna desperta. Vesper quer essa noite. E quem vive nela.')]}]}],
+  reward:{items:{'super-potion':3}}},
+ {ch:'Capítulo 1 • Laços e Rivais',goal:'Alguém chama seu nome na praça de Aurora',type:'defeat',npc:'s_caio1',
+  intro:[L('caio','{name}! Ei, {name}! Aqui na praça!')],
+  talk:[L('caio','Então a Professora escolheu VOCÊ para a pesquisa? Eu sou o melhor treinador de Aurora!'),
+   {who:'caio',text:'Escolhi meu parceiro só para vencer o seu. O que me diz?',choices:[
+    {t:'Vamos resolver em batalha.',reply:[L('caio','Assim que eu gosto!')]},
+    {t:'Podíamos pesquisar juntos.',fx:s=>s.bond++,reply:[L('caio','Juntos? …Primeiro me vença. Depois a gente conversa.')]},
+    {t:'Você só faz barulho.',fx:s=>s.bond--,reply:[L('caio','Vou fazer você engolir isso!')]}]}],
+  done:[L('caio','Hmpf. Sorte de principiante.'),L('caio','Ouvi dizer que tem gente estranha cavando na Floresta Sul. Aposto que chego lá antes de você!')]},
+ {ch:'Capítulo 1 • Laços e Rivais',goal:'Procure o que estão cavando na Floresta Sul',type:'discover',tablet:'eco1',
+  done:[L('lumen','Uma inscrição! Os ecos falam de um pacto entre os Pokémon e o sol… Alguém está vindo — cuidado!')]},
+ {ch:'Capítulo 1 • Laços e Rivais',goal:'Enfrente o recruta que quer levar a inscrição',type:'defeat',npc:'s_grunt2',
+  talk:[L('recruta','Essa pedra é propriedade da Ordem! Afaste-se dela!')],
+  done:[L('narrador','O recruta foge. No chão, um bilhete: “Comandante Brasa — Gruta de Aetheria. Drenar o primeiro cristal.”'),L('lumen','A Gruta de Aetheria fica na região vizinha, a leste. A Liga só deixa entrar nos santuários quem já tem uma insígnia.')]},
+ {ch:'Capítulo 2 • O Primeiro Cristal',goal:'Conquiste 1 insígnia da Liga (Mapa → Aetheria → Ginásio)',type:'badges',n:1,
+  intro:[L('lumen','Abra o Mapa (M), viaje até a região de Aetheria e vença o ginásio. Depois, vá à gruta, ao sul da cidade.')],
+  reward:{items:{'great-ball':5}}},
+ {ch:'Capítulo 2 • O Primeiro Cristal',goal:'Impeça a drenagem na entrada da Gruta de Aetheria',type:'defeat',npc:'s_brasa',
+  talk:[L('brasa','O cristal já está quase seco. Veio brincar com fogo, criança?'),
+   {who:'brasa',text:'Faço uma oferta: leve ₽3000 e esqueça o que viu.',choices:[
+    {t:'Aceitar o dinheiro',fx:s=>{s.rep-=2;state.money+=3000;s.flags.bribe=true},reply:[L('brasa','Ha! Achou mesmo que eu deixaria uma testemunha? Prepare-se!')]},
+    {t:'Recusar',fx:s=>s.rep++,reply:[L('brasa','Então queime junto com a luz!')]}]}],
+  done:[L('brasa','O cristal… ainda pulsa? Não importa. Vesper vai terminar o que comecei.'),L('narrador','Brasa desaparece na fumaça. No fundo da gruta, o Guardião do santuário ruge, confuso com a drenagem.')]},
+ {ch:'Capítulo 2 • O Primeiro Cristal',goal:'Acalme o Guardião no centro da Gruta de Aetheria',type:'defeat',npc:'gruta0',
+  done:[L('narrador','O Cristal-Eco volta a brilhar. Uma voz antiga ecoa: “cinco inscrições… cinco lembranças… um selo”.'),L('lumen','Você salvou o primeiro cristal! A Líder Flora, em Aurora, conhece as lendas. Vá falar com ela — em batalha, como ela gosta.')],
+  reward:{items:{'rare-candy':2}}},
+ {ch:'Capítulo 3 • Ecos do Passado',goal:'Vença a Líder Flora na Arena Aurora',type:'defeat',npc:'gym1',
+  done:[L('flora','Você e seus Pokémon lutam como um só. Os cristais escolheriam alguém assim.'),L('flora','As inscrições antigas ficam na Floresta Profunda, no Lago Cristal e no Pico Cinzento. Mas cuidado: vi Caio andando com gente de roupa roxa na Praia Coral.')],
+  reward:{items:{'ultra-ball':5}}},
+ {ch:'Capítulo 3 • Ecos do Passado',goal:'Encontre Caio na Praia Coral',type:'defeat',npc:'s_caio2',
+  talk:[L('caio','{name}. Vesper me ofereceu um lugar na Ordem. Poder de verdade, sem ninguém me dizendo o que fazer.'),
+   {who:'caio',text:'Por que eu deveria recusar?',choices:[
+    {t:'Poder sem laço não vale nada.',fx:s=>s.bond++,reply:[L('caio','Você fala igual à Professora… Prove em batalha!')]},
+    {t:'Faça o que quiser.',fx:s=>s.bond--,reply:[L('caio','Ótimo. Então saia do meu caminho!')]}]}],
+  done:[L('caio','…Talvez você tenha razão. Ou talvez não.'),L('narrador','Caio se afasta, olhando para o broche de lua negra na mão.')]},
+ {ch:'Capítulo 3 • Ecos do Passado',goal:'Leia as inscrições da Floresta Profunda, do Lago Cristal e do Pico Cinzento',type:'tablets',list:['eco2','eco3','eco4'],
+  done:[L('lumen','Pacto, Sombra, Laço, Preço… as inscrições formam um aviso. Falta a quinta. A Comandante Nyx foi vista nas Ruínas Antigas!')],
+  reward:{items:{'max-potion':2}}},
+ {ch:'Capítulo 3 • Ecos do Passado',goal:'Confronte a Comandante Nyx nas Ruínas Antigas',type:'defeat',npc:'s_nyx',
+  talk:[L('nyx','Você reuniu os ecos para nós. Que gentileza.'),L('nyx','Vesper só precisa da última inscrição para saber onde fica o selo. Durma, criança.')],
+  done:[L('nyx','Impossível… Tanto faz. A quinta inscrição está logo ali. Leia, se tiver coragem.')]},
+ {ch:'Capítulo 3 • Ecos do Passado',goal:'Leia a quinta inscrição nas Ruínas Antigas',type:'discover',tablet:'eco5',
+  done:[L('lumen','O selo está no Vulcão Ígneo! A Liga só libera o vulcão para quem tem 8 insígnias. Fique mais forte, {name}. Rápido.')]},
+ {ch:'Capítulo 4 • O Eclipse',goal:'Conquiste 8 insígnias da Liga',type:'badges',n:8,
+  intro:[L('narrador','O céu de Aetheria fica um pouco mais escuro a cada dia.')],reward:{items:{'full-restore':2}}},
+ {ch:'Capítulo 4 • O Eclipse',goal:'Caio espera no Deserto Dourado, a caminho do vulcão',type:'defeat',npc:'s_caio3',
+  talk:[s=>s.bond>=1?L('caio','Eu larguei a Ordem. Quero lutar ao seu lado contra Vesper… mas antes preciso saber se estou à altura!'):L('caio','Vesper me prometeu o mundo. Esta é sua última chance de sair do caminho!')],
+  done:[s=>s.bond>=1?L('caio','Você é incrível, {name}. Vou segurar os recrutas na base do vulcão. Tome isto — vai precisar.'):L('caio','Perdi… de novo. Talvez Vesper esteja errado sobre tudo.'),
+   s=>s.bond>=1?L('narrador','Caio entrega uma Master Ball e corre em direção aos recrutas.'):L('narrador','Caio arranca o broche de lua negra e o joga na areia.')],
+  reward:s=>s.bond>=1?{items:{'master-ball':1}}:{items:{'revive':3}}},
+ {ch:'Capítulo 4 • O Eclipse',goal:'Suba ao Vulcão Ígneo e enfrente Vesper',type:'defeat',npc:'s_vesper',
+  talk:[L('vesper','Então você é a criança que Lúmen mandou. Olhe para o céu: o último cristal está calando.'),
+   {who:'vesper',text:'Na noite eterna, só os fortes brilham. Não é isso que todo treinador deseja?',choices:[
+    {t:'Lúmen ainda acredita em você.',fx:s=>s.flags.mercy=true,reply:[L('vesper','…Ela sempre foi ingênua. Prove que ela está certa!')]},
+    {t:'Acabou, Vesper.',reply:[L('vesper','Acabou? Isto é só o começo da noite!')]}]}],
+  done:[L('vesper','Não… o ritual já estava completo. Ele… ele está acordando!')]},
+ {ch:'Capítulo 5 • A Última Noite',goal:'Derrote ou capture a sombra que despertou na cratera',type:'boss',species:491,level:40,x:88,y:6,
+  intro:[L('narrador','O céu escurece de repente. Uma presença feita de pesadelos ergue-se da cratera do Vulcão Ígneo!')],
+  done:[s=>L('narrador',s.flags.bossCaught?'A Poké Ball treme… e para. A sombra agora dorme em paz, ao seu lado.':'A sombra se desfaz em fumaça. O sol rompe as nuvens sobre Aetheria.'),
+   s=>s.flags.mercy?L('vesper','Lúmen tinha razão… a luz responde ao laço. Vou me entregar à Liga.'):L('narrador','Vesper é levado pelos guardas da Liga, em silêncio.'),
+   s=>s.bond>=1?L('caio','Conseguimos, parceiro! Da próxima vez, a gente se enfrenta só por diversão.'):L('caio','…Obrigado por não desistir de mim, {name}.'),
+   L('lumen','Você salvou Aetheria, {name}. Mas ainda há 40 ginásios e muitos ecos por aí. A aventura continua!')],
+  reward:{money:30000,items:{'rare-candy':5}}},
+ {ch:'Epílogo • Herói de Aetheria',goal:'Conquiste as 40 insígnias da Liga',type:'badges',n:40,final:true}];
+/* Desafios */
+const CHALLENGES=[
+ {id:'cap10',name:'Primeiros passos',desc:'Capture 10 Pokémon',stat:'captures',goal:10,reward:{items:{'great-ball':5}}},
+ {id:'cap50',name:'Colecionador',desc:'Capture 50 Pokémon',stat:'captures',goal:50,reward:{items:{'ultra-ball':10}}},
+ {id:'cap150',name:'Mestre das Balls',desc:'Capture 150 Pokémon',stat:'captures',goal:150,reward:{items:{'master-ball':1}}},
+ {id:'ko50',name:'Caçador',desc:'Derrote 50 Pokémon selvagens',stat:'wildKOs',goal:50,reward:{money:5000}},
+ {id:'ko300',name:'Lenda da caça',desc:'Derrote 300 Pokémon selvagens',stat:'wildKOs',goal:300,reward:{items:{'rare-candy':5}}},
+ {id:'tw10',name:'Duelista',desc:'Vença 10 treinadores',stat:'trainerWins',goal:10,reward:{money:8000}},
+ {id:'types10',name:'Arco-íris',desc:'Capture Pokémon de 10 tipos diferentes',stat:'types',goal:10,reward:{items:{'rare-candy':2}}},
+ {id:'types18',name:'Todos os tipos',desc:'Capture Pokémon dos 18 tipos',stat:'types',goal:18,reward:{items:{'full-restore':5}}},
+ {id:'low5',name:'Por um fio',desc:'Capture 5 Pokémon com menos de 10% de HP',stat:'lowHpCaptures',goal:5,reward:{items:{'ultra-ball':5}}},
+ {id:'shiny1',name:'Brilho raro',desc:'Capture um Pokémon shiny',stat:'shinyCaught',goal:1,reward:{items:{'rare-candy':5}}},
+ {id:'perfect1',name:'Vitória perfeita',desc:'Vença um líder de ginásio sem nenhum Pokémon desmaiar',stat:'perfectGym',goal:1,reward:{money:10000}},
+ {id:'zones12',name:'Explorador de Aurora',desc:'Visite 12 áreas de caça do mapa inicial',stat:'zones',goal:12,reward:{items:{'great-ball':10}}},
+ {id:'prov5',name:'Viajante',desc:'Visite 5 regiões do continente',stat:'provinces',goal:5,reward:{money:6000}},
+ {id:'eco12',name:'Arqueólogo',desc:'Leia as 12 inscrições antigas',stat:'tablets',goal:12,reward:{items:{'master-ball':1}}},
+ {id:'dex50',name:'Pesquisador',desc:'Capture 50 espécies diferentes',stat:'dex',goal:50,reward:{items:{'rare-candy':3}}},
+ {id:'lv50',name:'Veterano',desc:'Leve um Pokémon ao nível 50',stat:'maxLevel',goal:50,reward:{items:{'max-potion':5}}},
+ {id:'boss3',name:'Caça-chefes',desc:'Derrote 3 chefes lendários',stat:'bossKOs',goal:3,reward:{items:{'ultra-ball':15}}}];
+const TIMED=[
+ {id:'blitz',name:'Blitz',desc:'Derrote 5 Pokémon selvagens em 90 s',stat:'wildKOs',goal:5,time:90,reward:{money:1500}},
+ {id:'rush',name:'Captura relâmpago',desc:'Capture 2 Pokémon em 120 s',stat:'captures',goal:2,time:120,reward:{money:1000,items:{'great-ball':3}}}];
+let S=null,storyTickT=0,duelFaints=0;
+const curStep=()=>S&&STORY[Math.min(S.step,STORY.length-1)];
+const itemName=k=>(C.ITEMS[k]||C.BALLS[k]||{name:C.pretty(k)}).name;
+function storyInit(){
+ state.story ||= {step:0,flags:{},bond:0,rep:0,tablets:{},base:{},stats:{},claimed:{},journal:[],introDone:false};
+ S=state.story;
+ const st=S.stats;for(const k of ['captures','wildKOs','trainerWins','lowHpCaptures','shinyCaught','perfectGym','bossKOs'])st[k] ||= 0;
+ st.types ||= {};st.zones ||= {};st.provinces ||= {};
+ if(S.starter==null){const first=Object.keys(state.caught)[0];S.starter=+first||state.party[0].speciesId;}
+ setupRival();
+}
+/* Caio escolhe o inicial que vence o seu — e ele evolui ao longo da história. */
+function setupRival(){
+ const base=id=>{let s=P.species(id),guard=0;while(guard++<4){const prev=window.PIW_SPECIES.find(p=>p.evolution&&p.evolution.to===s.id);if(!prev)break;s=prev}return s.id};
+ const stage=(id,n)=>{let s=P.species(id);for(let i=0;i<n&&s.evolution&&s.evolution.to;i++)s=P.species(s.evolution.to);return s.id};
+ const mine=base(S.starter),idx=STARTERS.indexOf(mine);let rival=4;
+ if(idx>=0){const gen=Math.floor(idx/3),kind=idx%3;rival=STARTERS[gen*3+[1,2,0][kind]];}
+ else{const t=P.species(mine).types[0];rival=t==='fire'?7:t==='water'?1:4;}
+ const set=(id,party)=>{const d=STORY_NPCS.find(n=>n.id===id);d.party=party;};
+ set('s_caio1',[[rival,7],[16,6]]);
+ set('s_caio2',[[stage(rival,1),21],[17,19],[133,20]]);
+ set('s_caio3',[[stage(rival,2),33],[18,31],[[134,135,136,196,197][(S.bond+5)%5],32],[58,31]]);
+}
+function storyNpcVisible(def){
+ if(!def.story)return true;if(!S)return false;
+ if(def.talk)return true;
+ const st=curStep();return !!st&&st.npc===def.id&&!state.defeatedTrainers[def.id];
+}
+function refreshStoryNpcs(){
+ if(!state)return;
+ const keep=npcs.filter(n=>!n.def.story||storyNpcVisible(n.def)||n.dueling);
+ for(const def of STORY_NPCS)if(storyNpcVisible(def)&&!keep.some(n=>n.def===def)){
+  const [x,y]=freeTile(def.x,def.y);def.x=x;def.y=y;
+  keep.push({def,x:(x+.5)*TILE,y:(y+.5)*TILE,appIdx:def.look,dueling:false,queue:null});}
+ npcs=keep;}
+function freeTile(x,y){
+ for(let r=0;r<8;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){
+  if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;
+  const a=x+dx,b=y+dy;if(!W.isSolid(a,b)&&!W.isSolid(a,b+1)&&!W.buildingAt(a,b))return [a,b];}
+ return [x,y];}
+/* ----- diálogo com retrato, digitação e escolhas ----- */
+let dlgQueue=[],dlg=null,typing=null;
+function fill(t){return String(t).replace(/\{name\}/g,state?state.name:'Treinador');}
+function talk(lines,done){dlgQueue.push({lines:lines.slice(),done});pumpDialog();}
+function canShowStory(){return started&&!menuOpen&&!learnShowing&&!evoBusy&&!paused&&$('dialog').classList.contains('hidden')&&$('evolution').classList.contains('hidden');}
+function pumpDialog(){
+ if(dlg||!dlgQueue.length)return;
+ if(!canShowStory()){setTimeout(pumpDialog,600);return;}
+ dlg=dlgQueue.shift();paused=true;keys={};$('story-dlg').classList.remove('hidden');nextLine();}
+function nextLine(){
+ let line=dlg.lines.shift();
+ while(typeof line==='function'){line=line(S);if(line===undefined)line=dlg.lines.shift();}
+ if(!line){$('story-dlg').classList.add('hidden');paused=false;const d=dlg.done;dlg=null;if(d)d();pumpDialog();return;}
+ dlg.cur=line;
+ const sp=SPEAKERS[line.who]||SPEAKERS.narrador,pc=$('sd-portrait'),c=pc.getContext('2d');
+ c.clearRect(0,0,pc.width,pc.height);
+ pc.classList.toggle('none',!sp.look&&!sp.eco);
+ if(sp.look)drawCharacter(c,pc.width/2,pc.height-8,'down',0,false,sp.look,1.55);
+ else if(sp.eco){c.save();c.translate(pc.width/2,pc.height-10);glow(c,0,-40,52,'#7ff3ff',.9);stamp(c,7,0,0,76,76);c.restore();}
+ $('sd-name').textContent=sp.name;$('sd-name').classList.toggle('hidden',!sp.name);
+ $('story-dlg').classList.toggle('narrator',line.who==='narrador'||!!sp.eco);
+ const box=$('sd-text'),text=fill(line.text);box.textContent='';
+ const ch=$('sd-choices');ch.innerHTML='';$('sd-next').classList.add('hidden');
+ clearInterval(typing);let i=0;
+ typing=setInterval(()=>{i+=2;box.textContent=text.slice(0,i);if(i>=text.length)finishTyping()},16);
+ function finishTyping(){clearInterval(typing);typing=null;box.textContent=text;
+  if(line.choices){line.choices.forEach((o,k)=>{const b=document.createElement('button');b.className='sd-choice';
+   b.innerHTML='<span>'+(k+1)+'</span>'+o.t;b.onclick=()=>pick(k);ch.append(b)});}
+  else $('sd-next').classList.remove('hidden');}
+ dlg.finish=finishTyping;}
+function pick(k){const o=dlg&&dlg.cur&&dlg.cur.choices&&dlg.cur.choices[k];if(!o||typing)return;
+ A.sfx.select();if(o.fx)o.fx(S);if(o.reply)dlg.lines.unshift(...o.reply);
+ S.journal.push('Escolha: “'+o.t+'”');nextLine();}
+function advanceDialog(){if(!dlg)return;if(typing){dlg.finish();return;}if(dlg.cur&&dlg.cur.choices)return;A.sfx.click();nextLine();}
+window.addEventListener('keydown',e=>{
+ if(!dlg)return;const k=e.key.toLowerCase();
+ e.stopImmediatePropagation();
+ if(['e','f',' ','enter'].includes(k)){e.preventDefault();advanceDialog();}
+ else if(k>='1'&&k<='3')pick(+k-1);},true);
+$('sd-next').onclick=advanceDialog;$('sd-text').onclick=advanceDialog;
+/* ----- recompensas ----- */
+function giveReward(r){
+ if(typeof r==='function')r=r(S);if(!r)return;const parts=[];
+ if(r.money){state.money+=r.money;parts.push('₽'+r.money);}
+ for(const [k,n] of Object.entries(r.items||{})){state.bag[k]=(state.bag[k]||0)+n;parts.push(n+'× '+itemName(k));}
+ if(parts.length){log('Recompensa: '+parts.join(', '),'gold');toast('🎁 '+parts.join(' • '),3200);}
+ refreshBallLabel&&refreshBallLabel();refreshHudSoon();}
+/* ----- progresso da história ----- */
+function stepTargets(st){
+ st=st||curStep();if(!st||!S)return [];
+ const npc=id=>{const n=npcs.find(n=>n.def.id===id)||null;if(n)return [tileOf(n.x),tileOf(n.y)];const d=W.TRAINERS.find(t=>t.id===id);return d?[d.x,d.y]:null};
+ if(st.type==='talk'||st.type==='defeat'){const p=npc(st.npc);return p?[p]:[];}
+ if(st.type==='discover'){const t=tabletById[st.tablet];return [[t.x,t.y]];}
+ if(st.type==='tablets')return st.list.filter(id=>!S.tablets[id]).map(id=>[tabletById[id].x,tabletById[id].y]);
+ if(st.type==='badges'){const p=W.league.find(b=>!state.defeatedTrainers['liga'+b.id]);return p?[[p.x+6,p.y]]:[];}
+ if(st.type==='boss')return [[st.x,st.y]];
+ return [];}
+function nearestTarget(){
+ const px=player.x/TILE,py=player.y/TILE;let best=null,bd=1e9;
+ for(const t of stepTargets()){const d=Math.hypot(t[0]+.5-px,t[1]+.5-py);if(d<bd){bd=d;best=t}}
+ return best?{x:best[0],y:best[1],d:bd}:null;}
+function stepProgress(st){
+ st=st||curStep();if(!st)return '';
+ if(st.type==='capture')return Math.min(st.n,S.stats.captures-(S.base.captures||0))+'/'+st.n;
+ if(st.type==='badges')return Math.min(st.n,badgeCount())+'/'+st.n;
+ if(st.type==='tablets')return st.list.filter(id=>S.tablets[id]).length+'/'+st.list.length;
+ return '';}
+const badgeCount=()=>Object.keys(state.defeatedTrainers).filter(k=>/^liga\d+$/.test(k)).length;
+function stepSatisfied(st){
+ if(st.type==='capture')return S.stats.captures-(S.base.captures||0)>=st.n;
+ if(st.type==='badges')return badgeCount()>=st.n;
+ if(st.type==='tablets')return st.list.every(id=>S.tablets[id]);
+ if(st.type==='discover')return !!S.tablets[st.tablet];
+ if(st.type==='defeat')return !STORY_NPCS.some(n=>n.id===st.npc)&&!!state.defeatedTrainers[st.npc];
+ return false;}
+let completing=false;
+function completeStep(){
+ const st=curStep();if(!st||completing||st.final)return;completing=true;
+ const after=()=>{giveReward(st.reward);S.journal.push('✓ '+st.goal);S.step++;S.base={captures:S.stats.captures};
+  completing=false;refreshStoryNpcs();const nx=curStep();
+  if(nx){toast('📜 '+nx.goal,3800);log('Novo objetivo: '+nx.goal,'gold');
+   if(nx.ch!==st.ch)showChapter(nx.ch);
+   if(nx.intro)talk(nx.intro);}
+  autosave();refreshQuest();};
+ if(st.done)talk(st.done,after);else after();}
+function showChapter(title){const el=$('chapter-card');el.querySelector('b').textContent=title;
+ el.classList.remove('hidden','show');void el.offsetWidth;el.classList.add('show');setTimeout(()=>el.classList.add('hidden'),4200);A.sfx.levelUp();}
+function storyEvent(kind,data){
+ if(!S)return;const st=S.stats;
+ if(kind==='defeat'){st.trainerWins++;if(data.def.gym&&duelFaints===0)st.perfectGym++;
+  const cur=curStep();if(cur&&cur.type==='defeat'&&cur.npc===data.def.id)completeStep();}
+ else if(kind==='capture'){const {mon,foe}=data;st.captures++;
+  for(const t of P.species(mon.speciesId).types)st.types[t]=true;
+  if(mon.shiny)st.shinyCaught++;if(data.low)st.lowHpCaptures++;
+  dailyCount(mon);
+  if(foe.storyBoss){S.flags.bossCaught=true;completeStep();}}
+ else if(kind==='wildKO'){st.wildKOs++;if(data.boss)st.bossKOs++;if(data.storyBoss)completeStep();}
+ checkChallenges();refreshQuest();}
+/* ----- desafios ----- */
+function statValue(stat){const st=S.stats;
+ return {types:Object.keys(st.types).length,zones:Object.keys(st.zones).length,provinces:Object.keys(st.provinces).length,
+  tablets:Object.keys(S.tablets).length,dex:Object.keys(state.caught).length,
+  maxLevel:Math.max(0,...state.party.concat(state.box).map(m=>m.level))}[stat]??st[stat]??0;}
+function checkChallenges(){
+ for(const c of CHALLENGES)if(!S.claimed[c.id]&&statValue(c.stat)>=c.goal){S.claimed[c.id]=true;
+  A.sfx.capture();log('🏆 Desafio concluído: '+c.name,'gold');toast('🏆 Desafio concluído: '+c.name,3600);giveReward(c.reward);}
+ const t=S.timed;
+ if(t){const def=TIMED.find(x=>x.id===t.id);
+  if(statValue(def.stat)-t.start>=def.goal){S.timed=null;S.stats.timedWins=(S.stats.timedWins||0)+1;
+   toast('⏱ '+def.name+' concluído!',3000);log('⏱ Desafio cronometrado concluído: '+def.name,'gold');giveReward(def.reward);}
+  else if(state.playTime>t.end){S.timed=null;toast('⏱ Tempo esgotado: '+def.name,2600);log('Tempo esgotado no desafio '+def.name+'.','bad');}}}
+function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function daily(){const key=today();
+ if(!S.daily||S.daily.date!==key){let h=0;for(const ch of key)h=(h*31+ch.charCodeAt(0))>>>0;
+  S.daily={date:key,type:C.TYPES[h%C.TYPES.length],count:0,claimed:false};}
+ return S.daily;}
+function dailyCount(mon){const d=daily();if(d.claimed)return;
+ if(P.species(mon.speciesId).types.includes(d.type)){d.count++;
+  if(d.count>=3){d.claimed=true;toast('📅 Desafio do dia concluído!',3000);giveReward({money:3000,items:{'ultra-ball':3}});}}}
+function startTimed(id){const def=TIMED.find(x=>x.id===id);
+ S.timed={id,start:statValue(def.stat),end:state.playTime+def.time};closeMenu();toast('⏱ '+def.name+': '+def.desc,2600);refreshQuest();}
+/* ----- atualização contínua ----- */
+function storyTick(dt){
+ if(!S)return;storyTickT-=dt;if(storyTickT>0)return;storyTickT=.25;
+ const px=tileOf(player.x),py=tileOf(player.y);
+ if(W.old(px,py)){const z=W.SPAWN_ZONES.find(z=>Math.hypot(px-z.cx,py-z.cy)<=z.radius&&!/z\d+$|^vale/.test(z.id));if(z&&!S.stats.zones[z.id]){S.stats.zones[z.id]=true;checkChallenges();}}
+ else{const p=W.province(px,py);if(!S.stats.provinces[p.id]){S.stats.provinces[p.id]=true;log('Nova região: '+p.name,'gold');checkChallenges();}}
+ /* inscrições */
+ for(const t of TABLETS){
+  if(S.tablets[t.id]||(t.after&&!state.defeatedTrainers[t.after]))continue;
+  if(Math.hypot(px+.5-(t.x+.5),py+.5-(t.y+.5))<1.9&&!paused&&!dlg){
+   S.tablets[t.id]=true;A.sfx.evolve();burst((t.x+.5)*TILE,(t.y+.5)*TILE-40,'#7ff3ff',36,180,1,5);
+   S.journal.push('Inscrição lida: '+t.title);
+   talk([L('eco',t.title),L('eco',t.text)],()=>{giveReward(t.reward);checkChallenges();
+    const cur=curStep();if(cur&&stepSatisfied(cur))completeStep();});
+   autosave();break;}}
+ /* chefe da história */
+ const cur=curStep();
+ if(cur&&cur.type==='boss'&&!completing){
+  const bx=(cur.x+.5)*TILE,by=(cur.y+.5)*TILE;
+  if(!wilds.some(e=>e.storyBoss)&&Math.hypot(player.x-bx,player.y-by)<16*TILE){
+   const [fx,fy]=freeTile(cur.x,cur.y);
+   const ent=makeEnt(P.create(cur.species,cur.level),(fx+.5)*TILE,(fy+.5)*TILE,'wild',{size:112,boss:true,storyBoss:true,behavior:'aggressive',stateT:999999});
+   wilds.push(ent);state.seen[cur.species]=true;burst(ent.x,ent.y-40,'#7b4dff',44,220,1.2,6);shake=12;
+   log('Uma sombra lendária surgiu: '+monName(ent.mon)+' Nv. '+ent.mon.level+'!','bad');}}
+ if(cur&&!completing&&!dlg&&stepSatisfied(cur))completeStep();
+ if(S.timed)checkChallenges();
+ daily();refreshQuest();}
+/* ----- rastreador de objetivo ----- */
+const DIRS=['Leste','Sudeste','Sul','Sudoeste','Oeste','Noroeste','Norte','Nordeste'];
+function refreshQuest(){
+ const el=$('quest');if(!el||!S)return;const st=curStep();
+ const t=nearestTarget(),prog=stepProgress(st);
+ let where='';
+ if(t){if(t.d<2.5)where='Você chegou!';else{const a=Math.atan2(t.y+.5-player.y/TILE,t.x+.5-player.x/TILE);
+  where='➜ '+Math.round(t.d)+' casas · '+DIRS[(Math.round(a/(Math.PI/4))+8)%8]+(t.d>60?' · Diário → Ir até lá':'');}}
+ let timed='';
+ if(S.timed){const def=TIMED.find(x=>x.id===S.timed.id);timed='<em>⏱ '+def.name+' '+Math.max(0,Math.ceil(S.timed.end-state.playTime))+' s · '+Math.min(def.goal,statValue(def.stat)-S.timed.start)+'/'+def.goal+'</em>';}
+ const html='<b>'+st.ch+'</b><span>'+st.goal+(prog?' <i>'+prog+'</i>':'')+'</span>'+(where?'<small>'+where+'</small>':'')+timed;
+ if(el.innerHTML!==html)el.innerHTML=html;}
+/* ----- desenho no mundo ----- */
+function storyDrawables(list,tx0,ty0,tx1,ty1){
+ if(!S)return;
+ for(const t of TABLETS){
+  if(t.x<tx0-1||t.x>tx1+1||t.y<ty0-1||t.y>ty1+2)continue;
+  const found=S.tablets[t.id],locked=t.after&&!state.defeatedTrainers[t.after];
+  const x=(t.x+.5)*TILE,y=(t.y+1)*TILE;
+  list.push({y,fn:()=>{
+   if(!found&&!locked)glow(ctx,x,y-34,58,'#58e6ff',.45+.25*Math.sin(nowSec*3+t.x));
+   drawShadow(ctx,x,y-4,22,.35);ctx.save();if(found)ctx.globalAlpha=.75;stamp(ctx,7,x,y,64,64);ctx.restore();
+   if(!found&&!locked){ctx.save();ctx.font='900 20px "Segoe UI",sans-serif';ctx.textAlign='center';
+    ctx.lineWidth=4;ctx.strokeStyle='#0b2236';const yy=y-74+Math.sin(nowSec*3)*4;
+    ctx.strokeText('✦',x,yy);ctx.fillStyle='#8ff6ff';ctx.fillText('✦',x,yy);ctx.restore();}}});}}
+function drawStoryMarker(c){
+ if(!S||!started)return;const t=nearestTarget();if(!t||t.d<1.5)return;
+ const tx=(t.x+.5)*TILE,ty=(t.y+.5)*TILE,vw=viewW/zoom,vh=viewH/zoom,k=uiScale();
+ const onScreen=tx>camX+40&&tx<camX+vw-40&&ty>camY+60&&ty<camY+vh-40;
+ c.save();
+ if(onScreen){const y=ty-118+Math.sin(nowSec*4)*6;c.translate(tx,y);c.scale(k,k);
+  c.fillStyle='#ffd23e';c.strokeStyle='#3a2600';c.lineWidth=3;
+  c.beginPath();c.moveTo(-11,-14);c.lineTo(11,-14);c.lineTo(0,4);c.closePath();c.fill();c.stroke();}
+ else{const a=Math.atan2(ty-player.y,tx-player.x),r=78;c.translate(player.x+Math.cos(a)*r,player.y-34+Math.sin(a)*r);c.rotate(a);c.scale(k,k);
+  c.globalAlpha=.75+.25*Math.sin(nowSec*5);c.fillStyle='#ffd23e';c.strokeStyle='#3a2600';c.lineWidth=3;
+  c.beginPath();c.moveTo(16,0);c.lineTo(-8,-11);c.lineTo(-3,0);c.lineTo(-8,11);c.closePath();c.fill();c.stroke();}
+ c.restore();}
+function storyMapDots(dot){if(!S)return;for(const t of stepTargets())dot(t[0]+.5,t[1]+.5,4.5,'#ffd23e');}
+/* ----- interação ----- */
+function storyInteract(npc){
+ const def=npc.def;if(!S||!def.story)return false;const st=curStep();
+ if(def.talk){
+  if(st&&st.type==='talk'&&st.npc===def.id){talk(st.talk||[],()=>completeStep());return true;}
+  const hint=st?[L('lumen',st.final?'Você já salvou Aetheria! Agora, mostre seu valor nos 40 ginásios da Liga.':'Seu próximo passo: '+st.goal.charAt(0).toLowerCase()+st.goal.slice(1)+'.'),
+   L('lumen','Se precisar, abra o Diário (J) para ver desafios e inscrições.')]:[];
+  talk(hint);return true;}
+ if(st&&st.npc===def.id&&st.talk&&!npc.talked){talk(st.talk,()=>{npc.talked=true;startTrainerDuel(npc)});return true;}
+ return false;}
+/* ----- Diário ----- */
+function fastTravel(x,y){
+ if(ballsFx.length||npcs.some(n=>n.dueling)||learnShowing||!activeMon()?.hp)return toast('Conclua a batalha ou a captura primeiro.');
+ const [fx,fy]=freeTile(x,y+1);state.pos={x:fx,y:fy};closeMenu();bootWorld();autosave();toast('Chegada ao objetivo',1400);}
+function renderJournal(body){
+ const st=curStep(),wrap=document.createElement('div');wrap.className='journal';
+ const story=document.createElement('section');
+ story.innerHTML='<h3>📜 '+st.ch+'</h3><p class="j-goal">'+st.goal+(stepProgress(st)?' <b>'+stepProgress(st)+'</b>':'')+'</p>'+
+  '<p class="j-meta">Laço com Caio: '+(S.bond>=1?'amizade':S.bond<0?'rivalidade amarga':'neutro')+' · Reputação: '+(S.rep>=2?'herói':S.rep<0?'duvidosa':'em construção')+' · Insígnias da Liga: '+badgeCount()+'/40</p>';
+ const t=nearestTarget();
+ if(t&&t.d>6)action(story,'Ir até lá ('+Math.round(t.d)+' casas)',()=>fastTravel(t.x,t.y));
+ const hist=document.createElement('details');hist.innerHTML='<summary>Histórico da jornada ('+S.journal.length+')</summary><ol>'+S.journal.slice().reverse().map(j=>'<li>'+j.replace(/[<>&]/g,'')+'</li>').join('')+'</ol>';
+ story.append(hist);wrap.append(story);
+ /* desafios */
+ const ch=document.createElement('section');ch.innerHTML='<h3>🏆 Desafios</h3>';
+ const d=daily();
+ ch.innerHTML+='<div class="j-ch'+(d.claimed?' done':'')+'"><b>📅 Desafio do dia</b><span>Capture 3 Pokémon do tipo '+C.TYPE_PT[d.type]+'</span>'+bar(Math.min(3,d.count),3)+'<small>₽3000 + 3× Ultra Ball</small></div>';
+ for(const def of TIMED){const row=document.createElement('div');row.className='j-ch';
+  row.innerHTML='<b>⏱ '+def.name+'</b><span>'+def.desc+'</span><small>'+rewardText(def.reward)+'</small>';
+  const b=action(row,S.timed?.id===def.id?'Em andamento…':'Começar',()=>startTimed(def.id));b.disabled=!!S.timed;ch.append(row);}
+ for(const c of CHALLENGES){const v=Math.min(c.goal,statValue(c.stat)),row=document.createElement('div');
+  row.className='j-ch'+(S.claimed[c.id]?' done':'');
+  row.innerHTML='<b>'+(S.claimed[c.id]?'✓ ':'')+c.name+'</b><span>'+c.desc+'</span>'+bar(v,c.goal)+'<small>'+rewardText(c.reward)+'</small>';ch.append(row);}
+ wrap.append(ch);
+ /* descobertas */
+ const ds=document.createElement('section');ds.innerHTML='<h3>✦ Inscrições antigas · '+Object.keys(S.tablets).length+'/'+TABLETS.length+'</h3>';
+ for(const tb of TABLETS){const row=document.createElement('div');row.className='j-eco'+(S.tablets[tb.id]?' found':'');
+  row.innerHTML=S.tablets[tb.id]?'<b>'+tb.title+'</b><p>'+tb.text+'</p>':'<b>??? · '+tb.area+'</b><p>Uma inscrição espera ser encontrada em '+tb.area+'. Procure o brilho ✦.</p>';ds.append(row);}
+ wrap.append(ds);body.append(wrap);}
+const bar=(v,g)=>'<div class="j-bar"><i style="width:'+(v/g*100)+'%"></i><em>'+v+'/'+g+'</em></div>';
+const rewardText=r=>[r.money?'₽'+r.money:'',...Object.entries(r.items||{}).map(([k,n])=>n+'× '+itemName(k))].filter(Boolean).join(' + ');
+function storyBoot(fresh){
+ storyInit();refreshStoryNpcs();refreshQuest();$('quest').classList.remove('hidden');
+ if(!S.introDone){S.introDone=true;const st=curStep();showChapter(st.ch);if(st.intro)setTimeout(()=>talk(st.intro),900);}
+}
+
 /* ================= BOOT / TÍTULO ================= */
 function bootWorld(){
  if(state.version===5){
@@ -4317,8 +4802,9 @@ function bootWorld(){
  player.y=((state.pos?state.pos.y:W.CENTER.y)+.5)*TILE;
  if(W.isSolid(tileOf(player.x),tileOf(player.y))){
   player.x=(W.CENTER.x+.5)*TILE;player.y=(W.CENTER.y+.5)*TILE;}
- npcs=W.TRAINERS.map((def,i)=>({def:def,x:(def.x+.5)*TILE,y:(def.y+.5)*TILE,
+ npcs=W.TRAINERS.filter(def=>!def.story).map((def,i)=>({def:def,x:(def.x+.5)*TILE,y:(def.y+.5)*TILE,
   appIdx:i%APPEARANCES.length,dueling:false,queue:null}));
+ if(S)refreshStoryNpcs();
  state.settings ||= {};state.terrain ||= {};state.version=6;
  if(!activeMon()?.hp){
   state.activeIndex=state.party.findIndex(m=>m.hp>0);
@@ -4334,8 +4820,8 @@ function startGame(){
  started=true;paused=false;
  $('title-screen').classList.add('hidden');
  $('newgame').classList.add('hidden');
- bootWorld();A.ensure();A.startMusic();
- log('Use Auto ou T para iniciar uma batalha.','gold');
+ bootWorld();A.ensure();A.startMusic();storyBoot();
+ log('Use Auto ou T para iniciar uma batalha. Diário: J','gold');
  autosave();}
 let chosenStarter=null,chosenAppearance=0;
 function syncAudio(){$('waves').setAttribute('d',A.isMuted()?'M16 10l5 5m0-5-5 5':'M16 8q4 4 0 8m3-11q7 7 0 14');$('audio').setAttribute('aria-pressed',!A.isMuted())}
@@ -4390,7 +4876,7 @@ function frame(ts){
   updateSpawns(dt);
   for(const e of wilds.slice())if(Math.abs(e.x-player.x)<26*TILE)updateWild(e,dt);
   for(const e of trainerMons.slice())updateTrainerMon(e,dt);
-  autoBattle();updateActive(dt);shinyTick();
+  autoBattle();updateActive(dt);shinyTick();storyTick(dt);
   updateProjectiles(dt);updateBalls(dt);updateFx(dt);updateAmbient(dt);
   for(const e of wilds.concat(trainerMons,activeEnt?[activeEnt]:[])){
    if(e.flash>0)e.flash-=dt;

@@ -876,7 +876,7 @@ function createBlock(I,J){
  if(reserved(x,z))continue
  if(fav){favHouse(obj,x,z,w,d,a,n,fav);continue}
  let historical=[4,8,11,13].includes(zone),port=zone===5,avenue=near(x,z).s?.quality>=2
- let commercial=avenue&&[2,3,6,9,12].includes(zone),modern=[0,7,10].includes(zone)
+ let commercial=avenue&&[2,3,6,9,12].includes(zone),jg=zone===0&&!fav?jgPlan(x,z,n,w,d,avenue):null,modern=jg?jg.tower:[0,7,10].includes(zone);if(jg)n=jg.n
  if(historical)n=min(n,3)
  let conj=zone===1&&!avenue&&!fav&&w*d>=140&&w*d<900&&w<40&&d<40&&rand()<.75;if(conj)n=4;else if([1,12].includes(zone)&&!avenue)n=min(n,3)
  if(commercial)n=max(2,n)
@@ -885,6 +885,8 @@ function createBlock(I,J){
  let y=base(x,z)-.35,f=cos(a),s=sin(a),high=n*3.07,c=choose(styles[zone]),shop=rand()<(commercial?.85:avenue?.52:modern?.08:.19)
  let hill=!shop&&!avenue&&w*d<170&&base(x,z)>9&&[1,2,3,4,6,7,8,12,13].includes(zone)&&rand()<.22
  if(hill){n=min(n,1+floor(rand()*3));high=n*3.07}
+ if(jg&&(!jg.tower||!avenue))shop=false
+ if(jg)c=jg.tower?[0xf2f2ee,0xe6e2da,0xd9dde0,0xece4d6,0xe9e1cf][floor(rand()*5)]:[0xf4efe6,0xf1e3c6,0xe9d3b0,0xf3d9c4,0xdfe8ea,0xe8e0d0,0xf6f0d8][floor(rand()*7)]
  let market=shop&&avenue&&w*d>=380&&w<60&&d<60;if(market){n=min(n,2);high=n*3.07}
  if(conj){shop=false;c=[0xeae0c9,0xe2d6bb,0xdcd5c6][floor(abs(x*.07+z*.03))%3]}
  function box(m,color,u,v,k,W,H,D){
@@ -906,7 +908,8 @@ function createBlock(I,J){
  }
  
  let wallTint=hill?choose([0xffffff,0xf0e6dc,0xffe9d8]):c
- box(hill?brickMat:shop?retail:apartment,hill?wallTint:shop?0xffffff:c,0,1.52,0,w,3.1,d)
+ if(jg&&jg.tower&&!shop){box(solid,0x55595e,0,1.52,0,w*.74,3.1,d*.74);for(let px of [-1,1])for(let pk of [-1,1])box(solid,0xeceae4,px*(w/2-.3),1.52,pk*(d/2-.3),.5,3.1,.5);box(solid,0xdcd8cf,0,3.02,0,w,.16,d)}
+ else box(hill?brickMat:shop?retail:apartment,hill?wallTint:shop?0xffffff:c,0,1.52,0,w,3.1,d)
  if(n>1)box(hill?brickMat:apartment,wallTint,0,3.07+(high-3.07)/2,0,w,high-3.07,d)
  box(solid,0xe5ddd0,0,high+.085,0,w+.56,.22,d+.56)
  if(!hill&&!market&&!modern&&n<4&&(historical||rand()<.65)){
@@ -921,6 +924,7 @@ function createBlock(I,J){
  if(hill)for(let cx of [-1,1])for(let ck of [-1,1])for(let r=0;r<3;r++)box(solid,0x5a4638,cx*(w/2-.25)+r*.12,high+.95,ck*(d/2-.25),.045,1.1,.045)
  if(rand()<.35){box(solid,0x8d9093,-w*.3,high+2.2,d*.3,.05,3,.05);box(solid,0x8d9093,-w*.3,high+3.3,d*.3,1.2,.04,.04);box(solid,0x8d9093,-w*.3,high+3.0,d*.3,.04,.04,.9)}
  }
+ if(jg&&jg.tower){box(solid,c,w*.12,high+1.6,-d*.1,w*.56,3.1,d*.5);box(pane,0x9cc4d3,w*.12,high+1.5,-d*.1+d*.25+.03,w*.5,2.4,.06);for(let k=0;k<5;k++)box(solid,0x7a5a3c,w*.12+(k-2)*w*.11,high+2.75,d*.22,.12,.12,d*.42);for(let e of [-1,1])box(solid,0xeceae4,w*.12+e*w*.24,high+1.4,d*.41,.16,2.7,.16)}
  if(historical){
  for(let side of [-1,1]){
  box(solid,0xfff8db,side*w*.47,high*.5,0,.32,high+.23,d+.26)
@@ -947,7 +951,7 @@ function createBlock(I,J){
  for(let e of [-1,1])box(railMat,rail,u+e*(span/2+.08),k*3.07+.6,side*(d/2+.58),.05,1.02,1)
  box(solid,0x6b5a48,u,k*3.07+1.15,side*(d/2+.03),span*.55,2.1,.06)
  }}
- if(!shop&&n<=3&&qq.s){
+ if(!shop&&(n<=3||jg)&&qq.s){
  let ax=onK?lk:lu,half=onK?d/2:w/2,len=onK?w:d,wall=abs(ax)-qq.s.w-2.45,sg=ax<0?-1:1
  if(wall-half>.8&&wall-half<10){
  let mc=hill?0xffffff:choose([0xf3efe6,0xe6d8bf,c,0xd9e2df,0xf0e2c8,0xe9c9a8]),H=(zone===0?2.3:1.6)+rand()*.7,L=len+1.2,mm=hill?brickMat:solid
@@ -1337,7 +1341,7 @@ function v5Tick(dt){
 const awnMat=new T.MeshLambertMaterial({map:canvas(256,64,(b,w,h)=>{for(let i=0;i<8;i++){b.fillStyle=i%2?'#ffffff':'#d8d4cc';b.fillRect(i*32,0,32,h)}b.fillStyle='#00000022';b.fillRect(0,h-6,w,6)})})
 awnMat.side=T.DoubleSide
 const bladeMats=[['FARMÁCIA','#1c8c4e'],['PADARIA','#9a5b20'],['BAR','#b8282a'],['LANCHES','#d48a12']].map(([name,bg],i)=>new T.MeshLambertMaterial({map:canvas(256,192,(b,w,h)=>{b.fillStyle=bg;b.fillRect(0,0,w,h);b.strokeStyle='#ffffffcc';b.lineWidth=8;b.strokeRect(8,8,w-16,h-16);b.fillStyle='#fff';if(i===0){b.fillRect(110,28,36,84);b.fillRect(86,52,84,36)}else{b.beginPath();b.arc(128,70,38,0,2*PI);b.fill();b.fillStyle=bg;b.font='bold 44px Arial';b.textAlign='center';b.fillText(name[0],128,86)}b.fillStyle='#fff';b.textAlign='center';b.font='bold 38px Arial';b.fillText(name,128,160,220)})}))
-const marketNames=[['SUPERMERCADO DA ILHA','#c62828','#ffd54f'],['MERCADO PARANAPUÃ','#1b5e20','#ffffff'],['SUPERMERCADO JEQUIÁ','#0d47a1','#ffeb3b'],['HORTIFRUTI DO COCOTÁ','#2e7d32','#fff3c4']]
+const marketNames=[['SUPERMERCADO DA ILHA','#c62828','#ffd54f'],['MERCADO PARANAPUÃ','#1b5e20','#ffffff'],['SUPERMERCADO JEQUIÁ','#0d47a1','#ffeb3b'],['HORTIFRUTI DA ILHA','#2e7d32','#fff3c4']]
 const marketMats=marketNames.map(([name,bg,fg])=>new T.MeshLambertMaterial({map:canvas(1024,128,(b,w,h)=>{b.fillStyle=bg;b.fillRect(0,0,w,h);b.fillStyle=fg;b.fillRect(0,h-14,w,8);b.textAlign='center';b.font='bold italic 76px Arial';b.fillText(name,512,88,980)})}))
 const newsMat=new T.MeshLambertMaterial({map:canvas(256,128,(b,w,h)=>{b.fillStyle='#1d5e3b';b.fillRect(0,0,w,h);let cols=['#e53935','#fdd835','#1e88e5','#f5f5f5','#43a047','#fb8c00','#8e24aa','#00acc1'];for(let r=0;r<2;r++)for(let i=0;i<7;i++){b.fillStyle=cols[(i*3+r*5)%8];b.fillRect(10+i*34,14+r*54,28,44);b.fillStyle='#00000055';b.fillRect(13+i*34,20+r*54,22,5)}})})
 const canopyGeo=new T.IcosahedronGeometry(.5,1)
@@ -1392,6 +1396,15 @@ function extraStreet(obj,e,u,x,y,z,a,side){
  obj(newsMat,0xffffff,X+e.cos*side*.77,Y+1.35,Z-e.sin*side*.77,2.4,1.25,1,face,flat)
  obj(signMat('BANCA DE JORNAL',1),0xffffff,X+e.cos*side*.78,Y+2.22,Z-e.sin*side*.78,2.5,.42,1,face,flat)
 }
+// Jardim Guanabara: ruas de casas alternando com trechos e esquinas de prédios
+function jgPlan(x,z,n,w,d,avenue){
+ let h=abs(Math.sin(x*12.9898+z*78.233)*43758.5453)%1
+ let cx=floor(x/72),cz=floor(z/72),hc=abs(Math.sin(cx*127.1+cz*311.7)*43758.5453)%1
+ let p=avenue?.55:hc<.3?.5:.07
+ if(w*d<45)p*=.3
+ if(h<p){let f=h/p;return {tower:true,n:avenue?6+floor(f*6):4+floor(f*5)}}
+ return {tower:false,n:h<p+.45?2:1}
+}
 // ---------- alcance de visão: LOD distante, chão distante e carga gradual ----------
 var lodCache=new Map,lodWalls=null,lodRoofs=null,farGround=null,fgX=1e9,fgZ=1e9,blockQueue=[]
 const LODR=480,favLod=[0xa8644a,0x9c5a40,0xb3765a,0xd9cbb0,0x8fb2c4,0xe0c48a]
@@ -1402,6 +1415,7 @@ function lodBlock(u,v){
   let cq=at(X+48*i,Z+48*j);if(!cq)continue
   for(let [x,z,w,d,a,n,zone=0,fav=0] of cq.homes){
    if(reserved(x,z))continue
+   if(zone===0&&!fav)n=jgPlan(x,z,n,w,d,near(x,z).s?.quality>=2).n
    let h=fav?n*2.8+.4:n*3.07,y=base(x,z)-.35,hash=abs(Math.sin(x*12.9898+z*78.233)*43758.55)%1
    let st=styles[zone]||styles[0],col=fav?favLod[(hash*60|0)%favLod.length]:st[(hash*97|0)%st.length]
    q.setFromAxisAngle(up,a);p.set(x,y+h/2,-z);sc.set(w*.94,h-.1,d*.94);m.compose(p,q,sc)

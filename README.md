@@ -9,4 +9,9 @@ Jogo de direção em mundo aberto (Three.js) pela Ilha do Governador, Rio de Jan
 - **Pontos de ônibus** com abrigo, banco e placa nas avenidas.
 - **Fichas dos bairros**: ao entrar em cada um dos 14 bairros e ao passar por pontos de interesse, aparece um cartão com informações sobre o lugar.
 
-Controles: WASD/setas, C câmera, M mapa, G garagem, P pausa, R reposiciona.
+## Versão 3
+- **Construções com cara de subúrbio carioca**: janelas com grade, venezianas e basculantes; muros com portão na frente das casas; lajes com caixa d'água azul e antenas; casas de tijolo aparente nos morros, com ferros de espera na laje; varandas com gradil; lojas com porta de aço e nomes de comércio de bairro.
+- **Carros**: carrocerias mais arredondadas, rodas com calota, placa Mercosul na frente, maçanetas e táxis amarelos com faixa azul no trânsito.
+- **Som**: motor passa por filtro que abre com o giro e o acelerador; ruídos de pneu, buraco e derrapagem bem mais baixos; volume geral menor e botão SOM/MUDO (tecla N).
+
+Controles: WASD/setas, C câmera, M mapa, G garagem, P pausa, R reposiciona, N liga/desliga o som.

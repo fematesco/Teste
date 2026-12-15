@@ -1,4 +1,4 @@
-<!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>Ilha GT • Rio de Janeiro</title><meta name="claude:search" content="Jogo de direção 3D em mundo aberto pela Ilha do Governador, no Rio de Janeiro, com ruas reais do OpenStreetMap. O jogador escolhe um carro e dirige entre praias com quiosques, barcos de pesca, a barca do Cocotá e aviões pousando no Galeão. Estilo arcade colorido, parecido com jogos de corrida de mundo aberto.">
+<!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>Ilha GT • Rio de Janeiro</title><meta name="claude:search" content="Jogo de direção 3D em mundo aberto pela Ilha do Governador, no Rio de Janeiro, com ruas reais do OpenStreetMap. O jogador escolhe um carro e dirige entre casas com muros e caixas d'água, praias com quiosques, a barca do Cocotá e aviões pousando no Galeão. Estilo arcade colorido, parecido com jogos de corrida de mundo aberto.">
 <style>
 *{box-sizing:border-box;user-select:none;touch-action:none}body{margin:0;background:#273133;color:#fff;font:600 14px Arial,sans-serif;overflow:hidden}canvas{display:block}body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,#09131d27),linear-gradient(#10213066,transparent 20%,transparent 76%,#0e192363)}header,footer,#panel,#tip{position:fixed;z-index:2}header,footer{left:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:3vw;gap:1vw;text-shadow:0 1px 6px #121e2799}
 header{top:0}footer{bottom:0}button{font:bold 13px Arial;cursor:pointer;border:1px solid #ffffff59;color:white;background:#0d161f91;border-radius:9px;padding:13px 16px;backdrop-filter:blur(7px)}button.on,button:hover,#start{color:#15191a;background:#ffb22e;border-color:transparent}#start{padding:18px 26px;font-size:14px;margin-top:25px}#start:hover{background:white}#start:after{content:' →';margin-left:26px}
@@ -76,8 +76,8 @@ body:has(#atlas:not([hidden])) #osm{z-index:7}
 #tip{font-size:14px;font-weight:bold;text-shadow:0 2px 6px #000,0 0 18px #000;pointer-events:none}
 </style><body>
 <div id=loading><b>ILHA <em>GT</em>　 /　 CARREGANDO</b></div>
-<header><b>ILHA <em>GT</em></b><div id=loc><small>RIO DE JANEIRO</small><span id=street></span></div><div><span id=time></span><button id=garageBtn title="Garagem e som (G)">GARAGEM</button><button id=mapBtn>MAPA</button> <button id=cam aria-label="Alternar câmera" title="Câmera (C)"><svg width="16" height="13" viewBox="0 0 20 16" fill="none" stroke="white" stroke-width="2"><path d="M1 4h4l2-3h6l2 3h4v11H1Z"/><circle cx="10" cy="9" r="3.4"/></svg></button> <button id=pause aria-label="Pausar">II</button> <button id=reset aria-label="Reiniciar">↻</button></div></header>
-<div id=panel><label>RIO DE JANEIRO　 /　 MUNDO ABERTO</label><b id=title>Ilha do <br><em>Governador</em></b><div id=desc>A maior ilha da Baía de Guanabara, a antiga Paranapuã dos tupis. Explore a partir da Praia da Bica: praias, barcas do Cocotá e os aviões do Galeão.</div><div id=fleetPicker><button id=prevCar aria-label="Veículo anterior">‹</button><div><small id=vehicleNo></small><b id=modelName></b><span id=modelDesc></span></div><button id=nextCar aria-label="Próximo veículo">›</button></div><div class="garage"><div id="swatches"><button aria-label="Laranja solar" title="Laranja solar" class="swatch selected" style="--col:#fb560b" data-color="#fb560b"></button><button aria-label="Vermelho" title="Vermelho" class="swatch " style="--col:#e00915" data-color="#e00915"></button><button aria-label="Azul elétrico" title="Azul elétrico" class="swatch " style="--col:#0169ef" data-color="#0169ef"></button><button aria-label="Pérola" title="Pérola" class="swatch " style="--col:#dededc" data-color="#dededc"></button><button aria-label="Grafite" title="Grafite" class="swatch " style="--col:#323842" data-color="#323842"></button></div><button id=orbit>GIRAR CARRO ↻</button></div><div class=mixers><span>Motor <input aria-label="Motor e efeitos" type=range id=effects value=74></span><span>Música <input aria-label="Música" type=range id=music value=42></span></div><div><button id=start>DIRIGIR</button><button id=goMap>ABRIR MAPA</button></div><details id=credits><summary>Créditos</summary><div>Adaptação do <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a>, de Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, sob <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Modelo original de Unity Fan (CC0). Materiais, placa, suspensão e geometria adaptados. Ruas, costa e base dos edifícios © colaboradores do OpenStreetMap, via BBBike. Base adaptada sob <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> • <a id="dataLink" download="ilha-osm.json" href="#">baixar dados</a>. Relevo aproximado, adaptado do Mapzen Terrain Tiles / SRTM. Texturas e panoramas de Poly Haven (CC0). Motor Three.js.</div></details><div id=help>WASD ou setas　 •　 C câmera　 •　 M mapa　 •　 G garagem e som　 •　 P pausa　 •　 R reposiciona</div></div>
+<header><b>ILHA <em>GT</em></b><div id=loc><small>RIO DE JANEIRO</small><span id=street></span></div><div><span id=time></span><button id=garageBtn title="Garagem e som (G)">GARAGEM</button><button id=mapBtn>MAPA</button> <button id=cam aria-label="Alternar câmera" title="Câmera (C)"><svg width="16" height="13" viewBox="0 0 20 16" fill="none" stroke="white" stroke-width="2"><path d="M1 4h4l2-3h6l2 3h4v11H1Z"/><circle cx="10" cy="9" r="3.4"/></svg></button> <button id=mute aria-label="Som" title="Som (N)">SOM</button> <button id=pause aria-label="Pausar">II</button> <button id=reset aria-label="Reiniciar">↻</button></div></header>
+<div id=panel><label>RIO DE JANEIRO　 /　 MUNDO ABERTO</label><b id=title>Ilha do <br><em>Governador</em></b><div id=desc>A maior ilha da Baía de Guanabara, a antiga Paranapuã dos tupis. Explore a partir da Praia da Bica: praias, barcas do Cocotá e os aviões do Galeão.</div><div id=fleetPicker><button id=prevCar aria-label="Veículo anterior">‹</button><div><small id=vehicleNo></small><b id=modelName></b><span id=modelDesc></span></div><button id=nextCar aria-label="Próximo veículo">›</button></div><div class="garage"><div id="swatches"><button aria-label="Laranja solar" title="Laranja solar" class="swatch selected" style="--col:#fb560b" data-color="#fb560b"></button><button aria-label="Vermelho" title="Vermelho" class="swatch " style="--col:#e00915" data-color="#e00915"></button><button aria-label="Azul elétrico" title="Azul elétrico" class="swatch " style="--col:#0169ef" data-color="#0169ef"></button><button aria-label="Pérola" title="Pérola" class="swatch " style="--col:#dededc" data-color="#dededc"></button><button aria-label="Grafite" title="Grafite" class="swatch " style="--col:#323842" data-color="#323842"></button></div><button id=orbit>GIRAR CARRO ↻</button></div><div class=mixers><span>Motor <input aria-label="Motor e efeitos" type=range id=effects value=55></span><span>Música <input aria-label="Música" type=range id=music value=28></span></div><div><button id=start>DIRIGIR</button><button id=goMap>ABRIR MAPA</button></div><details id=credits><summary>Créditos</summary><div>Adaptação do <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a>, de Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, sob <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Modelo original de Unity Fan (CC0). Materiais, placa, suspensão e geometria adaptados. Ruas, costa e base dos edifícios © colaboradores do OpenStreetMap, via BBBike. Base adaptada sob <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> • <a id="dataLink" download="ilha-osm.json" href="#">baixar dados</a>. Relevo aproximado, adaptado do Mapzen Terrain Tiles / SRTM. Texturas e panoramas de Poly Haven (CC0). Motor Three.js.</div></details><div id=help>WASD ou setas　 •　 C câmera　 •　 M mapa　 •　 G garagem e som　 •　 P pausa　 •　 R reposiciona</div></div>
 <canvas id=mini width=370 height=370></canvas><div id=atlas hidden><section><button id=return>VOLTAR</button><b>Ilha do Governador</b><p>Arraste para explorar. Amplie com a roda do mouse ou dois dedos. Toque na rua para selecionar.</p><div id=mapFrame><canvas id=large width=1600 height=960></canvas><div id=mapTools><button id=minus aria-label="Reduzir">−</button><span id=zoomTag>1×</span><button id=plus aria-label="Ampliar">+</button><button id=follow>Meu carro</button><button id=allMap>Ilha</button></div><button id=jump hidden></button></div><div id=places></div><small>As vias destacadas em amarelo têm asfalto regular.</small></section></div><a id=osm href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a><div id=tip></div>
 <footer><div class=pad><button id=a>‹</button><button id=d>›</button></div><div id=hud><span id=gear></span><span id=speed>0</span> <em>km/h</em><small id=surface>TERRA</small></div><div class=pad><button id=s>FREIO</button><button id=w style="border-color:#ffc457">GÁS</button></div></footer>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
@@ -399,7 +399,7 @@ function skyline(){
  o.renderOrder=-3;scene.add(o);return o
 }
 let skylineMesh=skyline()
-const shopNames=['PADARIA','DROGARIA','CAFÉ DA ILHA','MERCADO','LANCHES','OFICINA','SORVETES','HORTIFRÚTI']
+const shopNames=['PADARIA','DROGARIA','AÇOUGUE','MERCADINHO','LANCHONETE','OFICINA','SORVETERIA','HORTIFRÚTI','BOTEQUIM','SALÃO','PET SHOP','MAT. CONSTRUÇÃO']
 function facade(store){
  let map=canvas(1024,1024,(b,w,h)=>{
  for(let i=0;i<4;i++)for(let j=0;j<4;j++){
@@ -410,22 +410,37 @@ function facade(store){
  if(j<3){
  for(let k=0;k<4;k++){let x=k*60+9;rect('#52686c',x,65,57,175);rect('#253235',x,123,57,117);for(let l=0;l<6;l++)rect(['#dac180','#cc7560','#859a91'][l%3],x+4,126+l*17,rand()*49,7)}
  rect(['#145854','#9e2f21','#203f76','#be6623'][i],0,0,256,63)
- b.textAlign='center';b.fillStyle='white';b.font='900 30px Arial';b.fillText(shopNames[(j*4+i)%8],128,43,236)
+ b.textAlign='center';b.fillStyle='white';b.font='900 30px Arial';b.fillText(shopNames[(j*4+i)%12],128,43,236)
+ if((i+j)%3===0){let down=50+((i*3+j*5)%4)*35;for(let k=63;k<63+down;k+=6){rect('#a9aba6',0,k,256,4);rect('#7f827e',0,k+4,256,2)}}
  }else{for(let k=0;k<24;k++)rect(k%2?'#afae9f':'#94968d',10,61+k*8,236,7);rect('#c6bdb0',0,0,256,50);rect('#8a867c',2,50,252,8)}
  }else{
- rect('#faf9ee',0,0,256,256)
- let x=rand()>.6?31:53,W=256-x*2
- rect('#b1aba2',x-4,48,W+8,138);rect('#353b3b',x,52,W,121)
- let g=b.createLinearGradient(0,56,0,173);g.addColorStop(0,'#193148');g.addColorStop(.45,'#7398ac');g.addColorStop(.48,'#344852');g.addColorStop(1,'#1b2528')
- rect(g,x+4,56,W-8,113)
- if(rand()<.76){rect('#c4c4b8',x+5,56,W*rand()*.57,112);rect('#848c8c',x+W-16,56,12,112)}
- rect('#e4e0d4',127,54,4,117);rect('#f8f8ef',x-9,175,W+18,8);rect('#9a9087',x-9,183,W+18,5)
- if(rand()>.47){rect('#a6a697',x+W-42,204,57,30);rect('#d1d4cd',x+W-46,198,57,30);for(let k=0;k<7;k++)rect('#686f6b',x+W-42,201+k*3,39,1)}
- rect('#c4bfb7',0,250,256,6)
- rect('#888579',0,0,4,256);rect('#ffffff66',5,0,2,256)
- if((i+j)%3===0){rect('#363f42',x-1,56,W,11);for(let k=0;k<8;k++)rect('#98958b',x,56+k*5,W,3)}
- else {rect('#d9e1e533',x+8,57,12,114);rect('#eee7bb66',x+32,55,4,118)}
- for(let m=0;m<20;m++)rect('#5c463310',x+rand()*W,184,1+rand()*3,rand()*33)
+ rect('#f6f3ec',0,0,256,256)
+ for(let m=0;m<16;m++)rect('#7d6c5c0b',rand()*256,rand()*256,20+rand()*70,4+rand()*40)
+ let v=(i*7+j*5+floor(rand()*2))%7
+ rect('#e2ddd3',0,246,256,10);rect('#00000012',0,252,256,4)
+ if(v===5){
+ rect('#cfc9be',206,0,8,256);rect('#bdb7ac',206,0,8,4)
+ rect('#b7b1a6',52,96,30,22);for(let k=0;k<4;k++)rect('#77726b',55,99+k*5,24,2)
+ }else if(v===4){
+ rect('#cbc5b9',84,42,92,64);rect('#4f6470',90,48,80,52);for(let k=0;k<4;k++)rect('#e6e4dc',90,48+k*13,80,4)
+ rect('#262a2c',90,48,80,3);for(let k=96;k<170;k+=12)rect('#262a2c',k,48,3,52)
+ rect('#e9ebe7',148,150,72,46);rect('#c8ccc8',148,190,72,6);for(let k=0;k<8;k++)rect('#9da29f',154,156+k*4,46,2)
+ rect('#8b8f8c',212,196,4,50)
+ }else{
+ let X=v===6?40:58,W=v===6?176:140,Y=54,Hh=110
+ rect('#d2cbbd',X-10,Y-10,W+20,Hh+14)
+ let g=b.createLinearGradient(0,Y,0,Y+Hh);g.addColorStop(0,'#2a3c48');g.addColorStop(.5,'#5d7684');g.addColorStop(.52,'#2f3f48');g.addColorStop(1,'#1c262b');rect(g,X,Y,W,Hh)
+ if(v===0){rect('#ecebe6',X,Y,W*.52,Hh);for(let k=0;k<Hh;k+=7)rect('#c9c8c1',X,Y+k,W*.52,2)}
+ else if(v===1){for(let sd of [0,1]){let px=sd?X+W*.62:X-W*.36;rect('#7a4c2c',px,Y-2,W*.38,Hh+4);for(let k=0;k<Hh;k+=8)rect('#5c3820',px+4,Y+k,W*.38-8,3)}}
+ else if(v===2){rect('#dad8d0',X,Y,W,Hh*.46);for(let k=0;k<Hh*.46;k+=6)rect('#b7b5ad',X,Y+k,W,2)}
+ else if(v===3){rect(['#c96e5a','#e3c46e','#7aa3b5','#e7e1d2'][(i+j)%4],X+6,Y+6,W*.28,Hh-12);rect('#e7e1d2',X+W*.7,Y+6,W*.26,Hh-12)}
+ else{rect('#c4c4b8',X+4,Y+4,W*.3,Hh-8)}
+ rect('#e8e4da',X+W/2-2,Y,4,Hh)
+ if(v!==1){rect('#24282a',X,Y,W,4);rect('#24282a',X,Y+Hh-4,W,4);rect('#24282a',X,Y+Hh*.5,W,3);for(let k=X+5;k<X+W;k+=13)rect('#24282a',k,Y,3,Hh)}
+ rect('#a9a59e',X-14,Y+Hh+4,W+28,9);rect('#7f7c77',X-14,Y+Hh+13,W+28,3)
+ }
+ rect('#00000014',0,0,3,256);rect('#ffffff40',3,0,2,256)
+ for(let m=0;m<10;m++)rect('#5c463310',rand()*256,168+rand()*50,1+rand()*3,rand()*30)
  
  }
  let shadow=b.createLinearGradient(0,0,0,65);shadow.addColorStop(0,'#1c160e55');shadow.addColorStop(1,'#0000');rect(shadow,0,0,256,65)
@@ -449,6 +464,26 @@ function blockMat(map,fac=false){
  return m
 }
 let solid=blockMat(null),apartment=blockMat(facade(false),true),retail=blockMat(facade(true),true),tiles=blockMat(tex.clay),pane=new T.MeshPhongMaterial({color:0x748e9a,shininess:72})
+const brickTex=canvas(256,256,b=>{
+ b.fillStyle='#9c8a76';b.fillRect(0,0,256,256)
+ for(let r=0;r<16;r++)for(let c=-1;c<5;c++){
+ let x=c*64+(r%2)*32,h=12+(r*7+c*3)%3*3
+ b.fillStyle=['#b5603a','#a85432','#c2724a','#9b4a2c','#b86a44'][(r*3+c*7+64)%5];b.fillRect(x+2,r*16+2,60,13)
+ b.fillStyle='#00000014';b.fillRect(x+2,r*16+11,60,4)
+ }
+ for(let k=0;k<26;k++){b.fillStyle='#d8cdbd30';b.fillRect(rand()*256,rand()*256,10+rand()*40,3+rand()*12)}
+});brickTex.wrapS=brickTex.wrapT=T.RepeatWrapping
+const brickMat=new T.MeshLambertMaterial({map:brickTex})
+brickMat.onBeforeCompile=q=>{q.vertexShader=q.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
+ vec3 sc=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
+ bool top=abs(normal.y)>.5;
+ vMapUv=vec2(uv.x*(top?sc.x:abs(normal.z)>.5?sc.x:sc.z),uv.y*(top?sc.z:sc.y))*.42;`)}
+const railTex=canvas(256,128,b=>{
+ b.fillStyle='#fff';b.fillRect(0,0,256,10);b.fillRect(0,118,256,10);b.fillRect(0,0,8,128);b.fillRect(248,0,8,128)
+ for(let x=20;x<248;x+=21)b.fillRect(x,0,6,128)
+ b.fillRect(0,58,256,5)
+})
+const railMat=new T.MeshLambertMaterial({map:railTex,alphaTest:.5,side:T.DoubleSide})
 const colors=[0xffeed6,0xf3c481,0xe2e7db,0xf7f6f4,0xc5dada,0xe0a286,0xfffbda,0x93c2bc,0xb88973]
 let leafTex=canvas(256,512,b=>{
  for(let i=0;i<78;i++){
@@ -687,6 +722,8 @@ function createBlock(I,J){
  if(zone===9&&z>870)n=min(6,n+1)
  
  let y=base(x,z)-.35,f=cos(a),s=sin(a),high=n*3.07,c=choose(styles[zone]),shop=rand()<(commercial?.85:avenue?.52:modern?.08:.19)
+ let hill=!shop&&!avenue&&w*d<170&&base(x,z)>9&&[1,2,3,4,6,7,8,12,13].includes(zone)&&rand()<.6
+ if(hill){n=min(n,1+floor(rand()*3));high=n*3.07}
  function box(m,color,u,v,k,W,H,D){
  obj(m,color,x+f*u-s*k,y+v,z+s*u+f*k,W,H,D,a)
  }
@@ -705,14 +742,21 @@ function createBlock(I,J){
  for(let j of [-1,1])box(solid,0xe3d9bf,0,high*.5,j*(d*.5+.12),.32,high,.46)
  }
  
- box(shop?retail:apartment,shop?0xffffff:c,0,1.52,0,w,3.1,d)
- if(n>1)box(apartment,c,0,3.07+(high-3.07)/2,0,w,high-3.07,d)
+ let wallTint=hill?choose([0xffffff,0xf0e6dc,0xffe9d8]):c
+ box(hill?brickMat:shop?retail:apartment,hill?wallTint:shop?0xffffff:c,0,1.52,0,w,3.1,d)
+ if(n>1)box(hill?brickMat:apartment,wallTint,0,3.07+(high-3.07)/2,0,w,high-3.07,d)
  box(solid,0xe5ddd0,0,high+.085,0,w+.56,.22,d+.56)
- if(!modern&&n<4&&(historical||rand()<.65)){
+ if(!hill&&!modern&&n<4&&(historical||rand()<.65)){
  for(let side of [-1,1])obj(tiles,0xffdea6,x-side*s*d*.25,y+high+.25+d*.041,z+side*f*d*.25,w+.71,.19,d*.54+.27,a,brick,side*-.17)
  }else{
- box(solid,c,-w*.16,high+.84,d*.12,w*.43,1.6,d*.53)
- obj(solid,0x245985,x+w*.21,y+high+.71,z,1.32,1.16,1.32,0,tube)
+ if(!hill||rand()<.4)box(hill?brickMat:solid,hill?wallTint:c,-w*.16,high+.84,d*.12,w*.43,1.6,d*.53)
+ for(let side of [-1,1]){box(hill?brickMat:solid,hill?wallTint:0xe5ddd0,0,high+.45,side*(d/2-.08),w,.7,.16);box(hill?brickMat:solid,hill?wallTint:0xe5ddd0,side*(w/2-.08),high+.45,0,.16,.7,d)}
+ let tx=w*.21,tk=-d*.2
+ box(solid,0x8c8a86,tx,high+.4,tk,1.5,.5,1.5)
+ obj(solid,0x1d5ea8,x+f*tx-s*tk,y+high+1.25,z+s*tx+f*tk,1.25,1.15,1.25,0,tube)
+ obj(solid,0x3277c4,x+f*tx-s*tk,y+high+1.88,z+s*tx+f*tk,1.42,.14,1.42,0,tube)
+ if(hill)for(let cx of [-1,1])for(let ck of [-1,1])for(let r=0;r<3;r++)box(solid,0x5a4638,cx*(w/2-.25)+r*.12,high+.95,ck*(d/2-.25),.045,1.1,.045)
+ if(rand()<.35){box(solid,0x8d9093,-w*.3,high+2.2,d*.3,.05,3,.05);box(solid,0x8d9093,-w*.3,high+3.3,d*.3,1.2,.04,.04);box(solid,0x8d9093,-w*.3,high+3.0,d*.3,.04,.04,.9)}
  }
  if(historical){
  for(let side of [-1,1]){
@@ -728,14 +772,31 @@ function createBlock(I,J){
  box(solid,0xad5037,w*.26,high+.45,d*.1,w*.31,1,d*.39)
  }
  if(shop)box(solid,choose([0x136c72,0xbc4433,0xc5832e]),0,2.52,0,w+.38,.13,d+1.9)
- if(n>=3&&w<33&&d<35){
- let trim=choose([0xf6f5ee,0xb9b2a1,0xc6cbd2])
- for(let k=1;k<n;k++){
- box(solid,trim,0,k*3.07,0,w+.28,.18,d+1.68)
- for(let side of [-1,1]){box(pane,0xffffff,0,k*3.07+.55,side*(d/2+.77),w-.12,.89,.085);box(solid,0xd6d3c6,0,k*3.07+1.024,side*(d/2+.77),w,.067,.106)}
- }
- for(let side of [-1,1])box(solid,trim,side*w*.41,high*.5,0,.36,high,d+1.6)
- }
+ let qq=near(x,z),lu=qq.s?(qq.X-x)*f+(qq.Z-z)*s:1,lk=qq.s?-(qq.X-x)*s+(qq.Z-z)*f:0,onK=abs(lk)/(d/2+.1)>abs(lu)/(w/2+.1)
+ if(n>=2&&!hill&&w<34&&d<36&&rand()<.75){
+ let trim=choose([0xf6f5ee,0xd9d4c8,0xc6cbd2]),rail=choose([0x2a2e31,0x2a2e31,0xeeeeea,0x5a3b28]),cnt=max(1,floor(w/3.8)),sides=d>16?[-1,1]:[lk<0?-1:1],glassRail=modern&&rand()<.6
+ for(let k=1;k<n;k++)for(let side of sides)for(let i=0;i<cnt;i++){
+ if(n<4&&k>1&&rand()<.3)continue
+ let u=(i-(cnt-1)/2)*w/cnt,span=min(3,w/cnt-.5)
+ box(solid,trim,u,k*3.07+.02,side*(d/2+.55),span+.2,.16,1.1)
+ box(glassRail?pane:railMat,glassRail?0xbfd9e3:rail,u,k*3.07+.6,side*(d/2+1.07),span+.2,1.02,.05)
+ for(let e of [-1,1])box(railMat,rail,u+e*(span/2+.08),k*3.07+.6,side*(d/2+.58),.05,1.02,1)
+ box(solid,0x6b5a48,u,k*3.07+1.15,side*(d/2+.03),span*.55,2.1,.06)
+ }}
+ if(!shop&&n<=3&&qq.s){
+ let ax=onK?lk:lu,half=onK?d/2:w/2,len=onK?w:d,wall=abs(ax)-qq.s.w-2.45,sg=ax<0?-1:1
+ if(wall-half>.8&&wall-half<10){
+ let mc=hill?0xffffff:choose([0xf3efe6,0xe6d8bf,c,0xd9e2df,0xf0e2c8,0xe9c9a8]),H=1.6+rand()*.7,L=len+1.2,mm=hill?brickMat:solid
+ function piece2(m,col,along,out,W,Hh,D,v=.35+H-Hh/2){onK?box(m,col,along,v,sg*out,W,Hh,D):box(m,col,sg*out,v,along,D,Hh,W)}
+ let gate=(rand()-.5)*(L-4),gw=min(3,L*.4)
+ let l1=(gate-gw/2)-(-L/2),l2=L/2-(gate+gw/2)
+ if(l1>.2)piece2(mm,mc,-L/2+l1/2,wall,l1,H+1.2,.2)
+ if(l2>.2)piece2(mm,mc,L/2-l2/2,wall,l2,H+1.2,.2)
+ piece2(rand()<.5?railMat:solid,choose([0x2f3437,0x3c4146,0x5b3d2a,0xe9e9e4]),gate,wall+.02,gw,H+.25,.07,.35+H-(H+.25)/2-.35)
+ for(let e of [-1,1]){piece2(solid,0xe4ded2,gate+e*(gw/2+.15),wall,.3,H+1.35,.3);piece2(mm,mc,e*(L/2-.1),(half+wall)/2,.2,H+1.2,wall-half)}
+ piece2(solid,0xd8d2c6,-L/2+l1/2,wall,max(.2,l1),.08,.3,.35+H+.04)
+ piece2(solid,0xd8d2c6,L/2-l2/2,wall,max(.2,l2),.08,.3,.35+H+.04)
+ }}
  }
  }
  let paths=new Set
@@ -989,11 +1050,12 @@ const fleet=[
  {name:'Carioca D',desc:'Van de passageiros · Turbodiesel',w:1.037,l:2.81,r:.367,track:.946,ax:1.76,h:2.365,power:.816,grip:.835,turn:.545,stiff:16.2,damp:2.05,cg:.86,mass:2660,red:4190,cyl:4,idle:700,drag:.0057},
  {name:'Linha 321',w:1.245,l:5.15,r:.49,ax:3,h:3.13}
 ]
+fleet[6]={...fleet[2],name:'Táxi'}
 let carIndex=0,spec=fleet[0],wheelSlip=0,hitPower=0,roadShock=0
 const gtParts=[...car.children],models=[null]
 const dark=0x171e25,bright=0xe1e5e5,glazed=0x233a49
 function vehicle(index,npc=false){
- let {w,l,r,ax,h}=fleet[index],bus=index===5,van=index===4||bus,sed=index===2,rs=index===3
+ let {w,l,r,ax,h}=fleet[index],bus=index===5,van=index===4||bus,sed=index===2||index===6,rs=index===3,taxi=index===6
  let data=new Map
  function piece(g,c,X,Y,Z,W,H,L,rx=0,rz=0){
  let id=npc?'flat':c
@@ -1001,7 +1063,7 @@ function vehicle(index,npc=false){
  let d=data.get(id),start=d.v.length/3
  dummy.position.set(X,Y,Z);dummy.scale.set(W,H,L);dummy.rotation.set(rx,0,rz);dummy.updateMatrix()
  let pos=g.attributes.position,nor=g.attributes.normal,pt=new T.Vector3,mat=new T.Matrix3().getNormalMatrix(dummy.matrix)
- C.set(c==='paint'?0xffffff:c==='glass'?glazed:c==='led'?0xfa190a:c==='lamp'?0xfbf4cd:c)
+ C.set(c==='paint'?(taxi&&npc?0xf5c518:0xffffff):c==='glass'?glazed:c==='led'?0xfa190a:c==='lamp'?0xfbf4cd:c)
  for(let i=0;i<pos.count;i++){
   pt.fromBufferAttribute(pos,i).applyMatrix4(dummy.matrix);d.v.push(pt.x,pt.y,pt.z)
   pt.fromBufferAttribute(nor,i).applyMatrix3(mat).normalize();d.n.push(pt.x,pt.y,pt.z)
@@ -1024,13 +1086,13 @@ function vehicle(index,npc=false){
  }
  let waist=bus?1.31:van?1.08:rs?1.094:.918,front=bus?-l+.08:van?-l+.46:-l*.55,rear=sed?l*.595:l-.085
  let topF=bus?front+.02:van?front+.57:front+.67,topR=rear-(van?.055:sed?.57:rs?.416:.215),roofW=w*(van?.925:.835)
- panels('paint',[[.17,w-.105,-l+.126,l-.115,.168],[.28,w-.025,-l,l,.156],[waist-.234,w,-l+.016,l-.02,.167],[waist-.09,w-.015,-l+.071,l-.041,.164],[waist,w-.058,front-.025,rear+.018,.121]])
- panels('glass',[[waist-.025,w-.046,front,rear,.12],[h-.084,roofW,topF,topR,.113]])
- panels(rs?dark:'paint',[[h-.105,roofW+.027,topF-.045,topR+.047,.13],[h-.026,roofW,topF,topR,.17],[h,roofW*.89,topF+.127,topR-.088,.143]])
+ panels('paint',[[.13,w-.13,-l+.2,l-.17,.26],[.2,w-.05,-l+.06,l-.05,.27],[.3,w-.012,-l+.008,l-.008,.27],[.42,w,-l,l,.27],[waist-.2,w,-l+.012,l-.012,.27],[waist-.11,w-.012,-l+.045,l-.03,.26],[waist-.05,w-.03,-l+.11,l-.07,.24],[waist-.016,w-.048,max(-l+.14,min(-l+.22,front-.06)),min(l-.1,rear+.07),.21],[waist,w-.062,front-.03,rear+.018,.18]])
+ panels('glass',[[waist-.025,w-.046,front,rear,.13],[h-.084,roofW,topF,topR,.12]])
+ panels(rs?dark:'paint',[[h-.105,roofW+.027,topF-.045,topR+.047,.14],[h-.035,roofW,topF+.005,topR-.005,.18],[h,roofW*.88,topF+.13,topR-.09,.16]])
  let height=h-.074-waist
  for(let s of [-1,1]){
  for(let [a,b] of [[front+.09,topF+.097],[rear-.1,topR-.082]]){
- let slope=b-a;box('paint',s*(roofW+w-.035)/2,waist+height/2,(a+b)*.5,.098,hypot(height,slope)+.063,.125,atan2(slope,height),s*(w-.04-roofW)/height)
+ let slope=b-a;box('paint',s*(roofW+w-.05)/2,waist+height/2,(a+b)*.5,.06,hypot(height,slope)+.02,.075,atan2(slope,height),s*(w-.04-roofW)/height)
  }
  for(let j=1;j<=(bus?8:van?3:1);j++){
  let z=topF+(topR-topF)*j/(bus?9:van?4:2)
@@ -1099,11 +1161,14 @@ if(npc){
  box(0xfff6cd,i*w*.694,waist-.24,-l-.041,w*.39,.092,.041)
  box(0xef310a,i*w*.667,waist-.24,l+.033,w*.417,.109,.038)
  }
- let g=new T.CylinderGeometry(r,r,.248,12);g.rotateZ(PI/2)
+ let g=new T.CylinderGeometry(r,r,.248,22);g.rotateZ(PI/2);let hub=new T.CylinderGeometry(r*.62,r*.62,.03,18);hub.rotateZ(PI/2)
  for(let i of [-1,1])for(let j of [-1,1]){
- piece(g,0x141517,i*(w-.084),r,j*ax,1,1,1);piece(g,0xbbbdbe,i*(w-.064),r,j*ax,1,.59,.59)
+ piece(g,0x141517,i*(w-.084),r,j*ax,1,1,1);piece(g,0x2a2b2d,i*(w-.07),r,j*ax,1,.8,.8);piece(hub,0xc4c7c9,i*(w+.05),r,j*ax,1,1,1);piece(hub,0x6c7073,i*(w+.056),r,j*ax,1,.3,.3)
  }
  }
+ if(taxi){for(let s of [-1,1])box(0x1d4fa0,s*(w+.007),waist-.17,0,.02,.11,1.75*l);box(0xf4f4ef,0,h+.08,(topF+topR)/2,.56,.15,.24);box(0x1d4fa0,0,h+.08,(topF+topR)/2,.58,.05,.26)}
+ for(let s of [-1,1])for(let f of [-.25,.35])box(0x9ea3a7,s*(w+.012),waist-.2,f*l,.02,.03,.16)
+ box(0xf2f2ee,0,.36,-l-.03,.5,.13,.02);box(0x1d3c7a,-.22,.36,-l-.042,.06,.13,.01)
  let root=new T.Group
  for(let [c,d] of data){
  let g=new T.BufferGeometry
@@ -1132,7 +1197,7 @@ $('nextCar').onclick=()=>selectCar(carIndex+1)
 selectCar(0)
 
 let x,t,y,vx,vt,vy,yaw,pitch,roll,rp,rr,ry,steer,elapsed,spin,running=false,done=false,keys={},contacts,off,back=0
-let ac,motor,mix,bgm,noiseBuffer,engines=[],noises=[],musicBeat=0,nextBeat=0,gear=1,rpm=800,soundType=-1,engineMeter,gearCut=0
+let engineBus,muted=false,ac,motor,mix,bgm,noiseBuffer,engines=[],noises=[],musicBeat=0,nextBeat=0,gear=1,rpm=800,soundType=-1,engineMeter,gearCut=0
 function gainTo(dest,gain){
  let node=ac.createGain();node.gain.value=gain;node.connect(dest);return node
 }
@@ -1142,15 +1207,15 @@ function startAudio(){
  ac=new (window.AudioContext||window.webkitAudioContext)()
  let limiter=ac.createDynamicsCompressor();limiter.threshold.value=-13;limiter.ratio.value=4;limiter.connect(ac.destination)
  engineMeter=ac.createAnalyser();engineMeter.fftSize=1024;engineMeter.connect(limiter)
- mix=gainTo(engineMeter,0);motor=gainTo(mix,.7);bgm=gainTo(mix,.18)
+ mix=gainTo(engineMeter,0);motor=gainTo(mix,.7);bgm=gainTo(mix,.18);engineBus=ac.createBiquadFilter();engineBus.type='lowpass';engineBus.Q.value=.7;engineBus.frequency.value=600;engineBus.connect(motor)
  noiseBuffer=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate)
  let arr=noiseBuffer.getChannelData(0)
  for(let i=0;i<arr.length;i++)arr[i]=Math.random()*2-1
  for(let k=0;k<4;k++){
- let o=ac.createOscillator(),g=gainTo(motor,0)
+ let o=ac.createOscillator(),g=gainTo(engineBus,0)
  o.connect(g);o.start();engines.push({o,g})
  }
- for(let [freq,q] of [[330,1.6],[1200,1],[84,1.3],[2210,8],[380,1],[175,1.4],[120,1.76]]){
+ for(let [freq,q] of [[300,1.1],[900,.8],[84,1.1],[1500,3],[380,1],[160,1.2],[120,1.4]]){
  let o=ac.createBufferSource(),f=ac.createBiquadFilter(),g=gainTo(motor,0)
  f.type='bandpass';f.frequency.value=freq;f.Q.value=q
  o.buffer=noiseBuffer;o.loop=true;o.connect(f);f.connect(g);o.start(0,Math.random());noises.push({o,f,g})
@@ -1176,16 +1241,16 @@ function score(){
  if([1,4,7].includes(beat))note(notes[1+((bar+beat)%4)]+12,now,.049,.84,'triangle')
  if(beat%4===0)note(34,now,.139,.19)
  let shaker=ac.createBufferSource(),f=ac.createBiquadFilter(),amp=gainTo(bgm,.024)
- shaker.buffer=noiseBuffer;f.type='highpass';f.frequency.value=7200;shaker.connect(f);f.connect(amp);amp.gain.setValueAtTime(beat%2?.031:.015,now);amp.gain.exponentialRampToValueAtTime(.0001,now+.098);shaker.start(now,Math.random());shaker.stop(now+.104)
+ shaker.buffer=noiseBuffer;f.type='highpass';f.frequency.value=7200;shaker.connect(f);f.connect(amp);amp.gain.setValueAtTime(beat%2?.011:.005,now);amp.gain.exponentialRampToValueAtTime(.0001,now+.098);shaker.start(now,Math.random());shaker.stop(now+.104)
  musicBeat++;nextBeat+=30/87
  }
 }
 function target(param,v,tc=.042){param.setTargetAtTime(v,ac.currentTime,tc)}
 function volume(){
  if(!ac)return
- target(mix.gain,running?.84:0,.045)
- target(bgm.gain,+$('music').value*.0038)
- target(motor.gain,+$('effects').value*.009)
+ target(mix.gain,running&&!muted?.8:0,.045)
+ target(bgm.gain,+$('music').value*.0024)
+ target(motor.gain,+$('effects').value*.0065)
 }
 $('music').oninput=$('effects').oninput=volume
 function sound(dt,V){
@@ -1196,7 +1261,7 @@ function sound(dt,V){
  engines.forEach(({o},i)=>{
  let sinPart=new Float32Array(24),cosPart=new Float32Array(24)
  for(let k=1;k<24;k++){
- let mag=(k%2?.88:.58)*Math.exp(-k/(diesel?8:carIndex===0?6:4))/sqrt(k)
+ let mag=(k%2?.9:.62)*Math.exp(-k/(diesel?5:carIndex===0?4.5:3))/k
  sinPart[k]=mag*cos(k*.4*(carIndex+i));cosPart[k]=mag*sin(k*.4*(carIndex+i))
  }
  o.setPeriodicWave(ac.createPeriodicWave(cosPart,sinPart))
@@ -1210,19 +1275,20 @@ function sound(dt,V){
  let load=now<gearCut?0:throttle
  let aim=cl(max(spec.idle+load*735,spec.red*V/(range*ratios[gear-1])),spec.idle,spec.red)
  rpm+=(aim-rpm)*(1-Math.exp(-dt*10))
- let rev=rpm/60,fire=rev*spec.cyl/2,gas=.42+.5*load+.22*rpm/spec.red
- let freq=[fire,rev,fire*2.008,fire*.499],amp=[.166,.058,.047,.086]
+ let rev=rpm/60,fire=rev*spec.cyl/2,gas=.3+.45*load+.25*rpm/spec.red
+ let freq=[fire,rev,fire*2.008,fire*.499],amp=[.13,.05,.022,.1]
  engines.forEach(({o,g},i)=>{target(o.frequency,freq[i]*(1+.006*sin(now*17+i)));target(g.gain,amp[i]*gas*(diesel&&i===1?1.5:1))})
- let roll=cl(V/19,0,1),skid=cl(wheelSlip*.23-.18,0,1)
+ target(engineBus.frequency,220+1900*(rpm/spec.red)*(.4+.6*load),.08)
+ let roll=cl(V/19,0,1),skid=cl(wheelSlip*.2-.32,0,1)
  let proximity=0,passing=0
  for(let v of flow){let d=hypot(v.x-x,v.z-t),factor=(v.kind===5?1.5:.72)*max(0,1-d/19);if(factor>proximity){proximity=factor;passing=v.v}}
  target(noises[6].f.frequency,112+passing*9)
- let gains=[.066+gas*.13,roll*.115,roll*(local?.38:.18),skid*.21,off?roll*.25:roll*.032,min(.94,roadShock+hitPower),proximity*.24]
+ let gains=[.016+gas*.04,roll*.04,roll*(local?.16:.065),skid*.08,off?roll*.11:roll*.012,min(.4,(roadShock+hitPower)*.5),proximity*.12]
  noises.forEach(({g},i)=>target(g.gain,gains[i],i===5?.006:.088))
  target(noises[0].f.frequency,fire*1.5+140)
  target(noises[1].f.frequency,560+roll*920)
  target(noises[3].f.frequency,1230+630*skid+50*sin(now*28))
- if(gains[5]>.12)noises[5].g.gain.setTargetAtTime(0,now+.025,.039)
+ if(gains[5]>.06)noises[5].g.gain.setTargetAtTime(0,now+.025,.039)
 }
 
 const junctionGraph=new Map,flow=[],walkers=[],passers=new Map,speedHumps=[]
@@ -1279,9 +1345,9 @@ function pool(name,g,mat,N){
  let m=new T.InstancedMesh(g,mat,N);m.frustumCulled=false;m.castShadow=true;m.receiveShadow=true;m.count=0
  m.instanceMatrix.setUsage(T.DynamicDrawUsage);scene.add(m);crowd.set(name,m);return m
 }
-for(let i=1;i<=5;i++)pool(i,vehicle(i,true),new T.MeshPhongMaterial({vertexColors:true,shininess:19}),28)
+for(let i of [1,2,3,4,5,6])pool(i,vehicle(i,true),new T.MeshPhongMaterial({vertexColors:true,shininess:19}),28)
 const limb=pool('person',new T.CylinderGeometry(.43,.51,1,7),solid,380),headMesh=pool('heads',new T.IcosahedronGeometry(1,0),solid,100),lights=pool('brakes',brick,new T.MeshBasicMaterial({color:0xff2012}),70)
-let vehicleColours=[0xebebeb,0xd4cebe,0xc0c7d0,0xa32417,0x155785,0x6d7980,0x414857,0xedbd3d]
+let vehicleColours=[0xf2f2f0,0xf2f2f0,0xbfc4c8,0xa9aeb2,0x6d7378,0x2b2e33,0x18191b,0x8e1c14,0x1c3f6e,0x6e4a2e]
 function put(m,c,X,Y,Z,w,h,d,rot,tilt=0,roll=0){
  let i=m.count++;dummy.position.set(X,Y,-Z);dummy.scale.set(w,h,d);dummy.rotation.set(tilt,rot,roll,'YXZ');dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix)
  if(c!==null)m.setColorAt(i,C.set(c))
@@ -1323,6 +1389,7 @@ function seedFlow(){
  let r=j<8?here:list[floor(Math.random()*list.length)]
  if(!r)continue
  let kind=(j===0||Math.random()<.14)&&r.quality>1?5:1+floor(Math.random()*4)
+ if(kind<5&&Math.random()<.16)kind=6
  if(kind===5&&flow.filter(o=>o.kind===5).length>=3)continue
  let e=r.drive[floor(Math.random()*r.drive.length)],u=r.len*Math.random()
  if(j===0&&r.len>47){
@@ -1331,7 +1398,7 @@ function seedFlow(){
  u=(x-e.x)*e.s+(t-e.z)*e.c+(e.dir===ahead?44:-45)
  if(u<0||u>r.len)continue
  }
- let o={e,u,kind,v:6+Math.random()*4,len:fleet[kind].l,color:kind===5?0xffffff:vehicleColours[floor(Math.random()*vehicleColours.length)],stall:0,dwell:0}
+ let o={e,u,kind,v:6+Math.random()*4,len:fleet[kind].l,color:kind>=5?0xffffff:vehicleColours[floor(Math.random()*vehicleColours.length)],stall:0,dwell:0}
  o.next=nextLink(o);aimCar(o,0)
  let distance=hypot(o.x-x,o.z-t)
  if(distance>142||distance<(elapsed<.4?15:57)||flow.some(q=>hypot(q.x-o.x,q.z-o.z)<q.len+o.len+6))continue
@@ -1888,7 +1955,7 @@ function aviation(dt){
  lp.type='lowpass';lp.frequency.value=220;src.buffer=noiseBuffer;src.loop=true;src.connect(lp);lp.connect(g);src.start();jet={g,lp}
  }
  jetLevel+=(rumble-jetLevel)*min(1,dt*2)
- if(jet){target(jet.g.gain,jetLevel*.5,.2);target(jet.lp.frequency,160+jetLevel*420,.3)}
+ if(jet){target(jet.g.gain,jetLevel*.22,.2);target(jet.lp.frequency,160+jetLevel*420,.3)}
 }
 
 // ===== Barca Cocotá ⇄ Praça XV =====
@@ -1976,6 +2043,8 @@ function atlasExtras(b,sx,sy,k){
  airfieldMap(b,(X,Z)=>[sx(X),sy(Z)],k)
  b.beginPath();for(let [X,Z] of ferryRoute)b.lineTo(sx(X),sy(Z));b.setLineDash([6*k,5*k]);b.strokeStyle='#8fd3ec';b.lineWidth=1.6*k;b.stroke();b.setLineDash([])
 }
+$('mute').onclick=()=>{muted=!muted;$('mute').classList.toggle('on',muted);$('mute').textContent=muted?'MUDO':'SOM';volume()}
+addEventListener('keydown',e=>{if(e.key.toLowerCase()==='n'&&!e.repeat)$('mute').click()})
 // ===== Laço principal das novidades =====
 function islandTick(dt){
  aviation(dt);ferryTick(dt);infoTick(dt)

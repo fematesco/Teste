@@ -19,4 +19,12 @@ Jogo de direção em mundo aberto (Three.js) pela Ilha do Governador, Rio de Jan
 - Ao entrar em uma comunidade aparece um cartão com informações, e o nome dela vai para o topo da tela. No mapa, as áreas ficam marcadas em tom de tijolo.
 - As áreas são aproximadas: o mapa do OpenStreetMap usado no jogo não traz os limites das favelas, então foram desenhadas a partir do relevo e do traçado das ruas.
 
+## Versão 5: ruas, batidas, bairros e alcance
+- **Ruas menos quadradas**: cantos de calçada arredondados nos cruzamentos e trechos em curva suavizados (antes eram quinas retas).
+- **Trânsito mais natural**: os carros fazem a curva em arco pelos cruzamentos, freiam antes de virar conforme a fechada da curva e inclinam a carroceria.
+- **Batidas com arrasto e dano**: ao bater no muro o carro raspa e escorrega ao longo dele, com faíscas e barulho de lataria; contra outros carros o impacto empurra e gira o outro veículo de acordo com o peso (ônibus quase não se mexe). A lataria amassa no ponto da batida, a barra LATARIA mostra o estado, e o carro avariado perde força, puxa para um lado e solta fumaça. Abrir a garagem (G) conserta. Derrapagens deixam marcas de pneu no asfalto.
+- **Bairros com mais identidade**: Jardim Guanabara com muros altos, cerca elétrica e piscinas; Bancários com prédios de conjunto iguais e caixa de escada; Cocotá e Cacuia com mais comércio e bancas de jornal; amendoeiras nas ruas residenciais.
+- **Lojas e mercados**: toldos listrados inclinados, placas de bandeira (farmácia, padaria, bar, lanches), caixotes na calçada e supermercados de bairro (nomes fictícios) com letreiro, fachada de vidro e marquise.
+- **Alcance de visão maior com desempenho melhor**: neblina recuada (vê-se quase o dobro da distância), prédios distantes em versão simplificada num único desenho, chão distante, quarteirões carregados aos poucos em vez de todos de uma vez, redesenho do chão agrupado (engasgo máximo bem menor) e resolução que se ajusta sozinha quando o quadro fica pesado.
+
 Controles: WASD/setas, C câmera, M mapa, G garagem, P pausa, R reposiciona, N liga/desliga o som.

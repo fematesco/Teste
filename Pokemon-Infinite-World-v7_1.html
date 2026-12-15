@@ -468,6 +468,19 @@ button.learn-move:hover,button.learn-move:focus-visible{border-color:#ff8a7a;bac
 .j-eco{border-top:1px solid #23384f;padding:7px 0}
 .j-eco b{color:#8a9bb0}.j-eco.found b{color:#8ff6ff}
 .j-eco p{margin:3px 0 0;font-size:12.5px;color:#9fb1c3}.j-eco.found p{font-style:italic;color:#e8f1f7}
+
+.tier-badge{display:inline-block;vertical-align:middle;font:900 10.5px/1 system-ui,sans-serif;letter-spacing:.2px;padding:3px 6px;border-radius:5px;border:1px solid #0008;white-space:nowrap;cursor:help}
+.tier-badge.t1{background:#ffcf3e;color:#3a2600;box-shadow:0 0 8px #ffcf3e}
+.tier-badge.t2{background:#c37bff;color:#22073d;box-shadow:0 0 6px #c37bff}
+.tier-badge.t3{background:#4fb2ff;color:#06233d}
+.tier-badge.t4{background:#5fd16b;color:#0b2a10}
+.tier-badge.t5{background:#a3afbb;color:#1c242c}
+.pname .tier-badge,.aname .tier-badge{font-size:9.5px;padding:2px 4px}
+.tier-ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0 6px}
+.tier-ladder div{background:#0b1a2e;border:1px solid #455973;border-radius:7px;padding:6px;text-align:center;font-size:11.5px;opacity:.6}
+.tier-ladder div.cur{opacity:1;border-color:#ffd23e;box-shadow:0 0 0 1px #ffd23e}
+.tier-ladder b{display:block;margin-top:4px}.tier-ladder span,.tier-ladder small{display:block;color:#b3cbd9}
+@media(max-width:640px){.tier-ladder{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <!--
 Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
@@ -1680,6 +1693,14 @@ const APPEARANCES=[
 const TYPE_ICON={normal:'●',fire:'🔥',water:'💧',electric:'⚡',grass:'🌿',ice:'❄',fighting:'👊',poison:'☠',ground:'⛰',flying:'🪽',psychic:'🔮',bug:'🐛',rock:'🪨',ghost:'👻',dragon:'🐉',dark:'🌙',steel:'⚙',fairy:'✨'};
 const STATUS_PT={burn:'QUEI',poison:'VEN','badly-poisoned':'VEN+',paralysis:'PAR',sleep:'SON',freeze:'CON',confusion:'CONF'};
 let state=null,started=false,paused=false,menuOpen=false,dialogCb=null;
+/* Tier: raridade individual do Pokémon (sorteada ao nascer). 1 é o melhor. */
+const TIERS={1:{name:'Lendário',color:'#ffcf3e',ink:'#3a2600',chance:2},2:{name:'Épico',color:'#c37bff',ink:'#22073d',chance:5},
+ 3:{name:'Raro',color:'#4fb2ff',ink:'#06233d',chance:8},4:{name:'Incomum',color:'#5fd16b',ink:'#0b2a10',chance:15},5:{name:'Comum',color:'#a3afbb',ink:'#1c242c',chance:70}};
+const tierOf=m=>{const t=m&&m.tier;return TIERS[t]?t:5};
+const tierBonus=m=>(5-tierOf(m))*3;
+function tierTitle(m){const t=tierOf(m),d=TIERS[t];return 'Tier '+t+' · '+d.name+' · +'+tierBonus(m)+'% em todos os atributos · '+d.chance+'% de chance';}
+function tierBadge(m,long){const t=tierOf(m),d=TIERS[t];
+ return '<span class="tier-badge t'+t+'" title="'+tierTitle(m)+'">T'+t+(long?' · '+d.name:'')+'</span>';}
 let camX=0,camY=0,zoom=1,zoomScale=1,shake=0,nowSec=0,lastTs=0,saveTimer=0,hudTimer=0;
 const player={x:(W.CENTER.x+.5)*TILE,y:(W.CENTER.y+.5)*TILE,dir:'down',moving:false,animT:0,speed:0,clickTx:null,clickTy:null};
 let wilds=[],trainerMons=[],npcs=[],projectiles=[],particles=[],floaters=[],effects=[],ballsFx=[];
@@ -2727,10 +2748,11 @@ function finishCapture(fx){
   state.caught[mon.speciesId]=true;state.seen[mon.speciesId]=true;
   mon.friendship=Math.min(255,mon.friendship+(fx.ball==='luxury-ball'?30:10));
   if(state.party.length<6){state.party.push(mon);
-   log('Você capturou '+monName(mon)+' (Nv. '+mon.level+')! Ele entrou na equipe.','gold');}
+   log('Você capturou '+monName(mon)+' (Nv. '+mon.level+', Tier '+tierOf(mon)+' · '+TIERS[tierOf(mon)].name+')! Ele entrou na equipe.','gold');}
   else{state.box.push(mon);
-   log('Você capturou '+monName(mon)+'! Equipe cheia: foi para a Box.','gold');}
-  toast('🎉 '+monName(mon)+' capturado!');
+   log('Você capturou '+monName(mon)+' (Tier '+tierOf(mon)+' · '+TIERS[tierOf(mon)].name+')! Equipe cheia: foi para a Box.','gold');}
+  toast('🎉 '+monName(mon)+' capturado! · Tier '+tierOf(mon)+' '+TIERS[tierOf(mon)].name+(tierOf(mon)<=2?' ★':''));
+  if(tierOf(mon)<=3)floater(foe.x,foe.y-122,'TIER '+tierOf(mon)+' · '+TIERS[tierOf(mon)].name.toUpperCase(),TIERS[tierOf(mon)].color,true);
   if(foe.zone)zoneState[foe.zone.id].lastSpawn=nowSec;
   wilds=wilds.filter(e=>e!==foe);
   if(targetEnt===foe)setTarget(null);
@@ -3041,12 +3063,13 @@ function profile(m){
  const body=$('menu-body'),stats=P.statsOf(m),tier=m.tier||5;
  body.innerHTML='';action(body,'‹ Voltar',renderMenu);
  const pane=document.createElement('div');pane.className='profile';
- pane.innerHTML='<div class="portrait"><img src="'+P.spriteUrl(m.speciesId,m.shiny)+'"><div><h2></h2>Nv. '+m.level+' · Tier '+tier+' · '+(100+3*(5-tier)+(m.shiny?8:0))+'% '+(m.shiny?' ✦ Shiny':'')+'<p>'+typeChips(P.species(m.speciesId))+'</p>'+C.pretty(m.ability)+' · '+C.pretty(m.nature)+'</div></div>'+
+ pane.innerHTML='<div class="portrait"><img src="'+P.spriteUrl(m.speciesId,m.shiny)+'"><div><h2></h2>Nv. '+m.level+' · '+tierBadge(m,true)+' · '+(100+3*(5-tier)+(m.shiny?8:0))+'% dos atributos base'+(m.shiny?' · ✦ Shiny':'')+'<p>'+typeChips(P.species(m.speciesId))+'</p>'+C.pretty(m.ability)+' · '+C.pretty(m.nature)+'</div></div>'+
  '<table><tr><th>Atributo</th><th>IV / 31</th><th>EV / 252</th><th>Total</th></tr>'+C.STAT_KEYS.map(k=>'<tr><td>'+C.STAT_PT[k]+'</td><td>'+m.ivs[k]+'</td><td>'+m.evs[k]+'</td><td>'+stats[k]+'</td></tr>').join('')+'</table>'+
  '<p>EV acumulado · '+Object.values(m.evs).reduce((a,b)=>a+b,0)+' / 510</p>'+
  m.moves.map(s=>{const mv=B.moveData(s.name);return '<div class="skill">'+C.pretty(s.name)+' · '+C.TYPE_PT[mv.type]+(B.isAoE(mv)?' · Área de '+B.rangeFor(mv)+' casas':'')+' · PP '+s.pp+'/'+s.maxpp+'</div>'}).join('')+
  (m.shiny?'<p>✦ Força Shiny · A cada 10 s, raio de poder 15 × 1,2 a 1,5 com até 8 rebotes.</p>':'')+
- '<small>Tiers 5 → 1 · chances de 70%, 15%, 8%, 5% e 2%. Cada passo soma 3% à base. Shiny tem chance independente de 0,8% e soma 8%.</small>';
+ '<div class="tier-ladder">'+[1,2,3,4,5].map(t=>'<div class="'+(t===tier?'cur':'')+'">'+tierBadge({tier:t})+'<b>'+TIERS[t].name+'</b><span>+'+(5-t)*3+'% atributos</span><small>'+TIERS[t].chance+'% de chance</small></div>').join('')+'</div>'+
+ '<small>O tier é sorteado quando o Pokémon nasce e não muda com nível ou evolução. Shiny tem chance independente de 0,8% e soma mais 8%.</small>';
  pane.querySelector('h2').textContent=monName(m);lessons(pane,m);body.append(pane);body.closest('.panel-card').scrollTop=0
 }
 function box(body){
@@ -3054,7 +3077,7 @@ function box(body){
  const row=(m,i,stored)=>{
   const d=document.createElement('div');d.className='menu-mon';
   const img=new Image();img.src=P.spriteUrl(m.speciesId,m.shiny);const name=document.createElement('div');name.className='grow';
-  name.textContent=(m.shiny?'✦ ':'')+monName(m)+' · Nv. '+m.level+' · T'+m.tier;
+  name.innerHTML=tierBadge(m,true)+' '+(m.shiny?'✦ ':'')+monName(m).replace(/[<>&]/g,'')+' · Nv. '+m.level;
   d.append(img,name);profileButton(d,m);
   action(d,stored?'Retirar':'Depositar',()=>{
    if(stored){if(state.party.length>=6)return toast('Deposite um Pokémon primeiro.');state.party.push(state.box.splice(i,1)[0])}
@@ -3458,11 +3481,19 @@ function drawNameplate(c,ent){
  c.font='800 13.5px "Segoe UI",sans-serif';c.textAlign='center';
  const label=(ent.boss?'★ CHEFE ':'')+(mon.shiny?'✦ ':'')+monName(mon)+'  Nv.'+mon.level+
   (ent.behavior==='aggressive'&&ent.kind==='wild'?'  ⚠':'');
- const tw=c.measureText(label).width;
+ const tw=c.measureText(label).width,tier=tierOf(mon),td=TIERS[tier],pw=26,lx=ent.x+(pw+4)/2;
  c.fillStyle='rgba(8,16,10,.42)';
- c.beginPath();c.roundRect(ent.x-tw/2-7,y-14,tw+14,19,9);c.fill();
+ c.beginPath();c.roundRect(lx-tw/2-7-pw-4,y-14,tw+pw+18,19,9);c.fill();
+ /* selo do tier */
+ const bx0=lx-tw/2-pw-6;
+ if(tier<=2){c.save();c.shadowColor=td.color;c.shadowBlur=8+5*Math.sin(nowSec*5);}
+ c.fillStyle=td.color;c.beginPath();c.roundRect(bx0,y-13,pw,17,5);c.fill();
+ if(tier<=2)c.restore();
+ c.strokeStyle='rgba(8,16,8,.9)';c.lineWidth=1.5;c.beginPath();c.roundRect(bx0,y-13,pw,17,5);c.stroke();
+ c.fillStyle=td.ink;c.font='900 11.5px "Segoe UI",sans-serif';c.fillText('T'+tier,bx0+pw/2,y);
+ c.font='800 13.5px "Segoe UI",sans-serif';
  c.lineWidth=3.4;c.strokeStyle='rgba(8,16,8,.9)';
- c.strokeText(label,ent.x,y);c.fillStyle=nameCol;c.fillText(label,ent.x,y);
+ c.strokeText(label,lx,y);c.fillStyle=nameCol;c.fillText(label,lx,y);
  const bw=62,bx=ent.x-bw/2,by=y+5;
  c.fillStyle='rgba(8,16,8,.78)';c.beginPath();c.roundRect(bx-1.6,by-1.6,bw+3.2,9.2,4);c.fill();
  c.fillStyle=ratio>.5?'#4caf3f':ratio>.22?'#f5a623':'#e3352c';
@@ -3813,7 +3844,7 @@ function refreshParty(){
   d.className='party-slot'+(i===state.activeIndex?' active':'')+(mon.hp<=0?' fainted':'');
   const r=clamp(mon.hp/maxHp(mon),0,1);
   d.innerHTML='<img src="'+P.spriteUrl(mon.speciesId,mon.shiny,false,false)+'" alt="">'+
-   '<div class="pinfo"><div class="pname">'+monName(mon)+'</div>'+
+   '<div class="pinfo"><div class="pname">'+tierBadge(mon)+' '+monName(mon)+'</div>'+
    '<div class="php '+hpClass(r)+'"><div style="width:'+(r*100)+'%"></div></div></div>'+
    '<div class="plv">Nv.'+mon.level+'</div>';
   d.title='Trocar para '+monName(mon);
@@ -3828,7 +3859,7 @@ function refreshActivePlate(){
  const xpCur=mon.xp-C.xpForLevel(sp.growth,mon.level);
  const xpNext=Math.max(1,C.xpForLevel(sp.growth,mon.level+1)-C.xpForLevel(sp.growth,mon.level));
  plate.innerHTML='<img src="'+P.spriteUrl(mon.speciesId,mon.shiny,false,false)+'" alt="">'+
-  '<div><div class="aname">'+monName(mon)+' <span style="color:#ffe9a8">Nv.'+mon.level+'</span>'+
+  '<div><div class="aname">'+tierBadge(mon)+' '+monName(mon)+' <span style="color:#ffe9a8">Nv.'+mon.level+'</span>'+
   (mon.status?' <span style="color:#f7d02c">'+STATUS_PT[mon.status]+'</span>':'')+'</div>'+
   '<div class="ahp"><div style="width:'+(r*100)+'%;'+(r<=.22?'background:linear-gradient(180deg,#ff8a7a,#d92b3a)':r<=.5?'background:linear-gradient(180deg,#ffb35c,#e07b1f)':'')+'"></div></div>'+
   '<div class="axp"><div style="width:'+clamp(xpCur/xpNext*100,0,100)+'%"></div></div>'+
@@ -3896,7 +3927,7 @@ function refreshTargetPlate(){
 function updateTargetPlate(){
  if(!targetEnt)return;const mon=targetEnt.mon,max=maxHp(mon);
  const sp=P.species(mon.speciesId);
- $('target-plate').innerHTML='<div class="tname">'+(mon.shiny?'✦ ':'')+monName(mon)+
+ $('target-plate').innerHTML='<div class="tname">'+tierBadge(mon,true)+' '+(mon.shiny?'✦ ':'')+monName(mon)+
   ' <span style="color:#ffe9a8">Nv.'+mon.level+'</span></div>'+
   '<div class="thp"><div style="width:'+clamp(mon.hp/max*100,0,100)+'%"></div></div>'+
   '<div class="tsub">'+sp.types.map(t=>C.TYPE_PT[t]).join(' / ')+' • HP '+mon.hp+'/'+max+
@@ -4062,7 +4093,7 @@ function renderTeam(body){
   const sp=P.species(mon.speciesId),max=maxHp(mon);
   const d=document.createElement('div');d.className='menu-mon';
   d.innerHTML='<img src="'+P.spriteUrl(mon.speciesId,mon.shiny,false,false)+'">'+
-   '<div class="grow"><b>'+monName(mon)+'</b> Nv.'+mon.level+' '+typeChips(sp)+
+   '<div class="grow">'+tierBadge(mon,true)+' <b>'+monName(mon)+'</b> Nv.'+mon.level+' '+typeChips(sp)+
    '<div class="hpbar"><div style="width:'+clamp(mon.hp/max*100,0,100)+'%"></div></div>'+
    '<small>HP '+mon.hp+'/'+max+' • '+C.pretty(mon.ability)+' • '+C.pretty(mon.nature)+
    (mon.status?' • '+(B.AILMENT_PT[mon.status]||mon.status):'')+'<br>'+
@@ -4078,7 +4109,7 @@ function renderTeam(body){
   state.box.forEach((mon,i)=>{
    const d=document.createElement('div');d.className='menu-mon';
    d.innerHTML='<img src="'+P.spriteUrl(mon.speciesId,mon.shiny,false,false)+'">'+
-    '<div class="grow"><b>'+monName(mon)+'</b> Nv.'+mon.level+'</div>';
+    '<div class="grow">'+tierBadge(mon,true)+' <b>'+monName(mon)+'</b> Nv.'+mon.level+'</div>';
    const btn=document.createElement('button');btn.textContent='Para a equipe';
    if(state.party.length>=6){btn.textContent='Trocar por '+monName(activeMon());btn.disabled=!!targetEnt||mon.hp<=0}
    btn.onclick=()=>{if(state.party.length>=6){state.box[i]=activeMon();state.party[state.activeIndex]=mon;pendingMove=null;releaseActive(false)}else state.party.push(state.box.splice(i,1)[0]);

@@ -482,7 +482,7 @@ button.learn-move:hover,button.learn-move:focus-visible{border-color:#ff8a7a;bac
 .tier-ladder b{display:block;margin-top:4px}.tier-ladder span,.tier-ladder small{display:block;color:#b3cbd9}
 @media(max-width:640px){.tier-ladder{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-/* v7.2: HUD compacto — mensagens não cobrem a tela */
+/* v7.3: HUD compacto — mensagens não cobrem a tela */
 #quest.mini{width:auto;max-width:38vw;padding:4px 9px;opacity:.9}
 #quest.mini span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
 #quest.mini small{margin-top:1px}
@@ -1729,7 +1729,10 @@ let viewW=960,viewH=640,dpr=1;
 function resize(){dpr=Math.min(2,window.devicePixelRatio||1);viewW=window.innerWidth;viewH=window.innerHeight;
  canvas.width=viewW*dpr;canvas.height=viewH*dpr;
  /* v6.4: câmera mais afastada; zoomScale vem da roda do mouse / Config */
- zoom=Math.max(.40,Math.min(.82,Math.min(viewW/1800,viewH/1200)))*zoomScale;}
+ /* v7.3: zoom por casas visíveis; celular ≈13 casas no lado curto */
+ const sh=Math.min(viewW,viewH),lg=Math.max(viewW,viewH);
+ zoom=(sh<620?Math.max(.42,Math.min(.95,Math.max(sh/(48*13),lg/(48*28))))
+  :Math.max(.48,Math.min(.92,Math.min(viewW/1600,viewH/1060))))*zoomScale;}
 function setZoomScale(v,notice){zoomScale=Math.max(.7,Math.min(1.6,v));resize();
  if(state){state.settings ||= {};state.settings.zoom=zoomScale;}
  if(notice)toast('Zoom '+Math.round(zoomScale*100)+'%',900);}

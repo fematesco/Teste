@@ -56,4 +56,10 @@ O lançador de tortas virou um arsenal de verão:
 - Respingos, poças que secam com o tempo, gotas na tela quando você é atingido e o chiado do esguicho no som.
 - As viaturas dos Fiscais da Glicose têm canhão de água no teto. Elas aguentam mais água que um carro comum, mas encharcadas ficam paradas por alguns segundos.
 
+## Controles de toque (iPad e celular)
+
+- **A pé**: joystick analógico. Encoste o polegar em qualquer ponto da metade esquerda da tela e arraste: para cima anda, inclinando vira, empurrando até o fim corre.
+- **No carro**: ‹ › e FREIO/GÁS respondem na hora e dá para deslizar o dedo de um botão para o outro sem soltar (de GÁS para FREIO, de ‹ para ›), com área de toque maior que o desenho do botão.
+- Sem lupa, menu de seleção ou zoom do iOS ao segurar os botões; os desfoques de fundo saem nos aparelhos de toque para não pesar na GPU.
+
 Controles: WASD/setas (dirige ou anda), F sai, entra, pede carro ou conversa, Espaço/Q (segurar) esguicha, 1-3 ou X troca a arma, Shift corre, C câmera, M mapa, G garagem, P pausa, R reposiciona, N liga/desliga o som.

@@ -487,7 +487,7 @@ button.learn-move:hover,button.learn-move:focus-visible{border-color:#ff8a7a;bac
 .tier-ladder b{display:block;margin-top:4px}.tier-ladder span,.tier-ladder small{display:block;color:#b3cbd9}
 @media(max-width:640px){.tier-ladder{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-/* v7.7: HUD compacto — mensagens não cobrem a tela */
+/* v7.8: HUD compacto — mensagens não cobrem a tela */
 #quest.mini{width:auto;max-width:38vw;padding:4px 9px;opacity:.9}
 #quest.mini span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
 #quest.mini small{margin-top:1px}
@@ -502,7 +502,7 @@ button.learn-move:hover,button.learn-move:focus-visible{border-color:#ff8a7a;bac
  #chapter-card b{font-size:30px}#chapter-card small{font-size:12px}#chapter-card{top:30%}
 }
 
-/* v7.7: smartphone */
+/* v7.8: smartphone */
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 input,textarea{-webkit-user-select:text;user-select:text}
 button,canvas,#joystick{touch-action:manipulation}
@@ -541,7 +541,7 @@ button,canvas,#joystick{touch-action:manipulation}
  #player-plate,#right-col{margin-top:env(safe-area-inset-top)}
 }
 
-/* v7.7: selo de captura */
+/* v7.8: selo de captura */
 #target-plate{pointer-events:auto}
 .cap-tog{display:block;margin:5px auto 0;font:800 12px system-ui,sans-serif;border-radius:12px;padding:3px 12px;cursor:pointer;
  background:#2a1416;color:#ffb3a8;border:1px solid #a5463c;touch-action:manipulation}
@@ -551,7 +551,7 @@ button,canvas,#joystick{touch-action:manipulation}
 @keyframes capWin{to{box-shadow:0 0 0 2px #ffd23e,0 0 14px #ffd23e}}
 #filter.cap-off{color:#ffb3a8;border-color:#a5463c}
 
-/* v7.7: menus modernos */
+/* v7.8: menus modernos */
 .panel-screen{background:radial-gradient(ellipse at 50% 30%,rgba(18,34,60,.55),rgba(3,8,16,.78));backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
 .panel-screen .panel-card{background:linear-gradient(160deg,rgba(26,42,68,.97),rgba(9,16,30,.98));border:1px solid rgba(255,255,255,.09);
  border-radius:20px;box-shadow:0 28px 70px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.07);color:#e9eef6;animation:cardIn .22s ease-out}
@@ -587,6 +587,22 @@ button,canvas,#joystick{touch-action:manipulation}
 #menu .panel-card::-webkit-scrollbar{width:8px}#menu .panel-card::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:8px}
 #menu .panel-card{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
 @media(max-width:850px),(max-height:560px){#menu-tabs button{padding:7px 10px;font-size:12px}#menu-title{font-size:26px}.close-x{width:34px;height:34px}}
+
+/* v7.8 culturas */
+#city-card{position:fixed;left:50%;top:18%;transform:translate(-50%,-12px);z-index:40;pointer-events:none;opacity:0;
+ text-align:center;padding:12px 26px 14px;border-radius:16px;background:linear-gradient(180deg,#0b1426ee,#0b1426c4);
+ border:1.5px solid var(--trim,#efc588);box-shadow:0 10px 40px #0008,0 0 24px color-mix(in srgb,var(--trim,#efc588) 35%,transparent);
+ transition:opacity .5s,transform .5s;max-width:min(92vw,520px)}
+#city-card.show{opacity:1;transform:translate(-50%,0)}
+#city-card small{display:block;font:15px Jersey,sans-serif;letter-spacing:3px;color:var(--trim,#efc588);text-transform:uppercase}
+#city-card b{display:block;font:34px Jersey,sans-serif;color:#fff4d6;line-height:1.05}
+#city-card i{display:block;font:italic 13px "Segoe UI",sans-serif;color:#d8e4ff;margin-top:4px}
+#city-card em{display:block;font:600 11px "Segoe UI",sans-serif;color:#9fb3d9;margin-top:6px;font-style:normal}
+@media (max-height:520px),(max-width:600px){#city-card{top:12%;padding:8px 16px}#city-card b{font-size:26px}#city-card i{font-size:11.5px}#city-card em{display:none}}
+.shop-culture{padding:10px 12px;margin:0 0 8px;border-radius:12px;background:linear-gradient(90deg,#3a2a0f,#1a2238);border:1px solid #e3c46b88}
+.shop-culture b{display:block;color:#ffe08a}.shop-culture small{color:#d9d2bf}
+.shop-row.deal{border-color:#e3c46b99!important;background:linear-gradient(90deg,#e3c46b1c,transparent)}
+.shop-row s{color:#8b95a8;font-size:.85em}.deal-tag{font-style:normal;font-weight:800;color:#1a1200;background:#ffd35a;border-radius:6px;padding:0 5px;font-size:.8em}
 </style>
 <!--
 Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
@@ -1378,13 +1394,13 @@ function groundAt(x,y){
   const biome=biomeAt(x,y),r=hash(x,y);
   if(isWater(x,y)&&isPath(x,y)&&(x>56||!old(x,y)))return 'plaza';
   if(isWater(x,y))return biome==='snow'?'ice':'water';
-  if(isPath(x,y)&&biome==='town')return 'plaza';
+  if(isPath(x,y)&&biome==='town')return old(x,y)?'plaza':province(x,y).culture.path;
   if(isPath(x,y))return biome==='snow'?'snowpath':(biome==='desert'||biome==='beach'?'sandpath':'dirt');
   if(isPlaza(x,y)){
    if([44,45,48,49,53].includes(x)||y===38)return 'plaza';
    return 'grass'}
   switch(biome){
-    case'cave':return r>.27?'ash':'rockfloor';case'town':return old(x,y)?'grass':'plaza';
+    case'cave':return r>.27?'ash':'rockfloor';case'town':{if(old(x,y))return 'grass';const f=province(x,y).culture.floor;return hash(x>>2,y>>2)<.3&&r<.6?f[f.length-1]:f[0]}
     case'forest':return r<.30?'tallgrass':(r<.55?'grassdark':'grass');
     case'plains':return r<.16?'tallgrass':'grass';
     case'snow':return r<.18?'ice':'snow';
@@ -1406,7 +1422,10 @@ function objectAt(x,y){
   if(!old(x,y)&&biomeAt(x,y)==='town'&&!buildingAt(x,y)){
    let a=(x&255)-128,b=(y&255)-128;
    if([-11,10].includes(a)&&[-1,3].includes(b))return {kind:'lamp'};
-   if(Math.abs(a)===13&&b%4===0&&b!==0)return {kind:'tree'};
+   const cu=province(x,y).culture;
+   if(a===-3&&b===1)return {kind:'monument'};
+   if(Math.abs(a)===13&&b%4===0&&b!==0)return {kind:cu.key==='desert'&&b%8?'cactus':cu.tree};
+   if((Math.abs(a)===6&&b===-8)||(Math.abs(a)===12&&b===8))return {kind:cu.deco};
    if(b===3&&Math.abs(a)<5&&Math.abs(a)>1)return {kind:'bush'}
   }
  if((x===38&&y===35)||(y===37&&x>=35&&x<=40))return null;
@@ -1445,7 +1464,7 @@ function objectAt(x,y){
     if(r<.12)return{kind:'rock'}; if(r<.17)return{kind:'crystal'};
     if(r<.21)return{kind:'bush'}; return null;}
   return null;}
-const SOLID_OBJ=new Set(['wall','tree','pine','palm','rock','fence','lamp','sign','stump','crystal','cactus']);
+const SOLID_OBJ=new Set(['wall','tree','pine','palm','rock','fence','lamp','sign','stump','crystal','cactus','monument']);
 function isSolid(x,y){
   if(x<0||y<0||x>=W||y>=H)return true;
   if(buildingAt(x,y))return true;
@@ -1529,6 +1548,64 @@ for(let x=26;x<=90;x+=16)SPAWN_ZONES.push({id:'vale'+x,name:'Vale Sul',cx:x,cy:8
 for(const n of TRAINERS){n.reward*=3;if(n.gym){n.gym=false;n.exhibition=true}}
 for(const b of BUILDINGS)if(b.type==='gym'){b.name=b.name.replace('Ginásio','Arena');b.leader||='gym1'}
 const atlas=[],urban=new Map(),cityTiles=new Map();
+/* v7.8 • Cada cidade com sua cultura: chão, árvores, cores, monumento, povo e especialidade. */
+const CULTURES={
+ forest:{titles:['Vila Arbórea','Aldeia das Copas'],motto:'Aqui cada árvore guarda o nome de um ancestral.',floor:['grass','grass','grassdark'],path:'dirt',tree:'tree',deco:'bush',
+  hue:78,sat:1,bri:.95,type:'grass',item:'miracle-seed',extra:['silver-powder'],ball:'net-ball',stone:'#7f9a62',ped:'#5a3d22',trim:'#a3e06b',
+  houses:['Casa na Copa','Oficina de Cestos'],dress:{shirt:'#3f7a2a',pants:'#5a3d22',cap:'#a3e06b'},
+  folk:[['Guardiã Ipê','Lenhador Jatobá','Herbalista Malva','Arqueira Bétula'],['Tecelã Juta','Coletor Cedro','Ervanário Musgo','Cantora Acácia']],
+  lore:['Em {city}, ninguém corta uma árvore sem plantar outras três.','Dizem que {sig} nasceu das raízes da primeira árvore daqui.','À noite as copas brilham com vaga-lumes. É nossa festa da Seiva!'],
+  gift:'Leve estas Net Balls trançadas com fibra de cipó. Pegam bem Pokémon da mata!'},
+ plains:{titles:['Vila dos Moinhos','Cidade da Colheita'],motto:'O vento traz a colheita e as boas notícias.',floor:['plaza','plaza','grass'],path:'dirt',tree:'tree',deco:'fence',
+  hue:-12,sat:1.2,bri:1.03,type:'normal',item:'silk-scarf',extra:['sharp-beak','magnet'],ball:'quick-ball',stone:'#c9a46a',ped:'#8a6a3a',trim:'#ffd36b',
+  houses:['Celeiro Comunitário','Casa do Moleiro'],dress:{shirt:'#d9a441',pants:'#5a6aa8',cap:'#f6e7b0'},
+  folk:[['Moleira Trigo','Pastor Feno','Vovó Girassol','Carroceiro Milo'],['Feirante Cevada','Menina Papoula','Ferreiro Arado','Padeira Broa']],
+  lore:['Em {city}, a Feira da Colheita dura uma semana inteira!','{sig} ajuda a girar os moinhos quando o vento cansa.','Pão quente, cidra e batalhas amistosas: esse é o jeito de {city}.'],
+  gift:'Quick Balls da feira! Rápidas como o vento das planícies.'},
+ volcano:{titles:['Forja Rubra','Cidade das Brasas'],motto:'O que o fogo forja, o tempo não quebra.',floor:['rockfloor','rockfloor','ash'],path:'plaza',tree:'rock',deco:'rock',
+  hue:-28,sat:1.35,bri:.82,type:'fire',item:'charcoal',extra:['hard-stone'],ball:'timer-ball',stone:'#9a3b22',ped:'#2a1512',trim:'#ff7a12',
+  houses:['Forja do Mestre','Casa de Basalto'],dress:{shirt:'#a3241a',pants:'#2a1512',cap:'#ffb02e'},
+  folk:[['Ferreira Brasa','Mestre Magma','Aprendiz Fagulha','Vigia Cinza'],['Fundidor Obsidian','Cozinheira Pimenta','Sacerdote Lume','Mineira Rubi']],
+  lore:['Em {city}, as ferramentas são temperadas na lava do vulcão.','{sig} vigia a cratera. Quando ele ruge, a forja acende.','Nossa festa é a Noite das Fagulhas: o céu vira brasa!'],
+  gift:'Timer Balls forjadas no calor do vulcão. Quanto mais longa a luta, melhor!'},
+ snow:{titles:['Aldeia Boreal','Vila do Gelo Eterno'],motto:'Ninguém passa frio perto de uma fogueira amiga.',floor:['snow'],path:'snowpath',tree:'pine',deco:'pine',
+  hue:178,sat:.65,bri:1.1,type:'ice',item:'never-melt-ice',extra:['metal-coat'],ball:'great-ball',stone:'#cfe9f5',ped:'#5d7d96',trim:'#9fe7ff',
+  houses:['Casa do Fogo Antigo','Iglu dos Viajantes'],dress:{shirt:'#2f6fa8',pants:'#e8f4ff',cap:'#ffffff'},
+  folk:[['Anciã Aurora','Caçador Floco','Pescadora Geada','Trenó-mestre Bóreas'],['Contadora Nevasca','Menino Pinho','Escultora Cristal','Guia Inverno']],
+  lore:['Em {city}, contamos histórias ao redor do fogo nas noites longas.','{sig} dorme sob a neve e acorda com a aurora boreal.','Nosso orgulho são as esculturas de gelo do Festival da Aurora!'],
+  gift:'Great Balls forradas de lã. Não congelam nem no pico mais alto!'},
+ mountain:{titles:['Cidadela de Pedra','Mosteiro dos Picos'],motto:'Pés firmes, coração mais firme ainda.',floor:['rockfloor','dirt'],path:'plaza',tree:'pine',deco:'rock',
+  hue:22,sat:.45,bri:.93,type:'fighting',item:'black-belt',extra:['hard-stone','dragon-fang'],ball:'ultra-ball',stone:'#8a8f99',ped:'#3a3027',trim:'#c9a227',
+  houses:['Dojô da Encosta','Casa do Ermitão'],dress:{shirt:'#6b6f78',pants:'#3a3027',cap:'#c9a227'},
+  folk:[['Monge Granito','Escaladora Penha','Mestre Basalto','Pastora Cume'],['Discípula Ardósia','Guia Rochedo','Artesão Quartzo','Monja Serra']],
+  lore:['Em {city}, treinamos ao nascer do sol, mil degraus acima das nuvens.','{sig} protege a passagem da montanha desde tempos antigos.','Quem sobe até aqui já venceu a primeira batalha: a contra si mesmo.'],
+  gift:'Ultra Balls do mosteiro. Use com disciplina!'},
+ desert:{titles:['Oásis Dourado','Caravançará das Dunas'],motto:'Água partilhada é amizade para toda a vida.',floor:['sand','sand','sandpath'],path:'sandpath',tree:'palm',deco:'cactus',
+  hue:26,sat:1.15,bri:1.06,type:'ground',item:'soft-sand',extra:['poison-barb'],ball:'dusk-ball',stone:'#d8b46a',ped:'#8a5a2b',trim:'#ffcf5a',
+  houses:['Tenda da Caravana','Casa de Adobe'],dress:{shirt:'#e0b25a',pants:'#8a5a2b',cap:'#fff1c9'},
+  folk:[['Caravaneiro Siroco','Vidente Duna','Mercadora Âmbar','Aguadeiro Oásis'],['Nômade Miragem','Tapeceira Areia','Contador Escaravelho','Guia Simum']],
+  lore:['Em {city}, o primeiro gole d\'água é sempre oferecido ao viajante.','{sig} guia as caravanas pelas estrelas do deserto.','À noite a areia esfria e o mercado das lanternas abre!'],
+  gift:'Dusk Balls do mercado noturno. O deserto brilha à noite!'},
+ swamp:{titles:['Vilarejo das Brumas','Palafitas Sombrias'],motto:'Na névoa, escute antes de ver.',floor:['mud','grassdark','grassdark'],path:'dirt',tree:'tree',deco:'bush',
+  hue:252,sat:.8,bri:.84,type:'poison',item:'poison-barb',extra:['spell-tag','black-glasses'],ball:'dusk-ball',stone:'#6b5a86',ped:'#2a2438',trim:'#b06bff',
+  houses:['Palafita da Bruxa','Casa do Barqueiro'],dress:{shirt:'#4a2470',pants:'#2a2438',cap:'#7a9a5a'},
+  folk:[['Bruxa Neblina','Barqueiro Lodo','Curandeira Musgo','Vidente Sombra'],['Pescador Lírio','Contadora Garoa','Ervanária Turfa','Menino Sapo']],
+  lore:['Em {city}, as casas ficam sobre palafitas para a névoa passar por baixo.','{sig} aparece nas noites de lua nova. Traz sorte… ou sustos.','Nossas poções de lodo curam até mau humor!'],
+  gift:'Dusk Balls encantadas na névoa. Fortes no escuro!'},
+ beach:{titles:['Porto Coral','Vila dos Pescadores'],motto:'O mar devolve o que se oferece com respeito.',floor:['sand','plaza','sand'],path:'sandpath',tree:'palm',deco:'palm',
+  hue:168,sat:1.1,bri:1.04,type:'water',item:'mystic-water',extra:['sharp-beak'],ball:'net-ball',stone:'#7fd6e8',ped:'#e8d8b0',trim:'#2f7fd6',
+  houses:['Casa do Pescador','Peixaria da Maré'],dress:{shirt:'#1d5fa8',pants:'#e8f4ff',cap:'#ff8a3d'},
+  folk:[['Pescadora Maré','Capitão Coral','Surfista Onda','Vovô Âncora'],['Mergulhadora Pérola','Marujo Vento','Rendeira Concha','Faroleira Brisa']],
+  lore:['Em {city}, os barcos saem antes do sol e voltam cantando.','{sig} acompanha os pescadores até a arrebentação.','Na Festa das Redes, toda a vila janta peixe na praia!'],
+  gift:'Net Balls de rede de pesca. Ótimas para Pokémon aquáticos!'},
+ ruins:{titles:['Santuário Arcano','Cidade dos Oráculos'],motto:'As pedras lembram o que os homens esquecem.',floor:['ruinfloor','ruinfloor','rockfloor'],path:'plaza',tree:'tree',deco:'sign',
+  hue:282,sat:.9,bri:.94,type:'psychic',item:'twisted-spoon',extra:['fairy-feather','black-glasses'],ball:'repeat-ball',stone:'#b9a8ff',ped:'#4b5262',trim:'#e3c46b',
+  houses:['Biblioteca Antiga','Casa do Oráculo'],dress:{shirt:'#5b3a8a',pants:'#2b2240',cap:'#e3c46b'},
+  folk:[['Oráculo Selene','Escriba Runa','Arqueólogo Glifo','Sacerdotisa Eco'],['Estudiosa Papiro','Guardião Obelisco','Vidente Astra','Copista Tinta']],
+  lore:['Em {city}, lemos o futuro nos desenhos das pedras antigas.','{sig} aparece nas inscrições mais velhas do santuário.','Cada criança aqui aprende a ler os glifos antes do alfabeto!'],
+  gift:'Repeat Balls benzidas no santuário. O destino gosta de repetir.'}
+};
+function cultureAt(x,y){const p=province(x,y);return p&&p.culture}
 const habitat={
  forest:[10,13,43,46,123,25,252,722,810],plains:[16,19,52,161,179,133,427,403,77],
  volcano:[37,58,126,218,228,322,324,607,725],snow:[86,220,361,363,459,461,131,362,364],
@@ -1578,10 +1655,12 @@ for(let id=0;id<40;id++){
  bosses:g.PIW_SPECIES.filter(s=>s.isLegendary||s.isMythical).filter((_,i)=>i%40===order).map(s=>s.id)};
  p.gymLevel=level+4;p.bossLevel=level+12;
  p.roster=g.PIW_SPECIES.filter(s=>!s.isLegendary&&!s.isMythical).filter((_,i)=>i%40===order).map(s=>s.id);
+ {const base=CULTURES[main];const jit=((id*37)%31)-15;
+  p.culture={...base,key:main,title:base.titles[id%base.titles.length],hue:base.hue+jit,houseIdx:id%3};}
  atlas.push(p);
  const buildings=[
   [-9,-6,5,5,'center','Centro '+name],[3,-6,6,5,'gym','Ginásio '+name],
-  [-3,-5,3,4,'shop','Poké Mart'],[-10,3,4,4,'house','Pousada'],[5,4,4,4,'house','Residência']
+  [-3,-5,3,4,'shop','Poké Mart'],[-10,3,4,4,'house',p.culture.houses[0]],[5,4,4,4,'house',p.culture.houses[1]]
  ].map(([dx,dy,w,h,type,label])=>({x:x+dx,y:y+dy,w,h,type,name:label,leader:'liga'+id}));
  urban.set(id,buildings);
  for(const obj of buildings)for(let j=0;j<obj.h;j++)for(let k=0;k<obj.w;k++)cityTiles.set((obj.y+j)*W+obj.x+k,obj);
@@ -1598,7 +1677,7 @@ function nearbyBuildings(x,y){
 BIOME_PT.cave='Gruta de cristal';
 
 const CENTER={x:43,y:37};
-g.PIW_WORLD={league:[...atlas].sort((a,b)=>a.order-b.order),atlas,province,zoneAt,old,nearbyBuildings,cavern,caveWall,W,H,TILE,hash,biomeAt,groundAt,objectAt,isSolid,isWater,isPath,isPlaza,BUILDINGS,buildingAt,SPAWN_ZONES,pickFromZone,TRAINERS,BIOME_PT,CENTER};
+g.PIW_WORLD={league:[...atlas].sort((a,b)=>a.order-b.order),atlas,province,zoneAt,old,nearbyBuildings,cavern,caveWall,W,H,TILE,hash,biomeAt,groundAt,objectAt,isSolid,isWater,isPath,isPlaza,BUILDINGS,buildingAt,SPAWN_ZONES,pickFromZone,TRAINERS,BIOME_PT,CENTER,CULTURES,cultureAt};
 })(typeof window!=='undefined'?window:globalThis);
 
 </script>
@@ -1820,7 +1899,7 @@ let viewW=960,viewH=640,dpr=1;
 function resize(){dpr=Math.min(2,window.devicePixelRatio||1);viewW=window.innerWidth;viewH=window.innerHeight;
  canvas.width=viewW*dpr;canvas.height=viewH*dpr;
  /* v6.4: câmera mais afastada; zoomScale vem da roda do mouse / Config */
- /* v7.7: zoom por casas visíveis; celular ≈13 casas no lado curto */
+ /* v7.8: zoom por casas visíveis; celular ≈13 casas no lado curto */
  const sh=Math.min(viewW,viewH),lg=Math.max(viewW,viewH);
  zoom=(sh<620?Math.max(.46,Math.min(1.05,Math.max(sh/(48*11.2),lg/(48*24))))
   :Math.max(.52,Math.min(1,Math.min(viewW/1380,viewH/900))))*zoomScale;}
@@ -2288,7 +2367,54 @@ function drawTree(c,x,y,kind,seed){
    c.fillStyle='rgba(255,255,255,.65)';c.beginPath();c.arc(fx-1.2,fy-1.2,1.3,0,7);c.fill();
    c.fillStyle='#d92b3a';}}
 }
+/* v7.8 • tingimento cultural das construções (cache por imagem+cultura) */
+const tintCache={};
+function tintedStamp(i,cu){
+ const src=scenery[i];if(!src)return null;const key=i+'|'+cu.hue+'|'+cu.sat+'|'+cu.bri;
+ if(tintCache[key]!==undefined)return tintCache[key];
+ const w=src.naturalWidth||src.width,h=src.naturalHeight||src.height;if(!w||!h)return null;
+ try{
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d',{willReadFrequently:true});
+  g.drawImage(src,0,0);const im=g.getImageData(0,0,w,h),d=im.data;
+  const A=cu.hue*Math.PI/180,co=Math.cos(A),si=Math.sin(A);
+  const m=[.213+co*.787-si*.213,.715-co*.715-si*.715,.072-co*.072+si*.928,.213-co*.213+si*.143,.715+co*.285+si*.140,.072-co*.072-si*.283,.213-co*.213-si*.787,.715-co*.715+si*.715,.072+co*.928+si*.072];
+  for(let k=0;k<d.length;k+=4){if(!d[k+3])continue;
+   const r=d[k],gg=d[k+1],b=d[k+2],mx=Math.max(r,gg,b),mn=Math.min(r,gg,b),wgt=Math.min(1,(mx-mn)/255*2.6);
+   let nr=r*m[0]+gg*m[1]+b*m[2],ng=r*m[3]+gg*m[4]+b*m[5],nb=r*m[6]+gg*m[7]+b*m[8];
+   const L=.3*nr+.59*ng+.11*nb;nr=L+(nr-L)*cu.sat;ng=L+(ng-L)*cu.sat;nb=L+(nb-L)*cu.sat;
+   d[k]=Math.min(255,Math.max(0,(r+(nr-r)*wgt)*cu.bri));d[k+1]=Math.min(255,Math.max(0,(gg+(ng-gg)*wgt)*cu.bri));d[k+2]=Math.min(255,Math.max(0,(b+(nb-b)*wgt)*cu.bri));}
+  g.putImageData(im,0,0);return tintCache[key]=cv;
+ }catch(e){return tintCache[key]=null}
+}
+const statueCache={};
+function statueImg(id,stone){
+ const rec=spriteImg(id,false,false);if(!rec.ok)return null;const key=id+stone;
+ if(statueCache[key])return statueCache[key];
+ const img=rec.img,w=img.naturalWidth||96,h=img.naturalHeight||96,cv=document.createElement('canvas');cv.width=w;cv.height=h;
+ const g=cv.getContext('2d');g.drawImage(img,0,0);g.globalCompositeOperation='source-atop';
+ g.globalAlpha=.78;g.fillStyle=stone;g.fillRect(0,0,w,h);
+ const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'rgba(255,255,255,.45)');gr.addColorStop(.5,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(0,0,0,.35)');
+ g.globalAlpha=1;g.fillStyle=gr;g.fillRect(0,0,w,h);
+ return statueCache[key]={cv,bbox:rec.bbox};
+}
+function drawMonument(c,x,y){
+ const p=W.province(Math.floor(x/TILE),Math.floor(y/TILE)),cu=p.culture;if(!cu)return;
+ const cx=x+TILE/2,by=y+TILE-2;
+ drawShadow(c,cx+4,by,34,.4);
+ c.save();
+ c.fillStyle=cu.ped;c.beginPath();c.roundRect(cx-30,by-22,60,22,4);c.fill();
+ c.fillStyle=cu.stone;c.beginPath();c.roundRect(cx-25,by-30,50,10,3);c.fill();
+ c.strokeStyle=cu.trim;c.lineWidth=2;c.beginPath();c.roundRect(cx-30,by-22,60,22,4);c.stroke();
+ c.fillStyle=cu.trim;c.fillRect(cx-14,by-15,28,7);
+ const st=statueImg(p.signature,cu.stone);
+ if(st){const bb=st.bbox||{x:0,y:0,w:st.cv.width,h:st.cv.height},sc=Math.min(78/bb.h,70/bb.w,1.6);
+  if(!isNight())glow(c,cx,by-56,60,cu.trim,.18);
+  c.drawImage(st.cv,bb.x,bb.y,bb.w,bb.h,cx-bb.w*sc/2,by-30-bb.h*sc,bb.w*sc,bb.h*sc);}
+ if(isNight())glow(c,cx,by-40,70,cu.trim,.35);
+ c.restore();
+}
 function drawObject(c,x,y,kind,seed){
+ if(kind==='monument'){drawMonument(c,x,y);return}
  if(kind==='wall'){
  c.fillStyle='#171c2f';c.fillRect(x,y,48,48);stamp(c,7,x+24,y+52,60,62);c.fillStyle='#12093080';c.fillRect(x,y,48,48);return}
  if(kind==='crystal'&&W.cavern(x/48,y/48))glow(c,x+24,y+12,84,'#7adfff',.7);
@@ -2403,10 +2529,16 @@ function nature(c,x,y,kind,seed){
 }
 function drawBuilding(c,b){
  let w=b.w*TILE,h=b.h*TILE,x=b.x*TILE+w/2,y=(b.y+b.h)*TILE;
+ const cu=W.old(b.x,b.y)?null:W.cultureAt(b.x,b.y);
  let i={center:0,shop:1,gym:2,house:b.x===40?9:b.x===54?11:10}[b.type];
+ if(cu&&b.type==='house')i=9+(cu.houseIdx+(b.w===4&&b.y%256>130?1:0))%3;
  c.fillStyle='#16202b4d';c.fillRect(x-w*.46+10,y-h*.65,w*.94,h*.68);
  drawShadow(c,x+4,y-10,w*.47,.30);
- stamp(c,i,x,y+8,w+15,h+30);
+ const tint=cu&&(b.type==='house'||b.type==='gym')?tintedStamp(i,cu):null;
+ if(tint){c.save();c.imageSmoothingEnabled=true;c.drawImage(tint,Math.round(x-(w+15)/2),Math.round(y+8-(h+30)),Math.round(w+15),Math.round(h+30));c.restore();
+  if(b.type==='gym'){const fx=x+w*.42,fy=y-h*.95;c.save();c.strokeStyle='#3a2a1a';c.lineWidth=3;c.beginPath();c.moveTo(fx,fy+46);c.lineTo(fx,fy);c.stroke();
+   const wave=Math.sin(nowSec*3+b.x)*3;c.fillStyle=cu.trim;c.beginPath();c.moveTo(fx,fy);c.lineTo(fx+30,fy+7+wave);c.lineTo(fx,fy+16);c.fill();c.restore();}}
+ else stamp(c,i,x,y+8,w+15,h+30);
  if(isNight())for(let a of [-1,1])glow(c,x+a*w*.27,y-h*.28,59,'#ff8d27',.28);
  if(i===0||i===1||i===2){
   const label=b.name,yy=y-h*.61;
@@ -2528,7 +2660,7 @@ function canStand(ent,x,y){
  for(const pt of pts){const tx=tileOf(pt[0]),ty=tileOf(pt[1]);
   if(tx<0||ty<0||tx>=W.W||ty>=W.H||W.buildingAt(tx,ty))return false;
   const o=W.objectAt(tx,ty);
-  if(o&&['wall','tree','pine','palm','rock','lamp','sign','stump','crystal','cactus'].includes(o.kind))return false;
+  if(o&&['wall','tree','pine','palm','rock','lamp','sign','stump','crystal','cactus','monument'].includes(o.kind))return false;
   const gr=W.groundAt(tx,ty);
   if(gr==='lava'&&!sp.types.includes('fire'))return false;
   if(gr==='water'&&!aquatic)return false;}
@@ -2808,11 +2940,18 @@ function gainRewards(defeatedEnt,isTrainer,captured){
    if(activeEnt)burst(activeEnt.x,activeEnt.y-36,'#ffd23e',30,200,.9,5);}
  }
  refreshHudSoon();}
+let curCenter=null;
+function rememberCenter(b){if(!b||!state)return;
+ state.lastCenter={x:b.x+Math.floor(b.w/2),y:b.y+b.h,name:b.name+(W.old(b.x,b.y)||b.name.includes(W.province(b.x,b.y).name)?'':' ('+W.province(b.x,b.y).name+')')};}
+function respawnTile(){const lc=state.lastCenter;return lc?freeTile(lc.x,lc.y):[W.CENTER.x,W.CENTER.y];}
 function wipeToCenter(){resetPath();trainerMons=[];for(const n of npcs){n.dueling=false;n.queue=null}
- toast('Sua equipe desmaiou… Você acordou no Centro Pokémon.',4200);
- log('Você voltou ao Centro Pokémon e a equipe foi curada.','bad');
+ const where=state.lastCenter?.name||'Centro Pokémon de Aurora';
+ toast('Sua equipe desmaiou… Você acordou no '+where+'.',4200);
+ log('Você voltou ao '+where+' e a equipe foi curada.','bad');
  state.party.forEach(m=>P.heal(m));
- player.x=(W.CENTER.x+.5)*TILE;player.y=(W.CENTER.y+.5)*TILE;
+ const [rx,ry]=respawnTile(),far=Math.hypot(rx*TILE-player.x,ry*TILE-player.y)>30*TILE;
+ player.x=(rx+.5)*TILE;player.y=(ry+.5)*TILE;state.pos={x:rx,y:ry};
+ if(far){wilds=[];zoneState={};projectiles=[];}
  wilds.forEach(e=>{e.aggro=false;e.state='return';});setTarget(null);
  state.activeIndex=0;releaseActive(true);A.sfx.heal();autosave();}
 /* v6.4: aprendizado de golpe com tela de escolha e descrições */
@@ -3139,7 +3278,7 @@ function updateActive(dt){
  else ent.moving=false;
  if(foe&&Math.abs(foe.x-ent.x)>6){ent.dir=foe.x>ent.x?1:-1;ent.back=foe.y<ent.y-Math.abs(foe.x-ent.x)}}
 let auto=false,nextAttack=0,huntDelay=0;
-/* v7.7 • Selo de Captura: regra geral (🎯) + escolha por Pokémon, sem pausar a luta. */
+/* v7.8 • Selo de Captura: regra geral (🎯) + escolha por Pokémon, sem pausar a luta. */
 const CAP_MODES={new:{icon:'🎯',name:'Novos',desc:'captura espécies que faltam na Pokédex, shiny e chefes'},
  all:{icon:'🎯',name:'Todos',desc:'captura todo selvagem que você enfrentar'},
  none:{icon:'⚔️',name:'Só lutar',desc:'nenhuma captura sozinha; toque no alvo para marcar um'}};
@@ -3368,7 +3507,7 @@ function center(body){
   c.font='23px Jersey';c.textAlign='center';c.lineWidth=4;c.strokeStyle='#122138';c.fillStyle='#ffedaa';
   for(let [s,a,b] of [['Cura',320,165],['PC · Box',530,91],['Saída ▼',320,375]]){c.strokeText(s,a,b);c.fillText(s,a,b)}
  }
- function healTeam(){state.party.forEach(m=>P.heal(m));releaseActive(true);refreshParty();autosave();toast('Equipe curada • HP e PP restaurados')}
+ function healTeam(){state.party.forEach(m=>P.heal(m));rememberCenter(curCenter);releaseActive(true);refreshParty();autosave();toast('Equipe curada • HP e PP restaurados'+(state.lastCenter?' • Ponto de retorno: '+state.lastCenter.name:''))}
  const leave=()=>{closeMenu();keys={}};
  action(bar,'Curar equipe',healTeam);action(bar,'Abrir Box',()=>openMenu('box'));action(bar,'Sair',leave);
  roomKey=k=>{
@@ -3815,7 +3954,7 @@ function wave(ent,m){
   saveTimer=8.85
  },500)
 }
-const shinySkill={name:'forca-shiny',type:'shiny',power:60};
+const shinySkill={name:'forca-shiny',type:'shiny',power:15,bounces:10};
 C.TYPE_PT.shadow='Sombra';C.TYPE_PT.stellar='Estelar';C.TYPE_COLOR.shadow='#a994d6';C.TYPE_COLOR.stellar='#66ccff';C.TYPE_COLOR.shiny='#e18aff';C.TYPE_PT.shiny='Shiny';
 function shinyTick(){
  for(const a of [activeEnt,...wilds,...trainerMons]){
@@ -3831,16 +3970,24 @@ function shinyTick(){
   burst(a.x,a.y-40,'#ffe59a',30,260,.8,5);burst(a.x,a.y-40,'#e18aff',22,200,.7,4);
   effects.push({kind:'aura',ent:a,t:0,dur:1,color:'#e18aff'});shake=Math.max(shake,5);
   if(a===activeEnt||dist(a,player)<12*TILE)log('✦ '+monName(a.mon)+(a.kind==='active'?'':' (inimigo)')+' usou Força Shiny!',a===activeEnt?'gold':'bad');
-  function arc(from,to,left){
+  function shinyHit(to){
+   const as=P.statsOf(a.mon),ds=P.statsOf(to.mon),phys=as.attack>=as['special-attack'];
+   return C.calcDamage({level:a.mon.level,power:shinySkill.power,attack:phys?as.attack:as['special-attack'],
+    defense:phys?ds.defense:ds['special-defense'],stab:false,effectiveness:1,crit:false});
+  }
+  function arc(from,to,n){
    if(a.dead||a.captured||a.kind==='active'&&a!==activeEnt||to.dead||to.captured||ballsFx.length||to.kind==='active'&&to!==activeEnt)return;
    effects.push({kind:'chain',x:from.x,y:from.y-26,dx:to.x-from.x,dy:to.y-from.y,t:0,dur:.32});
-   applyResult(a,to,shinySkill.name,{move:shinySkill,damage:Math.round((6+a.mon.level*.75)*(1.1+.3*C.rng())),blocked:to.protectUntil>nowSec,eff:1,statChanges:[]});
-   if(left>0)later(()=>{
-    const next=B.nearestTarget(foeListFor(a).filter(f=>f!==to&&(!auto||a!==activeEnt||wanted(f))),to.x,to.y,4*TILE);
-    if(next)arc(to,next,left-1)
-   },145)
+   applyResult(a,to,shinySkill.name,{move:shinySkill,damage:shinyHit(to),blocked:to.protectUntil>nowSec,eff:1,statChanges:[]});
+   floater(to.x+(n%2?14:-14),to.y-(to._visualH||to.size||40)-14-n*2,'✦'+n,'#ffe59a');
+   if(n<shinySkill.bounces)later(()=>{
+    const ok=f=>!f.dead&&!f.captured&&(!auto||a!==activeEnt||wanted(f));
+    let next=B.nearestTarget(foeListFor(a).filter(f=>f!==to&&ok(f)),to.x,to.y,5*TILE);
+    if(!next&&ok(to))next=to; /* sem outro alvo: o raio quica e volta no mesmo */
+    if(next)arc(next===to?{x:to.x+(n%2?40:-40),y:to.y-30}:to,next,n+1)
+   },130)
   }
-  arc(a,first,8)
+  arc(a,first,1)
  }
 }
 function drawMagic(c,e,k){
@@ -4221,7 +4368,7 @@ function refreshHud(){
  $('hud-name').textContent=state.name+(state.badges.length?'  🏅×'+state.badges.length:'');
  $('hud-info').textContent='₽ '+state.money;
  const px=tileOf(player.x),py=tileOf(player.y),p=W.province(px,py);
- const biome=W.old(px,py)?W.BIOME_PT[W.biomeAt(px,py)]:p.name+' · '+(W.cavern(px,py)?'Gruta':W.biomeAt(px,py)==='town'?'Cidade':W.BIOME_PT[W.biomeAt(px,py)])+' · Nv. '+p.level;
+ const biome=W.old(px,py)?W.BIOME_PT[W.biomeAt(px,py)]:p.name+' · '+(W.cavern(px,py)?'Gruta':W.biomeAt(px,py)==='town'?(p.culture?p.culture.title:'Cidade'):W.BIOME_PT[W.biomeAt(px,py)])+' · Nv. '+p.level;
  const zone=W.SPAWN_ZONES.find(z=>Math.hypot(tileOf(player.x)-z.cx,tileOf(player.y)-z.cy)<=z.radius);
  $('hud-biome').textContent=biome+(zone?' • '+zone.name:'')+(isNight()?' • 🌙':' • ☀');
  refreshParty();refreshTargetPlate();showHint();hudDirty=false;}
@@ -4338,7 +4485,7 @@ function interact(){
   return;}
  if(it.kind==='npc'){if(!storyInteract(it.npc))startTrainerDuel(it.npc);return;}
  const b=it.building;
- if(b.type==='center'){openMenu('centro');
+ if(b.type==='center'){curCenter=b;openMenu('centro');
  }else if(b.type==='shop'){openMenu('loja');}
  else if(b.type==='gym'){
   const leader=npcs.find(n=>n.def.id===(b.leader||'gym1'));
@@ -4347,7 +4494,7 @@ function interact(){
   (b.type==='house'?'“Cuidado com os Pokémon agressivos marcados com ⚠!”':''));}
 /* ================= MENU ================= */
 let menuTab='equipe';
-function openMenu(tab){if(paused&&!menuOpen)return;$('toast').classList.add('hidden');menuTab=tab||'equipe';menuOpen=true;paused=true;
+function openMenu(tab){if(paused&&!menuOpen)return;$('toast').classList.add('hidden');$('city-card')?.classList.remove('show');menuTab=tab||'equipe';menuOpen=true;paused=true;
  $('menu').classList.remove('hidden');renderMenu();}
 function closeMenu(){keys={};menuOpen=false;paused=false;$('menu').classList.add('hidden');}
 function renderMenu(){
@@ -4440,19 +4587,28 @@ function useItem(id){
  else if(def.held){mon.heldItem=id;toast(monName(mon)+' equipou '+def.name+'.');}
  refreshParty();refreshHotbar();renderMenu();autosave();}
 function renderShop(body){
- const stock=['poke-ball','great-ball','ultra-ball','quick-ball','dusk-ball','timer-ball',
+ let stock=['poke-ball','great-ball','ultra-ball','quick-ball','dusk-ball','timer-ball',
   'net-ball','repeat-ball','luxury-ball','potion','super-potion','hyper-potion',
   'full-restore','revive','antidote','paralyze-heal','burn-heal','awakening','ice-heal',
   'full-heal','ether','rare-candy'];
+ const px=tileOf(player.x),py=tileOf(player.y),cu=W.old(px,py)?null:W.cultureAt(px,py);
+ const deal={};
+ if(cu){deal[cu.item]=.6;for(const e of cu.extra)deal[e]=.8;deal[cu.ball]=.75;
+  stock=[cu.item,...cu.extra,...stock];
+  const hd=document.createElement('div');hd.className='shop-culture';
+  hd.innerHTML='<b>'+W.province(px,py).name+' • '+cu.title+'</b><small>Especialidade local: '+(C.ITEMS[cu.item]?.name||cu.item)+' (−40%), produtos da região (−20%) e '+(C.BALLS[cu.ball]?.name||cu.ball)+' (−25%).</small>';
+  body.appendChild(hd);}
  stock.forEach(id=>{
-  const def=C.BALLS[id]||C.ITEMS[id];
-  const row=document.createElement('div');row.className='shop-row';
-  row.innerHTML='<div><b>'+def.name+'</b> — ₽'+def.price+
+  const def=C.BALLS[id]||C.ITEMS[id];if(!def)return;
+  const price=Math.round(def.price*(deal[id]||1));
+  const row=document.createElement('div');row.className='shop-row'+(deal[id]?' deal':'');
+  row.innerHTML='<div><b>'+def.name+'</b> — ₽'+price+(deal[id]?' <s>₽'+def.price+'</s> <em class="deal-tag">−'+Math.round((1-deal[id])*100)+'%</em>':'')+
    ' <small>(você tem '+(state.bag[id]||0)+')</small>'+
+   (def.boostType?'<br><small>Fortalece golpes do tipo '+(C.TYPE_PT[def.boostType]||def.boostType)+' (segurar).</small>':'')+
    (def.note?'<br><small>'+def.note+'</small>':'')+'</div>';
   const btn=document.createElement('button');btn.textContent='Comprar';
-  btn.disabled=state.money<def.price;
-  btn.onclick=()=>{state.money-=def.price;state.bag[id]=(state.bag[id]||0)+1;
+  btn.disabled=state.money<price;
+  btn.onclick=()=>{state.money-=price;state.bag[id]=(state.bag[id]||0)+1;
    A.sfx.select();refreshHudSoon();renderMenu();autosave();};
   row.appendChild(btn);body.appendChild(row);});}
 function renderDex(body){
@@ -4685,7 +4841,7 @@ LOOKS.seraphine={skin:'#f3d3b6',hair:'#fff2c4',shirt:'#f7f1ff',pants:'#c9a227',c
 Object.assign(SPEAKERS,{ignis:{name:'Ignis • Elite dos Quatro',look:LOOKS.ignis},marina:{name:'Marina • Elite dos Quatro',look:LOOKS.marina},
  morrigan:{name:'Morrigan • Elite dos Quatro',look:LOOKS.morrigan},kael:{name:'Titã Kael • Elite dos Quatro',look:LOOKS.kael},
  seraphine:{name:'Campeã Seraphine',look:LOOKS.seraphine}});
-/* v7.7 • Liga Mítica: Elite dos Quatro e Campeã com Pokémon míticos e lendários. */
+/* v7.8 • Liga Mítica: Elite dos Quatro e Campeã com Pokémon míticos e lendários. */
 const LEAGUE=[
  {id:'lg_e1',leagueOrder:0,name:'Elite Ignis',x:62,y:13,look:LOOKS.ignis,color:'#ff7a12',reward:15000,
   dialog:'Que as chamas decidam!',party:[[244,55],[146,56],[494,57],[721,58]]},
@@ -5124,7 +5280,49 @@ function drawStoryMarker(c){
  c.restore();}
 function storyMapDots(dot){if(!S)return;for(const t of stepTargets())dot(t[0]+.5,t[1]+.5,4.5,'#ffd23e');}
 /* ----- interação ----- */
+/* v7.8 • moradores com cultura própria em cada cidade */
+const SKINS=['#f3d3b6','#e8bf98','#c98a5e','#9c6a46','#6b4a32','#f0c9a8'];
+function cityFolk(){
+ const out=[];
+ for(const p of W.atlas){const cu=p.culture;if(!cu)continue;
+  const sig=C.pretty(P.species(p.signature)?.name||'guardião');
+  for(let k=0;k<2;k++){
+   const nm=cu.folk[k][(p.id+k)%cu.folk[k].length],key='folk'+p.id+'_'+k;
+   const look={skin:SKINS[(p.id*3+k)%SKINS.length],hair:['#2b1a10','#5a3a1a','#d9c27a','#1b1026','#8a8a8a'][(p.id+k*2)%5],
+    shirt:cu.dress.shirt,pants:cu.dress.pants,cap:k?cu.trim:cu.dress.cap,shoes:'#2b2018'};
+   SPEAKERS[key]={name:nm,look};
+   const [fx,fy]=freeTile(p.x+(k?4:-6),p.y+(k?8:1));
+   const def={id:key,name:nm,folk:true,talk:true,city:p.id,k,x:fx,y:fy,sig};
+   out.push({def,x:(fx+.5)*TILE,y:(fy+.5)*TILE,appIdx:look,dueling:false,queue:null});
+  }}
+ return out;
+}
+function folkInteract(npc){
+ const d=npc.def,p=W.atlas[d.city],cu=p.culture,f=t=>t.replace(/\{city\}/g,p.name).replace(/\{sig\}/g,d.sig);
+ const who='folk'+p.id+'_'+d.k;state.cityGifts||={};
+ if(d.k===0){
+  const n=(state.cityTalks||={})[who]=((state.cityTalks[who]||0)+1);
+  talk([L(who,'Bem-vindo a '+p.name+', '+cu.title+'! '+cu.motto),L(who,f(cu.lore[(n-1)%cu.lore.length])),
+   L(who,'O Poké Mart daqui tem '+(C.ITEMS[cu.item]?.name||cu.item)+' com desconto. É nossa especialidade!')]);
+ }else if(!state.cityGifts[p.id]){
+  state.cityGifts[p.id]=true;state.bag[cu.ball]=(state.bag[cu.ball]||0)+3;
+  talk([L(who,f(cu.lore[2])),L(who,cu.gift),L('narrador','Você recebeu 3× '+(C.BALLS[cu.ball]?.name||cu.ball)+'!')],()=>{refreshHotbar();autosave();});
+ }else talk([L(who,f(cu.lore[1])),L(who,'Volte sempre a '+p.name+'!')]);
+ return true;
+}
+let lastCity=-2,cityCardT=null;
+function cityTick(){
+ if(!state)return;const px=tileOf(player.x),py=tileOf(player.y);
+ const id=!W.old(px,py)&&W.biomeAt(px,py)==='town'?W.province(px,py).id:-1;
+ if(id===lastCity)return;const first=lastCity===-2;lastCity=id;if(id<0||first&&menuOpen)return;
+ const p=W.atlas[id],cu=p.culture;if(!cu)return;
+ let el=$('city-card');if(!el){el=document.createElement('div');el.id='city-card';document.body.appendChild(el);}
+ el.innerHTML='<small>'+cu.title+'</small><b>'+p.name+'</b><i>“'+cu.motto+'”</i><em>Especialidade: '+(C.ITEMS[cu.item]?.name||cu.item)+' • Monumento a '+C.pretty(P.species(p.signature)?.name||'?')+'</em>';
+ el.style.setProperty('--trim',cu.trim);el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+ clearTimeout(cityCardT);cityCardT=setTimeout(()=>el.classList.remove('show'),4600);
+}
 function storyInteract(npc){
+ if(npc.def.folk)return folkInteract(npc);
  const def=npc.def;if(!S||!def.story)return false;const st=curStep();
  if(def.talk){
   if(st&&st.type==='talk'&&st.npc===def.id){talk(st.talk||[],()=>completeStep());return true;}
@@ -5208,12 +5406,13 @@ function bootWorld(){
   player.x=(W.CENTER.x+.5)*TILE;player.y=(W.CENTER.y+.5)*TILE;}
  npcs=W.TRAINERS.filter(def=>!def.story).map((def,i)=>({def:def,x:(def.x+.5)*TILE,y:(def.y+.5)*TILE,
   appIdx:i%APPEARANCES.length,dueling:false,queue:null}));
+ npcs.push(...cityFolk());lastCity=-2;
  if(S)refreshStoryNpcs();
  state.settings ||= {};state.terrain ||= {};state.version=6;
  if(!activeMon()?.hp){
   state.activeIndex=state.party.findIndex(m=>m.hp>0);
   if(state.activeIndex<0){
-   state.activeIndex=0;state.party.forEach(m=>P.heal(m));player.x=(W.CENTER.x+.5)*TILE;player.y=(W.CENTER.y+.5)*TILE
+   state.activeIndex=0;state.party.forEach(m=>P.heal(m));const [rx,ry]=respawnTile();player.x=(rx+.5)*TILE;player.y=(ry+.5)*TILE
   }
  }
  dayMode=state.settings.day||'day';A.setMuted(state.settings.muted);
@@ -5280,7 +5479,7 @@ function frame(ts){
   updateSpawns(dt);
   for(const e of wilds.slice())if(Math.abs(e.x-player.x)<26*TILE)updateWild(e,dt);
   for(const e of trainerMons.slice())updateTrainerMon(e,dt);
-  autoBattle();capReflex();potionTick();updateActive(dt);shinyTick();storyTick(dt);
+  autoBattle();capReflex();potionTick();updateActive(dt);shinyTick();storyTick(dt);cityTick();
   updateProjectiles(dt);updateBalls(dt);updateFx(dt);updateAmbient(dt);
   for(const e of wilds.concat(trainerMons,activeEnt?[activeEnt]:[])){
    if(e.flash>0)e.flash-=dt;
@@ -5310,7 +5509,7 @@ requestAnimationFrame(frame);
 })();
 
 </script>
-<script>/* v7.7: guarda uma cópia para abrir sem internet (só quando hospedado) */
+<script>/* v7.8: guarda uma cópia para abrir sem internet (só quando hospedado) */
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>

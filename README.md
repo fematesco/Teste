@@ -64,6 +64,14 @@ O lançador de tortas virou um arsenal de verão:
 - Roupas variadas: regata, manga curta ou comprida; calça, bermuda, saia ou vestido; tênis ou chinelo de dedo. Tons de pele, alturas e corpos diferentes, e gente de cabelo grisalho.
 - Sombra suave no chão. A Tia das Balas segura a bandeja com os dois braços e o herói segura a arma de água.
 
+## Ruas vivas
+
+- **Pedestres seguem caminho**: no fim do quarteirão viram a esquina para a rua vizinha em vez de dar meia-volta. Às vezes atravessam: param na beira, olham para os dois lados e só vão quando não vem carro; os carros esperam quem já está atravessando.
+- **Grupos conversando**: cerca de um quarto das pessoas fica parado em rodinhas de 2 ou 3 na frente de lojas, mercados, pontos de ônibus e quiosques da orla (ou na calçada de ruas movimentadas), viradas umas para as outras; quem está falando gesticula. Depois de um tempo o grupo se desfaz e cada um segue seu caminho. Na orla, alguns grupos ficam debaixo de um guarda-sol.
+- **Objetos**: sacolas de compras, guarda-sol fechado no ombro e prancha de isopor debaixo do braço perto das praias.
+- **Câmera livre**: arraste o dedo na metade direita da tela (ou o mouse com o botão esquerdo) para olhar em volta, a pé ou no carro; 1,5 s depois de soltar ela volta para trás do jogador.
+- **Celular deitado**: em telas baixas, missão, carteira, minimapa, botões e pedais não se sobrepõem mais. O cartão do bairro some nessas telas (o nome do bairro continua no canto superior esquerdo).
+
 ## Controles de toque (iPad e celular)
 
 - **A pé**: joystick analógico. Encoste o polegar em qualquer ponto da metade esquerda da tela e arraste: para cima anda, inclinando vira, empurrando até o fim corre.

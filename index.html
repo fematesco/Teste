@@ -77,7 +77,7 @@ body:has(#atlas:not([hidden])) #osm{z-index:7}
 </style><body>
 <div id=loading><b>ILHA <em>GT</em>　 /　 CARREGANDO</b></div>
 <header><b>ILHA <em>GT</em></b><div id=loc><small>RIO DE JANEIRO</small><span id=street></span></div><div><span id=time></span><button id=garageBtn title="Garagem e som (G)">GARAGEM</button><button id=mapBtn>MAPA</button> <button id=cam aria-label="Alternar câmera" title="Câmera (C)"><svg width="16" height="13" viewBox="0 0 20 16" fill="none" stroke="white" stroke-width="2"><path d="M1 4h4l2-3h6l2 3h4v11H1Z"/><circle cx="10" cy="9" r="3.4"/></svg></button> <button id=mute aria-label="Som" title="Som (N)">SOM</button> <button id=pause aria-label="Pausar">II</button> <button id=reset aria-label="Reiniciar">↻</button></div></header>
-<div id=panel><label>RIO DE JANEIRO　 /　 MUNDO ABERTO</label><b id=title>Ilha do <br><em>Governador</em></b><div id=desc>Doce Ilha: o Barão do Adoçante quer acabar com os doces da Ilha. Ande a pé, peça carros com licença, arremesse tortas e ajude a Tia das Balas, a Dona Clacluda e o Fábio Júnior a manter a Ilha adoçada.</div><div id=fleetPicker><button id=prevCar aria-label="Veículo anterior">‹</button><div><small id=vehicleNo></small><b id=modelName></b><span id=modelDesc></span></div><button id=nextCar aria-label="Próximo veículo">›</button></div><div class="garage"><div id="swatches"><button aria-label="Laranja solar" title="Laranja solar" class="swatch selected" style="--col:#fb560b" data-color="#fb560b"></button><button aria-label="Vermelho" title="Vermelho" class="swatch " style="--col:#e00915" data-color="#e00915"></button><button aria-label="Azul elétrico" title="Azul elétrico" class="swatch " style="--col:#0169ef" data-color="#0169ef"></button><button aria-label="Pérola" title="Pérola" class="swatch " style="--col:#dededc" data-color="#dededc"></button><button aria-label="Grafite" title="Grafite" class="swatch " style="--col:#323842" data-color="#323842"></button></div><button id=orbit>GIRAR CARRO ↻</button></div><div class=mixers><span>Motor <input aria-label="Motor e efeitos" type=range id=effects value=55></span><span>Música <input aria-label="Música" type=range id=music value=28></span></div><div><button id=start>JOGAR</button><button id=goMap>ABRIR MAPA</button></div><details id=credits><summary>Créditos</summary><div>Adaptação do <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a>, de Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, sob <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Modelo original de Unity Fan (CC0). Materiais, placa, suspensão e geometria adaptados. Ruas, costa e base dos edifícios © colaboradores do OpenStreetMap, via BBBike. Base adaptada sob <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> • <a id="dataLink" download="ilha-osm.json" href="#">baixar dados</a>. Relevo aproximado, adaptado do Mapzen Terrain Tiles / SRTM. Texturas e panoramas de Poly Haven (CC0). Motor Three.js. Personagens inspirados em figuras populares da Ilha são homenagens fictícias e carinhosas: falas, papéis e situações do jogo são inventados.</div></details><div id=help>WASD anda ou dirige　 •　 F sai, entra ou pede carro　 •　 Espaço torta　 •　 Shift corre　 •　 C câmera　 •　 M mapa　 •　 G garagem</div></div>
+<div id=panel><label>RIO DE JANEIRO　 /　 MUNDO ABERTO</label><b id=title>Ilha do <br><em>Governador</em></b><div id=desc>Doce Ilha: o Barão do Adoçante quer acabar com os doces da Ilha. Ande a pé, peça carros com licença, use armas de água e ajude a Tia das Balas, a Dona Clacluda e o Fábio Júnior a manter a Ilha adoçada.</div><div id=fleetPicker><button id=prevCar aria-label="Veículo anterior">‹</button><div><small id=vehicleNo></small><b id=modelName></b><span id=modelDesc></span></div><button id=nextCar aria-label="Próximo veículo">›</button></div><div class="garage"><div id="swatches"><button aria-label="Laranja solar" title="Laranja solar" class="swatch selected" style="--col:#fb560b" data-color="#fb560b"></button><button aria-label="Vermelho" title="Vermelho" class="swatch " style="--col:#e00915" data-color="#e00915"></button><button aria-label="Azul elétrico" title="Azul elétrico" class="swatch " style="--col:#0169ef" data-color="#0169ef"></button><button aria-label="Pérola" title="Pérola" class="swatch " style="--col:#dededc" data-color="#dededc"></button><button aria-label="Grafite" title="Grafite" class="swatch " style="--col:#323842" data-color="#323842"></button></div><button id=orbit>GIRAR CARRO ↻</button></div><div class=mixers><span>Motor <input aria-label="Motor e efeitos" type=range id=effects value=55></span><span>Música <input aria-label="Música" type=range id=music value=28></span></div><div><button id=start>JOGAR</button><button id=goMap>ABRIR MAPA</button></div><details id=credits><summary>Créditos</summary><div>Adaptação do <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a>, de Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, sob <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Modelo original de Unity Fan (CC0). Materiais, placa, suspensão e geometria adaptados. Ruas, costa e base dos edifícios © colaboradores do OpenStreetMap, via BBBike. Base adaptada sob <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> • <a id="dataLink" download="ilha-osm.json" href="#">baixar dados</a>. Relevo aproximado, adaptado do Mapzen Terrain Tiles / SRTM. Texturas e panoramas de Poly Haven (CC0). Motor Three.js. Personagens inspirados em figuras populares da Ilha são homenagens fictícias e carinhosas: falas, papéis e situações do jogo são inventados.</div></details><div id=help>WASD anda ou dirige　 •　 F sai, entra ou pede carro　 •　 Espaço esguicha　 •　 1-3 armas　 •　 Shift corre　 •　 C câmera　 •　 M mapa　 •　 G garagem</div></div>
 <canvas id=mini width=370 height=370></canvas><div id=atlas hidden><section><button id=return>VOLTAR</button><b>Ilha do Governador</b><p>Arraste para explorar. Amplie com a roda do mouse ou dois dedos. Toque na rua para selecionar.</p><div id=mapFrame><canvas id=large width=1600 height=960></canvas><div id=mapTools><button id=minus aria-label="Reduzir">−</button><span id=zoomTag>1×</span><button id=plus aria-label="Ampliar">+</button><button id=follow>Meu carro</button><button id=allMap>Ilha</button></div><button id=jump hidden></button></div><div id=places></div><small>As vias destacadas em amarelo têm asfalto regular.</small></section></div><a id=osm href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a><div id=tip></div>
 <footer><div class=pad><button id=a>‹</button><button id=d>›</button></div><div id=hud><span id=gear></span><span id=speed>0</span> <em>km/h</em><small id=surface>TERRA</small></div><div class=pad><button id=s>FREIO</button><button id=w style="border-color:#ffc457">GÁS</button></div></footer>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
@@ -2761,7 +2761,7 @@ function islandTick(dt){
 }
 
 
-// ===== Doce Ilha: a pé, tortas, "com licença, me empresta?", fiscais, história e eventos =====
+// ===== Doce Ilha: a pé, armas de água, "com licença, me empresta?", fiscais, história e eventos =====
 var onFoot=false,heroV=0,DI=null
 // ---------- utilidades de colisão com prédios e água ----------
 function homesNear(X,Z,r,cache){
@@ -2898,7 +2898,7 @@ function v6static(o,dt){
  kick(o,dt)
  let X=o.x+o.kx,Z=o.z+o.kz,S=sin(o.a),K=cos(o.a),Y=base(X,Z),l=fleet[o.kind].ax,F=H(X+l*S,Z+l*K),B=H(X-l*S,Z-l*K)
  put(crowd.get(o.kind),o.color,X,(Y*2+F+B)*.25+.013,Z,1,1,1,-(o.a+o.ks),atan2(F-B,2*l),0)
- if(o.blitz&&!o.melado&&d<26&&running){o.throwT=(o.throwT??1.2)-dt;if(o.throwT<=0){o.throwT=2.6-min(1.2,DI.heat*.2);enemyPie(o)}}
+ if(o.blitz&&!(o.melado>0)&&d<24&&running){o.throwT=(o.throwT??1.2)-dt;if(o.throwT<=0){o.throwT=2.6-min(1.2,DI.heat*.2);enemySpray(o)}}
  return false
 }
 function staticCar(kind,color,X,Z,a,extra){
@@ -2923,7 +2923,7 @@ function drawPerson(L,Hd,X,Z,a,phase,fall,k,skin,shirt,pants,hair,Y){
   part(L,0x18191b,i*.106,.06,.20*f+.043,.16,.117,.276)
   part(L,skin,i*.234,1.117,-.123*f,.126,.578,.129,.42*f)
  }
- // posição da cabeça (para chantili, etiquetas e mira)
+ // posição da cabeça (para respingos, etiquetas e mira)
  return [X+k*(-1.587*sf*s),Y+lift+k*1.587*cf,Z+k*(-1.587*sf*c)]
 }
 function knock(o,fx,fz,big){
@@ -2953,8 +2953,8 @@ function sfx(type,v=1){
   let o=ac.createBufferSource(),f=ac.createBiquadFilter(),g=gainTo(sfxBus,0)
   o.buffer=noiseBuffer;f.type=type==='throw'?'bandpass':'lowpass'
   let d=type==='splat'?.32:type==='throw'?.2:.09
-  f.frequency.setValueAtTime(type==='splat'?900:type==='throw'?500:380,now)
-  f.frequency.exponentialRampToValueAtTime(type==='splat'?160:type==='throw'?1800:200,now+d)
+  f.frequency.setValueAtTime(type==='splat'?2800:type==='throw'?500:380,now)
+  f.frequency.exponentialRampToValueAtTime(type==='splat'?420:type==='throw'?1800:200,now+d)
   o.connect(f);f.connect(g);env(g,type==='splat'?.7:type==='throw'?.35:.6,d);o.start(now,Math.random());o.stop(now+d+.02)
  }else{
   let seq=type==='horn'?[[392,.38,'square'],[494,.38,'square']]:type==='coin'?[[988,.09,'sine'],[1319,.22,'sine']]:type==='ok'?[[523,.12,'triangle'],[659,.12,'triangle'],[784,.3,'triangle']]:[[220,.25,'sawtooth'],[185,.35,'sawtooth']]
@@ -2999,7 +2999,7 @@ const STORY=[
  {who:'tia',title:'Doce de boas-vindas',
   intro:[['tia','Ô, meu filho, chegou na hora! O tal Barão do Adoçante mandou os Fiscais da Glicose recolher todo doce da Ilha.'],
    ['tia','Mas aqui ninguém troca açúcar por adoçante, não! Leva essas 20 balas pra turma da barca, lá no Cocotá.'],
-   ['tia','Toma também esse lançador de tortas. É só pra se defender, hein? Espaço ou Q arremessa.'],
+   ['tia','Toma também essa pistola d’água. É só pra se defender, hein? Segure Espaço (ou Q) pra esguichar; 1, 2 e 3 trocam de arma.'],
    ['tia','E se precisar de outro carro, nada de roubar: chega perto de um carro parado, aperta F e pede com licença.']],
   steps:[{t:'goto',at:'cocota',give:{bala:20},need:{bala:20},time:300,txt:'Leve 20 balas às barcas do Cocotá'}],
   pay:80,outro:[['Passageira da barca','Bala da Tia das Balas! Agora a travessia fica doce.'],['tia','(pelo rádio) Muito bem! A Dona Clacluda quer te conhecer, lá na Freguesia.']]},
@@ -3020,10 +3020,10 @@ const STORY=[
    ['fj','Cuidado que os fiscais já estão de olho em quem anda com bandeja.']],
   steps:[{t:'goto',at:'ajuda',get:{brigadeiro:25},txt:'Busque a bandeja com a Dona Clacluda'},{t:'goto',at:'luso',need:{brigadeiro:25},time:420,heat:2.6,txt:'Leve os brigadeiros ao Luso-Brasileiro'}],
   pay:150,outro:[['fj','Chegou na hora! A festa agora vai ser doce do começo ao fim. Valeu demais!']]},
- {who:'tia',title:'Melando a fiscalização',
+ {who:'tia',title:'Banho na fiscalização',
   intro:[['tia','Os Fiscais da Glicose montaram uma blitz na Estrada do Galeão e estão parando todo mundo.'],
-   ['tia','Vai lá e mela as viaturas com torta. Três tortadas em cada uma e elas ficam paradas.']],
-  steps:[{t:'blitz',at:'galeaoEstr',n:3,txt:'Mele as 3 viaturas da blitz'},{t:'calm',txt:'Despiste os fiscais (zere a BRONCA)'}],
+   ['tia','Vai lá e encharca as viaturas. Com bastante água o motor afoga e elas ficam paradas.']],
+  steps:[{t:'blitz',at:'galeaoEstr',n:3,txt:'Encharque as 3 viaturas da blitz'},{t:'calm',txt:'Despiste os fiscais (zere a BRONCA)'}],
   pay:160,outro:[['tia','(pelo rádio) Hahaha! A Estrada do Galeão tá liberada. Agora passa na Ribeira: o Seu Manel chegou com coco fresco.']]},
  {who:'man',title:'Cocada da Ribeira',
   intro:[['man','Bons ventos! Os barcos da Ribeira chegaram com coco fresquinho e a cocada já tá pronta.'],
@@ -3037,16 +3037,16 @@ const STORY=[
   pay:220,outro:[['Turista','Que delícia! Vou levar a Ilha do Governador na mala.'],['cla','(pelo rádio) Chegou a hora da grande festa. Vem pra Freguesia!']]},
  {who:'cla',title:'O Bolo da Ilha',
   intro:[['cla','O Barão do Adoçante quer cancelar a festa de aniversário da Ilha. Logo a festa do Bolo da Ilha!'],
-   ['cla','Ele está na Praça do Avião com as viaturas dele. Mela tudo, depois volta aqui, pega o bolo e leva até a Praia da Bica.']],
+   ['cla','Ele está na Praça do Avião com as viaturas dele. Encharca tudo, depois volta aqui, pega o bolo e leva até a Praia da Bica.']],
   steps:[{t:'blitz',at:'aviao',n:3,boss:true,txt:'Enfrente o Barão do Adoçante na Praça do Avião'},{t:'goto',at:'ajuda',get:{bolo:1},txt:'Pegue o Bolo da Ilha com a Dona Clacluda'},{t:'goto',at:'bica',need:{bolo:1},time:420,heat:3,txt:'Leve o Bolo da Ilha à Praia da Bica'}],
-  pay:400,outro:[['barao','Melado e derrotado... Hum, mas esse bolo tá bom demais. Tá bom: a Ilha pode continuar doce.'],['tia','A Ilha voltou a ser doce! Agora fica à vontade, meu filho: a Ilha é sua.']]}
+  pay:400,outro:[['barao','Encharcado e derrotado... Hum, mas esse bolo tá bom demais. Tá bom: a Ilha pode continuar doce.'],['tia','A Ilha voltou a ser doce! Agora fica à vontade, meu filho: a Ilha é sua.']]}
 ]
 const EVENTS=[
  {id:'barca',spots:['cocota'],title:'A barca chegou no Cocotá',txt:'Passageiros com vontade de bala',sell:12,price:7,time:170},
  {id:'festa',spots:['bancarios','monero','zumbi','ribeira','jg','pitang'],title:'Festa junina em {}',txt:'Barraquinhas querendo paçoca e pé-de-moleque',sell:15,price:8,time:220},
  {id:'jogo',spots:['luso'],title:'Jogo no Luso-Brasileiro',txt:'Torcida com fome no intervalo',sell:10,price:9,time:190},
  {id:'praia',spots:['bica','bandeira','zumbi','pitang'],title:'Sol forte na {}',txt:'Banhistas querendo um docinho',sell:10,price:8,time:200},
- {id:'blitz',spots:['galeaoEstr','paranapua','cacuia','jg','plaza'],title:'Blitz da Glicose em {}',txt:'Mele as viaturas: R$ 40 por viatura',n:2,time:240},
+ {id:'blitz',spots:['galeaoEstr','paranapua','cacuia','jg','plaza'],title:'Blitz da Glicose em {}',txt:'Encharque as viaturas: R$ 40 por viatura',n:2,time:240},
  {id:'tombo',spots:['paranapua','cacuia','galeaoEstr','monero','plaza'],title:'Caminhão de doces tombou em {}',txt:'Recolha os doces espalhados',n:5,time:200}
 ]
 const DRIVER_YES=['Claro, pode levar! Só devolve com o tanque cheio.','Pedindo assim com educação... toma a chave!','Pode sim! Cuidado com as lombadas da Ilha.','Leva, leva! Eu ia mesmo pegar a barca.','Tá bom! Eu vou ali comprar pão e já volto a pé.','Com esse “com licença”, como é que eu vou dizer não?']
@@ -3061,7 +3061,7 @@ function v6ui(){
 #v6wal{top:auto;bottom:calc(3vw + 190px);display:flex;flex-direction:column;gap:4px;align-items:flex-end}
 #v6wal .row{display:flex;gap:12px;font-weight:700;font-size:14px}#v6wal .row span:first-child{color:#8ff0a4}
 #v6wal label{font-size:9px;letter-spacing:2px;color:#ffffffb0;display:flex;align-items:center;gap:6px}
-#v6wal .bar{width:90px;height:6px;background:#ffffff22;border-radius:3px;overflow:hidden}#v6wal .bar b{display:block;height:100%;background:linear-gradient(90deg,#ffb22e,#8ff0a4)}
+#v6wal .bar{width:90px;height:6px;background:#ffffff22;border-radius:3px;overflow:hidden}#v6wal .bar b{display:block;height:100%;background:linear-gradient(90deg,#ffb22e,#8ff0a4)}#v6wal .bar.water b{background:linear-gradient(90deg,#2f8fd8,#9fe3ff)}
 #v6wal .dots{display:flex;gap:3px}#v6wal .dots u{width:10px;height:10px;border-radius:50%;border:1px solid #ff8fbf;background:transparent}#v6wal .dots u.on{background:#ff3d7f;box-shadow:0 0 6px #ff3d7f}
 #v6wal .alert{font-size:10px;letter-spacing:2px;color:#ff6b8f;animation:v6b .7s infinite alternate}@keyframes v6b{to{opacity:.35}}
 #v6say{position:fixed;z-index:3;left:50%;bottom:21%;transform:translateX(-50%);width:min(560px,90vw);background:#0b1b29ee;border:1px solid #ff5fa255;border-left:4px solid #ff5fa2;border-radius:12px;padding:11px 15px;color:#fff;cursor:pointer}
@@ -3071,10 +3071,10 @@ function v6ui(){
 #v6big{position:fixed;z-index:3;left:0;right:0;top:30%;text-align:center;pointer-events:none;opacity:0;transition:opacity .4s,transform .4s;transform:scale(.92)}
 #v6big.show{opacity:1;transform:none}#v6big b{display:block;font-size:clamp(28px,5vw,54px);font-style:italic;color:#ff5fa2;text-shadow:0 3px 0 #5a1030,0 6px 18px #000a;letter-spacing:1px}#v6big span{color:#fff;font-size:clamp(14px,2vw,20px);font-weight:700;text-shadow:0 2px 6px #000}
 #v6toast{position:fixed;z-index:3;left:50%;top:calc(4vw + 56px);transform:translateX(-50%);background:#071824d9;color:#fff;border-radius:16px;padding:6px 14px;font-size:12px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:80vw;text-align:center}
-#v6cream{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(circle at 30% 40%,#fffdf4 0 9%,transparent 9.5%),radial-gradient(circle at 62% 55%,#fff8ea 0 13%,transparent 13.5%),radial-gradient(circle at 48% 30%,#fffaf0 0 7%,transparent 7.5%),radial-gradient(circle at 70% 25%,#ff4f7b 0 1.2%,transparent 1.4%),radial-gradient(ellipse at 50% 50%,#fffef7cc 0 30%,transparent 55%)}
+#v6cream{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(circle at 24% 38%,#ffffff70 0 .6%,#bfe6ff33 1% 4.5%,#ffffff55 5% 5.4%,transparent 5.8%),radial-gradient(circle at 63% 58%,#ffffff70 0 .8%,#bfe6ff33 1.2% 6.5%,#ffffff55 7% 7.5%,transparent 8%),radial-gradient(circle at 47% 26%,#bfe6ff33 0 3%,#ffffff55 3.4% 3.8%,transparent 4.2%),radial-gradient(circle at 78% 30%,#bfe6ff33 0 2.6%,#ffffff55 3% 3.3%,transparent 3.6%),radial-gradient(circle at 36% 74%,#bfe6ff33 0 4%,#ffffff55 4.4% 4.9%,transparent 5.3%),linear-gradient(#9fd8ff22,#9fd8ff11)}
 #v6btns{position:fixed;z-index:2;right:3vw;top:44%;display:flex;flex-direction:column;gap:10px}
 #v6btns button{width:64px;height:64px;border-radius:50%;border:2px solid #ff5fa2;background:#0b1b29cc;color:#fff;font-weight:800;font-size:11px;letter-spacing:1px;touch-action:none}
-#v6btns button#v6pie{border-color:#ffd166}
+#v6btns button#v6pie{border-color:#6fd3ff}#v6btns button#v6gun{border-color:#ffd166;font-size:9px}
 .v6tag{position:fixed;z-index:1;transform:translate(-50%,-100%);background:#ff5fa2;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:9px;pointer-events:none;white-space:nowrap;box-shadow:0 2px 8px #0006}
 .v6tag.vil{background:#3a3f4a}
 body:has(#panel:not([hidden])) :is(#v6obj,#v6wal,#v6btns,#v6prompt,.v6tag,#v6say),body:has(#atlas:not([hidden])) :is(#v6obj,#v6wal,#v6btns,#v6prompt,.v6tag,#v6say){display:none!important}
@@ -3083,12 +3083,14 @@ body:has(#panel:not([hidden])) :is(#v6obj,#v6wal,#v6btns,#v6prompt,.v6tag,#v6say
 @media(pointer:coarse) and (orientation:portrait){#v6prompt{display:none!important}}`
  document.head.append(st)
  let mk=(id,html)=>{let d=document.createElement('div');d.id=id;d.innerHTML=html||'';document.body.append(d);return d}
- let ui={obj:mk('v6obj'),wal:mk('v6wal'),say:mk('v6say'),prompt:mk('v6prompt'),big:mk('v6big','<b></b><span></span>'),toast:mk('v6toast'),cream:mk('v6cream'),btns:mk('v6btns','<button id=v6act>F</button><button id=v6pie>TORTA</button>'),tags:[]}
+ let ui={obj:mk('v6obj'),wal:mk('v6wal'),say:mk('v6say'),prompt:mk('v6prompt'),big:mk('v6big','<b></b><span></span>'),toast:mk('v6toast'),cream:mk('v6cream'),btns:mk('v6btns','<button id=v6act>F</button><button id=v6pie>ÁGUA</button><button id=v6gun>PISTOLA</button>'),tags:[]}
  ui.say.hidden=true;ui.prompt.hidden=true
  ui.say.onclick=()=>skipLine()
  let hold=(el,fn)=>{el.onpointerdown=e=>{e.preventDefault();e.stopPropagation();if(!running&&window.ready&&!inMap)play();fn()}}
- hold($('v6act'),()=>v6action());hold($('v6pie'),()=>v6throw())
- ui.wal.innerHTML='<div class=row><span id=v6money></span><span id=v6sweets></span></div><label>ENERGIA <span class=bar><b id=v6en></b></span></label><label>BRONCA <span class=dots>'+'<u></u>'.repeat(5)+'</span></label><div class=alert id=v6alert hidden>FISCAIS NA COLA</div>'
+ hold($('v6act'),()=>v6action());hold($('v6gun'),()=>selectGun(DI.gun+1))
+ let wb=$('v6pie');wb.onpointerdown=e=>{e.preventDefault();e.stopPropagation();wb.setPointerCapture(e.pointerId);if(!running&&window.ready&&!inMap)play();keys.fire=true}
+ wb.onpointerup=wb.onpointercancel=wb.onlostpointercapture=()=>{keys.fire=false}
+ ui.wal.innerHTML='<div class=row><span id=v6money></span><span id=v6sweets></span></div><label>ENERGIA <span class=bar><b id=v6en></b></span></label><label><span id=v6gunName>PISTOLA</span> · ÁGUA <span class="bar water"><b id=v6tank></b></span></label><label>BRONCA <span class=dots>'+'<u></u>'.repeat(5)+'</span></label><div class=alert id=v6alert hidden>FISCAIS NA COLA</div>'
  return ui
 }
 function toast(txt,ms=2600){let e=DI.ui.toast;e.textContent=txt;e.style.opacity=1;clearTimeout(e.tm);e.tm=setTimeout(()=>e.style.opacity=0,ms)}
@@ -3120,59 +3122,111 @@ function sellOne(){
 function addHeat(v){DI.heat=min(5,DI.heat+v);DI.calmT=0}
 function save(){try{localStorage.setItem('ilhagt-doce',JSON.stringify({m:DI.m,money:DI.money,bag:DI.bag}))}catch(e){}}
 
-// ---------- tortas ----------
-function v6throw(){
- if(!DI||!running||inMap)return
- if(DI.cool>0||DI.hero.down>0)return
- DI.cool=.42
- let s=sin(yaw),c=cos(yaw),ox,oy,oz,bvx=0,bvz=0
- if(onFoot){ox=x+s*.5+c*.3;oz=t+c*.5-s*.3;oy=H(x,t)+1.45;DI.hero.throwT=.3}
- else{ox=x+s*(spec.l*.3);oz=t+c*(spec.l*.3);oy=y+spec.h-.4;bvx=vx;bvz=vt}
- // mira assistida: alvo mais alinhado à frente
+// ---------- armas de água ----------
+const GUNS=[
+ {name:'Pistola d’água',short:'PISTOLA',rate:14,speed:16,lift:1.5,spread:.04,wet:.2,use:.5,range:14},
+ {name:'Super Jato',short:'JATO',rate:22,speed:27,lift:.8,spread:.018,wet:.24,use:.85,range:25},
+ {name:'Balão d’água',short:'BALÃO',rate:1.5,speed:15,balloon:true,wet:1.5,use:7,range:30}
+]
+function selectGun(i){DI.gun=(i+GUNS.length)%GUNS.length;DI.fireAcc=1;toast(GUNS[DI.gun].name);sfx('door',.4)}
+function muzzle(){
+ let s=sin(yaw),c=cos(yaw)
+ if(onFoot)return [x+c*.3+s*.85,H(x,t)+1.22,t-s*.3+c*.85,0,0]
+ return [x+s*(spec.l*.25)-c*(spec.w+.15),y+spec.h-.55,t+c*(spec.l*.25)+s*(spec.w+.15),vx,vt]
+}
+// mira assistida: o alvo mais alinhado à frente dentro do alcance
+function aimTarget(ox,oz,range){
  let best=null,bs=1e9
- let consider=(X,Z,Y,vX,vZ,obj,kind)=>{
-  let dx=X-ox,dz=Z-oz,d=hypot(dx,dz);if(d<1.2||d>(onFoot?32:44))return
-  let ang=abs(atan2(sin(atan2(dx,dz)-yaw),cos(atan2(dx,dz)-yaw)));if(ang>.5)return
-  let sc=d*(1+ang*4);if(sc<bs){bs=sc;best={X,Z,Y,vX,vZ,obj,kind}}
+ let consider=(X,Z,Y,vX,vZ)=>{
+  let dx=X-ox,dz=Z-oz,d=hypot(dx,dz);if(d<1||d>range)return
+  let ang=abs(atan2(sin(atan2(dx,dz)-yaw),cos(atan2(dx,dz)-yaw)));if(ang>.45)return
+  let sc=d*(1+ang*4);if(sc<bs){bs=sc;best={X,Z,Y,vX,vZ}}
  }
- for(let w of walkers)if(!(w.down>0)&&w.X!==undefined)consider(w.X,w.Z,base(w.X,w.Z)+1.25*w.size,w.speed*sin(atan2(w.r.sin,w.r.cos)),w.speed*cos(atan2(w.r.sin,w.r.cos)),w,'w')
- for(let o of flow)if(o.x!==undefined){let g=fleet[o.kind];consider(o.x+(o.kx||0),o.z+(o.kz||0),base(o.x,o.z)+g.h*.75,(o.v||0)*sin(o.a),(o.v||0)*cos(o.a),o,'c')}
- let V=onFoot?20:24,pv
- if(best){
-  let T=hypot(best.X-ox,best.Z-oz)/V,X=best.X+best.vX*T,Z=best.Z+best.vZ*T
-  T=hypot(X-ox,Z-oz)/V
-  pv=[(X-ox)/T,(best.Y-oy+4.9*T*T)/T,(Z-oz)/T]
- }else pv=[s*V+bvx,3.2,c*V+bvz]
- DI.pies.push({x:ox,y:oy,z:oz,vx:pv[0],vy:pv[1],vz:pv[2],life:0,spin:Math.random()*6,enemy:false})
- sfx('throw',.8)
+ for(let w of walkers)if(!(w.down>0)&&w.X!==undefined){let a=atan2(w.r.sin,w.r.cos);consider(w.X,w.Z,base(w.X,w.Z)+1.3*w.size,w.speed*sin(a),w.speed*cos(a))}
+ for(let o of flow)if(o.x!==undefined){let g=fleet[o.kind];consider(o.x+(o.kx||0),o.z+(o.kz||0),base(o.x,o.z)+g.h*.7,(o.v||0)*sin(o.a),(o.v||0)*cos(o.a))}
+ return best
 }
-function enemyPie(o){
- let ox=o.x+(o.kx||0),oz=o.z+(o.kz||0),oy=base(ox,oz)+2.1
- let tx=x+(onFoot?0:vx*.5),tz=t+(onFoot?0:vt*.5),d=hypot(tx-ox,tz-oz),V=16,T=d/V
- let err=1.6+DI.heat*.1
- tx+=(Math.random()-.5)*err*(1+d/20);tz+=(Math.random()-.5)*err*(1+d/20)
- let ty=onFoot?H(x,t)+1.2:y+.6
- DI.pies.push({x:ox,y:oy,z:oz,vx:(tx-ox)/T,vy:(ty-oy+4.9*T*T)/T,vz:(tz-oz)/T,life:0,spin:0,enemy:true})
- sfx('throw',.5)
+function ballistic(ox,oy,oz,T,V){
+ let t1=hypot(T.X-ox,T.Z-oz)/V,X=T.X+T.vX*t1,Z=T.Z+T.vZ*t1,tt=max(.05,hypot(X-ox,Z-oz)/V)
+ return [(X-ox)/tt,(T.Y-oy+4.9*tt*tt)/tt,(Z-oz)/tt]
 }
-function creamBurst(X,Y,Z,n=10){for(let i=0;i<n;i++)DI.blobs.push({x:X,y:Y,z:Z,vx:(Math.random()-.5)*5,vy:1+Math.random()*3.5,vz:(Math.random()-.5)*5,life:.55+Math.random()*.3,s:.06+Math.random()*.08})}
-function groundSplat(X,Z){DI.splats.push({x:X,z:Z,y:H(X,Z)+.03,a:Math.random()*6,s:.45+Math.random()*.25,life:22});if(DI.splats.length>40)DI.splats.shift()}
-function piesTick(dt){
- for(let i=DI.pies.length-1;i>=0;i--){
-  let p=DI.pies[i],hit=false
+function shoot(g){
+ let [ox,oy,oz,bvx,bvz]=muzzle(),s=sin(yaw),c=cos(yaw)
+ if(DI.aimT<=0||!DI.aim){DI.aim=aimTarget(ox,oz,g.range);DI.aimT=.12}
+ let v=DI.aim?ballistic(ox,oy,oz,DI.aim,g.speed):[s*g.speed,g.lift,c*g.speed]
+ let sp=g.spread*g.speed
+ v[0]+=(Math.random()-.5)*sp+bvx;v[1]+=(Math.random()-.5)*sp*.6;v[2]+=(Math.random()-.5)*sp+bvz
+ DI.drops.push({x:ox,y:oy,z:oz,vx:v[0],vy:v[1],vz:v[2],life:0,wet:g.wet,balloon:!!g.balloon,col:[0xff5fa2,0x6fd3ff,0xffd166,0x8ff0a4][floor(Math.random()*4)]})
+ DI.tank=max(0,DI.tank-g.use);DI.hero.throwT=g.balloon?.3:.08
+ if(g.balloon)sfx('throw',.7)
+}
+function fireTick(dt){
+ let g=GUNS[DI.gun]
+ DI.aimT-=dt
+ let can=keys.fire&&!(DI.hero.down>0)&&!inMap&&!DI.line
+ if(can&&DI.tank<g.use){if((DI.dryT||0)<elapsed){DI.dryT=elapsed+5;toast('Sem água! Encoste no mar para encher o tanque (ou espere: ele enche devagar).',3200)}can=false}
+ if(can){
+  if(g.balloon){if(DI.cool<=0){DI.cool=1/g.rate;shoot(g)}}
+  else{DI.fireAcc+=dt*g.rate;while(DI.fireAcc>=1&&DI.tank>=g.use){DI.fireAcc--;shoot(g)}}
+ }else DI.fireAcc=1
+ DI.spraying=can&&!g.balloon
+ // tanque: enche perto do mar, devagar no resto do tempo (mais rápido no carro, que leva galões)
+ let sea=false;for(let [a,b] of [[0,0],[9,0],[-9,0],[0,9],[0,-9]])if(wet(x+a,t+b)){sea=true;break}
+ let before=DI.tank
+ DI.tank=min(100,DI.tank+dt*(sea?28:onFoot?1.2:3))
+ if(sea&&before<99&&DI.tank>=100)toast('Tanque de água cheio!')
+ // som do esguicho
+ if(ac&&!DI.hiss){try{let o=ac.createBufferSource(),f=ac.createBiquadFilter(),g2=gainTo(mix,0);o.buffer=noiseBuffer;o.loop=true;f.type='bandpass';f.frequency.value=2600;f.Q.value=.8;o.connect(f);f.connect(g2);o.start();DI.hiss=g2}catch(e){}}
+ if(DI.hiss)target(DI.hiss.gain,DI.spraying&&!muted?.05*(+$('effects').value/55)*(DI.gun===1?1.4:1):0,.03)
+}
+function enemySpray(o){o.burst=.9}
+function fiscalSprayTick(dt){
+ for(let o of flow){
+  if(!(o.burst>0)||o.melado>0)continue
+  o.burst-=dt;o.sprayAcc=(o.sprayAcc||0)+dt*16
+  while(o.sprayAcc>=1){
+   o.sprayAcc--
+   let a=o.a+(o.ks||0),ox=o.x+(o.kx||0)-sin(a)*fleet[o.kind].l*.3,oz=o.z+(o.kz||0)-cos(a)*fleet[o.kind].l*.3,oy=base(ox,oz)+2.25
+   let T={X:x,Z:t,Y:onFoot?H(x,t)+1.1:y+.5,vX:onFoot?0:vx,vZ:onFoot?0:vt},d=hypot(x-ox,t-oz),err=.9+DI.heat*.12+d*.05
+   T.X+=(Math.random()-.5)*err*2;T.Z+=(Math.random()-.5)*err*2
+   let v=ballistic(ox,oy,oz,T,19)
+   DI.drops.push({x:ox,y:oy,z:oz,vx:v[0],vy:v[1],vz:v[2],life:0,wet:.3,enemy:true})
+  }
+ }
+}
+function splash(X,Y,Z,n=8,big){for(let i=0;i<n;i++)DI.blobs.push({x:X,y:Y,z:Z,vx:(Math.random()-.5)*(big?6:3.5),vy:.8+Math.random()*(big?4:2.5),vz:(Math.random()-.5)*(big?6:3.5),life:.35+Math.random()*.3,s:.04+Math.random()*.05})}
+function puddle(X,Z,k=1){
+ if(wet(X,Z))return
+ for(let p of DI.puddles)if(hypot(p.x-X,p.z-Z)<1.3){p.s=min(2.4,p.s+.05*k);p.life=max(p.life,26);return}
+ DI.puddles.push({x:X,z:Z,y:H(X,Z)+.025,a:Math.random()*6,s:.35*k,life:26});if(DI.puddles.length>70)DI.puddles.shift()
+}
+function soakWalker(w,p,amt){
+ w.wet=(w.wet||0)+amt;w.soaked=max(w.soaked||0,6)
+ if(!w.shirt0){w.shirt0=w.shirt;w.shirt=new T.Color(w.shirt0).multiplyScalar(.55).getHex()}
+ if(w.wet>=1){w.wet=0;knock(w,p.vx,p.vz,false);w.soaked=14;addHeat(.5);DI.score.walker++;stepEvent('walker');sfx('splat',.8)}
+}
+function soakCar(o,p,amt){
+ o.wet=(o.wet||0)+amt;o.splatC=8
+ if(o.kind===10){
+  if(o.wet>=3&&!(o.melado>0)){o.wet=0;o.melado=10;o.wasMelado=true;addHeat(.45);DI.score.fiscal++;stepEvent('fiscal',o);big('VIATURA ENCHARCADA!','Motor afogado por alguns segundos');sfx('ok')}
+ }else if(o.wet>=1){o.wet=0;o.pied=2.5;addHeat(.3);o.refuse=true;if((o.honk||0)<elapsed){o.honk=elapsed+3;sfx('horn',.8)}}
+}
+function dropsTick(dt){
+ fiscalSprayTick(dt)
+ let hs=sin(yaw),hc=cos(yaw)
+ for(let i=DI.drops.length-1;i>=0;i--){
+  let p=DI.drops[i],hit=false
   for(let k=0;k<2&&!hit;k++){
-   let h=dt/2;p.vy-=9.8*h;p.x+=p.vx*h;p.y+=p.vy*h;p.z+=p.vz*h;p.life+=h;p.spin+=h*9
+   let h=dt/2;p.vy-=9.8*h;p.x+=p.vx*h;p.y+=p.vy*h;p.z+=p.vz*h;p.life+=h
    if(p.enemy){
-    let g=onFoot?H(x,t):y-.8,R=onFoot?.6:spec.w+.3,top=onFoot?1.95:spec.h+.4
-    let dx=p.x-x,dz=p.z-t
-    if(onFoot?hypot(dx,dz)<R:abs(dx*cos(yaw)-dz*sin(yaw))<spec.w+.2&&abs(dx*sin(yaw)+dz*cos(yaw))<spec.l+.2)if(p.y>g&&p.y<g+top){hitPlayer(p);hit=true;break}
+    let g=onFoot?H(x,t):y-.8,top=onFoot?1.95:spec.h+.4,dx=p.x-x,dz=p.z-t
+    if((onFoot?hypot(dx,dz)<.55:abs(dx*hc-dz*hs)<spec.w+.2&&abs(dx*hs+dz*hc)<spec.l+.2)&&p.y>g&&p.y<g+top){hitPlayer(p);hit=true;break}
    }else{
+    let R=p.balloon?.75:.5
     for(let w of walkers){
      if(w.down>0||w.X===undefined)continue
      let g=base(w.X,w.Z)
-     if(abs(p.x-w.X)<.6&&abs(p.z-w.Z)<.6&&p.y>g+.15&&p.y<g+1.95*w.size){
-      knock(w,p.vx,p.vz,false);w.splat=10;addHeat(.55);DI.score.walker++;stepEvent('walker');creamBurst(p.x,p.y,p.z);sfx('splat');hit=true;break
-     }
+     if(abs(p.x-w.X)<R&&abs(p.z-w.Z)<R&&p.y>g+.1&&p.y<g+1.95*w.size){if(p.balloon)pop(p);else{soakWalker(w,p,p.wet);splash(p.x,p.y,p.z,3)}hit=true;break}
     }
     if(hit)break
     for(let o of flow){
@@ -3180,33 +3234,31 @@ function piesTick(dt){
      let g=fleet[o.kind],X=o.x+(o.kx||0),Z=o.z+(o.kz||0),a=o.a+(o.ks||0),dx=p.x-X,dz=p.z-Z
      if(abs(dx)+abs(dz)>g.l+g.w+1)continue
      let f=dx*sin(a)+dz*cos(a),u=dx*cos(a)-dz*sin(a),Y=base(X,Z)
-     if(abs(f)<g.l+.1&&abs(u)<g.w+.15&&p.y<Y+g.h+.25&&p.y>Y){hitCar(o,p);hit=true;break}
+     if(abs(f)<g.l+.1&&abs(u)<g.w+.15&&p.y<Y+g.h+.25&&p.y>Y){if(p.balloon)pop(p);else{soakCar(o,p,p.wet*.55);splash(p.x,p.y,p.z,3)}hit=true;break}
     }
     if(hit)break
-    for(let id in CAST){let c=CAST[id];if(c.hidden&&!DI.showBarao&&id==='barao')continue;let q=castPos(c);if(hypot(p.x-q.X,p.z-q.Z)<.7&&p.y<base(q.X,q.Z)+2){groundSplat(p.x+.6,p.z);creamBurst(p.x,p.y,p.z,6);if((c.dodge||0)<elapsed){c.dodge=elapsed+6;toast(c.name+': “Ei! Comigo não, hein!”')}hit=true;break}}
+    for(let id in CAST){let c=CAST[id];if(id==='barao'&&!DI.showBarao)continue;let q=castPos(c);if(hypot(p.x-q.X,p.z-q.Z)<.7&&p.y<base(q.X,q.Z)+2){splash(p.x,p.y,p.z,5);if((c.dodge||0)<elapsed){c.dodge=elapsed+6;toast(c.name+': “Ei! Comigo não, hein!”')}hit=true;break}}
     if(hit)break
    }
    let g=H(p.x,p.z)
-   if(p.y<g+.04){if(!wet(p.x,p.z))groundSplat(p.x,p.z);creamBurst(p.x,g+.1,p.z,6);sfx('splat',.45);hit=true;break}
+   if(p.y<g+.03){if(p.balloon)pop(p);else{puddle(p.x,p.z,p.enemy?.6:1);if(Math.random()<.3)splash(p.x,g+.05,p.z,2)}hit=true;break}
    let list=homesNear(p.x,p.z,1,DI.pieCache)
-   if(list.some(h=>inHome(h,p.x,p.z,0))&&p.y<g+(list.length?6:0)){creamBurst(p.x,p.y,p.z,8);sfx('splat',.4);hit=true;break}
-   if(p.life>4){hit=true;break}
+   if(list.some(h=>inHome(h,p.x,p.z,0))&&p.y<g+7){if(p.balloon)pop(p);else splash(p.x,p.y,p.z,2);hit=true;break}
+   if(p.life>3.5){hit=true;break}
   }
-  if(hit)DI.pies.splice(i,1)
+  if(hit)DI.drops.splice(i,1)
  }
 }
-function hitCar(o,p){
- creamBurst(p.x,p.y,p.z,12);sfx('splat');o.splatC=12;o.pied=2.5
- if(o.kind===10){
-  o.hp=(o.hp??3)-1;addHeat(.45)
-  if(o.hp<=0&&!(o.melado>0)){o.melado=10;o.hp=3;o.wasMelado=true;DI.score.fiscal++;stepEvent('fiscal',o);big('VIATURA MELADA!','Parada por alguns segundos');sfx('ok')}
- }else{addHeat(.35);o.refuse=true;if((o.honk||0)<elapsed){o.honk=elapsed+3;sfx('horn',.8)}}
+// o balão estoura e molha tudo num raio de 2,6 m
+function pop(p){
+ splash(p.x,p.y,p.z,22,true);puddle(p.x,p.z,3);sfx('splat',1)
+ for(let w of walkers)if(!(w.down>0)&&w.X!==undefined&&hypot(w.X-p.x,w.Z-p.z)<2.6)soakWalker(w,p,p.wet)
+ for(let o of flow)if(o.x!==undefined&&hypot(o.x-p.x,o.z-p.z)<fleet[o.kind].l+2)soakCar(o,p,p.wet*.7)
 }
 function hitPlayer(p){
- creamBurst(p.x,p.y,p.z,12);sfx('splat',1)
- DI.energy=max(0,DI.energy-17);DI.creamT=2.6
- if(onFoot){DI.hero.down=1.3;DI.hero.px=p.vx*.15;DI.hero.pz=p.vz*.15}
- else damage=min(1,damage+.02)
+ splash(p.x,p.y,p.z,3)
+ DI.energy=max(0,DI.energy-(onFoot?2:1));DI.creamT=max(DI.creamT,1.6)
+ if(onFoot){DI.hero.wet=(DI.hero.wet||0)+p.wet*.35;if(DI.hero.wet>=1){DI.hero.wet=0;DI.hero.down=1.3;DI.hero.px=p.vx*.12;DI.hero.pz=p.vz*.12;sfx('splat',.8)}}
  if(DI.energy<=0)faint()
 }
 
@@ -3228,7 +3280,7 @@ function chaseGoal(o,goal,dt,d){
  let pv=onFoot?abs(heroV):hypot(vx,vt)
  if(d<7.5&&pv<(onFoot?7:2.6))DI.capT+=dt*1.6
  o.throwT=(o.throwT??1.4)-dt
- if(d<27&&o.throwT<=0){o.throwT=2.5-min(1,DI.heat*.18);enemyPie(o)}
+ if(d<24&&o.throwT<=0){o.throwT=2.5-min(1,DI.heat*.18);enemySpray(o)}
  return goal
 }
 function busted(){
@@ -3247,12 +3299,12 @@ function faint(){
  let lost=0;for(let k in DI.bag){if(k==='bolo')continue;let q=floor(DI.bag[k]*.4);DI.bag[k]-=q;lost+=q}
  DI.money=max(0,DI.money-20);DI.heat=0;DI.energy=100
  for(let o of DI.chasers){o.chase=false;o.dest=pickDest(o)}
- big('QUE TORTADA!','Você desmaiou de tanto chantili'+(lost?' · '+lost+' doces perdidos':''))
+ big('QUE BANHO!','Você escorregou e desmaiou'+(lost?' · '+lost+' doces perdidos':''))
  let c=CAST.tia,p=castPos(c)
  if(!onFoot){onFoot=true;DI.park=null}
  x=p.X+sin(p.a)*1.6;t=p.Z+cos(p.a)*1.6;yaw=p.a;y=H(x,t)+.9;DI.hero.v=0;DI.hero.down=0;vx=vt=0
  cam.position.set(x-4.4*sin(yaw),y+2,-t+4.4*cos(yaw))
- say([['tia','Ai, meu filho, que susto! Toma uma água com açúcar e volta pra rua.']])
+ say([['tia','Ai, meu filho, que susto! Toma uma toalha e uma água com açúcar, e volta pra rua.']])
 }
 
 // ---------- a pé ----------
@@ -3332,8 +3384,8 @@ function borrow(o){
  o.asked=true;o.dwell=max(o.dwell||0,4)
  let lines=[['Você','Com licença, me empresta o carro?']]
  let no=null
- if(o.kind===10)no='Viatura da fiscalização não se empresta! E pode ir tirando esse chantili daí.'
- else if(o.refuse)no='Depois dessa tortada? Nem pensar!'
+ if(o.kind===10)no='Viatura da fiscalização não se empresta! E pode ir guardando essa pistola d’água.'
+ else if(o.refuse)no='Depois desse banho? Nem pensar!'
  else if(DI.heat>=3&&Math.random()<.45)no='Com os fiscais atrás de você? Melhor não, viu...'
  if(no){lines.push(['Motorista',no]);say(lines);o.dwell=0;o.refuse=true;if(o.kind!==10)sfx('horn',.6);return}
  let ans=o.kind===5?'Ônibus? Tá bom... mas leva os passageiros até o ponto final, hein!':o.kind===6?'Pode levar o táxi! A corrida é por conta da casa.':DRIVER_YES[floor(Math.random()*DRIVER_YES.length)]
@@ -3398,10 +3450,10 @@ function stepEvent(kind,arg){
  if(kind==='fiscal'&&arg&&arg.blitz){
   arg.blitzDone=true
   if(s&&s.t==='blitz'&&DI.blitz.every(o=>o.blitzDone)){
-   if(s.boss)say([['barao','Minhas viaturas! Todas meladas! Isso não vai ficar assim!']])
+   if(s.boss)say([['barao','Minhas viaturas! Todas encharcadas! Isso não vai ficar assim!']])
    clearBlitz();DI.showBarao=s.boss?DI.showBarao:false;nextStep()
   }
-  if(DI.ev&&DI.ev.id==='blitz'&&DI.ev.cars&&DI.ev.cars.includes(arg)){DI.money+=40;toast('+ R$ 40 · viatura melada');sfx('coin');if(DI.ev.cars.every(o=>o.blitzDone))endEvent(true)}
+  if(DI.ev&&DI.ev.id==='blitz'&&DI.ev.cars&&DI.ev.cars.includes(arg)){DI.money+=40;toast('+ R$ 40 · viatura encharcada');sfx('coin');if(DI.ev.cars.every(o=>o.blitzDone))endEvent(true)}
  }
 }
 function missionTick(dt){
@@ -3516,7 +3568,7 @@ function v6showCar(){if(!car.visible){car.visible=true;for(let w of wheels)w.p.v
 function v6Draw(dt){
  if(!DI)return
  cam.updateMatrixWorld();fr6.setFromProjectionMatrix(m46.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse))
- let L=DI.limb,Hd=DI.head,B=DI.box,cr=DI.cream,glow=DI.glow,pie=DI.pie
+ let L=DI.limb,Hd=DI.head,B=DI.box,cr=DI.cream,glow=DI.glow
  if(!onFoot)v6showCar()
  // jogador a pé
  if(onFoot){
@@ -3527,10 +3579,10 @@ function v6Draw(dt){
   if(g<.5){
    let s=sin(yaw),c=cos(yaw),Y=H(x,t)
    put(B,0x23345a,hd[0],hd[1]+.1,hd[2],.3,.08,.3,-yaw);put(B,0x23345a,hd[0]+s*.2,hd[1]+.07,hd[2]+c*.2,.26,.025,.16,-yaw)
-   let th=h.throwT>0?h.throwT/.3:0
-   put(B,0xffd166,x+c*.32+s*.28,Y+1.12+th*.25,t-s*.32+c*.28,.12,.14,.62,-yaw,-.15-th*.8)
-   put(pie,0xb98a52,x+c*.32+s*.62,Y+1.2+th*.3,t-s*.32+c*.62,1,1,1,-yaw)
-   put(cr,0xfffaf0,x+c*.32+s*.62,Y+1.25+th*.3,t-s*.32+c*.62,.17,.05,.17,0)
+   let th=h.throwT>0?h.throwT/.3:0,gx=x+c*.3,gz=t-s*.3,gy=Y+1.17
+   if(DI.gun===0){put(B,0xff8a3d,gx+s*.42,gy,gz+c*.42,.1,.13,.5,-yaw);put(B,0x2fc0c8,gx+s*.4,gy+.12,gz+c*.4,.13,.13,.2,-yaw);put(B,0xffd166,gx+s*.72,gy+.02,gz+c*.72,.05,.05,.14,-yaw);put(B,0xff8a3d,gx+s*.28,gy-.1,gz+c*.28,.07,.16,.07,-yaw,.3)}
+   else if(DI.gun===1){put(B,0x2fc0c8,gx+s*.45,gy,gz+c*.45,.13,.15,.8,-yaw);put(L,0xffd166,gx+s*.28,gy+.2,gz+c*.28,.42,.34,.42,-yaw,PI/2);put(B,0xff5fa2,gx+s*.9,gy+.01,gz+c*.9,.07,.07,.2,-yaw);put(B,0x2fc0c8,gx+s*.3,gy-.12,gz+c*.3,.08,.18,.08,-yaw,.3)}
+   else put(Hd,DI.balloonCol||0xff5fa2,gx+s*.45,gy+.05+th*.3,gz+c*.45,.2,.22,.2,0)
   }
   if(h.throwT>0)h.throwT-=dt
  }
@@ -3552,30 +3604,34 @@ function v6Draw(dt){
   }
  }
  for(let i=tags;i<DI.ui.tags.length;i++)DI.ui.tags[i].hidden=true
- // fregueses (marcador rosa sobre a cabeça) e chantili no rosto
+ // fregueses (marcador rosa sobre a cabeça) e gente encharcada pingando
  for(let w of walkers){
   if(w.X===undefined)continue
   if(w.want&&!(w.down>0)&&hypot(w.X-x,w.Z-t)<45)put(Hd,0xff5fa2,w.X,base(w.X,w.Z)+2.15*w.size+.08*sin(elapsed*4+w.u),w.Z,.12,.16,.12,elapsed*2)
-  if(w.splat>0){w.splat-=dt;let hd=w.down>0&&w.head?w.head:[w.X,base(w.X,w.Z)+1.6*w.size,w.Z];put(cr,0xfffdf4,hd[0],hd[1]+.02,hd[2],.2*w.size,.17*w.size,.2*w.size,0)}
+  if(w.soaked>0){w.soaked-=dt;if(Math.random()<dt*6){let hd=w.down>0&&w.head?w.head:[w.X,base(w.X,w.Z)+1.55*w.size,w.Z];DI.blobs.push({x:hd[0]+(Math.random()-.5)*.4,y:hd[1]-.2,z:hd[2]+(Math.random()-.5)*.4,vx:0,vy:-.5,vz:0,life:.5,s:.035})}if(w.soaked<=0&&w.shirt0){w.shirt=w.shirt0;w.shirt0=0;w.wet=0}}
  }
- // carros: chantili no para-brisa e giroflex das viaturas
+ // carros: para-brisa molhado, viatura afogada e giroflex
  for(let o of flow){
   if(o.x===undefined)continue
   let g=fleet[o.kind],X=o.x+(o.kx||0),Z=o.z+(o.kz||0),a=o.a+(o.ks||0),s=sin(a),c=cos(a),Y=base(X,Z)
-  if(o.splatC>0){o.splatC-=dt;put(cr,0xfffdf4,X-s*g.l*.25,Y+g.h-.18,Z-c*g.l*.25,g.w*.62,.14,.5,-a)}
-  if(o.melado>0)for(let k=0;k<3;k++)put(cr,0xfffaf0,X+s*(k-1)*g.l*.6+c*(k-1)*.3,Y+g.h+.04,Z+c*(k-1)*g.l*.6-s*(k-1)*.3,.42,.12,.42,0)
+  if(o.splatC>0){o.splatC-=dt;put(cr,0xd6f0ff,X-s*g.l*.28,Y+g.h-.2,Z-c*g.l*.28,g.w*.95,.05,.55,-a,-.5)}
+  if(o.melado>0){put(cr,0x5aa6d6,X,Y+.03,Z,g.w*1.7,.012,g.l*1.3,-a);if(Math.random()<dt*10)DI.blobs.push({x:X+(Math.random()-.5)*g.w*2,y:Y+g.h*.6,z:Z+(Math.random()-.5)*g.l*1.5,vx:0,vy:-.3,vz:0,life:.45,s:.04})}
   if(o.kind===10&&!(o.melado>0)){
+   if(o.burst>0){let zr=g.l*.3;for(let i of [-1,1])put(B,0x3a4048,X+s*zr+c*i*.5,Y+g.h+.12,Z+c*zr-s*i*.5,.12,.12,.6,-a)}
    let on=(o.chase||o.blitz)&&(elapsed*6|0)%2,zf=-g.l*.38+.45
    for(let i of [-1,1])put(glow,(on?i>0:i<0)?0x3fa0ff:0xff3b3b,X+s*(-zf)+c*i*.32,Y+g.h+.09,Z+c*(-zf)-s*i*.32,.34,.09,.2,-a)
   }
  }
- // tortas voando, respingos e chantili no chão
- for(let p of DI.pies){put(pie,0xb98a52,p.x,p.y,p.z,1,1,1,p.spin,.2);put(cr,0xfffaf0,p.x,p.y+.05,p.z,.17,.07,.17,0);put(Hd,0xff3d5a,p.x,p.y+.12,p.z,.035,.035,.035,0)}
- for(let i=DI.blobs.length-1;i>=0;i--){let b=DI.blobs[i];b.life-=dt;if(b.life<=0){DI.blobs.splice(i,1);continue}b.vy-=9.8*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;put(cr,0xfffdf4,b.x,b.y,b.z,b.s,b.s,b.s,0)}
- for(let i=DI.splats.length-1;i>=0;i--){let p=DI.splats[i];p.life-=dt;if(p.life<=0){DI.splats.splice(i,1);continue}let k=min(1,p.life/4)*p.s;put(cr,0xfffaf0,p.x,p.y,p.z,k,.03,k*.8,p.a)}
+ // jatos e balões no ar, respingos e poças no chão
+ for(let p of DI.drops){
+  if(p.balloon)put(Hd,p.col,p.x,p.y,p.z,.2,.23,.2,p.life*5)
+  else{let hv=hypot(p.vx,p.vz);put(cr,p.enemy?0xcfe8ff:0xe2f4ff,p.x,p.y,p.z,.065,.065,.2+min(.25,hv*.008),-atan2(p.vx,p.vz),atan2(p.vy,hv))}
+ }
+ for(let i=DI.blobs.length-1;i>=0;i--){let b=DI.blobs[i];b.life-=dt;if(b.life<=0){DI.blobs.splice(i,1);continue}b.vy-=9.8*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;put(cr,0xe8f6ff,b.x,b.y,b.z,b.s,b.s*1.3,b.s,0)}
+ for(let i=DI.puddles.length-1;i>=0;i--){let p=DI.puddles[i];p.life-=dt;if(p.life<=0){DI.puddles.splice(i,1);continue}let k=min(1,p.life/5)*p.s;put(cr,0x5aa6d6,p.x,p.y,p.z,k,.01,k*.8,p.a)}
  // doces espalhados (evento)
  if(DI.ev&&DI.ev.drops)for(let [X,Z] of DI.ev.drops){let Y=H(X,Z);put(B,0xf3c26b,X,Y+.35+.1*sin(elapsed*3+X),Z,.6,.4,.6,elapsed+X);put(B,0xff5fa2,X,Y+.35+.1*sin(elapsed*3+X),Z,.62,.08,.62,elapsed+X)}
- for(let m of [L,Hd,B,cr,glow,pie,limb,headMesh]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
+ for(let m of [L,Hd,B,cr,glow,limb,headMesh]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
  markers()
 }
 function markers(){
@@ -3616,7 +3672,7 @@ function v6Tick(dt){
  let ui=DI.ui
  if(running){
   DI.cool-=dt;DI.creamT-=dt
-  piesTick(dt)
+  fireTick(dt);dropsTick(dt)
   if(DI.line){DI.lineT-=dt;if(DI.lineT<=0)nextLine()}
   missionTick(dt);eventTick(dt)
   // bronca e fiscais
@@ -3638,7 +3694,7 @@ function v6Tick(dt){
   if(onFoot&&keys.w){DI.wHeld+=dt;DI.autoRun=DI.touch&&DI.wHeld>1}else{DI.wHeld=0;DI.autoRun=false}
   DI.saveT-=dt;if(DI.saveT<=0){DI.saveT=12;save()}
  }
- ui.cream.style.opacity=cl(DI.creamT/1.2,0,1)
+ ui.cream.style.opacity=cl(DI.creamT/1.2,0,1);if(!running&&DI.hiss)target(DI.hiss.gain,0,.03)
  // painel de objetivo
  let m=STORY[DI.m],s=DI.stage==='run'&&m?m.steps[DI.step]:null,html=''
  let dist=(X,Z)=>{let d=hypot(X-x,Z-t);return d>950?(d/1000).toFixed(1).replace('.',',')+' km':Math.round(d)+' m'}
@@ -3656,7 +3712,8 @@ function v6Tick(dt){
  if(html!==DI.objHTML){DI.objHTML=html;ui.obj.innerHTML=html}
  let money='R$ '+DI.money,sw=bagTotal()+' DOCES'
  if(money+sw!==DI.walKey){DI.walKey=money+sw;$('v6money').textContent=money;$('v6sweets').textContent=sw}
- $('v6en').style.width=DI.energy+'%'
+ $('v6en').style.width=DI.energy+'%';$('v6tank').style.width=DI.tank+'%'
+ let gn=GUNS[DI.gun].short;if(gn!==DI.gunShown){DI.gunShown=gn;$('v6gunName').textContent=gn;$('v6gun').textContent=gn}
  let lv=Math.ceil(DI.heat-.05);if(lv!==DI.lv){DI.lv=lv;ui.wal.querySelectorAll('.dots u').forEach((u,i)=>u.classList.toggle('on',i<lv))}
  $('v6alert').hidden=!DI.chasers.length
  // dica de ação
@@ -3668,13 +3725,13 @@ function v6Tick(dt){
 }
 function v6reset(){
  if(!DI)return
- onFoot=false;DI.park=null;DI.hero.down=0;DI.pies.length=0;v6showCar()
+ onFoot=false;DI.park=null;DI.hero.down=0;DI.drops.length=0;keys.fire=false;v6showCar()
 }
 
 // ---------- montagem ----------
 {
  let lg=crowd.get('person').geometry,hg=crowd.get('heads').geometry
- let creamMat=new T.MeshLambertMaterial({color:0xffffff,emissive:0x2a2620})
+ let waterMat=new T.MeshPhongMaterial({color:0xffffff,transparent:true,opacity:.72,shininess:110,specular:0xffffff,emissive:0x0a2236,depthWrite:false})
  let beams=[],grad=canvas(4,128,(b,w,h)=>{let g=b.createLinearGradient(0,0,0,h);g.addColorStop(0,'#ffffff00');g.addColorStop(.6,'#ffffff55');g.addColorStop(1,'#ffffffcc');b.fillStyle=g;b.fillRect(0,0,w,h)})
  for(let i=0;i<8;i++){
   let m=new T.Mesh(new T.CylinderGeometry(1.5,1.5,80,18,1,true),new T.MeshBasicMaterial({map:grad,transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false,side:T.DoubleSide}))
@@ -3682,9 +3739,9 @@ function v6reset(){
  }
  let saved={};try{saved=JSON.parse(localStorage.getItem('ilhagt-doce')||'{}')||{}}catch(e){}
  DI={
-  limb:pool('v6limb',lg,solid,140),head:pool('v6head',hg,solid,70),box:pool('v6box',brick,solid,90),cream:pool('v6cream',new T.SphereGeometry(1,10,6),creamMat,160),
-  glow:pool('v6glow',brick,new T.MeshBasicMaterial({color:0xffffff}),30),pie:pool('v6pie',new T.CylinderGeometry(.21,.16,.08,14),solid,40),
-  beams,ui:v6ui(),hero:{v:0,phase:0,down:0,px:0,pz:0,throwT:0},park:null,pies:[],blobs:[],splats:[],
+  limb:pool('v6limb',lg,solid,140),head:pool('v6head',hg,solid,70),box:pool('v6box',brick,solid,90),cream:pool('v6cream',new T.SphereGeometry(1,8,6),waterMat,520),
+  glow:pool('v6glow',brick,new T.MeshBasicMaterial({color:0xffffff}),30),
+  beams,ui:v6ui(),hero:{v:0,phase:0,down:0,px:0,pz:0,throwT:0},park:null,drops:[],blobs:[],puddles:[],gun:0,tank:100,fireAcc:1,aim:null,aimT:0,spraying:false,hiss:null,
   bag:saved.bag||{bala:6,pacoca:6},money:saved.money??40,m:min(saved.m||0,STORY.length),stage:'idle',step:0,timer:0,visited:new Set,count:0,
   heat:0,calmT:0,energy:100,chasers:[],spawnT:0,capT:0,lost:0,cool:0,creamT:0,lines:[],line:null,lineT:0,
   ev:null,evT:55,blitz:[],showBarao:false,want:0,score:{walker:0,fiscal:0},footCache:{},pieCache:{},saveT:12,wHeld:0,autoRun:false,touch:matchMedia('(pointer:coarse)').matches
@@ -3693,12 +3750,14 @@ function v6reset(){
  addEventListener('keydown',e=>{
   let k=e.key.toLowerCase()
   if(k==='shift')keys.shift=true
+  if((k===' '||k==='q')&&running&&window.ready&&!inMap){e.preventDefault();keys.fire=true}
   if(e.repeat||inMap||!window.ready)return
   if(k==='f'||k==='e'){if(!running)return;e.preventDefault();v6action()}
-  if(k===' '||k==='q'){if(!running)return;e.preventDefault();v6throw()}
+  if(running&&'123'.includes(k)&&k.length===1)selectGun(+k-1)
+  if(running&&k==='x')selectGun(DI.gun+1)
   if(k==='enter'&&running&&DI.line)skipLine()
  })
- addEventListener('keyup',e=>{if(e.key==='Shift')keys.shift=false})
+ addEventListener('keyup',e=>{if(e.key==='Shift')keys.shift=false;let k=e.key.toLowerCase();if(k===' '||k==='q')keys.fire=false})
 }
 
 T.DefaultLoadingManager.onLoad=()=>{frame(performance.now());$('loading').remove();window.ready=true}

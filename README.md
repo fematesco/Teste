@@ -2,6 +2,17 @@
 
 Jogo de gerenciamento de vida em mundo aberto (Three.js) na Ilha do Governador, Rio de Janeiro, com ruas e prédios do OpenStreetMap. Abra `index.html` no navegador.
 
+## Versão 12: bicicleta, conversas e nada some
+
+- **Bicicleta desde o começo**: a vida começa pedalando (22 km/h; segurando para correr, 32 km/h). Tecla **B** ou o botão 🚲 para descer e subir. Ela fica exatamente onde você a deixou, aparece no minimapa e no GPS ("Minha bicicleta"). Se você entra em casa, no carro ou no ônibus, ela fica estacionada no lugar; ao sair de casa, você pega a bicicleta de novo. Pedalar gasta calorias e o GPS calcula o tempo de bike.
+- **Entrar e sair de casa sem bugs**: ao sair, você aparece na calçada, de frente para a rua, com a câmera atrás de você (nunca mais em cima do telhado). Os controles de toque são zerados, então o boneco não sai andando sozinho, e um toque no "Sair" não te faz entrar de novo.
+- **Comer é automático**: quando bate a fome, você come o que comprou no mercado (na proporção do que tem na despensa: rápida ou saudável), em casa ou de marmita. Com a despensa vazia, come na rua conforme o seu padrão de vida: econômico (salgado, R$ 16), médio (prato feito, R$ 28) ou alto (restaurante, R$ 42). Em casa, entre 18h e 21h, o jantar em família acontece sozinho.
+- **Conversas que continuam**: cada morador tem uma personalidade fixa (de onde veio, time, comida, lugar preferido da Ilha, passatempo, música, bicho de estimação, irmãos, uma lembrança da Ilha, o que acha do trabalho, uma preocupação, um sonho e um segredo). A pessoa conta no máximo duas coisas novas por dia, e só quando a amizade permite. Depois ela retoma o que já contou ("o Thor comeu meu chinelo"), comenta a sua vida (bicicleta, trabalho, carro, casa, família) e puxa assunto do dia conforme a hora. Ela também pergunta seu time e seu sonho. O celular mostra tudo o que você já sabe de cada um.
+- **Onde a pessoa está agora**: nos Contatos, cada pessoa mostra onde está neste momento (em casa, no trabalho, a caminho, no ponto de ônibus) pela rotina real dela. Dá para ir até ela (o GPS acompanha a pessoa enquanto ela anda) ou ver o marcador no mapa grande.
+- **Celular sempre à mão**: botão 📱 logo abaixo do minimapa (também no iPad e no celular), botão "📱 CELULAR" dentro de casa e no menu de pausa, e a tecla V funciona em qualquer lugar.
+- **Financiamento de carros e imóveis**: carro em até 5 anos (com ou sem entrada; mais entrada, menos juros), imóvel em até 35 anos (entrada a partir de 10%), crediário para móveis. Você escolhe a entrada e o prazo e vê a parcela e o total. A soma das parcelas pode chegar a 35% da renda (salário mais aluguéis); opções fora do limite aparecem bloqueadas com o motivo. Os anúncios já mostram uma simulação.
+- **Nada some**: o seu carro estacionado nunca é removido, nem a quilômetros de distância. A posição dele é guardada o tempo todo e salva no jogo. Se você desmaiar dirigindo, o carro fica estacionado onde estava.
+
 ## Versão 11: a Ilha é o mundo
 
 O jogo deixou de ser de ação: agora é sobre levar a vida, evoluir e aproveitar oportunidades.

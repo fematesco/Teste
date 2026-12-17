@@ -487,7 +487,7 @@ button.learn-move:hover,button.learn-move:focus-visible{border-color:#ff8a7a;bac
 .tier-ladder b{display:block;margin-top:4px}.tier-ladder span,.tier-ladder small{display:block;color:#b3cbd9}
 @media(max-width:640px){.tier-ladder{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-/* v8.0: HUD compacto — mensagens não cobrem a tela */
+/* v8.1: HUD compacto — mensagens não cobrem a tela */
 #quest.mini{width:auto;max-width:38vw;padding:4px 9px;opacity:.9}
 #quest.mini span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
 #quest.mini small{margin-top:1px}
@@ -502,7 +502,7 @@ button.learn-move:hover,button.learn-move:focus-visible{border-color:#ff8a7a;bac
  #chapter-card b{font-size:30px}#chapter-card small{font-size:12px}#chapter-card{top:30%}
 }
 
-/* v8.0: smartphone */
+/* v8.1: smartphone */
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 input,textarea{-webkit-user-select:text;user-select:text}
 button,canvas,#joystick{touch-action:manipulation}
@@ -541,7 +541,7 @@ button,canvas,#joystick{touch-action:manipulation}
  #player-plate,#right-col{margin-top:env(safe-area-inset-top)}
 }
 
-/* v8.0: selo de captura */
+/* v8.1: selo de captura */
 #target-plate{pointer-events:auto}
 .cap-tog{display:block;margin:5px auto 0;font:800 12px system-ui,sans-serif;border-radius:12px;padding:3px 12px;cursor:pointer;
  background:#2a1416;color:#ffb3a8;border:1px solid #a5463c;touch-action:manipulation}
@@ -551,7 +551,7 @@ button,canvas,#joystick{touch-action:manipulation}
 @keyframes capWin{to{box-shadow:0 0 0 2px #ffd23e,0 0 14px #ffd23e}}
 #filter.cap-off{color:#ffb3a8;border-color:#a5463c}
 
-/* v8.0: menus modernos */
+/* v8.1: menus modernos */
 .panel-screen{background:radial-gradient(ellipse at 50% 30%,rgba(18,34,60,.55),rgba(3,8,16,.78));backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
 .panel-screen .panel-card{background:linear-gradient(160deg,rgba(26,42,68,.97),rgba(9,16,30,.98));border:1px solid rgba(255,255,255,.09);
  border-radius:20px;box-shadow:0 28px 70px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.07);color:#e9eef6;animation:cardIn .22s ease-out}
@@ -588,7 +588,7 @@ button,canvas,#joystick{touch-action:manipulation}
 #menu .panel-card{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
 @media(max-width:850px),(max-height:560px){#menu-tabs button{padding:7px 10px;font-size:12px}#menu-title{font-size:26px}.close-x{width:34px;height:34px}}
 
-/* v8.0 culturas */
+/* v8.1 culturas */
 #city-card{position:fixed;left:50%;top:18%;transform:translate(-50%,-12px);z-index:40;pointer-events:none;opacity:0;
  text-align:center;padding:12px 26px 14px;border-radius:16px;background:linear-gradient(180deg,#0b1426ee,#0b1426c4);
  border:1.5px solid var(--trim,#efc588);box-shadow:0 10px 40px #0008,0 0 24px color-mix(in srgb,var(--trim,#efc588) 35%,transparent);
@@ -604,7 +604,7 @@ button,canvas,#joystick{touch-action:manipulation}
 .shop-row.deal{border-color:#e3c46b99!important;background:linear-gradient(90deg,#e3c46b1c,transparent)}
 .shop-row s{color:#8b95a8;font-size:.85em}.deal-tag{font-style:normal;font-weight:800;color:#1a1200;background:#ffd35a;border-radius:6px;padding:0 5px;font-size:.8em}
 
-/* v8.0 recantos */
+/* v8.1 recantos */
 .rec-head{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,#16351f,#13213a);border:1px solid #7dff9a55;margin-bottom:8px}
 .rec-head b{color:#bfffd0;font-size:16px}.rec-head span{color:#cfe3d6;font-size:12.5px}.rec-head span b{font-size:inherit;color:#fff}
 .rec-info{padding:8px 10px;border-radius:10px;background:#0f1c2e;border:1px solid #ffffff1a;margin:6px 0;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
@@ -621,7 +621,7 @@ button,canvas,#joystick{touch-action:manipulation}
 .rec-row button{font-size:11px;padding:4px 8px;flex:none}
 .fauna span.unseen img{filter:brightness(0) opacity(.5)}
 
-/* v8.0 toque e fila de golpes */
+/* v8.1 toque e fila de golpes */
 #hotbar .hot-slot>*{pointer-events:none}
 #hotbar .hot-slot,#btn-auto{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #hotbar .hot-slot.queued{box-shadow:0 0 0 3px #ffe27a,0 0 16px #ffd23e;animation:qpulse .45s ease-in-out infinite alternate}
@@ -1359,7 +1359,7 @@ g.PIW_SAVE={save,load,clear,exportJson,importJson,VERSION};
 (function(g){'use strict';
 const W=2048,H=1280,TILE=48;
 function hash(x,y){let h=(x*374761393+y*668265263)^0x5bf03635;h=(h^(h>>13))*1274126177;return((h^(h>>16))>>>0)/2147483647;}
-/* v8.0 • relevo: ruído suave, platôs com penhascos e rampas, lagos, rios e estradas sinuosas */
+/* v8.1 • relevo: ruído suave, platôs com penhascos e rampas, lagos, rios e estradas sinuosas */
 const h01=(x,y)=>hash(x,y)%1;
 function vnoise(x,y,s,seed){const fx=x/s,fy=y/s,ix=Math.floor(fx),iy=Math.floor(fy),tx=fx-ix,ty=fy-iy,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),k=seed*7919;
  const a=h01(ix+k,iy-k),b=h01(ix+1+k,iy-k),c=h01(ix+k,iy+1-k),d=h01(ix+1+k,iy+1-k);
@@ -1600,32 +1600,32 @@ const SPAWN_ZONES=[
   table:[[43,18,11,17,'neutral'],[263,14,11,17,'curious'],[276,14,10,16,'timid'],[25,10,11,17,'curious'],[315,8,14,20,'neutral'],[406,10,11,17,'timid']]}];
 function pickFromZone(zone,night){
   let table=zone.table.filter(e=>e[1]>0);
-  if(night&&zone.nightBonus)table=table.concat([[92,22,12,18,'aggressive']]);
+  if(night&&zone.nightBonus)table=table.concat([[92,22,zone.nightLv||12,(zone.nightLv||12)+2,'aggressive']]);
   const total=table.reduce((a,e)=>a+e[1],0);let r=Math.random()*total;
   for(const e of table){r-=e[1];if(r<=0){const lv=e[2]+Math.floor(Math.random()*(e[3]-e[2]+1));return{speciesId:zone.nest?e[0]:stageFor(e[0],lv+2),level:lv,behavior:e[4]}}}
   const e=table[0];return{speciesId:e[0],level:e[2],behavior:e[4]};}
 const TRAINERS=[
  {id:'t1',name:'Jovem Leo',x:38,y:35,reward:400,dialog:'Meu Rattata é o mais rápido de Aurora! Duelo em tempo real, vai!',party:[[19,5],[16,5]]},
- {id:'t2',name:'Escoteira Mia',x:22,y:40,reward:700,dialog:'A floresta me ensinou a batalhar!',party:[[43,8],[10,7],[25,9]]},
- {id:'t3',name:'Pescador Rui',x:74,y:40,reward:900,dialog:'Quem pesca Magikarp um dia pega um Gyarados!',party:[[129,10],[54,11]]},
- {id:'t4',name:'Montanhista Bia',x:50,y:15,reward:1300,dialog:'A montanha fortalece quem a respeita!',party:[[74,14],[66,15]]},
- {id:'t5',name:'Exploradora Neve',x:16,y:14,reward:1600,dialog:'O frio não me assusta!',party:[[459,17],[220,16]]},
- {id:'t6',name:'Arqueólogo Tom',x:78,y:58,reward:1800,dialog:'As ruínas guardam segredos... e batalhas!',party:[[92,19],[436,18]]},
+ {id:'t2',name:'Escoteira Mia',x:22,y:40,reward:700,dialog:'A floresta me ensinou a batalhar!',party:[[43,6],[10,6],[25,7]]},
+ {id:'t3',name:'Pescador Rui',x:74,y:40,reward:900,dialog:'Quem pesca Magikarp um dia pega um Gyarados!',party:[[129,7],[54,8]]},
+ {id:'t4',name:'Montanhista Bia',x:50,y:15,reward:1300,dialog:'A montanha fortalece quem a respeita!',party:[[74,8],[66,9]]},
+ {id:'t5',name:'Exploradora Neve',x:16,y:14,reward:1600,dialog:'O frio não me assusta!',party:[[459,10],[220,9]]},
+ {id:'t6',name:'Arqueólogo Tom',x:78,y:58,reward:1800,dialog:'As ruínas guardam segredos... e batalhas!',party:[[92,11],[436,10]]},
  {id:'gym1',name:'Líder Flora',x:48,y:45,reward:3000,gym:true,badge:'Insígnia Folha',dialog:'Sou Flora, líder do Ginásio Aurora! Duelo em tempo real: mostre seu vínculo!',party:[[187,9],[69,10],[43,12]]},
  {id:'rival',name:'Rival Caio',x:58,y:36,reward:2000,dialog:'Você de novo? Vou mostrar quem é o melhor treinador de Aetheria!',party:[[133,12],[58,12],[280,13]]}];
 const BIOME_PT={town:'Cidade Aurora',forest:'Floresta Verdejante',plains:'Planícies de Aetheria',beach:'Praia Coral',snow:'Picos Gelados',mountain:'Montanha Cinzenta',desert:'Deserto Dourado',volcano:'Vulcão Ígneo',swamp:'Pântano Nebuloso',ruins:'Ruínas Antigas'};
 const regions=[
- ['Safira','Marina','Maré',[54,120,61],[54,60,61,121,134],18],
- ['Âmbar','Dante','Rocha',[74,95,75],[66,74,111,246,304],27],
- ['Cristal','Íris','Geada',[361,86,364],[86,220,361,459,460],36],
- ['Ônix','Orion','Dragão',[148,444,330],[126,229,247,444,633],46]
+ ['Safira','Marina','Maré',[54,120,61],[54,60,61,121,134],10],
+ ['Âmbar','Dante','Rocha',[74,95,75],[66,74,111,246,304],13],
+ ['Cristal','Íris','Geada',[361,86,364],[86,220,361,459,460],16],
+ ['Ônix','Orion','Dragão',[148,444,330],[126,229,247,444,633],20]
 ];
 regions.forEach(([name,leader,badge,team,pool,lv],j)=>{
  const x=112+j*32,id='gym'+(2+j);
  BUILDINGS.push({x:x-7,y:31,w:5,h:5,type:'center',name:'Centro '+name},{x:x+2,y:30,w:6,h:6,type:'gym',name:'Ginásio '+name,leader:id});
  TRAINERS.push({id,name:'Líder '+leader,x:x+5,y:36,reward:lv*200,gym:true,badge:'Insígnia '+badge,dialog:'Boas-vindas a '+name+'! Mostre sua força.',party:team.map((p,i)=>[p,lv+i*2])});
  for(let [i,y] of [15,57,80].entries()){
-  const level=lv-6+i*4;
+  const level=Math.max(3,lv-6+i*3);
   TRAINERS.push({id:id+'r'+i,name:['Guia','Veterano','Guardião'][i]+' de '+name,x,y,reward:level*65,dialog:'Esta trilha exige preparo!',party:[[pool[i],level],[pool[i+1],level+2]]});
  }
  for(let [i,y] of [10,22,35,46,60,72,84].entries()){
@@ -1637,7 +1637,7 @@ for(let x=26;x<=90;x+=16)SPAWN_ZONES.push({id:'vale'+x,name:'Vale Sul',cx:x,cy:8
 for(const n of TRAINERS){n.reward*=3;if(n.gym){n.gym=false;n.exhibition=true}}
 for(const b of BUILDINGS)if(b.type==='gym'){b.name=b.name.replace('Ginásio','Arena');b.leader||='gym1'}
 const atlas=[],urban=new Map(),cityTiles=new Map();
-/* v8.0 • Cada cidade com sua cultura: chão, árvores, cores, monumento, povo e especialidade. */
+/* v8.1 • Cada cidade com sua cultura: chão, árvores, cores, monumento, povo e especialidade. */
 const CULTURES={
  forest:{titles:['Vila Arbórea','Aldeia das Copas'],motto:'Aqui cada árvore guarda o nome de um ancestral.',floor:['grass','grass','grassdark'],path:'dirt',tree:'tree',deco:'bush',
   hue:78,sat:1,bri:.95,type:'grass',item:'miracle-seed',extra:['silver-powder'],ball:'net-ball',stone:'#7f9a62',ped:'#5a3d22',trim:'#a3e06b',
@@ -1733,15 +1733,18 @@ function regionBiome0(x,y){
 function zoneAt(x,y){
  const p=province(x,y),bio=regionBiome(x,y),pool=habitat[bio];
  if(!pool)return;
- const lv=Math.min(97,p.level+(bio==='cave'?6:Math.floor(Math.hypot((x&255)-128,(y&255)-128)/46)));
+ const lv=Math.min(97,Math.round(levelField(x,y))+(bio==='cave'?3:0));
  const offset=Math.floor(hash(x,y)*pool.length),fauna=(p.fauna&&p.fauna[bio]&&p.fauna[bio].length?p.fauna[bio]:p.roster)||[];
  const fo=Math.floor(hash(y,x)*Math.max(1,fauna.length));
  const local=[p.signature,...[0,1,2,3].map(i=>fauna[(i+fo)%fauna.length]).filter(v=>v!=null),pool[offset%pool.length],pool[(offset+1)%pool.length]];
- return {id:'land'+x+'-'+y,name:p.name,cx:x,cy:y,radius:8,max:4,respawn:8,table:local.map((n,i)=>[n,i===0?26:i<5?20:7,lv,lv+3,i===3?'aggressive':'neutral'])}
+ return {id:'land'+x+'-'+y,name:p.name,cx:x,cy:y,radius:8,max:4,respawn:8,table:local.map((n,i)=>[n,i===0?26:i<5?20:7,lv,lv+2,i===3?'aggressive':'neutral'])}
 }
+/* v8.1 • o nível cresce com a distância real de Aurora; a Liga segue essa ordem (anéis que se abrem pelo mapa) */
+function LVD(d){return 2+88*Math.pow(Math.min(1.1,d/2185),1.15)}
+const RANK=(()=>{const D=i=>Math.hypot((i%8)*256+85,(i>>3)*256+91),ids=[...Array(40).keys()].sort((i,j)=>D(i)-D(j)||i-j),r=[];ids.forEach((id,k)=>r[id]=k);return r})();
 for(let id=0;id<40;id++){
  const a=id%8,b=id>>3,x=a*256+128,y=b*256+128;
- const name=id?roots[a]+ends[b]:'Aetheria',order=b*8+(b%2?7-a:a),level=4+Math.floor(order*2.24);
+ const name=id?roots[a]+ends[b]:'Aetheria',order=RANK[id],level=Math.max(3,Math.round(LVD(Math.hypot(x-43,y-37))));
  const i=(a*5+b*7+a*b)%9,main=biomes[i],alt=biomes[(i+2+a%3)%9],edge=biomes[(i+5+b%4)%9];
  const list=habitat[main],signature=list[(a*19+b*31+id*id)%list.length];
  const p={id,name,x,y,level,main,alt,edge,signature,order,
@@ -1759,7 +1762,7 @@ for(let id=0;id<40;id++){
  for(const obj of buildings)for(let j=0;j<obj.h;j++)for(let k=0;k<obj.w;k++)cityTiles.set((obj.y+j)*W+obj.x+k,obj);
  const team=[signature,list[(a+2*b+1)%list.length],list[(a+2*b+3)%list.length]];
  for(let k=0;k<2;k++)TRAINERS.push({id:'rota'+id+'_'+k,name:['Batedor','Veterana'][k]+' de '+name,x:x+(k?10:-10),y:y+1,reward:2200+order*400+k*650,dialog:'A caminho da Liga? Vamos batalhar!',party:[[team[k],level+k],[team[k+1],level+k+1]]});
- TRAINERS.push({id:'liga'+id,order,x:x+6,y:y-1,name:'Líder de '+name,gym:true,reward:4000+level*220,badge:'Insígnia de '+name,dialog:'Conhece os Pokémon de '+name+'?',party:team.map((n,j)=>[n,Math.min(100,level+2+j)])},
+ TRAINERS.push({id:'liga'+id,order,x:x+6,y:y-1,name:'Líder de '+name,gym:true,reward:4000+level*220,badge:'Insígnia de '+name,dialog:'Conhece os Pokémon de '+name+'?',party:team.map((n,j)=>[n,Math.min(100,level+1+j)])},
  {id:'gruta'+id,x,y:y+55,name:'Guardião de '+name,reward:level*150,dialog:'Você encontrou o santuário da gruta!',party:[[95,Math.min(100,level+6)],[id%2?248:445,Math.min(100,level+9)]]})
 }
 function nearbyBuildings(x,y){
@@ -1768,7 +1771,7 @@ function nearbyBuildings(x,y){
  return list
 }
 BIOME_PT.cave='Gruta de cristal';
-/* v8.0 • Recantos: cada uma das 1025 espécies tem um lugar fixo no continente */
+/* v8.1 • Recantos: cada uma das 1025 espécies tem um lugar fixo no continente */
 const FAM2B={};for(const k in family)if(k!=='cave')for(const t of family[k])(FAM2B[t]||=[]).push(k);
 const NESTS=[],NEST_AT=new Map(),NEST_BY_SID=new Map(),NEST_PROV=Array.from({length:40},()=>[]);
 function bstOf(s){let t=0;for(const k in s.base)t+=s.base[k];return t}
@@ -1782,7 +1785,7 @@ function bstOf(s){let t=0;for(const k in s.base)t+=s.base[k];return t}
   for(let k=Math.max(0,target-3);k<=Math.min(39,target+3);k++){const q=byOrder[k];if(load[q.id]>=cap)continue;
    const aff=prefs.includes(q.main)?3:(prefs.includes(q.alt)||prefs.includes(q.edge))?2:0;
    const sc=aff*1.6-Math.abs(k-target)*1.1-load[q.id]*.06+h01(s.id,k)*.4;if(sc>bs){bs=sc;best=q}}
-  best||=byOrder.find(q=>load[q.id]<cap)||byOrder[target];load[best.id]++;
+  best||=byOrder.filter(q=>load[q.id]<cap).sort((u,v)=>Math.abs(u.order-target)-Math.abs(v.order-target))[0]||byOrder[target];load[best.id]++;
   NESTS.push({sid:s.id,prov:best.id,prefs,biome:[best.main,best.alt,best.edge].find(b=>prefs.includes(b))||null,legend:false,bst:bstOf(s)})});
  for(const s of all.filter(s=>s.isLegendary||s.isMythical)){
   const q=atlas.find(q=>q.bosses.includes(s.id))||byOrder[Math.min(39,Math.floor(bstOf(s)/720*40))];
@@ -1845,19 +1848,40 @@ function nestsNear(x,y,r){const out=[],a0=Math.max(0,(x-r)>>8),a1=Math.min(7,(x+
  for(let a=a0;a<=a1;a++)for(let b=b0;b<=b1;b++){ensureProv(a+8*b);}
  for(let a=a0;a<=a1;a++)for(let b=b0;b<=b1;b++)for(const n of NEST_PROV[a+8*b])if(Math.abs(n.x-x)<=r&&Math.abs(n.y-y)<=r)out.push(n);return out}
 
-/* v8.0 • estágio evolutivo coerente com o nível: nada de Dragonite Nv. 10 */
+/* v8.1 • estágio evolutivo coerente com o nível: nada de Dragonite Nv. 10 */
 const PREV=new Map();
 for(const s of g.PIW_SPECIES){const ev=s.evolution;
  for(const t of new Set([...(s.branches||[]),...(ev&&ev.to?[ev.to]:[])]))if(!PREV.has(t))PREV.set(t,{from:s.id,min:ev&&ev.to===t&&ev.trigger==='level-up'&&ev.minLevel||0})}
+/* v8.1 • campo de nível contínuo: sobe aos poucos ao longo de todo o mapa */
+function levelField(x,y){return Math.min(100,LVD(Math.hypot(x-43,y-37)))}
+/* recantos: nível do lugar onde estão (+0 a +2 pelos mais fortes da região) */
+for(const q of atlas){const list=NEST_PROV[q.id].filter(n=>!n.legend);
+ list.forEach((n,i)=>{n.level=Math.max(2,Math.min(100,Math.round(levelField(n.x,n.y))-1+Math.floor(i/Math.max(1,list.length)*3)));
+  n.zone.table[0][2]=n.level;n.zone.table[0][3]=Math.min(100,n.level+2)})}
+/* zonas da região inicial seguem o mesmo campo (antes chegavam a Nv. 52 perto de Aurora) */
+for(const z of SPAWN_ZONES){if(!old(z.cx,z.cy))continue;
+ const base=Math.round(levelField(z.cx,z.cy)),zmin=Math.min(...z.table.map(e=>e[2]));z.nightLv=base+1;
+ z.table=z.table.map(e=>{const lo=Math.max(2,base+Math.round((e[2]-zmin)*.15));return [e[0],e[1],lo,lo+Math.min(2,e[3]-e[2]),e[4]]})}
+/* ginásios e trilhas usam espécies dos próprios recantos da região (sem Ultra Bestas nem paradoxos) */
+{const UBX=new Set([793,794,795,796,797,798,799,803,804,805,806,984,985,986,987,988,989,990,991,992,993,994,995,1005,1006,1009,1010]);
+ const BS=new Map(g.PIW_SPECIES.map(s=>[s.id,bstOf(s)])),tooStrong=id=>UBX.has(id)||BS.get(id)>=570;
+ for(const q of atlas){const r=(q.roster||[]).filter(id=>!tooStrong(id));if(r.length<4)continue;
+  if(tooStrong(q.signature))q.signature=r[Math.floor(r.length*.6)];
+  const pick=f=>r[Math.min(r.length-1,Math.floor(r.length*f))];
+  const lg=TRAINERS.find(t=>t.id==='liga'+q.id);lg.party=[q.signature,pick(.72),pick(.95)].map((n,j)=>[n,Math.min(100,q.level+1+j)]);
+  for(let k=0;k<2;k++){const t=TRAINERS.find(t=>t.id==='rota'+q.id+'_'+k);if(t)t.party=[[pick(.25+k*.25),Math.max(2,q.level-1+k)],[pick(.4+k*.25),q.level+k]]}}}
 const BABY=new Set([172,173,174,175,236,238,239,240,298,360,406,433,438,439,440,446,447,458,848]);
 function stageFor(id,lv){for(let k=0;k<3&&PREV.has(id);k++){const e=PREV.get(id);if(BABY.has(e.from))break;const need=e.min||(PREV.has(e.from)?34:20);if(lv>=need)break;id=e.from}return id}
+const SPX=new Map(g.PIW_SPECIES.map(s=>[s.id,s]));
+function evolveUp(id,lv){for(let k=0;k<3;k++){const s=SPX.get(id),nx=s&&(s.evolution&&s.evolution.to||(s.branches||[])[0]);if(!nx||!PREV.has(nx))break;
+ const e=PREV.get(nx),need=BABY.has(id)?14:e.min||(PREV.has(e.from)?34:20);if(lv<need)break;id=nx}return id}
 for(const t of TRAINERS){
  const m=/^gruta(\d+)$/.exec(t.id);
- if(m){const q=atlas[+m[1]],r=q.roster||[];if(r.length>=2){const L=q.level;t.party=[[r[r.length-2],Math.min(100,L+5)],[r[r.length-1],Math.min(100,L+7)]]}}
- t.party=t.party.map(([s,l])=>[stageFor(s,l),l]);
+ if(m){const q=atlas[+m[1]],r=q.roster||[];if(r.length>=2){const L=q.level;t.party=[[r[r.length-2],Math.min(100,L+3)],[r[r.length-1],Math.min(100,L+5)]]}}
+ t.party=t.party.map(([s,l])=>[stageFor(evolveUp(s,l),l),l]);
 }
 const CENTER={x:43,y:37};
-g.PIW_WORLD={stageFor,league:[...atlas].sort((a,b)=>a.order-b.order),atlas,province,zoneAt,old,nearbyBuildings,cavern,caveWall,W,H,TILE,hash,biomeAt,groundAt,objectAt,isSolid,isWater,isPath,isPlaza,BUILDINGS,buildingAt,SPAWN_ZONES,pickFromZone,TRAINERS,BIOME_PT,CENTER,CULTURES,cultureAt,NESTS,NEST_PROV,NEST_BY_SID,nestsNear,ensureProv,nestAt:(x,y)=>NEST_AT.get(y*W+x),levelAt:(x,y)=>old(x,y)?0:levelAt(x,y),info:(x,y)=>x<0||y<0||x>=W||y>=H||old(x,y)?0:info(x,y),subRegion};
+g.PIW_WORLD={stageFor,levelField,league:[...atlas].sort((a,b)=>a.order-b.order),atlas,province,zoneAt,old,nearbyBuildings,cavern,caveWall,W,H,TILE,hash,biomeAt,groundAt,objectAt,isSolid,isWater,isPath,isPlaza,BUILDINGS,buildingAt,SPAWN_ZONES,pickFromZone,TRAINERS,BIOME_PT,CENTER,CULTURES,cultureAt,NESTS,NEST_PROV,NEST_BY_SID,nestsNear,ensureProv,nestAt:(x,y)=>NEST_AT.get(y*W+x),levelAt:(x,y)=>old(x,y)?0:levelAt(x,y),info:(x,y)=>x<0||y<0||x>=W||y>=H||old(x,y)?0:info(x,y),subRegion};
 })(typeof window!=='undefined'?window:globalThis);
 
 </script>
@@ -2079,7 +2103,7 @@ let viewW=960,viewH=640,dpr=1;
 function resize(){dpr=Math.min(2,window.devicePixelRatio||1);viewW=window.innerWidth;viewH=window.innerHeight;
  canvas.width=viewW*dpr;canvas.height=viewH*dpr;
  /* v6.4: câmera mais afastada; zoomScale vem da roda do mouse / Config */
- /* v8.0: zoom por casas visíveis; celular ≈13 casas no lado curto */
+ /* v8.1: zoom por casas visíveis; celular ≈13 casas no lado curto */
  const sh=Math.min(viewW,viewH),lg=Math.max(viewW,viewH);
  zoom=(sh<620?Math.max(.46,Math.min(1.05,Math.max(sh/(48*11.2),lg/(48*24))))
   :Math.max(.52,Math.min(1,Math.min(viewW/1380,viewH/900))))*zoomScale;}
@@ -2462,7 +2486,7 @@ function drawGroundTile(c,x,y){
  if(!W.old(x,y))relief(c,x,y);
  c.restore()
 }
-/* v8.0 • relevo: platôs iluminados, faces de penhasco, rampas e sombra projetada */
+/* v8.1 • relevo: platôs iluminados, faces de penhasco, rampas e sombra projetada */
 function relief(c,x,y){
  const L=W.levelAt(x,y),up=W.levelAt(x,y-1);
  if(L>0){c.fillStyle='rgba(255,244,205,'+(L*.085)+')';c.fillRect(0,0,48,48)}
@@ -2569,7 +2593,7 @@ function drawTree(c,x,y,kind,seed){
    c.fillStyle='rgba(255,255,255,.65)';c.beginPath();c.arc(fx-1.2,fy-1.2,1.3,0,7);c.fill();
    c.fillStyle='#d92b3a';}}
 }
-/* v8.0 • tingimento cultural das construções (cache por imagem+cultura) */
+/* v8.1 • tingimento cultural das construções (cache por imagem+cultura) */
 const tintCache={};
 function tintedStamp(i,cu){
  const src=scenery[i];if(!src)return null;const key=i+'|'+cu.hue+'|'+cu.sat+'|'+cu.bri;
@@ -2730,7 +2754,7 @@ function nature(c,x,y,kind,seed){
  if(lamp)glow(c,x,y-70,74,'#ffad36',isNight()?.69:.24);
  c.restore();return true;
 }
-/* v8.0 • prédios desenhados pelo próprio jogo, no estilo de cada cultura */
+/* v8.1 • prédios desenhados pelo próprio jogo, no estilo de cada cultura */
 const BSTYLE={
  classic:{wall:'plank',wc:'#f1e2c2',roof:'tile',rc:'#b4533a',trim:'#6e4a2c',base:'#8d877c',door:'#7a4a28',deco:'flowers'},
  forest:{wall:'log',wc:'#9b6a3d',roof:'thatch',rc:'#8a8f3a',trim:'#4a3220',base:'#6f6a5a',door:'#5a3a1e',deco:'moss'},
@@ -3306,11 +3330,12 @@ function checkFaint(ent,killer){
 function gainRewards(defeatedEnt,isTrainer,captured){
  if(!activeMon())return;
  const sp=P.species(defeatedEnt.mon.speciesId);
- const xp=P.xpYield(sp,defeatedEnt.mon.level,isTrainer);
+ const Lf=defeatedEnt.mon.level,Lp=activeMon().level;
+ const xp=Math.max(1,Math.floor(P.xpYield(sp,Lf,isTrainer)*.55*Math.min(1.6,Math.max(Lp<12?.75:.25,Math.pow((2*Lf+10)/(Lf+Lp+10),2.5)))));
  P.addEvs(activeMon(),sp.evYield||{});
  const events=advance(activeMon(),xp);
  log(activeMon()?monName(activeMon())+' ganhou '+xp+' XP.':'','good');
- state.party.forEach((m,i)=>{if(i!==state.activeIndex&&m.hp>0)advance(m,Math.floor(xp/2));});
+ state.party.forEach((m,i)=>{if(i!==state.activeIndex&&m.hp>0)advance(m,Math.floor(xp/3));});
  const loot=captured?{money:0}:B.lootFor(defeatedEnt.mon,isTrainer);
  if(loot.money>0){state.money+=loot.money;log('Você pegou ₽'+loot.money+'.','gold');}
  if(loot.item){state.bag[loot.item]=(state.bag[loot.item]||0)+1;
@@ -3661,7 +3686,7 @@ function updateActive(dt){
  else ent.moving=false;
  if(foe&&Math.abs(foe.x-ent.x)>6){ent.dir=foe.x>ent.x?1:-1;ent.back=foe.y<ent.y-Math.abs(foe.x-ent.x)}}
 let auto=false,nextAttack=0,huntDelay=0;
-/* v8.0 • Selo de Captura: regra geral (🎯) + escolha por Pokémon, sem pausar a luta. */
+/* v8.1 • Selo de Captura: regra geral (🎯) + escolha por Pokémon, sem pausar a luta. */
 const CAP_MODES={new:{icon:'🎯',name:'Novos',desc:'captura espécies que faltam na Pokédex, shiny e chefes'},
  all:{icon:'🎯',name:'Todos',desc:'captura todo selvagem que você enfrentar'},
  none:{icon:'⚔️',name:'Só lutar',desc:'nenhuma captura sozinha; toque no alvo para marcar um'}};
@@ -4699,7 +4724,7 @@ function moveIcon(mv){
  return '<svg viewBox="0 0 12 12" aria-hidden="true">'+Object.keys(paths).map(k=>'<path fill="'+pal[k]+'" d="'+paths[k]+'"/>').join('')+'</svg>'
 }
 
-/* v8.0 • toque confiável: os botões não são recriados durante a luta e respondem no pointerdown */
+/* v8.1 • toque confiável: os botões não são recriados durante a luta e respondem no pointerdown */
 function bindTap(el,fn){let last=-1e9;
  el.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();last=performance.now();fn(e)});
  el.addEventListener('click',e=>{if(performance.now()-last<800)return;fn(e)});}
@@ -4770,7 +4795,7 @@ function refreshHud(){
  $('hud-name').textContent=state.name+(state.badges.length?'  🏅×'+state.badges.length:'');
  $('hud-info').textContent='₽ '+state.money;
  const px=tileOf(player.x),py=tileOf(player.y),p=W.province(px,py);
- const biome=W.old(px,py)?W.BIOME_PT[W.biomeAt(px,py)]:p.name+' · '+(W.cavern(px,py)?'Gruta':W.biomeAt(px,py)==='town'?(p.culture?p.culture.title:'Cidade'):W.BIOME_PT[W.biomeAt(px,py)])+' · Nv. '+p.level;
+ const biome=W.old(px,py)?W.BIOME_PT[W.biomeAt(px,py)]:p.name+' · '+(W.cavern(px,py)?'Gruta':W.biomeAt(px,py)==='town'?(p.culture?p.culture.title:'Cidade'):W.BIOME_PT[W.biomeAt(px,py)])+' · Nv. ~'+Math.round(W.levelField(px,py));
  const zone=W.SPAWN_ZONES.find(z=>Math.hypot(tileOf(player.x)-z.cx,tileOf(player.y)-z.cy)<=z.radius);
  const sub=W.subRegion(px,py);$('hud-biome').textContent=biome+(sub?' · '+sub:'')+(zone?' • '+zone.name:'')+(isNight()?' • 🌙':' • ☀');
  refreshParty();refreshTargetPlate();showHint();hudDirty=false;}
@@ -4810,7 +4835,7 @@ function leagueMap(c,p,here){
   c.fillStyle='#071926a8';c.fillRect(x+1,y+8,38,55);
   c.fillStyle=done?'#adffb8':'#fff6d5';c.font='24px Jersey';c.textAlign='center';
   c.fillText(b.order+1,x+20,y+35);
-  c.font='bold 13px sans-serif';c.fillText(done?'✓':b===here?'●':b.order===39?'★':b.order%8===7?'↓':(b.id>>3)%2?'←':'→',x+20,y+53);
+  c.font='bold 13px sans-serif';c.fillText(done?'✓':b===here?'●':b.order===39?'★':(n=>['→','↘','↓','↙','←','↖','↑','↗'][(Math.round(Math.atan2(n.y-b.y,n.x-b.x)/(Math.PI/4))+8)%8])(W.league[b.order+1]),x+20,y+53);
   if(p===b){c.strokeStyle='#ffcd61';c.lineWidth=3;c.strokeRect(x+2,y+2,36,60)}
  }
 }
@@ -5249,7 +5274,7 @@ LOOKS.seraphine={skin:'#f3d3b6',hair:'#fff2c4',shirt:'#f7f1ff',pants:'#c9a227',c
 Object.assign(SPEAKERS,{ignis:{name:'Ignis • Elite dos Quatro',look:LOOKS.ignis},marina:{name:'Marina • Elite dos Quatro',look:LOOKS.marina},
  morrigan:{name:'Morrigan • Elite dos Quatro',look:LOOKS.morrigan},kael:{name:'Titã Kael • Elite dos Quatro',look:LOOKS.kael},
  seraphine:{name:'Campeã Seraphine',look:LOOKS.seraphine}});
-/* v8.0 • Liga Mítica: Elite dos Quatro e Campeã com Pokémon míticos e lendários. */
+/* v8.1 • Liga Mítica: Elite dos Quatro e Campeã com Pokémon míticos e lendários. */
 const LEAGUE=[
  {id:'lg_e1',leagueOrder:0,name:'Elite Ignis',x:62,y:13,look:LOOKS.ignis,color:'#ff7a12',reward:15000,
   dialog:'Que as chamas decidam!',party:[[244,55],[146,56],[494,57],[721,58]]},
@@ -5275,9 +5300,9 @@ const STORY_NPCS=[
  {id:'s_grunt2',name:'Recruta do Eclipse',x:16,y:46,look:LOOKS.eclipse,reward:1100,dialog:'A inscrição é da Ordem!',party:[[198,7],[261,8]]},
  {id:'s_brasa',name:'Comandante Brasa',x:128,y:204,look:LOOKS.brasa,reward:4000,dialog:'Que as chamas consumam a luz!',party:[[228,10],[218,10],[58,12]]},
  {id:'s_caio2',name:'Rival Caio',x:71,y:33,look:LOOKS.caio,reward:3000,dialog:'Agora é sério!',party:[]},
- {id:'s_nyx',name:'Comandante Nyx',x:82,y:60,look:LOOKS.nyx,reward:6000,dialog:'Durma para sempre…',party:[[41,18],[262,19],[93,21]]},
+ {id:'s_nyx',name:'Comandante Nyx',x:82,y:60,look:LOOKS.nyx,reward:6000,dialog:'Durma para sempre…',party:[[41,14],[261,15],[92,16]]},
  {id:'s_caio3',name:'Rival Caio',x:82,y:19,look:LOOKS.caio,reward:6000,dialog:'Tudo ou nada!',party:[]},
- {id:'s_vesper',name:'Vesper',x:86,y:9,look:LOOKS.vesper,reward:12000,dialog:'Contemple o fim do dia.',party:[[430,28],[359,29],[229,29],[94,31]]}];
+ {id:'s_vesper',name:'Vesper',x:86,y:9,look:LOOKS.vesper,reward:12000,dialog:'Contemple o fim do dia.',party:[[430,26],[359,27],[229,27],[94,29]]}];
 STORY_NPCS.push(...LEAGUE);
 for(const d of STORY_NPCS){d.story=true;W.TRAINERS.push(d);}
 {const ace=W.TRAINERS.find(t=>t.id==='rival');if(ace){ace.name='Ás Davi';ace.dialog='Sou o ás de Aurora. Mostre o que aprendeu com a Professora!'}}
@@ -5378,7 +5403,7 @@ const STORY=[
     {t:'Lúmen ainda acredita em você.',fx:s=>s.flags.mercy=true,reply:[L('vesper','…Ela sempre foi ingênua. Prove que ela está certa!')]},
     {t:'Acabou, Vesper.',reply:[L('vesper','Acabou? Isto é só o começo da noite!')]}]}],
   done:[L('vesper','Não… o ritual já estava completo. Ele… ele está acordando!')]},
- {ch:'Capítulo 5 • A Última Noite',goal:'Derrote ou capture a sombra que despertou na cratera',type:'boss',species:491,level:34,x:88,y:6,
+ {ch:'Capítulo 5 • A Última Noite',goal:'Derrote ou capture a sombra que despertou na cratera',type:'boss',species:491,level:30,x:88,y:6,
   intro:[L('narrador','O céu escurece de repente. Uma presença feita de pesadelos ergue-se da cratera do Vulcão Ígneo!')],
   done:[s=>L('narrador',s.flags.bossCaught?'A Poké Ball treme… e para. A sombra agora dorme em paz, ao seu lado.':'A sombra se desfaz em fumaça. O sol rompe as nuvens sobre Aetheria.'),
    s=>s.flags.mercy?L('vesper','Lúmen tinha razão… a luz responde ao laço. Vou me entregar à Liga.'):L('narrador','Vesper é levado pelos guardas da Liga, em silêncio.'),
@@ -5473,8 +5498,9 @@ function setupRival(){
  else{const t=P.species(mine).types[0];rival=t==='fire'?7:t==='water'?1:4;}
  const set=(id,party)=>{const d=STORY_NPCS.find(n=>n.id===id);d.party=party;};
  set('s_caio1',[[rival,7],[16,6]]);
- set('s_caio2',[[stage(rival,1),17],[16,15],[133,16]]);
- set('s_caio3',[[stage(rival,2),32],[18,29],[[134,135,136,196,197][(S.bond+5)%5],30],[58,29]]);
+ set('s_caio2',[[stage(rival,1),16],[16,13],[133,14]]);
+ set('s_caio3',[[stage(rival,2),26],[18,24],[[134,135,136,196,197][(S.bond+5)%5],25],[58,24]]);
+ for(const d of STORY_NPCS)if(!d.league&&d.party)d.party=d.party.map(([s,l])=>[W.stageFor(s,l),l]);
 }
 function storyNpcVisible(def){
  if(!def.story)return true;if(!S)return false;
@@ -5693,7 +5719,7 @@ function drawStoryMarker(c){
  c.restore();}
 function storyMapDots(dot){if(!S)return;for(const t of stepTargets())dot(t[0]+.5,t[1]+.5,4.5,'#ffd23e');}
 /* ----- interação ----- */
-/* v8.0 • moradores com cultura própria em cada cidade */
+/* v8.1 • moradores com cultura própria em cada cidade */
 const SKINS=['#f3d3b6','#e8bf98','#c98a5e','#9c6a46','#6b4a32','#f0c9a8'];
 function cityFolk(){
  const out=[];
@@ -5724,7 +5750,7 @@ function folkInteract(npc){
  return true;
 }
 let lastCity=-2,cityCardT=null;
-/* v8.0 • Recantos: descoberta, desenho no mapa, rastreio e selos regionais */
+/* v8.1 • Recantos: descoberta, desenho no mapa, rastreio e selos regionais */
 const nestName=n=>C.pretty(P.species(n.sid).name);
 let nestT=0,recProv=null;
 function nestTick(){
@@ -5886,7 +5912,7 @@ function storyBoot(fresh){
 }
 
 
-/* ================= v8.0 • ARENA INTERNA DOS GINÁSIOS ================= */
+/* ================= v8.1 • ARENA INTERNA DOS GINÁSIOS ================= */
 let INT=null,pwT=0;
 function pauseWatch(force){
  const t=performance.now();if(!force&&t-pwT<400)return;pwT=t;if(!paused||!started)return;
@@ -6242,7 +6268,7 @@ requestAnimationFrame(frame);
 })();
 
 </script>
-<script>/* v8.0: guarda uma cópia para abrir sem internet (só quando hospedado) */
+<script>/* v8.1: guarda uma cópia para abrir sem internet (só quando hospedado) */
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>

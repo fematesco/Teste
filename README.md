@@ -56,6 +56,14 @@ O lançador de tortas virou um arsenal de verão:
 - Respingos, poças que secam com o tempo, gotas na tela quando você é atingido e o chiado do esguicho no som.
 - As viaturas dos Fiscais da Glicose têm canhão de água no teto. Elas aguentam mais água que um carro comum, mas encharcadas ficam paradas por alguns segundos.
 
+## Pessoas mais bonitas
+
+- Corpo articulado: coxa e canela com joelho, braço e antebraço com cotovelo, mãos, pescoço, quadril e tronco mais largo nos ombros.
+- Passada natural: o joelho dobra quando a perna vem para a frente, os braços balançam ao contrário das pernas, o corpo sobe e desce e inclina ao correr; o pé mais baixo sempre apoia no chão.
+- Rosto com olhos, sobrancelhas e nariz (de perto), e seis estilos de cabelo: curto, comprido, coque, black power, boné e raspado.
+- Roupas variadas: regata, manga curta ou comprida; calça, bermuda, saia ou vestido; tênis ou chinelo de dedo. Tons de pele, alturas e corpos diferentes, e gente de cabelo grisalho.
+- Sombra suave no chão. A Tia das Balas segura a bandeja com os dois braços e o herói segura a arma de água.
+
 ## Controles de toque (iPad e celular)
 
 - **A pé**: joystick analógico. Encoste o polegar em qualquer ponto da metade esquerda da tela e arraste: para cima anda, inclinando vira, empurrando até o fim corre.

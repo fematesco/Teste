@@ -74,10 +74,11 @@ body:has(#atlas:not([hidden])) #osm{z-index:7}
 #places button:nth-child(n+9):hover{color:#182b37}
 #atlas p{font-size:13px}
 #tip{font-size:14px;font-weight:bold;text-shadow:0 2px 6px #000,0 0 18px #000;pointer-events:none}
+#clk{color:#ffbf44;font-weight:900;margin-right:9px;font-variant-numeric:tabular-nums}#hourPick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:1.4vh 0}#hourPick small{width:100%}#hourPick button{padding:6px 9px;font-size:10px;opacity:.7}#hourPick button.on,#hourPick button.on:hover{opacity:1;border-color:#ffbf44;background:#ffbf44;color:#081621}@media(max-height:500px){#hourPick{margin:4px 0}#hourPick small{display:none}#hourPick button{padding:4px 6px;font-size:9px}}@media(pointer:fine) and (min-width:761px) and (min-height:500px){body #v6btns{top:auto;bottom:calc(3vw + 292px);flex-direction:row}}
 </style><body>
 <div id=loading><b>ILHA <em>GT</em>　 /　 CARREGANDO</b></div>
-<header><b>ILHA <em>GT</em></b><div id=loc><small>RIO DE JANEIRO</small><span id=street></span></div><div><span id=time></span><button id=garageBtn title="Garagem e som (G)">GARAGEM</button><button id=mapBtn>MAPA</button> <button id=cam aria-label="Alternar câmera" title="Câmera (C)"><svg width="16" height="13" viewBox="0 0 20 16" fill="none" stroke="white" stroke-width="2"><path d="M1 4h4l2-3h6l2 3h4v11H1Z"/><circle cx="10" cy="9" r="3.4"/></svg></button> <button id=mute aria-label="Som" title="Som (N)">SOM</button> <button id=pause aria-label="Pausar">II</button> <button id=reset aria-label="Reiniciar">↻</button></div></header>
-<div id=panel><label>RIO DE JANEIRO　 /　 MUNDO ABERTO</label><b id=title>Ilha do <br><em>Governador</em></b><div id=desc>Doce Ilha: o Barão do Adoçante quer acabar com os doces da Ilha. Ande a pé, peça carros com licença, use armas de água e ajude a Tia das Balas, a Dona Clacluda e o Fábio Júnior a manter a Ilha adoçada.</div><div id=fleetPicker><button id=prevCar aria-label="Veículo anterior">‹</button><div><small id=vehicleNo></small><b id=modelName></b><span id=modelDesc></span></div><button id=nextCar aria-label="Próximo veículo">›</button></div><div class="garage"><div id="swatches"><button aria-label="Laranja solar" title="Laranja solar" class="swatch selected" style="--col:#fb560b" data-color="#fb560b"></button><button aria-label="Vermelho" title="Vermelho" class="swatch " style="--col:#e00915" data-color="#e00915"></button><button aria-label="Azul elétrico" title="Azul elétrico" class="swatch " style="--col:#0169ef" data-color="#0169ef"></button><button aria-label="Pérola" title="Pérola" class="swatch " style="--col:#dededc" data-color="#dededc"></button><button aria-label="Grafite" title="Grafite" class="swatch " style="--col:#323842" data-color="#323842"></button></div><button id=orbit>GIRAR CARRO ↻</button></div><div class=mixers><span>Motor <input aria-label="Motor e efeitos" type=range id=effects value=55></span><span>Música <input aria-label="Música" type=range id=music value=28></span></div><div><button id=start>JOGAR</button><button id=goMap>ABRIR MAPA</button></div><details id=credits><summary>Créditos</summary><div>Adaptação do <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a>, de Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, sob <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Modelo original de Unity Fan (CC0). Materiais, placa, suspensão e geometria adaptados. Ruas, costa e base dos edifícios © colaboradores do OpenStreetMap, via BBBike. Base adaptada sob <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> • <a id="dataLink" download="ilha-osm.json" href="#">baixar dados</a>. Relevo aproximado, adaptado do Mapzen Terrain Tiles / SRTM. Texturas e panoramas de Poly Haven (CC0). Motor Three.js. Personagens inspirados em figuras populares da Ilha são homenagens fictícias e carinhosas: falas, papéis e situações do jogo são inventados.</div></details><div id=help>WASD anda ou dirige　 •　 F sai, entra ou pede carro　 •　 Espaço esguicha　 •　 1-3 armas　 •　 Shift corre　 •　 C câmera　 •　 M mapa　 •　 G garagem</div></div>
+<header><b>ILHA <em>GT</em></b><div id=loc><small>RIO DE JANEIRO</small><span id=clk>07:10</span><span id=street></span></div><div><span id=time></span><button id=garageBtn title="Garagem e som (G)">GARAGEM</button><button id=mapBtn>MAPA</button> <button id=cam aria-label="Alternar câmera" title="Câmera (C)"><svg width="16" height="13" viewBox="0 0 20 16" fill="none" stroke="white" stroke-width="2"><path d="M1 4h4l2-3h6l2 3h4v11H1Z"/><circle cx="10" cy="9" r="3.4"/></svg></button> <button id=mute aria-label="Som" title="Som (N)">SOM</button> <button id=pause aria-label="Pausar">II</button> <button id=reset aria-label="Reiniciar">↻</button></div></header>
+<div id=panel><label>RIO DE JANEIRO　 /　 MUNDO ABERTO</label><b id=title>Ilha do <br><em>Governador</em></b><div id=desc>Doce Ilha: o Barão do Adoçante quer acabar com os doces da Ilha. Ande a pé, peça carros com licença, use armas de água e ajude a Tia das Balas, a Dona Clacluda e o Fábio Júnior a manter a Ilha adoçada.</div><div id=fleetPicker><button id=prevCar aria-label="Veículo anterior">‹</button><div><small id=vehicleNo></small><b id=modelName></b><span id=modelDesc></span></div><button id=nextCar aria-label="Próximo veículo">›</button></div><div class="garage"><div id="swatches"><button aria-label="Laranja solar" title="Laranja solar" class="swatch selected" style="--col:#fb560b" data-color="#fb560b"></button><button aria-label="Vermelho" title="Vermelho" class="swatch " style="--col:#e00915" data-color="#e00915"></button><button aria-label="Azul elétrico" title="Azul elétrico" class="swatch " style="--col:#0169ef" data-color="#0169ef"></button><button aria-label="Pérola" title="Pérola" class="swatch " style="--col:#dededc" data-color="#dededc"></button><button aria-label="Grafite" title="Grafite" class="swatch " style="--col:#323842" data-color="#323842"></button></div><button id=orbit>GIRAR CARRO ↻</button></div><div id=hourPick><small>HORA DO DIA</small><button data-m=430>MANHÃ 7h10</button><button data-m=720>ALMOÇO 12h</button><button data-m=1050>FIM DE TARDE 17h30</button><button data-m=1200>NOITE 20h</button></div><div class=mixers><span>Motor <input aria-label="Motor e efeitos" type=range id=effects value=55></span><span>Música <input aria-label="Música" type=range id=music value=28></span></div><div><button id=start>JOGAR</button><button id=goMap>ABRIR MAPA</button></div><details id=credits><summary>Créditos</summary><div>Adaptação do <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a>, de Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, sob <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Modelo original de Unity Fan (CC0). Materiais, placa, suspensão e geometria adaptados. Ruas, costa e base dos edifícios © colaboradores do OpenStreetMap, via BBBike. Base adaptada sob <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> • <a id="dataLink" download="ilha-osm.json" href="#">baixar dados</a>. Relevo aproximado, adaptado do Mapzen Terrain Tiles / SRTM. Texturas e panoramas de Poly Haven (CC0). Motor Three.js. Personagens inspirados em figuras populares da Ilha são homenagens fictícias e carinhosas: falas, papéis e situações do jogo são inventados.</div></details><div id=help>WASD anda ou dirige　 •　 F sai, entra ou pede carro　 •　 Espaço esguicha　 •　 1-3 armas　 •　 Shift corre　 •　 C câmera　 •　 M mapa　 •　 G garagem</div></div>
 <canvas id=mini width=370 height=370></canvas><div id=atlas hidden><section><button id=return>VOLTAR</button><b>Ilha do Governador</b><p>Arraste para explorar. Amplie com a roda do mouse ou dois dedos. Toque na rua para selecionar.</p><div id=mapFrame><canvas id=large width=1600 height=960></canvas><div id=mapTools><button id=minus aria-label="Reduzir">−</button><span id=zoomTag>1×</span><button id=plus aria-label="Ampliar">+</button><button id=follow>Meu carro</button><button id=allMap>Ilha</button></div><button id=jump hidden></button></div><div id=places></div><small>As vias destacadas em amarelo têm asfalto regular.</small></section></div><a id=osm href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a><div id=tip></div>
 <footer><div class=pad><button id=a>‹</button><button id=d>›</button></div><div id=hud><span id=gear></span><span id=speed>0</span> <em>km/h</em><small id=surface>TERRA</small></div><div class=pad><button id=s>FREIO</button><button id=w style="border-color:#ffc457">GÁS</button></div></footer>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
@@ -1136,7 +1137,7 @@ function refPoint(o,e,u,front,back){
 function aimCar(o,dt){
  let e=o.e
  if(o.next&&o.cvFor!==o.next){o.cv=curveOf(o,e,o.next);o.cvFor=o.next}
- if(o.next&&o.n2For!==o.next){o.n2For=o.next;o.next2=nextLink({e:o.next,kind:o.kind,dest:o.dest,chase:o.chase});o.cv2=o.next2?curveOf(o,o.next,o.next2):null}
+ if(o.next&&o.n2For!==o.next){o.n2For=o.next;o.next2=nextLink({e:o.next,kind:o.kind,dest:o.dest,chase:o.chase,route:o.route,ri:o.ri});o.cv2=o.next2?curveOf(o,o.next,o.next2):null}
  let front=o.next?o.cv:null,bus=o.kind===5,Ld=(bus?6:4.2)+o.v*.42,S=o.u+Ld,T
  if(S<=e.r.len||!o.next)T=refPoint(o,e,min(S,e.r.len),front,o.back)
  else T=refPoint(o,o.next,min(S-e.r.len,o.next.r.len),o.cv2,front)
@@ -2047,6 +2048,7 @@ function put(m,c,X,Y,Z,w,h,d,rot,tilt=0,roll=0){
  if(c!==null)m.setColorAt(i,C.set(c))
 }
 function nextLink(o){
+ if(o.route)return routeNext(o)
  let best=null,score=-20,back=null
  for(let e of junctionGraph.get(o.e.key)||[]){
  let dot=e.s*o.e.s+e.c*o.e.c
@@ -2076,50 +2078,18 @@ function aimCarOld(o,dt){
  }
 }
 function seedFlow(){
- let nearby=new Set;region(x,t,240,c=>c.paths.forEach(r=>{if(r.len>12)nearby.add(r)}))
- let list=[...nearby];if(!list.length)return
- let here=near(x,t).s
- for(let j=0;j<150&&flow.length<30;j++){
- let r=j<8?here:list[floor(Math.random()*list.length)]
- if(!r)continue
- let kind=(j===0||Math.random()<.14)&&r.quality>1?5:1+floor(Math.random()*4)
- if(kind<5&&Math.random()<.16)kind=6
- else if(kind<5&&Math.random()<.34)kind=[7,8,9,11,12,8,9][floor(Math.random()*7)]
- if(kind===12&&r.quality<2)kind=8
- if(DI&&DI.want&&Math.random()<.3)kind=DI.want
- if(kind===5&&flow.filter(o=>o.kind===5).length>=3)continue
- let e=r.drive[floor(Math.random()*r.drive.length)],u=r.len*Math.random()
- if(j===0&&r.len>47){
- let ahead=sin(yaw)*r.sin+cos(yaw)*r.cos>0?1:-1
- e=r.drive.find(q=>q.dir===-ahead)||r.drive[0]
- u=(x-e.x)*e.s+(t-e.z)*e.c+(e.dir===ahead?44:-45)
- if(u<0||u>r.len)continue
- }
- let o={e,u,kind,v:6+Math.random()*4,len:fleet[kind].l,color:[5,6,7,10].includes(kind)?0xffffff:kind===12?[0xf2f2f0,0xd9d4c4,0xbfc4c8,0xe8d9a0][floor(Math.random()*4)]:kind===9||kind===11?[0xd23a1f,0x2a6fae,0xe6c229,0x2f8f5a,0x1a1a1a,0xf2f2f0][floor(Math.random()*6)]:vehicleColours[floor(Math.random()*vehicleColours.length)],stall:0,dwell:0}
- o.next=nextLink(o);aimCar(o,0)
- let distance=hypot(o.x-x,o.z-t)
- if(distance>235||distance<(elapsed<.4?15:57)||elapsed>=.4&&distance<195&&v6seen(o.x,o.z)||flow.some(q=>hypot(q.x-o.x,q.z-o.z)<q.len+o.len+6))continue
- flow.push(o);v6spawned(o)
- }
- lifeGroups()
- for(let j=0;j<200&&walkers.length<38-lifeReserve();j++){
- let r=j<9?here:list[floor(Math.random()*list.length)]
- if(!r||r.len<20)continue
- let u=4+Math.random()*(r.len-8),side=Math.random()<.5?-1:1,L=side*(r.w+1.1)
- let [X,Z]=pointOn(r.drive[0],u,L),d=hypot(X-x,Z-t)
- if(d>130||d<(elapsed<.5?7:40)||elapsed>=.5&&d<92&&v6seen(X,Z,2)||walkers.some(q=>hypot(X-q.X,Z-q.Z)<2))continue
- walkers.push({want:Math.random()<.2,X,Z,u,L,r,speed:(Math.random()<.5?-1:1)*(1.02+Math.random()*.67),skin:[0x7b442d,0xb46d46,0xf3bf93,0x502a1c][j%4],shirt:[0xfde7bb,0x2a6584,0xc23727,0x1a2a2b,0xf5bf32,0x1c8561][j%6],size:.91+.17*Math.random()})
- }
+ popTick();popBoard()
 }
 let nextSpawn=0
-function clearTraffic(){let keep=flow.filter(o=>o.keep);flow.length=walkers.length=0;flow.push(...keep);nextSpawn=0}
+function clearTraffic(){let keep=flow.filter(o=>o.keep);flow.length=walkers.length=0;flow.push(...keep);nextSpawn=0;popClear()}
 function traffic(dt){
- if(elapsed>=nextSpawn){seedFlow();nextSpawn=elapsed+.77}
+ popClock(dt)
+ if(elapsed>=nextSpawn){seedFlow();nextSpawn=elapsed+.25}
  for(let m of crowd.values())m.count=0
  for(let j=flow.length-1;j>=0;j--){
  let o=flow[j];if(o.static){if(v6static(o,dt))flow.splice(j,1);continue}
  let r=o.e.r,bus=o.kind===5,S=sin(o.a),K=cos(o.a),d=hypot(x-o.x,t-o.z)
- if(v6gone(o,d)){flow.splice(j,1);continue}
+ if(v6gone(o,d)){popGone(o);flow.splice(j,1);continue}
  let goal=(bus?9.5:r.quality===1?7.5:13.6)*(fleet[o.kind].cruise||1)
  goal=min(goal,turnLimit(o,r))
  goal=v6car(o,goal,dt,d)
@@ -2140,7 +2110,7 @@ function traffic(dt){
  o.v+=cl(goal-o.v,-dt*8.1,dt*(bus?1.6:2.65)*(fleet[o.kind].acc||1));o.u+=o.v*dt
  o.stall=o.v<.4?o.stall+dt:0
  if(o.u>=r.len){
- if(!o.next){flow.splice(j,1);continue}
+ if(!o.next){popGone(o);flow.splice(j,1);continue}
  o.u-=r.len;o.back=o.cvFor===o.next?o.cv:null;o.e=o.next;o.next=o.n2For===o.e?o.next2:nextLink(o);o.stopped=false
  }
  aimCar(o,dt);kick(o,dt)
@@ -2151,7 +2121,7 @@ function traffic(dt){
  lifeFrame()
  for(let j=walkers.length-1;j>=0;j--){
  let o=walkers[j]
- let dw=hypot(x-o.X,t-o.Z);if(dw>170||dw>138&&!v6seen(o.X,o.Z,2))walkers.splice(j,1);else pedestrian(o,dt)
+ let dw=hypot(x-o.X,t-o.Z);if(o.gone||dw>170||dw>138&&!v6seen(o.X,o.Z,2)){popGone(o);walkers.splice(j,1)}else pedestrian(o,dt)
  }
  for(let m of crowd.values()){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
 }
@@ -2846,6 +2816,7 @@ function v6car(o,goal,dt,d){
  if(o.pied>0){o.pied-=dt;goal=0}
  if(o.melado>0){o.melado-=dt;return 0}
  if(o.chase)return chaseGoal(o,goal,dt,d)
+ if(o.route)goal=popDrive(o,goal)
  if(o.dest&&!o.parkT){
   let dd=hypot(o.dest[0]-o.x,o.dest[1]-o.z)
   if(dd<60&&r.quality<=2&&r.w>=2.6&&r.len>14&&o.u>4&&o.u<r.len-7&&o.kind!==5)o.parkT=7+Math.random()*16
@@ -3372,14 +3343,14 @@ function borrow(o){
  if(o.kind===10)no='Viatura da fiscalização não se empresta! E pode ir guardando essa pistola d’água.'
  else if(o.refuse)no='Depois desse banho? Nem pensar!'
  else if(DI.heat>=3&&Math.random()<.45)no='Com os fiscais atrás de você? Melhor não, viu...'
- if(no){lines.push(['Motorista',no]);say(lines);o.dwell=0;o.refuse=true;if(o.kind!==10)sfx('horn',.6);return}
+ if(no){lines.push([popOwner(o),no]);say(lines);o.dwell=0;o.refuse=true;if(o.kind!==10)sfx('horn',.6);return}
  let ans=o.kind===5?'Ônibus? Tá bom... mas leva os passageiros até o ponto final, hein!':o.kind===6?'Pode levar o táxi! A corrida é por conta da casa.':DRIVER_YES[floor(Math.random()*DRIVER_YES.length)]
- lines.push([o.kind===5?'Motorista do ônibus':o.kind===6?'Taxista':'Motorista',ans])
+ lines.push([popOwner(o),ans])
  say(lines)
  // o motorista desce e segue a pé
  let e=o.e
  if(e){let r=e.r,u=e.dir===1?o.u:r.len-o.u,side=e.dir===1?1:-1
-  walkers.push({X:o.x,Z:o.z,u:cl(u,3,r.len-3),L:side*(r.w+1.1),r,speed:(Math.random()<.5?-1:1)*1.3,skin:[0x7b442d,0xb46d46,0xf3bf93,0x502a1c][floor(Math.random()*4)],shirt:[0xfde7bb,0x2a6584,0xc23727,0x1a2a2b,0xf5bf32,0x1c8561][floor(Math.random()*6)],size:.95+.12*Math.random()})}
+  let pw=popLend(o);if(pw&&pw.wr){walkers.push(pw)}else walkers.push({res:pw?pw.res:undefined,X:o.x,Z:o.z,u:cl(u,3,r.len-3),L:side*(r.w+1.1),r,speed:(Math.random()<.5?-1:1)*1.3,skin:[0x7b442d,0xb46d46,0xf3bf93,0x502a1c][floor(Math.random()*4)],shirt:[0xfde7bb,0x2a6584,0xc23727,0x1a2a2b,0xf5bf32,0x1c8561][floor(Math.random()*6)],size:.95+.12*Math.random()})}
  boardCar(o,o.kind,o.kind===6?0xf5c518:o.kind===7?0x2f78c0:o.color)
  toast(fleet[o.kind].name+' · '+fleet[o.kind].desc)
 }
@@ -3507,6 +3478,8 @@ function context(){
   return {k:'F',txt:'Sair do carro',fn:exitCar}
  }
  for(let w of walkers)if(w.want&&!(w.down>0)&&w.X!==undefined&&hypot(w.X-x,w.Z-t)<2.4)return {k:'F',txt:'Vender um doce (R$ 7)',fn:()=>sellTo(w)}
+ {let tw=null,td=2.6;for(let w of walkers)if(w.res!==undefined&&!(w.down>0)&&!(w.scared>0)&&w.X!==undefined){let d=hypot(w.X-x,w.Z-t);if(d<td){td=d;tw=w}}
+  if(tw)return {k:'F',txt:'Conversar com '+(popName(tw.res).fem?'a ':'o ')+popName(tw.res).first,fn:()=>popTalk(tw)}}
  if(DI.park){let p=DI.park,g=fleet[p.kind];if(hypot(p.x-x,p.t-t)<g.l+1.6)return {k:'F',txt:'Entrar no '+g.name,fn:enterPark}}
  let best=null,bd=9
  for(let o of flow){
@@ -3907,7 +3880,7 @@ const P5={
 }
 function ppick(a,r){return a[floor(r*a.length)%a.length]}
 function makeLook(o){
- let R=Math.random,old=R()<.12
+ let n=0,R=o&&o.res!==undefined?()=>hh(o.res,90,n++):Math.random,old=o&&o.res!==undefined?POP.rAge[o.res]>=62:R()<.12
  let lk={
   skin:ppick(P5.skin,R()),hair:old?ppick([0x9c9a98,0xd8d6d2,0x7a7876],R()):ppick(P5.hair,R()),
   shirt:ppick(P5.shirt,R()),pants:ppick(P5.pants,R()),
@@ -4084,17 +4057,25 @@ function pathStep(o,dt){
  o.halt=false
  if(p.cross&&!p.on){p.on=true;LIFE.cross.push(o)}
  let v=abs(o.speed)*(p.cross?1.3:1)*dt
- if(d<=v||d<.05){o.X=p.X;o.Z=p.Z;o.r=p.r;o.u=p.u;o.L=p.L;o.speed=p.sp;o.path=null;return}
+ if(d<=v||d<.05){
+  if(p.end){o.X=p.X;o.Z=p.Z;o.path=null;o.gone=true;return}
+  o.X=p.X;o.Z=p.Z;o.r=p.r;o.u=p.u;o.L=p.L;o.speed=p.sp;o.path=null;return}
  o.X+=dx/d*v;o.Z+=dz/d*v
 }
 function roadStep(o,dt){
  let r=o.r
  o.u+=dt*o.speed
  let g0=nodeGap(r,0),g1=nodeGap(r,1)
+ // com rota: no último trecho, entra no destino ao passar pela porta
+ if(o.wr&&o.wi===o.wr.length-1){
+  let du=cl(o.du,g0,r.len-g1)
+  if(o.speed>0&&o.u>=du||o.speed<0&&o.u<=du){o.u=du;[o.X,o.Z]=pointOn(r.drive[0],o.u,o.L);routeArrive(o);return}
+ }
  if(o.u>r.len-g1||o.u<g0){
   let end=o.u>r.len/2?1:0
   o.u=cl(o.u,g0,r.len-g1)
-  if(!(Math.random()<.88&&lifeTurn(o,end)))o.speed*=-1
+  if(o.wr){if(routeTurn(o,end))return;o.speed*=-1}
+  else if(!(Math.random()<.88&&lifeTurn(o,end)))o.speed*=-1
   else return
  }
  let [X,Z]=pointOn(r.drive[0],o.u,o.L)
@@ -4124,7 +4105,9 @@ function pedestrian(o,dt){
  o.seen=LIFE.f
  let X0=o.X,Z0=o.Z
  o.halt=false;o.lookA=o.path&&o.path.cross&&!o.path.go?o.lookA:0
- if(o.stand)standStep(o,dt)
+ if(o.until!==undefined)popStand(o)
+ if(o.talkT>0){o.talkT-=dt;o.halt=true;o.a=atan2(x-o.X,t-o.Z)}
+ else if(o.stand)standStep(o,dt)
  else if(o.path)pathStep(o,dt)
  else roadStep(o,dt)
  if(o.path&&!o.path.cross&&!o.halt&&dt>0&&o.X===X0)pathStep(o,dt)
@@ -4135,7 +4118,7 @@ function pedestrian(o,dt){
  let Y=base(X,Z),k=o.size,lk=o.look||makeLook(o)
  lifeItem(o,lk)
  lk.headA=o.lookA||0
- lk.gest=o.stand&&o.group&&o.group.talker===o?elapsed+(o.seed||0):null
+ lk.gest=o.talkT>0||o.stand&&o.group&&o.group.talker===o?elapsed+(o.seed||0):null
  if(o.halt){
   drawPerson(limb,headMesh,X,Z,o.a+(o.lookA||0)*.35,elapsed*1.3+(o.seed||X),0,k,null,o.shirt,0,0,Y,lk,.04)
  }else{
@@ -4233,6 +4216,659 @@ html body #tjoy i{width:46px;height:46px;margin:-23px 0 0 -23px}
  document.head.appendChild(st)
 })()
 
+// ===== Ilha viva: cada morador tem casa, rotina e destino; cada carro tem dono e viagem =====
+// Relógio do jogo: 1 s real = 6 s na Ilha (um dia dura 4 horas de jogo)
+var CLK={min:7*60+10,day:0,scale:6}
+var POP=null
+function hh(a,b=0,c=0){let h=Math.imul(a|0,374761393)^Math.imul((b|0)+7,668265263)^Math.imul((c|0)+13,2246822519);h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;h=Math.imul(h^(h>>>15),2246822519);h^=h>>>13;return (h>>>0)/4294967296}
+const P8={
+ m:['João','José','Carlos','Paulo','Luiz','Marcos','Rafael','Bruno','Pedro','Lucas','Gabriel','Mateus','Rodrigo','Fernando','André','Thiago','Diego','Felipe','Leandro','Wagner','Sérgio','Roberto','Antônio','Francisco','Jorge','Ricardo','Eduardo','Alexandre','Vinícius','Caio','Arthur','Davi','Miguel','Heitor','Bernardo','Enzo','Renan','Fábio','Márcio','Wellington','Edson','Gilberto','Nilton','Valdir','Luciano'],
+ f:['Maria','Ana','Juliana','Fernanda','Patrícia','Aline','Camila','Amanda','Bruna','Letícia','Carla','Márcia','Sandra','Cláudia','Rosângela','Vera','Lúcia','Beatriz','Larissa','Gabriela','Vitória','Alice','Helena','Valentina','Laura','Sofia','Débora','Tatiane','Simone','Regina','Neide','Sônia','Elaine','Priscila','Rayane','Jéssica','Daniele','Luana','Kátia','Cristina','Marlene','Terezinha','Glória','Ivone','Rita'],
+ s:['Silva','Santos','Oliveira','Souza','Lima','Pereira','Ferreira','Costa','Rodrigues','Almeida','Nascimento','Carvalho','Araújo','Ribeiro','Gomes','Martins','Barbosa','Rocha','Dias','Teixeira','Moreira','Cardoso','Mendes','Freitas','Correia','Pinto','Vieira','Monteiro','Batista','Campos','Macedo','Lopes','Fonseca','Coelho','Machado','Andrade','Ramos','Nunes','Cavalcanti','Moura','Brito','Siqueira','Peixoto','Antunes','Xavier'],
+ shop:['Padaria','Mercadinho','Farmácia','Lanchonete','Loja de roupas','Açougue','Salão de beleza','Oficina','Papelaria','Pet shop','Hortifrúti','Bar','Restaurante','Academia','Ótica','Lava-jato','Loja de material de construção','Sorveteria','Barbearia','Clínica'],
+ market:['Supermercado','Mercado','Atacadão'],
+ school:['Cecília Meireles','Monteiro Lobato','Tia Ciata','Darcy Ribeiro','Anísio Teixeira','Paulo Freire','Chiquinha Gonzaga','Machado de Assis','Pixinguinha','Carolina Maria de Jesus','Cartola','Vinicius de Moraes','Clarice Lispector','Noel Rosa','Tom Jobim'],
+ kinds:['comércio','mercado','escola','shopping','barcas','aeroporto','clube','igreja','praça','praia']
+}
+const ROLE=['criança','estudante','universitário','trabalhador','do lar','aposentado','taxista']
+function popInit(){
+ if(POP)return POP
+ let T0=performance.now(),homes=city.homes,Hn=homes.length
+ // ---------- lugares de destino ----------
+ let px=[],pz=[],pk=[],ph=[],pr=[]
+ function addPlace(X,Z,k,home,r){px.push(X);pz.push(Z);pk.push(k);ph.push(home);pr.push(r);return px.length-1}
+ for(let i=0;i<Hn;i++){
+  let h=homes[i],q=near(h[0],h[1]),s=q.s;if(!s)continue
+  let avenue=s.quality>=2&&q.dist<max(h[2],h[3])*.6+s.w+10,zone=h[6]||0
+  let k=-1
+  if(avenue&&!h[7]){
+   let pc=[2,3,6,9,12].includes(zone)?.8:.45
+   if(hh(i,7)<pc)k=h[2]*h[3]>=380&&h[2]<60&&h[3]<60&&hh(i,8)<.55?1:0
+  }else if(!h[7]&&h[5]<=3&&hh(i,9)<.0019)k=2
+  if(k<0)continue
+  let dx=h[0]-q.X,dz=h[1]-q.Z,dl=hypot(dx,dz)||1,off=min(dl,s.w+1.2)
+  addPlace(q.X+dx/dl*off,q.Z+dz/dl*off,k,i,s)
+ }
+ const POI={cocota:4,plaza:3,luso:6,ajuda:7,galeao:5,aviao:8,bica:9,zumbi:9,bandeira:9,pitang:9,ribeira:9,monero:8,bancarios:8,jg:8,paranapua:8,dende:8,cacuia:8,galeaoEstr:8}
+ let poiIdx={}
+ for(let id in POI){try{let p=spot(id);poiIdx[id]=addPlace(p.X,p.Z,POI[id],-1-Object.keys(poiIdx).length,p.r)}catch(e){}}
+ let Pn=px.length
+ const PX=new Float32Array(px),PZ=new Float32Array(pz),PK=new Uint8Array(pk),PH=new Int32Array(ph)
+ // grade de lugares para achar o mais próximo
+ const GS=300,pg=new Map
+ for(let p=0;p<Pn;p++){let key=floor(PX[p]/GS)+','+floor(PZ[p]/GS);if(!pg.has(key))pg.set(key,[]);pg.get(key).push(p)}
+ const farCache=new Map
+ function nearPlaces(X,Z,kinds,R,maxN){
+  let gx=floor(X/GS),gz=floor(Z/GS)
+  if(R>600){
+   // raio grande: lista dos mais próximos do quarteirão (calculada uma vez por célula)
+   let key=gx+','+gz+':'+kinds.join('.'),l=farCache.get(key)
+   if(!l){let cx=(gx+.5)*GS,cz=(gz+.5)*GS,all=[];for(let k of kinds)for(let p of byKind[k])all.push([hypot(PX[p]-cx,PZ[p]-cz),p]);all.sort((u,v)=>u[0]-v[0]);l=all.slice(0,10).map(v=>v[1]);farCache.set(key,l)}
+   let out=[];for(let p of l){let d=hypot(PX[p]-X,PZ[p]-Z);if(d<R)out.push([d,p])}
+   out.sort((u,v)=>u[0]-v[0]);return out.slice(0,maxN||6).map(v=>v[1])
+  }
+  let out=[],n=Math.ceil(R/GS)
+  for(let a=-n;a<=n;a++)for(let b=-n;b<=n;b++){let l=pg.get((gx+a)+','+(gz+b));if(l)for(let p of l)if(kinds.includes(PK[p])){let d=hypot(PX[p]-X,PZ[p]-Z);if(d<R)out.push([d,p])}}
+  out.sort((u,v)=>u[0]-v[0]);return out.slice(0,maxN||6).map(v=>v[1])
+ }
+ let byKind=[];for(let k=0;k<10;k++)byKind[k]=[];for(let p=0;p<Pn;p++)byKind[PK[p]].push(p)
+ // ---------- moradores ----------
+ const hFirst=new Uint32Array(Hn+1),cFirst=new Uint32Array(Hn+1)
+ let N=0,C=0
+ for(let i=0;i<Hn;i++){
+  let bld=homes[i][5]>=4
+  hFirst[i]=N;cFirst[i]=C
+  N+=bld?20+floor(hh(i,2)*11):4+(hh(i,2)<.5?0:1)
+  C+=bld?5+floor(hh(i,3)*6):1+(hh(i,3)<.45?1:0)
+ }
+ hFirst[Hn]=N;cFirst[Hn]=C
+ const rHome=new Uint32Array(N),rAge=new Uint8Array(N),rRole=new Uint8Array(N),rCar=new Int16Array(N).fill(-1)
+ const OUT=3,oPlace=new Int32Array(N*OUT).fill(-1),oGo=new Uint16Array(N*OUT),oBack=new Uint16Array(N*OUT),oMode=new Uint8Array(N*OUT),oOut=new Uint8Array(N*OUT)
+ const tri=(r)=>(hh(r,25)+hh(r,26))*.5
+ for(let i=0;i<Hn;i++){
+  let h=homes[i],X=h[0],Z=h[1],n0=hFirst[i],n=hFirst[i+1]-n0,cars=cFirst[i+1]-cFirst[i],bld=h[5]>=4
+  let carNext=0,drivers=[]
+  for(let k=0;k<n;k++){
+   let r=n0+k;rHome[r]=i
+   let kk=bld?k%4:k,a=hh(i,k,11),age
+   if(kk<2)age=24+floor(a*44)
+   else{let b=hh(i,k,12);age=b<.4?1+floor(a*17):b<.6?18+floor(a*12):b<.82?30+floor(a*35):65+floor(a*25)}
+   rAge[r]=age
+   let role=age<6?0:age<18?1:age<25?(hh(i,k,14)<.45?2:3):age<65?(hh(i,k,14)<.8?3:4):5
+   if(role===3&&hh(i,k,15)<.025)role=6
+   rRole[r]=role
+   if(age>=18&&age<=78&&hh(i,k,13)<.7)drivers.push(r)
+  }
+  // carros: primeiro para quem trabalha longe, depois para os outros motoristas
+  drivers.sort((u,v)=>(rRole[v]===6?9:rRole[v]===3?2:rRole[v]===2?1:0)-(rRole[u]===6?9:rRole[u]===3?2:rRole[u]===2?1:0))
+  for(let r of drivers){if(carNext>=cars)break;rCar[r]=carNext++}
+  for(let k=0;k<n;k++){
+   let r=n0+k,role=rRole[r],o=r*OUT,ob=0
+   const out=(place,go,back,outdoor,night)=>{
+    if(!(place>=0)||ob>=OUT)return
+    let d=hypot(PX[place]-X,PZ[place]-Z),car=rCar[r]>=0,mode
+    if(role===6)mode=2
+    else if(car&&d>(rAge[r]>=60?250:380))mode=2
+    else if(d<(rAge[r]>=65?950:1700))mode=1
+    else mode=3
+    oPlace[o+ob]=place;oGo[o+ob]=max(0,min(1439,go|0));oBack[o+ob]=night?(back|0)%1440:min(1439,max(oGo[o+ob]+10,back|0));oMode[o+ob]=mode;oOut[o+ob]=outdoor?1:0;ob++
+   }
+   const pick=(kinds,R,salt)=>{let l=nearPlaces(X,Z,kinds,R,5);return l.length?l[floor(hh(r,salt)*l.length)]:-1}
+   const anyOf=(k,salt)=>{let l=byKind[k];return l.length?l[floor(hh(r,salt)*l.length)]:-1}
+   let u1=hh(r,21),u2=hh(r,22),u3=hh(r,23),u4=hh(r,24)
+   if(role===1){
+    let sc=pick([2],3500,30);if(sc<0)sc=anyOf(2,31)
+    if(u1<.6)out(sc,6*60+25+u2*35,12*60+u3*40);else out(sc,12*60+15+u2*35,17*60+20+u3*40)
+    if(u4<.35)out(pick([8,9],2000,32),(u1<.6?15*60:18*60+30)+u2*60,(u1<.6?17*60:20*60)+u3*50,true)
+   }else if(role===2){
+    out(u1<.7?poiIdx.cocota:poiIdx.galeaoEstr,6*60+30+u2*90,16*60+u3*300)
+    if(u4<.3)out(pick([8,9,6],2500,33),19*60+u2*40,21*60+u3*90,true)
+    else if(u4<.42)out(pick([0],1800,48),21*60+30+u2*90,23*60+50+u3*200,false,true)
+   }else if(role===3||role===6){
+    let w,start=6*60+tri(r)*180,len=8*60+u3*120
+    // plantão da noite: aeroporto, shopping, padaria e taxistas da madrugada
+    if(hh(r,29)<(role===6?.35:.05)){
+     let nw=role===6?[poiIdx.cocota,poiIdx.galeao,poiIdx.plaza][floor(u1*3)]:u1<.5?poiIdx.galeao:u1<.7?poiIdx.plaza:pick([0],1500,45)
+     let st=20*60+30+u2*150;out(nw,st,st+7*60+u3*90,false,true)
+     if(u4<.3)out(pick([1,0],1500,46),11*60+u2*120,12*60+u2*120+u3*40)
+     continue
+    }
+    if(role===6)w=[poiIdx.cocota,poiIdx.galeao,poiIdx.plaza][floor(u1*3)]
+    else if(u1<.08)w=poiIdx.galeao
+    else if(u1<.19)w=poiIdx.cocota
+    else if(u1<.25)w=poiIdx.plaza
+    else if(u1<.29)w=pick([2],3000,34)
+    else if(u1<.52)w=pick([0,1],2600,35)
+    else w=anyOf(u2<.8?0:1,36)
+    if(w===poiIdx.cocota)start=5*60+45+tri(r)*100
+    if(rCar[r]>=0&&hh(r,27)<.22&&w>=0&&hypot(PX[w]-X,PZ[w]-Z)>380){
+     // almoça em casa: vai, volta no almoço, vai de novo
+     let lunch=11*60+30+hh(r,28)*90
+     out(w,start,lunch);out(w,lunch+50,start+len)
+    }else out(w,start,start+len)
+    if(u4<.22)out(pick([1,0],1200,37),start+len+40+u2*60,start+len+70+u2*80)
+    else if(u4<.42)out(pick([8,9,6],2200,38),19*60+u2*45,20*60+30+u3*80,true)
+    else if(rAge[r]<40&&u4<.52)out(pick([0],1800,47),21*60+u2*100,23*60+40+u3*210,false,true)
+   }else if(role===4){
+    out(pick([1,0],1500,39),8*60+30+u1*150,9*60+40+u1*150+u2*50)
+    if(u2<.5)out(pick([1],4000,43),11*60+u3*120,12*60+u3*120+u4*50)
+    if(u3<.55)out(pick([8,9,7],1500,40),15*60+30+u2*90,17*60+u4*90,true)
+   }else if(role===5){
+    out(pick([0],900,41),6*60+20+u1*180,7*60+u1*180+u2*50,u3<.4)
+    if(u2<.35)out(pick([1],4000,44),10*60+u3*150,11*60+u3*150+u4*40)
+    if(u4<.6)out(pick([8,9,7],1200,42),15*60+u2*120,16*60+30+u2*120+u3*60,true)
+   }
+  }
+ }
+ // ---------- índice das saídas por horário (para achar quem está a caminho) ----------
+ const B=144,bucket=[];for(let b=0;b<B;b++)bucket[b]=[]
+ for(let r=0;r<N;r++)for(let j=0;j<OUT;j++){let o=r*OUT+j;if(oPlace[o]<0||oMode[o]===0)continue
+  bucket[floor(oGo[o]/10)].push(o*2);bucket[floor(oBack[o]/10)].push(o*2+1)}
+ const buckets=bucket.map(b=>Int32Array.from(b))
+ // quem está em cada lugar ao ar livre (praça, praia, porta da padaria)
+ const atPlace=new Map
+ for(let o=0;o<N*OUT;o++){if(oPlace[o]<0||!oOut[o])continue;let p=oPlace[o];if(!atPlace.has(p))atPlace.set(p,[]);atPlace.get(p).push(o)}
+ POP={PX,PZ,PK,PH,Pn,nearPlaces,byKind,poiIdx,hFirst,cFirst,rHome,rAge,rRole,rCar,oPlace,oGo,oBack,oMode,oOut,OUT,N,C,buckets,atPlace,
+  active:new Map,done:new Set,lent:new Set,routes:new Map,scan:0,tick:0,prevMin:CLK.min,firstPass:true,ms:0,astar:0}
+ POP.initMs=Math.round(performance.now()-T0)
+ return POP
+}
+// ---------- identidade de cada morador ----------
+function popName(r){
+ let P=POP,i=P.rHome[r],k=r-P.hFirst[i],fem=hh(i,k,16)<.52,sur=P8.s[floor(hh(i,17)*P8.s.length)],sur2=P8.s[floor(hh(i,k,18)*P8.s.length)]
+ let first=(fem?P8.f:P8.m)[floor(hh(i,k,19)*(fem?P8.f:P8.m).length)]
+ return {first,full:first+' '+(sur2!==sur&&hh(i,k,20)<.5?sur2+' ':'')+sur,fem}
+}
+function homeStreet(i){let h=city.homes[i],q=near(h[0],h[1]);return q.s?.name||''}
+function emB(b){return /^(Praia|Freguesia|Portuguesa|Ribeira|Cidade|Ilha|Vila|Ponta)/.test(b)?'na ':/^Pitangueiras/.test(b)?'nas ':/^Bancários/.test(b)?'nos ':'no '}
+function popAddress(r){
+ let P=POP,i=P.rHome[r],h=city.homes[i],k=r-P.hFirst[i],st=homeStreet(i),num=10+floor(hh(i,30)*980)
+ let bairro=districts[h[6]]?.[0]||'Ilha do Governador'
+ let where=(st?st:'rua sem nome')+', '+num,prep=!st?'numa ':/^(Largo|Beco|Caminho|Morro|Parque|Conjunto|Condomínio)/.test(st)?'no ':'na '
+ if(h[5]>=4)where+=', apartamento '+((floor(k/4)%max(1,h[5]-1)+1)*100+(k%4)+1)
+ return {where,bairro,bld:h[5]>=4,prep,st}
+}
+function placeName(p){
+ let P=POP,k=P.PK[p]
+ if(k>=3){for(let id in P.poiIdx)if(P.poiIdx[id]===p)return {cocota:'as Barcas do Cocotá',plaza:'o Ilha Plaza',luso:'o Luso-Brasileiro',ajuda:'a igreja de N. Sra. da Ajuda',galeao:'o Galeão',aviao:'a Praça do Avião',bica:'a Praia da Bica',zumbi:'a Praia do Zumbi',bandeira:'a Praia da Bandeira',pitang:'a Praia das Pitangueiras',ribeira:'a Praia da Ribeira',monero:'a praça do Moneró',bancarios:'a praça dos Bancários',jg:'a praça do Jardim Guanabara',paranapua:'a praça da Paranapuã',dende:'a praça do Dendê',cacuia:'a praça da Cacuia',galeaoEstr:'a praça da Estrada do Galeão'}[id]||'um lugar da Ilha'}
+ let i=P.PH[p],st=i>=0?homeStreet(i):''
+ if(k===2)return 'a Escola Municipal '+P8.school[floor(hh(i,50)*P8.school.length)]
+ let n=k===1?P8.market[floor(hh(i,51)*3)]:P8.shop[floor(hh(i,52)*P8.shop.length)]
+ return (/^[AEIOU]/.test(n)?'o ':['Padaria','Farmácia','Lanchonete','Loja de roupas','Oficina','Papelaria','Academia','Ótica','Loja de material de construção','Sorveteria','Barbearia','Clínica'].includes(n)?'a ':'o ')+n+(st?' da '+st:'')
+}
+function carOf(r){
+ let P=POP,i=P.rHome[r],s=P.rCar[r];if(s<0)return null
+ if(P.rRole[r]===6)return {kind:6,color:0xffffff,id:P.cFirst[i]+s}
+ let u=hh(i,s,60),kind=u<.2?1:u<.4?2:u<.56?3:u<.7?4:u<.78?8:u<.85?9:u<.91?7:u<.95?12:11
+ let color=[7].includes(kind)?0xffffff:kind===12?[0xf2f2f0,0xd9d4c4,0xbfc4c8,0xe8d9a0][floor(hh(i,s,61)*4)]:kind===9||kind===11?[0xd23a1f,0x2a6fae,0xe6c229,0x2f8f5a,0x1a1a1a,0xf2f2f0][floor(hh(i,s,61)*6)]:vehicleColours[floor(hh(i,s,61)*vehicleColours.length)]
+ return {kind,color,id:P.cFirst[i]+s}
+}
+// pernas da viagem: o = índice da saída, leg = 0 ida / 1 volta
+function legEnds(o,leg){
+ let P=POP,r=floor(o/P.OUT),h=city.homes[P.rHome[r]],p=P.oPlace[o]
+ let home=[h[0],h[1]],pl=[P.PX[p],P.PZ[p]]
+ return leg?[pl,home]:[home,pl]
+}
+function legDur(o,leg,len){
+ // minutos de jogo previstos para a viagem (movimento é em tempo real; o relógio corre 6x)
+ let P=POP,m=P.oMode[o],v=m===2?8.5:m===1?1.3:1.3
+ if(m===3)len=min(len,420)
+ return len*1.3/v*CLK.scale/60
+}
+// ---------- rotas: carros preferem as vias principais; pedestres, o caminho mais curto ----------
+var RT=null
+function rtInit(){
+ if(RT)return RT
+ let id=new Map,nx=[],nz=[],out=[],walk=[]
+ const nid=(k,X,Z)=>{let v=id.get(k);if(v===undefined){v=nx.length;id.set(k,v);nx.push(X);nz.push(Z);out.push([]);walk.push([])}return v}
+ for(let r of streets){
+  let a=nid(r.x+','+r.z,r.x,r.z),b=nid(r.X+','+r.Z,r.X,r.Z);r.na=a;r.nb=b
+  walk[a].push(r);walk[b].push(r)
+  for(let e of r.drive){e.from=e.dir===1?a:b;e.to=e.dir===1?b:a;out[e.from].push(e)}
+ }
+ let n=nx.length
+ // rede principal: ruas por onde se chega e se sai de carro (sem becos de mão única sem saída)
+ let inn=[];for(let v=0;v<n;v++)inn.push([]);for(let v=0;v<n;v++)for(let e of out[v])inn[e.to].push(e)
+ let big=null;for(let r of streets)if(r.drive.length&&(!big||(r.quality||1)*1e5+r.len>(big.quality||1)*1e5+big.len))big=r
+ const reach=(start,adj,key)=>{let m=new Uint8Array(n),st=[start];m[start]=1;while(st.length){let v=st.pop();for(let e of adj[v]){let w=e[key];if(!m[w]){m[w]=1;st.push(w)}}}return m}
+ let fw=reach(big.na,out,'to'),bw=reach(big.na,inn,'from')
+ for(let r of streets)r.ok=r.drive.some(e=>fw[e.from]&&bw[e.to])
+ RT={id,nx:Float32Array.from(nx),nz:Float32Array.from(nz),out,walk,n,g:new Float64Array(n),st:new Int32Array(n),prev:new Array(n),stamp:0}
+ return RT
+}
+function nearOK(X,Z){
+ let q=near(X,Z);if(q.s&&q.s.ok)return q.s
+ let best=null,bd=1e9
+ for(let R of [60,160])if(!best)region(X,Z,R,c=>c.paths.forEach(r=>{if(!r.ok)return;let u=cl((X-r.x)*r.sin+(Z-r.z)*r.cos,0,r.len),d=hypot(X-r.x-r.sin*u,Z-r.z-r.cos*u);if(d<bd){bd=d;best=r}}))
+ return best
+}
+const SPD=[7,7.5,12.5,16]
+function heapPush(H,f,v){H.push([f,v]);let i=H.length-1;while(i>0){let p=(i-1)>>1;if(H[p][0]<=H[i][0])break;[H[p],H[i]]=[H[i],H[p]];i=p}}
+function heapPop(H){let top=H[0],last=H.pop();if(H.length){H[0]=last;let i=0;for(;;){let l=2*i+1,r=l+1,m=i;if(l<H.length&&H[l][0]<H[m][0])m=l;if(r<H.length&&H[r][0]<H[m][0])m=r;if(m===i)break;[H[m],H[i]]=[H[i],H[m]];i=m}}return top}
+// rota de carro: de um ponto (na rua mais próxima) até outro
+function carRoute(A,Bp){
+ let R=rtInit(),ra=nearOK(A[0],A[1]),rb=nearOK(Bp[0],Bp[1]);if(!ra||!rb)return null
+ let ua=cl((A[0]-ra.x)*ra.sin+(A[1]-ra.z)*ra.cos,0,ra.len),ub=cl((Bp[0]-rb.x)*rb.sin+(Bp[1]-rb.z)*rb.cos,0,rb.len)
+ let stamp=++R.stamp,H=[],best=Infinity,bestEnd=null,gx=Bp[0],gz=Bp[1]
+ const uOn=(e,u)=>e.dir===1?u:e.r.len-u
+ const goalCost=(e)=>{let du=cl(uOn(e,ub),6,max(6,e.r.len-7));return du/SPD[e.r.quality||1]}
+ // mesma rua e na frente: rota direta
+ for(let e of ra.drive){
+  let u0=uOn(e,ua)
+  if(ra===rb&&uOn(e,ub)>u0+8){return {edges:[e],u0,du:cl(uOn(e,ub),6,max(6,e.r.len-7)),len:uOn(e,ub)-u0}}
+  let c=(e.r.len-u0)/SPD[e.r.quality||1]
+  if(R.st[e.to]!==stamp||c<R.g[e.to]){R.st[e.to]=stamp;R.g[e.to]=c;R.prev[e.to]={e,p:null,u0};heapPush(H,c+hypot(R.nx[e.to]-gx,R.nz[e.to]-gz)/11,e.to)}
+ }
+ let it=0
+ while(H.length&&it<30000){
+  let [f,v]=heapPop(H);it++
+  if(f>=best)break
+  let g=R.g[v]
+  for(let e of R.out[v]){
+   let pe=R.prev[v].e;if(e.r===pe.r)continue
+   if(e.r===rb){let c=g+goalCost(e);if(c<best){best=c;bestEnd={e,from:v}}}
+   let c=g+e.r.len/SPD[e.r.quality||1]+.6
+   if(R.st[e.to]!==stamp||c<R.g[e.to]){R.st[e.to]=stamp;R.g[e.to]=c;R.prev[e.to]={e,p:v};heapPush(H,c+hypot(R.nx[e.to]-gx,R.nz[e.to]-gz)/11,e.to)}
+  }
+ }
+ POP&&(POP.astar+=it)
+ if(!bestEnd)return null
+ let edges=[bestEnd.e],v=bestEnd.from,u0=0
+ while(v!==null&&v!==undefined){let pr=R.prev[v];edges.push(pr.e);if(pr.p===null){u0=pr.u0;break}v=pr.p}
+ edges.reverse()
+ let len=-u0,du=cl(uOn(bestEnd.e,ub),6,max(6,bestEnd.e.r.len-7));for(let i=0;i<edges.length-1;i++)len+=edges[i].r.len;len+=du
+ return {edges,u0,du,len}
+}
+// rota a pé: sequência de ruas
+function walkRoute(A,Bp){
+ let R=rtInit(),qa=near(A[0],A[1]),qb=near(Bp[0],Bp[1]);if(!qa.s||!qb.s)return null
+ let ra=qa.s,rb=qb.s,ua=cl((A[0]-ra.x)*ra.sin+(A[1]-ra.z)*ra.cos,0,ra.len),ub=cl((Bp[0]-rb.x)*rb.sin+(Bp[1]-rb.z)*rb.cos,0,rb.len)
+ if(ra===rb)return {roads:[ra],ua,ub,len:abs(ub-ua)}
+ let stamp=++R.stamp,H=[],gx=Bp[0],gz=Bp[1],best=Infinity,bestEnd=null
+ for(let [nd,c] of [[ra.na,ua],[ra.nb,ra.len-ua]]){if(R.st[nd]!==stamp||c<R.g[nd]){R.st[nd]=stamp;R.g[nd]=c;R.prev[nd]={r:ra,p:null};heapPush(H,c+hypot(R.nx[nd]-gx,R.nz[nd]-gz),nd)}}
+ let it=0
+ while(H.length&&it<12000){
+  let [f,v]=heapPop(H);it++
+  if(f>=best)break
+  let g=R.g[v]
+  for(let r of R.walk[v]){
+   if(r===R.prev[v].r)continue
+   if(r===rb){let c=g+(r.na===v?ub:r.len-ub);if(c<best){best=c;bestEnd={r,from:v}}continue}
+   let w=r.na===v?r.nb:r.na,c=g+r.len
+   if(R.st[w]!==stamp||c<R.g[w]){R.st[w]=stamp;R.g[w]=c;R.prev[w]={r,p:v};heapPush(H,c+hypot(R.nx[w]-gx,R.nz[w]-gz),w)}
+  }
+ }
+ POP&&(POP.astar+=it)
+ if(!bestEnd)return null
+ let roads=[bestEnd.r],v=bestEnd.from
+ while(v!==null&&v!==undefined){let pr=R.prev[v];roads.push(pr.r);if(pr.p===null)break;v=pr.p}
+ roads.reverse()
+ return {roads,ua,ub,len:best}
+}
+function routeFor(key,mode,A,Bp){
+ let P=POP,c=P.routes.get(key);if(c!==undefined)return c
+ c=mode===2?carRoute(A,Bp):walkRoute(A,Bp)
+ P.routes.set(key,c);if(P.routes.size>900)P.routes.delete(P.routes.keys().next().value)
+ return c
+}
+// ponto da rota de carro a uma distância s do início
+function carAt(rt,s){
+ let e=rt.edges,u=rt.u0+s
+ for(let i=0;i<e.length;i++){let L=i===e.length-1?rt.du:e[i].r.len;if(u<=L||i===e.length-1)return {i,u:min(u,L)};u-=e[i].r.len}
+}
+// ---------- o carro segue a própria rota ----------
+function routeNext(o){
+ let R=o.route,i=o.ri||0
+ if(R[i]!==o.e){let j=R.indexOf(o.e,i);if(j<0)return null;i=j}
+ o.ri=i
+ return R[i+1]||null
+}
+function popDrive(o,goal){
+ if(o.arrived||!o.route)return goal
+ if(o.ri===o.route.length-1&&o.e===o.route[o.ri]){
+  // freia para parar na porta do destino
+  let left=o.destU-o.u
+  goal=min(goal,max(1.2,left*.55))
+  if(left<1.5){
+   o.arrived=true;o.parkT=1e9;o.dest=null
+   if(o.key!==undefined){POP.done.add(o.key);POP.active.delete(o.key)}
+  }
+ }
+ return goal
+}
+function popGone(o){
+ if(o.key===undefined||!POP)return
+ if(POP.active.get(o.key)===o)POP.active.delete(o.key)
+ if(o.gone)POP.done.add(o.key)
+}
+function popClear(){if(!POP)return;POP.active.clear();POP.firstPass=true}
+// ---------- relógio ----------
+function popClock(dt){
+ CLK.min+=dt*CLK.scale/60
+ if(CLK.min>=1440){CLK.min-=1440;CLK.day++;if(POP){POP.done.clear();POP.lent.clear()}}
+ let el=$('clk');if(el){let m=floor(CLK.min),s=String(floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');if(el.textContent!==s)el.textContent=s}
+}
+function clockTxt(m){m=floor(m)%1440;return floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'')}
+// ---------- materialização: só aparece quem está mesmo a caminho ----------
+const R_CAR=235,R_WALK=135
+function popCounts(){let c=0,w=0;for(let o of flow)if(!o.static&&o.kind!==10&&!o.arrived)c++;for(let q of walkers)if(!(q.down>0))w++;return [c,w]}
+function popTick(){
+ let P=popInit();rtInit()
+ let now=CLK.min,t0=performance.now()
+ let [nc,nw]=popCounts()
+ let wantKind=DI&&DI.want
+ // varre um pedaço das saídas em andamento a cada chamada
+ let cand=[],first=P.firstPass
+ let b1=floor(now/10),span=first?17:3
+ let lists=[];for(let k=0;k<span;k++){let b=b1-k;if(b<0)b+=144;lists.push(P.buckets[b])}
+ if(!first){let k=P.scan++%17,b=b1-k;if(b<0)b+=144;lists=[P.buckets[b],P.buckets[b1]]}
+ const homes=city.homes,OUT=P.OUT,PX=P.PX,PZ=P.PZ
+ for(let L of lists)for(let q=0;q<L.length;q++){
+  let v=L[q],o=v>>1,leg=v&1,key=v
+  let dep=leg?P.oBack[o]:P.oGo[o],m=P.oMode[o]
+  let el=now-dep;if(el<0)el+=1440;if(el>240)continue
+  // sem alocar nada: casa e lugar direto dos vetores
+  let h=homes[P.rHome[(o/OUT)|0]],pl=P.oPlace[o],ax0=leg?PX[pl]:h[0],az0=leg?PZ[pl]:h[1],bx0=leg?h[0]:PX[pl],bz0=leg?h[1]:PZ[pl]
+  let Ld=hypot(bx0-ax0,bz0-az0)
+  if(Ld>40&&hypot((ax0+bx0)/2-x,(az0+bz0)/2-t)>Ld/2+(m===2?R_CAR+80:R_WALK+60))continue
+  let dur=legDur(o,leg,Ld)
+  if(el>dur*1.15+2)continue
+  if(P.active.has(key)||P.done.has(key))continue
+  let A=[ax0,az0],Bp=[bx0,bz0]
+  let f=el/max(dur,.5),X=A[0]+(Bp[0]-A[0])*f,Z=A[1]+(Bp[1]-A[1])*f
+  // distância do jogador ao trecho ainda por percorrer
+  let ax=X-x,az=Z-t,bx=Bp[0]-X,bz=Bp[1]-Z,bl=bx*bx+bz*bz||1,s=cl(-(ax*bx+az*bz)/bl,0,1)
+  let dmin=hypot(ax+bx*s,az+bz*s),R=m===2?R_CAR:R_WALK
+  // só calcula a rota de quem está mesmo por perto agora (a linha reta engana um pouco: folga de 30%)
+  if(dmin>R+40||hypot(ax,az)>(R+60)*1.3)continue
+  let r=floor(o/P.OUT),car=m===2?carOf(r):null
+  if(m===2&&(!car||P.lent.has(car.id)))continue
+  cand.push({key,o,leg,f,el,dur,A,Bp,m,d:hypot(X-x,Z-t)-(car&&wantKind&&car.kind===wantKind?400:0),car})
+ }
+ busCands(P,now,cand)
+ cand.sort((a,b)=>a.d-b.d)
+ P.scanMs=performance.now()-t0;P.scanMax=max(P.scanMax||0,P.scanMs)
+ let t1=performance.now()
+ for(let c of cand){
+  if(performance.now()-t1>(first?120:2.2))break
+  if(c.m===2&&nc>=36||c.m!==2&&nw>=44)continue
+  if(c.m===2){if(spawnCarLeg(c,first))nc++}
+  else if(spawnWalkLeg(c,first))nw++
+ }
+ if(wantKind&&!first)errand(P,wantKind)
+ // gente ao ar livre: praças, praias e porta da padaria
+ if(P.tick++%8===0||first)presence(P,now,first)
+ P.firstPass=false
+ P.prevMin=now
+ P.ms=performance.now()-t0
+}
+function spawnCarLeg(c,first){
+ let P=POP,D=P.dbg||(P.dbg={try:0,noRoute:0,far:0,seen:0,near:0,coll:0,ok:0});D.try++
+ let rt=routeFor(c.rk!==undefined?c.rk:c.key,2,c.A,c.Bp);if(!rt){D.noRoute++;return false}
+ let s=rt.len*min(1,c.f),at=carAt(rt,s)
+ // no começo da viagem o carro sai da garagem, na rua de casa
+ let start=c.el<1.5&&s<20
+ let e=rt.edges[at.i],[X,Z]=pointOn(e,at.u,0),d=hypot(X-x,Z-t)
+ if(d>R_CAR){D.far++;return false}
+ if(!start&&!first&&(d<55||v6seen(X,Z))){D.seen++;return false}
+ if(start&&d<7){D.near++;return false}
+ for(let q of flow)if(q.x!==undefined&&hypot(q.x-X,q.z-Z)<q.len+fleet[c.car.kind].l+4){D.coll++;return false}
+ D.ok++
+ let o={e,u:at.u,kind:c.car.kind,v:start?0:7+hh(c.key,3)*3,len:fleet[c.car.kind].l,color:c.car.color,stall:0,dwell:start?1.5:0,
+  route:rt.edges,ri:at.i,destU:rt.du,key:c.key,res:c.res!==undefined?c.res:c.o>=0?floor(c.o/P.OUT):undefined,carId:c.car.id,trip:c.o,leg:c.leg,line:c.line}
+ o.next=nextLink(o);aimCar(o,0);flow.push(o);v6spawned(o);o.dest=null
+ if(start){let r=e.r,base0=r.one?.32*r.w:r.w*.465;o.curb=max(0,r.w-.95-base0)}
+ P.active.set(c.key,o)
+ return true
+}
+function doorOf(i){
+ let h=city.homes[i],q=near(h[0],h[1]);if(!q.s)return [h[0],h[1]]
+ let dx=q.X-h[0],dz=q.Z-h[1],dl=hypot(dx,dz)||1,c=cos(h[4]),s=sin(h[4])
+ let ext=abs(dx/dl*c+dz/dl*s)*h[2]/2+abs(dz/dl*c-dx/dl*s)*h[3]/2
+ let k=min(dl,ext+.4);return [h[0]+dx/dl*k,h[1]+dz/dl*k]
+}
+function spawnWalkLeg(c,first){
+ let P=POP,r=floor(c.o/P.OUT)
+ let A=c.leg?c.A:doorOf(P.rHome[r]),Bp=c.leg?doorOf(P.rHome[r]):c.Bp
+ if(c.m===3){
+  // vai de ônibus: caminha até o ponto mais próximo e espera lá
+  let st=busStopNear(c.leg?Bp:A);if(!st)return false
+  if(c.leg)return false
+  Bp=st;c.bus=true
+ }
+ let rt=routeFor(c.key+(c.bus?.5:0),1,A,Bp);if(!rt)return false
+ let s=rt.len*min(1,c.f)
+ if(c.bus&&s>=rt.len){return spawnWaiting(c,Bp,r)}
+ // posição ao longo das ruas da rota
+ let dd=s,road=rt.roads[0],ri=0,u=rt.ua,sp=1
+ let pos=null,node=null
+ for(let i=0;i<rt.roads.length;i++){
+  let rd=rt.roads[i],nextR=rt.roads[i+1],uStart=i===0?rt.ua:(node===rd.na?0:rd.len),uEnd
+  if(nextR)uEnd=(rd.na===nextR.na||rd.na===nextR.nb)?0:rd.len;else uEnd=rt.ub
+  let seg=abs(uEnd-uStart)
+  if(dd<=seg||!nextR){let dir=uEnd>=uStart?1:-1;pos={i,u:uStart+dir*min(dd,seg),dir};break}
+  dd-=seg;node=uEnd===0?rd.na:rd.nb
+ }
+ if(!pos)return false
+ let rd=rt.roads[pos.i]
+ let start=c.el<1&&s<6
+ // lado da calçada: o da porta de casa no começo, senão qualquer um
+ let lat=(A[0]-rd.x)*rd.cos-(A[1]-rd.z)*rd.sin,side=pos.i===0?(lat<0?-1:1):(hh(c.key,5)<.5?-1:1),Lw=side*(rd.w+1.1)
+ let [X,Z]=pointOn(rd.drive[0],pos.u,Lw),d=hypot(X-x,Z-t)
+ if(d>R_WALK)return false
+ if(!start&&!first&&(d<30||v6seen(X,Z,2)))return false
+ let w={X,Z,u:pos.u,L:Lw,r:rd,speed:pos.dir*(rAgeSpeed(r)),size:.9+hh(r,70)*.18,res:r,key:c.key,trip:c.o,leg:c.leg,
+  wr:rt.roads,wi:pos.i,du:rt.ub,goal:Bp,toBus:!!c.bus,want:hh(r,71)<.12}
+ if(start){w.X=A[0];w.Z=A[1];w.path={X,Z,r:rd,u:pos.u,L:Lw,sp:w.speed,cross:false,look:0,wait:0}}
+ walkers.push(w);P.active.set(c.key,w)
+ return true
+}
+function rAgeSpeed(r){let a=POP.rAge[r];return a>=70?.85:a>=60?1.05:a<12?1.25:1.15+hh(r,72)*.45}
+function busStopNear(p){
+ let best=null,bd=650
+ for(let a of LIFE.anch.values())if(a.kind==='bus'){let d=hypot(a.X-p[0],a.Z-p[1]);if(d<bd){bd=d;best=[a.X+a.ox*.5,a.Z+a.oz*.5]}}
+ if(!best)for(let s of stops){let d=hypot(s[1]-p[0],s[2]-p[1]);if(d<bd*2){bd=d;best=[s[1],s[2]]}}
+ return best
+}
+function spawnWaiting(c,at,r){
+ let P=POP,n=0;for(let w of walkers)if(w.bus&&hypot(w.X-at[0],w.Z-at[1])<6)n++
+ if(n>=6)return false
+ let a=n*1.1,X=at[0]+sin(a)*.9*(1+n*.15),Z=at[1]+cos(a)*.9*(1+n*.15),d=hypot(X-x,Z-t)
+ if(d>R_WALK||d<30&&v6seen(X,Z,2))return false
+ let q=near(X,Z),rd=q.s;if(!rd)return false
+ let e=rd.drive[0],lat=(X-e.x)*e.c-(Z-e.z)*e.s
+ let w={X,Z,stand:true,bus:true,a:atan2(-(X-q.X),-(Z-q.Z)),u:cl((X-e.x)*e.s+(Z-e.z)*e.c,3,rd.len-3),L:(lat<0?-1:1)*(rd.w+1.1),r:rd,speed:1.2,size:.9+hh(r,70)*.18,res:r,key:c.key,trip:c.o,leg:c.leg,seed:hh(r,73)*9,until:CLK.min+8+hh(r,74)*12,want:hh(r,71)<.1}
+ walkers.push(w);P.active.set(c.key,w);return true
+}
+// presença ao ar livre: quem está na praça, na praia ou batendo papo na porta da padaria
+function presence(P,now,first){
+ let list=P.nearPlaces(x,t,[0,1,8,9,6,7],R_WALK+40,40)
+ let [nc,nw]=popCounts()
+ for(let p of list){
+  let ids=P.atPlace.get(p);if(!ids)continue
+  let here=[]
+  for(let o of ids){let a=P.oGo[o],b=P.oBack[o];if(now>=a+12&&now<b)here.push(o)}
+  if(!here.length)continue
+  // pontos de encontro perto do lugar
+  let anchors=[];for(let a of LIFE.anch.values())if(hypot(a.X-P.PX[p],a.Z-P.PZ[p])<70)anchors.push(a)
+  if(!anchors.length)anchors.push({X:P.PX[p],Z:P.PZ[p],ox:0,oz:0,kind:'street'})
+  for(let j=0;j<here.length&&j<12;j++){
+   let o=here[j],key=o*2+100000000;if(P.active.has(key)||P.done.has(key))continue
+   if(nw>=44)return
+   let g=floor(j/3),m=j%3,a=anchors[g%anchors.length],cx=a.X+a.ox*.4+(g>=anchors.length?(g/anchors.length|0)*3*(a.oz||1):0),cz=a.Z+a.oz*.4-(g>=anchors.length?(g/anchors.length|0)*3*(a.ox||0):0)
+   let ang=m/3*2*PI+hh(p,g)*2,R=.75,X=cx+sin(ang)*R,Z=cz+cos(ang)*R,d=hypot(X-x,Z-t)
+   if(d>R_WALK||!first&&d<35&&v6seen(X,Z,2))continue
+   if(wet(X,Z)||near(X,Z).edge<.2)continue
+   let q=near(X,Z),rd=q.s;if(!rd)continue
+   let e=rd.drive[0],lat=(X-e.x)*e.c-(Z-e.z)*e.s,r=floor(o/P.OUT)
+   let gr=P.groups||(P.groups=new Map),gk=p*100+g,grp=gr.get(gk)
+   if(!grp||grp.members.every(w=>!walkers.includes(w))){grp={talker:null,tT:0,kind:a.kind,members:[],end:1e9};if(a.kind==='beach'&&hh(p,g,3)<.6)grp.umb={X:cx-a.oz*1.7,Z:cz+a.ox*1.7,col:[0xff5a36,0xffc94a,0xf2f2f0,0x2fc0c8][floor(hh(p,g,4)*4)]};gr.set(gk,grp)}
+   let w={X,Z,stand:true,group:grp,a:atan2(cx-X,cz-Z),u:cl((X-e.x)*e.s+(Z-e.z)*e.c,3,rd.len-3),L:(lat<0?-1:1)*(rd.w+1.1),r:rd,speed:1.1,size:.9+hh(r,70)*.18,res:r,key,trip:o,leg:2,seed:hh(r,73)*9,until:P.oBack[o],want:hh(r,71)<.15}
+   grp.members.push(w);walkers.push(w);P.active.set(key,w);nw++
+  }
+ }
+}
+// quem estava parado vai embora na hora certa
+function popStand(o){
+ if(o.until===undefined||!POP)return
+ let now=CLK.min,u=o.until;if(u<now-720)u+=1440
+ if(now<u)return
+ let P=POP;o.stand=false;o.until=undefined
+ if(o.group)o.group.members=o.group.members.filter(m=>m!==o)
+ o.group=null
+ if(o.bus){o.gone=true;o.boarded=true;return}
+ // volta pra casa a pé pela rota
+ let A=[o.X,o.Z],home=doorOf(P.rHome[o.res]),rt=walkRoute(A,home)
+ P.active.delete(o.key);P.done.add(o.key);o.key=o.trip*2+1;P.done.add(o.key);P.active.set(o.key,o)
+ if(!rt||rt.len>2500){o.gone=true;return}
+ let rd=rt.roads[0],sp=rAgeSpeed(o.res)
+ let dir=rt.roads.length===1?(rt.ub>=rt.ua?1:-1):((rt.roads[1].na===rd.na||rt.roads[1].nb===rd.na)?-1:1)
+ let lat=(o.X-rd.x)*rd.cos-(o.Z-rd.z)*rd.sin,L=(lat<0?-1:1)*(rd.w+1.1),[X,Z]=pointOn(rd.drive[0],rt.ua,L)
+ o.wr=rt.roads;o.wi=0;o.du=rt.ub;o.goal=home;o.leg=1
+ o.path={X,Z,r:rd,u:rt.ua,L,sp:dir*sp,cross:false,look:0,wait:0}
+}
+// ônibus que passa leva quem está esperando no ponto
+function popBoard(){
+ for(let q of flow){
+  if(q.kind!==5||q.v>2.5||q.x===undefined)continue
+  for(let w of walkers)if(w.bus&&w.stand&&hypot(w.X-q.x,w.Z-q.z)<9){w.gone=true;w.boarded=true}
+ }
+}
+// pedestre seguindo a rota (substitui a escolha aleatória da esquina)
+function routeTurn(o,end){
+ let nx=o.wr[o.wi+1];if(!nx)return false
+ let r=o.r,node=end?r.nb:r.na
+ if(nx.na!==node&&nx.nb!==node)return false
+ let start=nx.na===node,g=nodeGap(nx,start?0:1),u0=start?g:nx.len-g
+ if(nx.len<2*g+2)u0=nx.len/2
+ let w=nx.w+1.1,pA=pointOn(nx.drive[0],u0,w),pB=pointOn(nx.drive[0],u0,-w)
+ // no último trecho, fica do lado do destino; antes disso, às vezes atravessa
+ let want=null
+ if(o.wi+1===o.wr.length-1&&o.goal){let lat=(o.goal[0]-nx.x)*nx.cos-(o.goal[1]-nx.z)*nx.sin;want=lat<0?-1:1}
+ let nearA=hypot(pA[0]-o.X,pA[1]-o.Z)<hypot(pB[0]-o.X,pB[1]-o.Z)
+ let L=want!==null?want*w:(nearA!==(hh(o.key,o.wi)<.25)?w:-w),p=L===w?pA:pB
+ let hits=false
+ for(let f of [.2,.4,.6,.8]){let X=o.X+(p[0]-o.X)*f,Z=o.Z+(p[1]-o.Z)*f;if(near(X,Z).edge<-.2){hits=true;break}}
+ let sp=abs(o.speed),nextDir=o.wi+1===o.wr.length-1?(o.du>=u0?1:-1):(start?1:-1)
+ o.path={X:p[0],Z:p[1],r:nx,u:u0,L,sp:nextDir*sp,cross:hits,look:0,wait:0}
+ o.wi++
+ return true
+}
+// chegou: entra em casa, no trabalho ou na loja
+function routeArrive(o){
+ let g=o.goal;if(!g){o.gone=true;return}
+ let hits=near((o.X+g[0])/2,(o.Z+g[1])/2).edge<-.2
+ o.path={X:g[0],Z:g[1],r:o.r,u:o.u,L:o.L,sp:o.speed,cross:hits,look:0,wait:0,end:true}
+}
+
+// ---------- ônibus: linhas com horário entre os pontos da Ilha ----------
+function busLines(P){
+ if(P.lines)return P.lines
+ let L=[]
+ for(let i=0;i<stops.length;i++){
+  let d=stops.map((s,j)=>[hypot(s[1]-stops[i][1],s[2]-stops[i][2]),j]).filter(v=>v[0]>700).sort((a,b)=>a[0]-b[0])
+  for(let k=0;k<2&&k<d.length;k++)L.push({a:i,b:d[k][1],len:d[k][0],off:hh(i,k,80)*20})
+ }
+ return P.lines=L
+}
+function busCands(P,now,cand){
+ let nb=0;for(let q of flow)if(q.kind===5&&!q.arrived)nb++
+ if(nb>=3)return
+ busLines(P).forEach((ln,li)=>{
+  let A=[stops[ln.a][1],stops[ln.a][2]],Bp=[stops[ln.b][1],stops[ln.b][2]]
+  let dur=ln.len*1.4/8*CLK.scale/60
+  for(let k=0;k<72;k++){
+   // de madrugada passa um por hora
+   let dep=ln.off+k*20;if(dep<5*60&&k%3)continue
+   let el=now-dep;if(el<0)el+=1440;if(el>dur)continue
+   let key=300000000+li*100+k;if(P.active.has(key)||P.done.has(key))continue
+   let f=el/dur,X=A[0]+(Bp[0]-A[0])*f,Z=A[1]+(Bp[1]-A[1])*f
+   let ax=X-x,az=Z-t,bx=Bp[0]-X,bz=Bp[1]-Z,bl=bx*bx+bz*bz||1,s=cl(-(ax*bx+az*bz)/bl,0,1)
+   if(hypot(ax+bx*s,az+bz*s)>R_CAR+260)continue
+   cand.push({key,rk:'L'+li,o:-1,leg:0,f,el,dur,A,Bp,m:2,d:hypot(X-x,Z-t),car:{kind:5,color:0xffffff,id:-1-li},line:stops[ln.b][0]})
+  }
+ })
+}
+// a missão pede um carro: um morador por perto que tem esse carro sai para resolver alguma coisa
+function errand(P,kind){
+ if(elapsed<(P.errT||0))return
+ P.errT=elapsed+12
+ for(let q of flow)if(q.kind===kind&&q.x!==undefined&&hypot(q.x-x,q.z-t)<300)return
+ let best=-1,bd=230,homes=city.homes
+ for(let i=0;i<homes.length;i++){
+  let h=homes[i],d=hypot(h[0]-x,h[1]-t);if(d>=bd||d<45)continue
+  for(let r=P.hFirst[i];r<P.hFirst[i+1];r++){let c=carOf(r);if(c&&c.kind===kind&&!P.lent.has(c.id)){best=r;bd=d;break}}
+ }
+ if(best<0)return
+ let i=P.rHome[best],A=doorOf(i),pl=P.nearPlaces(A[0],A[1],[0,1],1400,8).filter(p=>hypot(P.PX[p]-A[0],P.PZ[p]-A[1])>250)
+ if(!pl.length)return
+ let p=pl[floor(hh(best,CLK.day,81)*pl.length)],key='e'+best+'_'+CLK.day+'_'+floor(CLK.min)
+ spawnCarLeg({key,o:-1,res:best,leg:0,f:0,el:0,dur:1,A,Bp:[P.PX[p],P.PZ[p]],m:2,car:carOf(best),errand:p},true)
+}
+// ---------- conversar com as pessoas ----------
+const ROLE_TXT=['','estudante','universitário','trabalhador','do lar','aposentado','taxista']
+function popTalk(w){
+ let P=POP,r=w.res,nm=popName(r),age=P.rAge[r],role=P.rRole[r],ad=popAddress(r),i=P.rHome[r],h=city.homes[i]
+ w.talkT=14;w.stand=w.stand||false
+ let who=nm.first,L=[['Você',['Oi, tudo bem? Como você se chama?','Boa! Posso te perguntar uma coisa?','E aí, vizinho! Qual o seu nome?'][floor(Math.random()*3)]]]
+ let ela=nm.fem
+ if(age<6){L.push([who,'Eu sou '+(ela?'a ':'o ')+nm.first+' e tenho '+age+' ano'+(age>1?'s':'')+'! Moro ali ó, n'+(ad.bld?'o prédio':'a casa')+(ad.st?' d'+(ad.prep==='no '?'o ':'a ')+ad.st:'')+'.']);say(L);return}
+ L.push([who,'Prazer, eu sou '+(ela?'a ':'o ')+nm.full+'. Tenho '+age+' anos e moro '+ad.prep+ad.where+', '+emB(ad.bairro)+ad.bairro+'.'])
+ // casa e carros
+ let n=P.hFirst[i+1]-P.hFirst[i],nc=P.cFirst[i+1]-P.cFirst[i]
+ let mine=carOf(r)
+ if(ad.bld){
+  L.push([who,'O prédio tem '+h[5]+' andares e moram umas '+n+' pessoas, com '+nc+' carros na garagem.'+(mine?' O meu é '+(mine.kind===6?'o táxi':'um '+fleet[mine.kind].name)+'.':' Eu não tenho carro.')])
+ }else{
+  let cars=[];for(let q=P.hFirst[i];q<P.hFirst[i+1];q++){let c=carOf(q);if(c)cars.push(c.kind===6?'o táxi':'um '+fleet[c.kind].name)}
+  L.push([who,'Lá em casa somos '+n+'. '+(cars.length?'A gente tem '+(cars.length===1?'um carro só: '+cars[0]:cars.length+' carros: '+cars.join(' e '))+'.':'Carro a gente não tem, vai de ônibus mesmo.')])
+ }
+ // rotina
+ let o0=r*P.OUT,rot=[]
+ for(let j=0;j<P.OUT;j++){let o=o0+j;if(P.oPlace[o]<0)continue;rot.push(o)}
+ let how=(o)=>P.oMode[o]===2?(P.rRole[r]===6?'de táxi':'de carro'):P.oMode[o]===3?'de ônibus':'a pé'
+ if(rot.length){
+  let o=rot[0],pn=placeName(P.oPlace[o])
+  let what=role===1?'Estudo n'+pn:role===2?(P.oPlace[o]===P.poiIdx.cocota?'Faço faculdade no Centro: pego a barca no Cocotá':'Faço faculdade no Fundão: vou pra Estrada do Galeão pegar o ônibus'):role===6?'Sou taxista, meu ponto é n'+pn:role===3?'Trabalho n'+pn:role===4?'Cuido da casa. De manhã passo n'+pn:'Sou aposentad'+(ela?'a':'o')+'. Cedinho vou n'+pn
+  L.push([who,what+'. Saio às '+clockTxt(P.oGo[o])+' '+how(o)+' e volto lá pelas '+clockTxt(P.oBack[o])+'.'])
+  if(rot[1]!==undefined){let o2=rot[1];L.push([who,'Depois ainda dou uma passada n'+placeName(P.oPlace[o2])+', das '+clockTxt(P.oGo[o2])+' às '+clockTxt(P.oBack[o2])+'.'])}
+ }else L.push([who,age>=65?'Hoje fico em casa, vendo a vida passar da janela.':'Hoje é dia de folga, tô só dando uma volta.'])
+ // agora
+ let now
+ if(w.bus)now='Agora tô esperando o ônibus aqui no ponto.'
+ else if(w.leg===2)now='Agora tô aqui de bobeira até umas '+clockTxt(w.until||P.oBack[w.trip])+'.'
+ else if(w.leg===1)now='Agora tô voltando pra casa.'
+ else if(w.trip>=0)now='Agora tô indo pr'+placeName(P.oPlace[w.trip])+'.'
+ else now='Agora tô indo resolver umas coisas.'
+ L.push([who,now+' Bom passeio pela Ilha!'])
+ say(L)
+}
+// emprestou o carro: o dono desce e segue a pé até onde ia
+function popLend(o){
+ if(!POP||o.res===undefined)return null
+ let P=POP;P.lent.add(o.carId);if(o.key!==undefined){P.done.add(o.key);P.active.delete(o.key)}
+ let r=o.res,goal=o.trip>=0?legEnds(o.trip,o.leg)[1]:doorOf(P.rHome[r]),A=[o.x,o.z]
+ if(hypot(goal[0]-A[0],goal[1]-A[1])>1500)goal=doorOf(P.rHome[r])
+ let rt=walkRoute(A,goal);if(!rt||rt.len>2500)return {res:r}
+ let rd=rt.roads[0],sp=rAgeSpeed(r),dir=rt.roads.length===1?(rt.ub>=rt.ua?1:-1):((rt.roads[1].na===rd.na||rt.roads[1].nb===rd.na)?-1:1)
+ let lat=(o.x-rd.x)*rd.cos-(o.z-rd.z)*rd.sin,L=(lat<0?-1:1)*(rd.w+1.1),[X,Z]=pointOn(rd.drive[0],rt.ua,L)
+ return {res:r,key:'b'+o.key,trip:o.trip,leg:o.leg,X:o.x,Z:o.z,r:rd,u:rt.ua,L,speed:dir*sp,size:.9+hh(r,70)*.18,wr:rt.roads,wi:0,du:rt.ub,goal,
+  path:{X,Z,r:rd,u:rt.ua,L,sp:dir*sp,cross:false,look:0,wait:0}}
+}
+function popOwner(o){
+ if(o.kind===5)return o.line?'Motorista da linha '+o.line:'Motorista do ônibus'
+ if(!POP||o.res===undefined)return o.kind===6?'Taxista':'Motorista'
+ return popName(o.res).first
+}
+// escolher a hora do dia no painel
+function popHour(m){
+ CLK.min=m;if(POP){POP.done.clear();POP.lent.clear();POP.active.clear();POP.firstPass=true;POP.groups&&POP.groups.clear()}
+ clearTraffic()
+ document.querySelectorAll('#hourPick button').forEach(b=>b.classList.toggle('on',+b.dataset.m===m))
+ popClock(0)
+}
+
+document.querySelectorAll('#hourPick button').forEach(b=>{b.classList.toggle('on',+b.dataset.m===430);b.onclick=e=>{e.stopPropagation();popHour(+b.dataset.m)}})
 T.DefaultLoadingManager.onLoad=()=>{frame(performance.now());$('loading').remove();window.ready=true}
 
 $('dataLink').onclick=()=>{let {names,roads,homes,coast,real}=city;$('dataLink').href=URL.createObjectURL(new Blob([JSON.stringify({credit:'OpenStreetMap contributors, ODbL 1.0 via BBBike, adapted for Ilha GT',projection:'Local metres: x=(longitude+43.2)*102620, z=(latitude+22.81)*110740',names,roads,homes,coast,real})],{type:'application/json'}))}

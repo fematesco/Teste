@@ -72,6 +72,17 @@ O lançador de tortas virou um arsenal de verão:
 - **Câmera livre**: arraste o dedo na metade direita da tela (ou o mouse com o botão esquerdo) para olhar em volta, a pé ou no carro; 1,5 s depois de soltar ela volta para trás do jogador.
 - **Celular deitado**: em telas baixas, missão, carteira, minimapa, botões e pedais não se sobrepõem mais. O cartão do bairro some nessas telas (o nome do bairro continua no canto superior esquerdo).
 
+## Ilha viva: moradores e rotinas
+
+- **Cada pessoa mora num lugar**: cada casa tem 4 ou 5 moradores e 1 ou 2 carros; cada prédio tem de 20 a 30 moradores e de 5 a 10 carros. São cerca de 380 mil moradores e 118 mil carros na Ilha, cada um com nome, idade, endereço (rua, número, apartamento e bairro) e ocupação: criança, estudante, universitário, trabalhador, do lar, aposentado ou taxista.
+- **Rotina de cada um**: trabalho no comércio, nos mercados, no Galeão, nas barcas do Cocotá ou no Ilha Plaza; escola de manhã ou à tarde; padaria cedinho para os aposentados; praça, praia ou mercado no fim do dia; bar à noite; plantão noturno no Galeão e taxistas da madrugada. Os horários são espalhados (ninguém sai todo mundo junto) e cada um escolhe ir a pé, de carro ou de ônibus conforme a distância e se tem carro.
+- **Trânsito com destino**: não existe mais carro aleatório para encher o mapa. Cada carro que aparece é de um morador que está indo de casa para algum lugar (ou voltando). Ele sai da garagem pela rua de casa, pega as vias principais (a rota prefere avenidas e estradas mais rápidas) e, ao chegar, estaciona na porta do destino. Só aparece quem está mesmo a caminho naquela hora; quem sai de perto da câmera volta a aparecer depois no ponto certo da viagem.
+- **Ônibus com linha e horário**: os ônibus fazem linhas entre os pontos da Ilha, com saídas a cada 20 minutos de dia e de hora em hora de madrugada, e levam quem está esperando no ponto.
+- **Gente nas praças e praias**: quem tem passeio marcado fica em rodinhas na praça, na orla ou na porta da padaria até a hora de voltar, e então vai para casa a pé pelas ruas.
+- **Conversar**: chegue perto de alguém a pé e aperte F (ou o botão de ação) para **conversar**. A pessoa para, vira para você e conta nome, idade, onde mora, quantos moram na casa ou no prédio, quais carros a família tem, onde trabalha ou estuda, os horários da rotina e o que está fazendo agora.
+- **Carro emprestado tem dono**: ao pedir um carro com licença, quem responde é o dono pelo nome; ele desce e segue a pé até onde ia. Se a missão pede um tipo de carro e não tem nenhum por perto, um vizinho que tem esse carro sai para resolver alguma coisa.
+- **Relógio da Ilha**: a hora aparece no alto da tela (1 segundo real = 6 segundos na Ilha). No painel inicial dá para escolher a hora do dia: manhã, almoço, fim de tarde ou noite. De madrugada as ruas ficam quase vazias; na hora do rush, cheias.
+
 ## Controles de toque (iPad e celular)
 
 - **A pé**: joystick analógico. Encoste o polegar em qualquer ponto da metade esquerda da tela e arraste: para cima anda, inclinando vira, empurrando até o fim corre.

@@ -1,4 +1,4 @@
-<!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>Ilha GT • Rio de Janeiro</title><meta name="claude:search" content="Jogo de direção 3D em mundo aberto pela Ilha do Governador, no Rio de Janeiro, com ruas reais do OpenStreetMap. O jogador escolhe um carro e dirige por bairros com muros e caixas d'água, morros com casas de tijolo e lajes, praias com quiosques, a barca do Cocotá e aviões pousando no Galeão. Estilo arcade colorido, parecido com jogos de corrida de mundo aberto.">
+<!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>Ilha GT • Rio de Janeiro</title>
 <style>
 *{box-sizing:border-box;user-select:none;touch-action:none}body{margin:0;background:#273133;color:#fff;font:600 14px Arial,sans-serif;overflow:hidden}canvas{display:block}body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,#09131d27),linear-gradient(#10213066,transparent 20%,transparent 76%,#0e192363)}header,footer,#panel,#tip{position:fixed;z-index:2}header,footer{left:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:3vw;gap:1vw;text-shadow:0 1px 6px #121e2799}
 header{top:0}footer{bottom:0}button{font:bold 13px Arial;cursor:pointer;border:1px solid #ffffff59;color:white;background:#0d161f91;border-radius:9px;padding:13px 16px;backdrop-filter:blur(7px)}button.on,button:hover,#start{color:#15191a;background:#ffb22e;border-color:transparent}#start{padding:18px 26px;font-size:14px;margin-top:25px}#start:hover{background:white}#start:after{content:' →';margin-left:26px}
@@ -78,7 +78,7 @@ body:has(#atlas:not([hidden])) #osm{z-index:7}
 </style><body>
 <div id=loading><b>ILHA <em>GT</em>　 /　 CARREGANDO</b></div>
 <header><b>ILHA <em>GT</em></b><div id=loc><small>RIO DE JANEIRO</small><span id=clk>07:10</span><span id=street></span></div><div><span id=time></span><button id=garageBtn title="Garagem e som (G)">GARAGEM</button><button id=mapBtn>MAPA</button> <button id=cam aria-label="Alternar câmera" title="Câmera (C)"><svg width="16" height="13" viewBox="0 0 20 16" fill="none" stroke="white" stroke-width="2"><path d="M1 4h4l2-3h6l2 3h4v11H1Z"/><circle cx="10" cy="9" r="3.4"/></svg></button> <button id=mute aria-label="Som" title="Som (N)">SOM</button> <button id=pause aria-label="Pausar">II</button> <button id=reset aria-label="Reiniciar">↻</button></div></header>
-<div id=panel><label>RIO DE JANEIRO　 /　 MUNDO ABERTO</label><b id=title>Ilha do <br><em>Governador</em></b><div id=desc>Doce Ilha: o Barão do Adoçante quer acabar com os doces da Ilha. Ande a pé, peça carros com licença, use armas de água e ajude a Tia das Balas, a Dona Clacluda e o Fábio Júnior a manter a Ilha adoçada.</div><div id=fleetPicker><button id=prevCar aria-label="Veículo anterior">‹</button><div><small id=vehicleNo></small><b id=modelName></b><span id=modelDesc></span></div><button id=nextCar aria-label="Próximo veículo">›</button></div><div class="garage"><div id="swatches"><button aria-label="Laranja solar" title="Laranja solar" class="swatch selected" style="--col:#fb560b" data-color="#fb560b"></button><button aria-label="Vermelho" title="Vermelho" class="swatch " style="--col:#e00915" data-color="#e00915"></button><button aria-label="Azul elétrico" title="Azul elétrico" class="swatch " style="--col:#0169ef" data-color="#0169ef"></button><button aria-label="Pérola" title="Pérola" class="swatch " style="--col:#dededc" data-color="#dededc"></button><button aria-label="Grafite" title="Grafite" class="swatch " style="--col:#323842" data-color="#323842"></button></div><button id=orbit>GIRAR CARRO ↻</button></div><div id=hourPick><small>HORA DO DIA</small><button data-m=430>MANHÃ 7h10</button><button data-m=720>ALMOÇO 12h</button><button data-m=1050>FIM DE TARDE 17h30</button><button data-m=1200>NOITE 20h</button></div><div class=mixers><span>Motor <input aria-label="Motor e efeitos" type=range id=effects value=55></span><span>Música <input aria-label="Música" type=range id=music value=28></span></div><div><button id=contBtn hidden>CONTINUAR</button><button id=start>JOGAR</button><button id=goMap>ABRIR MAPA</button><button id=saveBtn hidden>SALVAR JOGO</button></div><details id=credits><summary>Créditos</summary><div>Adaptação do <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a>, de Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, sob <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Modelo original de Unity Fan (CC0). Materiais, placa, suspensão e geometria adaptados. Ruas, costa e base dos edifícios © colaboradores do OpenStreetMap, via BBBike. Base adaptada sob <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> • <a id="dataLink" download="ilha-osm.json" href="#">baixar dados</a>. Relevo aproximado, adaptado do Mapzen Terrain Tiles / SRTM. Texturas e panoramas de Poly Haven (CC0). Motor Three.js. Personagens inspirados em figuras populares da Ilha são homenagens fictícias e carinhosas: falas, papéis e situações do jogo são inventados.</div></details><div id=help>WASD anda ou dirige　 •　 F sai, entra ou pede carro　 •　 Espaço esguicha　 •　 1-3 armas　 •　 Shift corre　 •　 C câmera　 •　 M mapa　 •　 G garagem</div></div>
+<div id=panel><label>RIO DE JANEIRO　 /　 MUNDO ABERTO</label><b id=title>Ilha do <br><em>Governador</em></b><div id=desc>Doce Ilha: o Barão do Adoçante quer acabar com os doces da Ilha. Ande a pé, peça carros com licença, use armas de água e ajude a Tia das Balas, a Dona Clacluda e o Fábio Júnior a manter a Ilha adoçada.</div><div id=fleetPicker><button id=prevCar aria-label="Veículo anterior">‹</button><div><small id=vehicleNo></small><b id=modelName></b><span id=modelDesc></span></div><button id=nextCar aria-label="Próximo veículo">›</button></div><div class="garage"><div id="swatches"><button aria-label="Laranja solar" title="Laranja solar" class="swatch selected" style="--col:#fb560b" data-color="#fb560b"></button><button aria-label="Vermelho" title="Vermelho" class="swatch " style="--col:#e00915" data-color="#e00915"></button><button aria-label="Azul elétrico" title="Azul elétrico" class="swatch " style="--col:#0169ef" data-color="#0169ef"></button><button aria-label="Pérola" title="Pérola" class="swatch " style="--col:#dededc" data-color="#dededc"></button><button aria-label="Grafite" title="Grafite" class="swatch " style="--col:#323842" data-color="#323842"></button></div><button id=orbit>GIRAR CARRO ↻</button></div><div id=hourPick><small>HORA DO DIA</small><button data-m=430>MANHÃ 7h10</button><button data-m=720>ALMOÇO 12h</button><button data-m=1050>FIM DE TARDE 17h30</button><button data-m=1200>NOITE 20h</button></div><div class=mixers><span>Motor <input aria-label="Motor e efeitos" type=range id=effects value=55></span><span>Música <input aria-label="Música" type=range id=music value=28></span></div><div><button id=contBtn hidden>CONTINUAR</button><button id=vidaBtn>VIDA NA ILHA</button><button id=start>PASSEIO LIVRE</button><button id=goMap>ABRIR MAPA</button><button id=saveBtn hidden>SALVAR JOGO</button></div><details id=credits><summary>Créditos</summary><div>Adaptação do <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a>, de Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, sob <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Modelo original de Unity Fan (CC0). Materiais, placa, suspensão e geometria adaptados. Ruas, costa e base dos edifícios © colaboradores do OpenStreetMap, via BBBike. Base adaptada sob <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> • <a id="dataLink" download="ilha-osm.json" href="#">baixar dados</a>. Relevo aproximado, adaptado do Mapzen Terrain Tiles / SRTM. Texturas e panoramas de Poly Haven (CC0). Motor Three.js. Personagens inspirados em figuras populares da Ilha são homenagens fictícias e carinhosas: falas, papéis e situações do jogo são inventados.</div></details><div id=help>WASD anda ou dirige　 •　 F sai, entra ou pede carro　 •　 Espaço esguicha　 •　 1-3 armas　 •　 Shift corre　 •　 C câmera　 •　 M mapa　 •　 G garagem</div></div>
 <canvas id=mini width=370 height=370></canvas><div id=atlas hidden><section><button id=return>VOLTAR</button><b>Ilha do Governador</b><p>Arraste para explorar. Amplie com a roda do mouse ou dois dedos. Toque na rua para selecionar.</p><div id=mapFrame><canvas id=large width=1600 height=960></canvas><div id=mapTools><button id=minus aria-label="Reduzir">−</button><span id=zoomTag>1×</span><button id=plus aria-label="Ampliar">+</button><button id=follow>Meu carro</button><button id=allMap>Ilha</button></div><button id=jump hidden></button></div><div id=places></div><small>As vias destacadas em amarelo têm asfalto regular.</small></section></div><a id=osm href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a><div id=tip></div>
 <footer><div class=pad><button id=a>‹</button><button id=d>›</button></div><div id=hud><span id=gear></span><span id=speed>0</span> <em>km/h</em><small id=surface>TERRA</small></div><div class=pad><button id=s>FREIO</button><button id=w style="border-color:#ffc457">GÁS</button></div></footer>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
@@ -2177,6 +2177,7 @@ function mapRender(full){
  b.lineWidth=4;b.strokeStyle='#16312f';b.fillStyle='#56ebff';b.beginPath();b.moveTo(0,-21);b.lineTo(14,15);b.lineTo(0,9);b.lineTo(-14,15);b.closePath();b.stroke();b.fill();b.restore()
 }
 function travel(index,pt){
+ if(VIDA.on){inMap=false;$('atlas').hidden=true;toast('Na vida real não tem teletransporte: vá a pé, de ônibus ou de carro.');play();return}
  let [name,X,Z,dir]=stops[index],q=pt||near(X,Z,true,name)
  if(!q.s)return
  currentStop=index
@@ -2290,6 +2291,7 @@ function reset(){v6reset();vista=-1;clearTraffic();gear=1;wheelSlip=roadShock=hi
  yaw=lastSpot.a;let r=near(lastSpot.X,lastSpot.Z,true).s;let lane=r.one?0:r.w*.44;x=lastSpot.X+cos(yaw)*lane;t=lastSpot.Z-sin(yaw)*lane
  pitch=roll=vx=vt=vy=rp=rr=ry=steer=spin=elapsed=back=acc=0;keys={};done=false;contacts=4
  seat();cam.position.set(x-6.55*sin(yaw),y+2.68,-t+6.55*cos(yaw))
+ if(typeof VIDA!=='undefined'&&VIDA.on&&!VIDA.inOwn)vidaFoot(x,t)
 }
 function step(dt){
  elapsed+=dt;wheelSlip*=.97;hitPower*=.885;roadShock*=.898
@@ -2322,7 +2324,7 @@ function step(dt){
 }
 function menu(title,desc,btn){running=false;cancelAnimationFrame(runId);volume();keys={};$('panel').hidden=false;$('title').textContent=title;$('desc').textContent=desc;$('start').textContent=btn}
 function play(){if(done)reset();running=true;$('panel').hidden=true}
-function pause(){if(running){gameSave(false);repairCar();vista=-1;menu('Garagem','Escolha o carro ou ajuste o som.','CONTINUAR');frame(performance.now())}else play()}
+function pause(){if(running){gameSave(false);repairCar();vista=-1;menu(VIDA.on?'Pausa':'Garagem',VIDA.on?'Vida na Ilha · '+DOW_TXT[CLK.day%7]+', dia '+(CLK.day+1)+' · '+clockTxt(CLK.min):'Escolha o carro ou ajuste o som.','CONTINUAR');frame(performance.now())}else play()}
 $('garageBtn').onclick=pause
 $('pause').onclick=pause;$('reset').onclick=()=>{let q=near(x,t,true);if(q.s)lastSpot={X:q.X,Z:q.Z,a:atan2(q.s.sin,q.s.cos)};reset();play()};$('start').onclick=()=>play()
 function control(k,v){if(inMap||!'wasd'.split('').includes(k))return;if(v&&!running&&!done&&window.ready)play();keys[k]=v;$(k).classList.toggle('on',v)}
@@ -2803,6 +2805,7 @@ function v6spawned(o){
 }
 function v6gone(o,d){
  if(d>340)return true
+ if(o.exitOk&&(d>70||!v6seen(o.x,o.z)))return true
  if(o.keep)return false
  let seen=v6seen(o.x,o.z)
  if(o.chase&&d>230&&!seen){DI&&DI.lost++;return true}
@@ -3154,7 +3157,7 @@ function puddle(X,Z,k=1){
 function soakWalker(w,p,amt){
  w.wet=(w.wet||0)+amt;w.soaked=max(w.soaked||0,6)
  if(!w.shirt0){w.shirt0=w.shirt;w.shirt=new T.Color(w.shirt0).multiplyScalar(.55).getHex()}
- if(w.wet>=1){w.wet=0;knock(w,p.vx,p.vz,false);w.soaked=14;addHeat(.5);DI.score.walker++;stepEvent('walker');sfx('splat',.8)}
+ if(w.wet>=1){w.wet=0;knock(w,p.vx,p.vz,false);vidaWet(w);w.soaked=14;addHeat(.5);DI.score.walker++;stepEvent('walker');sfx('splat',.8)}
 }
 function soakCar(o,p,amt){
  o.wet=(o.wet||0)+amt;o.splatC=8
@@ -3299,22 +3302,22 @@ function carPush(X,Z,a,g,o){
 function freeSpot(X,Z){return !wet(X,Z)&&!homesNear(X,Z,1,null).some(h=>inHome(h,X,Z,.4))}
 function exitCar(){
  let c=cos(yaw),s=sin(yaw),side=spec.w+.8
- DI.park={x,t,y,yaw,pitch,roll,kind:carIndex,color:material(11).color.getHex()}
+ DI.park={x,t,y,yaw,pitch,roll,kind:carIndex,color:material(11).color.getHex(),mine:VIDA.on&&VIDA.inOwn}
  let fx=x-c*side,fz=t+s*side
  if(!freeSpot(fx,fz)){fx=x+c*side;fz=t-s*side}
  if(!freeSpot(fx,fz)){fx=x-s*(spec.l+1);fz=t-c*(spec.l+1)}
- onFoot=true;x=fx;t=fz;y=H(x,t)+.9;vx=vt=vy=ry=rp=rr=steer=0;DI.hero.v=0
+ onFoot=true;if(VIDA.on)VIDA.inOwn=false;x=fx;t=fz;y=H(x,t)+.9;vx=vt=vy=ry=rp=rr=steer=0;DI.hero.v=0
  sfx('door')
 }
 function enterPark(){
- let p=DI.park;DI.park=null;onFoot=false
+ let p=DI.park;DI.park=null;onFoot=false;if(VIDA.on)VIDA.inOwn=!!p.mine
  x=p.x;t=p.t;yaw=p.yaw;vx=vt=vy=ry=rp=rr=steer=0;seat();sfx('door')
 }
 function boardCar(o,kind,color){
  // o carro atual (estacionado) vira um carro parado na rua
- if(DI.park){let p=DI.park;staticCar(p.kind,p.color,p.x,p.t,p.yaw);DI.park=null}
+ if(DI.park){let p=DI.park;staticCar(p.kind,p.color,p.x,p.t,p.yaw,p.mine?{keep:true,mine:true}:undefined);DI.park=null}
  let i=flow.indexOf(o);if(i>=0)flow.splice(i,1)
- onFoot=false
+ onFoot=false;if(VIDA.on)VIDA.inOwn=!!o.mine
  x=o.x+(o.kx||0);t=o.z+(o.kz||0);yaw=o.a+(o.ks||0)
  takeCar(kind);material(11).color.setHex(color)
  vx=vt=vy=ry=rp=rr=steer=0;seat()
@@ -3333,7 +3336,7 @@ function takeCar(kind){
 }
 function v6leaveFoot(){
  if(!DI)return
- if(DI.park){let p=DI.park;staticCar(p.kind,p.color,p.x,p.t,p.yaw);DI.park=null}
+ if(DI.park){let p=DI.park;staticCar(p.kind,p.color,p.x,p.t,p.yaw,p.mine?{keep:true,mine:true}:undefined);DI.park=null}
  onFoot=false
 }
 function borrow(o){
@@ -3465,6 +3468,7 @@ function context(){
  if(!DI||!running)return null
  if(DI.line)return {k:'F',txt:'Continuar',fn:skipLine}
  let pv=onFoot?abs(heroV):hypot(vx,vt)
+ if(VIDA.on){let vc=vidaContext(pv);if(vc)return vc}
  for(let id in CAST){
   let c=CAST[id];if(c.hidden&&!(id==='barao'&&DI.showBarao))continue
   let p=castPos(c),d=hypot(p.X-x,p.Z-t)
@@ -3490,10 +3494,13 @@ function context(){
  }
  if(best){
   let g=fleet[best.kind]
+  if(best.mine)return {k:'F',txt:'Entrar no seu '+g.name,fn:()=>boardCar(best,best.kind,best.color)}
+  if(best.lot)return {k:'F',txt:'Ver: '+carTxt(best.lot)+' · '+money(best.lot.price),fn:()=>vidaBuyStock(best.lot)}
   if(best.static&&best.res!==undefined)return {k:'',txt:'Carro de '+popName(best.res).first+' ('+g.name+'), estacionado: '+(popName(best.res).fem?'ela':'ele')+' está n'+placeName(POP.oPlace[best.trip]),fn:null}
   if(best.static)return {k:'F',txt:'Entrar no '+g.name,fn:()=>boardCar(best,best.kind,best.color)}
   if(best.asked&&best.refuse)return null
   if(best.v>2.5)return {k:'',txt:'Espere o '+g.name+' parar',fn:null}
+  if(VIDA.on&&(best.res===undefined||!vidaFriend(best.res)))return {k:'',txt:best.res===undefined?'Este veículo não está disponível':popName(best.res).first+' não te conhece: só amigos emprestam o carro',fn:null}
   return {k:'F',txt:'Com licença, me empresta? ('+g.name+')',fn:()=>borrow(best)}
  }
  return null
@@ -3605,6 +3612,7 @@ function markers(){
   if(s.t==='borrow'){let best=null,bd=1e9;for(let o of flow)if(o.kind===(s.kind||o.kind)&&!o.static&&o.kind!==10){let d=hypot(o.x-x,o.z-t);if(d<bd){bd=d;best=o}}if(best)list.push([best.x,best.z,0x8ff0a4])}
  }
  if(DI.ev){let p=spot(DI.ev.at);list.push([p.X,p.Z,0xff9a3c])}
+ vidaMarks(list)
  DI.marks=list
  DI.beams.forEach((b,i)=>{
   let q=list[i];b.visible=!!q&&running!==undefined
@@ -3624,6 +3632,7 @@ function v6Map(b,sx,sy,full,k=1){
  }
  for(let o of flow)if(o.kind===10&&(o.chase||o.blitz)&&o.x!==undefined)dot(o.x,o.z,(elapsed*4|0)%2?'#ff3b3b':'#3fa0ff',6)
  if(DI.park)dot(DI.park.x,DI.park.t,'#6fd3ff',5)
+ for(let o of flow)if(o.mine)dot(o.x,o.z,'#6fd3ff',6)
  for(let [X,Z,c] of DI.marks||[])dot(X,Z,'#'+c.toString(16).padStart(6,'0'),9,'#fff')
 }
 function v6Tick(dt){
@@ -3631,7 +3640,7 @@ function v6Tick(dt){
  let ui=DI.ui
  if(running){
   DI.cool-=dt;DI.creamT-=dt
-  fireTick(dt);dropsTick(dt)
+  fireTick(dt);dropsTick(dt);vidaTick(dt)
   if(DI.line){DI.lineT-=dt;if(DI.lineT<=0)nextLine()}
   missionTick(dt);eventTick(dt)
   // bronca e fiscais
@@ -3668,8 +3677,9 @@ function v6Tick(dt){
   html='<small>ENCOMENDA '+(DI.m+1)+'/'+STORY.length+(DI.timer>0?' · <i>'+clock(DI.timer)+'</i>':'')+'</small><b>'+m.title+'</b><p>'+s.txt+where+'</p>'
  }else if(DI.stage==='done')html='<small>HISTÓRIA CONCLUÍDA</small><b>A Ilha é doce</b><p>Eventos continuam acontecendo pela Ilha.</p>'
  if(DI.ev){let p=spot(DI.ev.at);html+='<div class=ev><small style="color:#ffc27a">EVENTO · '+clock(DI.ev.left)+'</small><b style="font-size:13px;margin:1px 0">'+DI.ev.title+'</b>'+DI.ev.txt+' · '+dist(p.X,p.Z)+'</div>'}
+ if(VIDA.on&&!(s||DI.stage==='talk'))html=vidaObj()+(DI.ev?html.slice(html.indexOf('<div class=ev>')):'')
  if(html!==DI.objHTML){DI.objHTML=html;ui.obj.innerHTML=html}
- let money='R$ '+DI.money,sw=bagTotal()+' DOCES'
+ let money='R$ '+Math.round(DI.money).toLocaleString('pt-BR'),sw=bagTotal()+' DOCES'
  if(money+sw!==DI.walKey){DI.walKey=money+sw;$('v6money').textContent=money;$('v6sweets').textContent=sw}
  $('v6en').style.width=DI.energy+'%';$('v6tank').style.width=DI.tank+'%'
  let gn=GUNS[DI.gun].short;if(gn!==DI.gunShown){DI.gunShown=gn;$('v6gunName').textContent=gn;$('v6gun').textContent=gn}
@@ -3684,6 +3694,7 @@ function v6Tick(dt){
 }
 function v6reset(){
  if(!DI)return
+ if(typeof VIDA!=='undefined'&&VIDA.on&&DI.park&&DI.park.mine)vidaParkMine()
  onFoot=false;DI.park=null;DI.hero.down=0;DI.drops.length=0;keys.fire=false;v6showCar()
 }
 
@@ -4235,47 +4246,77 @@ const P8={
  kinds:['comércio','mercado','escola','shopping','barcas','aeroporto','clube','igreja','praça','praia']
 }
 const ROLE=['criança','estudante','universitário','trabalhador','do lar','aposentado','taxista']
+// ---------- empregos: tipos de empregador, cargos, salário mensal e turnos ----------
+// turnos [entrada, saída] em minutos
+const SHIFT=[[7*60,16*60],[8*60,17*60],[6*60,14*60],[14*60,22*60],[22*60,6*60],[9*60,18*60],[5*60+30,13*60+30],[10*60,18*60],[13*60,21*60+30],[7*60,12*60+30],[13*60,18*60+30],[7*60,19*60]]
+// [nome, salário/mês, turnos possíveis, peso]
+const ET={
+ padaria:{n:8,t:[['Padeiro',2100,[6],2],['Balconista',1650,[6,10],4],['Caixa',1700,[2,3],2],['Gerente da padaria',3400,[1],1]]},
+ mercadinho:{n:5,t:[['Atendente',1600,[1,3],3],['Repositor',1580,[0],2],['Encarregado',2600,[0],1]]},
+ farmacia:{n:6,t:[['Atendente de farmácia',1750,[2,3],4],['Farmacêutico',4800,[1],1]]},
+ lanchonete:{n:5,t:[['Chapeiro',1700,[7,8],2],['Atendente',1600,[7,8],3]]},
+ loja:{n:4,t:[['Vendedor',1900,[1,5],4],['Gerente de loja',3600,[1],1]]},
+ acougue:{n:4,t:[['Açougueiro',2200,[0],2],['Caixa',1650,[0],1]]},
+ salao:{n:4,t:[['Cabeleireiro',2300,[5],2],['Manicure',1800,[5],2]]},
+ oficina:{n:5,t:[['Mecânico',2600,[1],2],['Ajudante de mecânico',1550,[1],2],['Lavador',1520,[1],1]]},
+ bar:{n:3,t:[['Garçom',1800,[8,3],2],['Cozinheiro',2300,[7,8],1]]},
+ restaurante:{n:10,t:[['Garçom',1800,[8,7],4],['Cozinheiro',2300,[7,8],2],['Auxiliar de cozinha',1580,[7],2],['Gerente do restaurante',3900,[7],1]]},
+ academia:{n:6,t:[['Instrutor de academia',2400,[2,3],3],['Recepcionista',1700,[2,3],1]]},
+ clinica:{n:12,t:[['Recepcionista',1800,[1],3],['Técnico de enfermagem',2900,[1],3],['Médico',14000,[9,10],1]]},
+ hortifruti:{n:4,t:[['Feirante',1600,[6],3]]},
+ supermercado:{n:0,t:[['Operador de caixa',1720,[2,3],6],['Repositor',1650,[2,3],5],['Açougueiro',2300,[0],1],['Padeiro',2100,[6],1],['Segurança',2200,[11],1],['Gerente de supermercado',5200,[1],.3]]},
+ escola:{n:0,t:[['Professor',4600,[9,10,0],6],['Merendeira',1700,[0],2],['Inspetor escolar',1900,[0],1],['Diretor de escola',7800,[0],.2]]},
+ shopping:{n:2600,t:[['Vendedor',1950,[7,8],8],['Segurança',2300,[11],1],['Gerente de loja',4200,[7],1],['Faxineiro',1580,[2,3],1.5],['Atendente da praça de alimentação',1650,[7,8],3]]},
+ barcas:{n:150,t:[['Marinheiro',3200,[2,3],2],['Bilheteiro',2000,[2,3],1]]},
+ aeroporto:{n:18000,t:[['Agente de aeroporto',2900,[2,3,4],8],['Mecânico de aeronaves',7200,[2,3,4],2],['Comissário de bordo',5200,[2,3],2],['Controlador de voo',11500,[2,3,4],.4],['Segurança do aeroporto',2500,[2,3,4],2],['Faxineiro',1650,[2,3,4],2],['Piloto',22000,[2,3],.5],['Atendente de loja do aeroporto',1900,[2,3],2]]},
+ clube:{n:120,t:[['Professor de natação',2600,[2,3],1],['Garçom',1800,[8],2]]},
+ igreja:{n:10,t:[['Sacristão',1700,[1],1]]},
+ praca:{n:8,t:[['Ambulante',1500,[7],2],['Quiosqueiro',1900,[7,8],1]]},
+ praia:{n:20,t:[['Quiosqueiro',1900,[7,8],2],['Salva-vidas',3100,[7],1],['Ambulante',1500,[7],2]]},
+ hospital:{n:1400,t:[['Enfermeiro',5600,[11,2,3],3],['Técnico de enfermagem',3100,[11,2,3,4],5],['Médico',15500,[11,2,3],1.5],['Recepcionista',1900,[2,3],1],['Maqueiro',1800,[11],1]]},
+ naval:{n:3000,t:[['Soldador naval',3800,[0,3],4],['Engenheiro naval',11000,[1],.6],['Operador de máquinas',3200,[0,3,4],3],['Auxiliar de produção',2100,[0,3],4]]},
+ base:{n:2500,t:[['Militar da Aeronáutica',4200,[0],5],['Sargento da Aeronáutica',5800,[0],1.5],['Oficial da Aeronáutica',11000,[1],.3]]},
+ fora:{n:0,t:[['Auxiliar administrativo no Centro',2400,[1],5],['Bancário no Centro',5400,[1],1.5],['Professor no Fundão',6200,[1],.8],['Técnico na Petrobras',9800,[1],.6],['Vendedor na Zona Norte',2000,[1],3],['Enfermeiro no Fundão',5600,[11],.8],['Programador no Centro',8500,[5],.8],['Advogado no Centro',9500,[5],.5],['Porteiro na Tijuca',1900,[11,4],1.5],['Atendente de telemarketing',1600,[0,3],2]]},
+ auto:{n:0,t:[['Costureira em casa',1700,[5],2],['Manicure em domicílio',1900,[5],2],['Professor particular',2200,[10],1],['Eletricista autônomo',3000,[0],1],['Programador remoto',8000,[5],.5],['Artesão',1600,[5],1],['Motorista de aplicativo',2800,[5],2]]},
+ taxi:{n:0,t:[['Taxista',3500,[2,3,4],1]]}
+}
+const ETK=Object.keys(ET)
+// dias de trabalho: bit 0 = segunda ... bit 6 = domingo
+const WD5=31,WD6=63,ALL=127
+const ET_DAYS={escola:WD5,fora:WD5,naval:WD5,base:WD5,clinica:WD5,igreja:ALL,padaria:WD6,mercadinho:WD6,farmacia:WD6,lanchonete:WD6,loja:WD6,acougue:WD6,salao:WD6,oficina:WD6,hortifruti:WD6,academia:WD6,auto:WD5}
+const DIAS=['segunda','terça','quarta','quinta','sexta','sábado','domingo']
+function workDays(r,et){let m=ET_DAYS[et];if(m!==undefined)return m===WD6&&hh(r,215)<.3?(ALL&~(1<<floor(hh(r,216)*6))):m
+ // quem trabalha todo dia tem uma folga por semana
+ return ALL&~(1<<floor(hh(r,217)*7))}
+function dow(){return CLK.day%7}
+// títulos numerados (para guardar em vetores)
+const TT=[];for(let k of ETK)ET[k].t.forEach(a=>{a.id=TT.length;TT.push({n:a[0],sal:a[1],sh:a[2],w:a[3],et:k})})
+const SHOP_ET={'Padaria':'padaria','Mercadinho':'mercadinho','Farmácia':'farmacia','Lanchonete':'lanchonete','Loja de roupas':'loja','Açougue':'acougue','Salão de beleza':'salao','Oficina':'oficina','Papelaria':'loja','Pet shop':'loja','Hortifrúti':'hortifruti','Bar':'bar','Restaurante':'restaurante','Academia':'academia','Ótica':'loja','Lava-jato':'oficina','Loja de material de construção':'loja','Sorveteria':'bar','Barbearia':'salao','Clínica':'clinica'}
+// escolas: tipo, nome, idades, horários de cada turno e vagas por turno
+const SCH=[
+ {n:'Creche Municipal',a:[1,3],sh:[[7*60+30,16*60+30]],cap:150,staff:22},
+ {n:'Escola Municipal',a:[4,14],sh:[[7*60,11*60+30],[13*60,17*60+30]],cap:450,staff:38},
+ {n:'Colégio Estadual',a:[15,17],sh:[[7*60,12*60+20],[12*60+40,18*60]],cap:550,staff:40},
+ {n:'Colégio particular',a:[4,17],sh:[[7*60+15,12*60+30]],cap:800,staff:55}
+]
+const JOB_NONE=-1,JOB_AUTO=-2,JOB_PONTE=-3,JOB_BARCAS=-4
 function popInit(){
  if(POP)return POP
  let T0=performance.now(),homes=city.homes,Hn=homes.length
- // ---------- lugares de destino ----------
- let px=[],pz=[],pk=[],ph=[],pr=[]
- function addPlace(X,Z,k,home,r){px.push(X);pz.push(Z);pk.push(k);ph.push(home);pr.push(r);return px.length-1}
+ // ---------- comércio na beira das avenidas ----------
+ let px=[],pz=[],pk=[],ph=[]
+ const isPlace=new Uint8Array(Hn)
+ function addPlace(X,Z,k,home){px.push(X);pz.push(Z);pk.push(k);ph.push(home);if(home>=0)isPlace[home]=1;return px.length-1}
+ const curbOf=(i)=>{let h=homes[i],q=near(h[0],h[1]),s=q.s;if(!s)return null;let dx=h[0]-q.X,dz=h[1]-q.Z,dl=hypot(dx,dz)||1,off=min(dl,s.w+1.2);return [q.X+dx/dl*off,q.Z+dz/dl*off,q,s]}
  for(let i=0;i<Hn;i++){
   let h=homes[i],q=near(h[0],h[1]),s=q.s;if(!s)continue
   let avenue=s.quality>=2&&q.dist<max(h[2],h[3])*.6+s.w+10,zone=h[6]||0
-  let k=-1
-  if(avenue&&!h[7]){
-   let pc=[2,3,6,9,12].includes(zone)?.8:.45
-   if(hh(i,7)<pc)k=h[2]*h[3]>=380&&h[2]<60&&h[3]<60&&hh(i,8)<.55?1:0
-  }else if(!h[7]&&h[5]<=3&&hh(i,9)<.0019)k=2
-  if(k<0)continue
-  let dx=h[0]-q.X,dz=h[1]-q.Z,dl=hypot(dx,dz)||1,off=min(dl,s.w+1.2)
-  addPlace(q.X+dx/dl*off,q.Z+dz/dl*off,k,i,s)
+  if(!avenue||h[7])continue
+  let pc=[2,3,6,9,12].includes(zone)?.8:.45
+  if(hh(i,7)>=pc)continue
+  let k=h[2]*h[3]>=380&&h[2]<60&&h[3]<60&&hh(i,8)<.55?1:0
+  let c=curbOf(i);if(c)addPlace(c[0],c[1],k,i)
  }
- const POI={cocota:4,plaza:3,luso:6,ajuda:7,galeao:5,aviao:8,bica:9,zumbi:9,bandeira:9,pitang:9,ribeira:9,monero:8,bancarios:8,jg:8,paranapua:8,dende:8,cacuia:8,galeaoEstr:8}
- let poiIdx={}
- for(let id in POI){try{let p=spot(id);poiIdx[id]=addPlace(p.X,p.Z,POI[id],-1-Object.keys(poiIdx).length,p.r)}catch(e){}}
- let Pn=px.length
- const PX=new Float32Array(px),PZ=new Float32Array(pz),PK=new Uint8Array(pk),PH=new Int32Array(ph)
- // grade de lugares para achar o mais próximo
- const GS=300,pg=new Map
- for(let p=0;p<Pn;p++){let key=floor(PX[p]/GS)+','+floor(PZ[p]/GS);if(!pg.has(key))pg.set(key,[]);pg.get(key).push(p)}
- const farCache=new Map
- function nearPlaces(X,Z,kinds,R,maxN){
-  let gx=floor(X/GS),gz=floor(Z/GS)
-  if(R>600){
-   // raio grande: lista dos mais próximos do quarteirão (calculada uma vez por célula)
-   let key=gx+','+gz+':'+kinds.join('.'),l=farCache.get(key)
-   if(!l){let cx=(gx+.5)*GS,cz=(gz+.5)*GS,all=[];for(let k of kinds)for(let p of byKind[k])all.push([hypot(PX[p]-cx,PZ[p]-cz),p]);all.sort((u,v)=>u[0]-v[0]);l=all.slice(0,10).map(v=>v[1]);farCache.set(key,l)}
-   let out=[];for(let p of l){let d=hypot(PX[p]-X,PZ[p]-Z);if(d<R)out.push([d,p])}
-   out.sort((u,v)=>u[0]-v[0]);return out.slice(0,maxN||6).map(v=>v[1])
-  }
-  let out=[],n=Math.ceil(R/GS)
-  for(let a=-n;a<=n;a++)for(let b=-n;b<=n;b++){let l=pg.get((gx+a)+','+(gz+b));if(l)for(let p of l)if(kinds.includes(PK[p])){let d=hypot(PX[p]-X,PZ[p]-Z);if(d<R)out.push([d,p])}}
-  out.sort((u,v)=>u[0]-v[0]);return out.slice(0,maxN||6).map(v=>v[1])
- }
- let byKind=[];for(let k=0;k<10;k++)byKind[k]=[];for(let p=0;p<Pn;p++)byKind[PK[p]].push(p)
  // ---------- moradores ----------
  const hFirst=new Uint32Array(Hn+1),cFirst=new Uint32Array(Hn+1)
  let N=0,C=0
@@ -4287,11 +4328,8 @@ function popInit(){
  }
  hFirst[Hn]=N;cFirst[Hn]=C
  const rHome=new Uint32Array(N),rAge=new Uint8Array(N),rRole=new Uint8Array(N),rCar=new Int16Array(N).fill(-1)
- const OUT=3,oPlace=new Int32Array(N*OUT).fill(-1),oGo=new Uint16Array(N*OUT),oBack=new Uint16Array(N*OUT),oMode=new Uint8Array(N*OUT),oOut=new Uint8Array(N*OUT)
- const tri=(r)=>(hh(r,25)+hh(r,26))*.5
  for(let i=0;i<Hn;i++){
-  let h=homes[i],X=h[0],Z=h[1],n0=hFirst[i],n=hFirst[i+1]-n0,cars=cFirst[i+1]-cFirst[i],bld=h[5]>=4
-  let carNext=0,drivers=[]
+  let n0=hFirst[i],n=hFirst[i+1]-n0,cars=cFirst[i+1]-cFirst[i],bld=homes[i][5]>=4,carNext=0,drivers=[]
   for(let k=0;k<n;k++){
    let r=n0+k;rHome[r]=i
    let kk=bld?k%4:k,a=hh(i,k,11),age
@@ -4303,84 +4341,225 @@ function popInit(){
    rRole[r]=role
    if(age>=18&&age<=78&&hh(i,k,13)<.7)drivers.push(r)
   }
-  // carros: primeiro para quem trabalha longe, depois para os outros motoristas
   drivers.sort((u,v)=>(rRole[v]===6?9:rRole[v]===3?2:rRole[v]===2?1:0)-(rRole[u]===6?9:rRole[u]===3?2:rRole[u]===2?1:0))
   for(let r of drivers){if(carNext>=cars)break;rCar[r]=carNext++}
-  for(let k=0;k<n;k++){
-   let r=n0+k,role=rRole[r],o=r*OUT,ob=0
-   const out=(place,go,back,outdoor,night)=>{
-    if(!(place>=0)||ob>=OUT)return
-    let d=hypot(PX[place]-X,PZ[place]-Z),car=rCar[r]>=0,mode
-    if(role===6)mode=2
-    else if(car&&d>(rAge[r]>=60?250:380))mode=2
-    else if(d<(rAge[r]>=65?600:900))mode=1
-    else mode=3
-    // go é a hora de chegar: sai de casa antes, conforme a distância
-    let arr=go,dep=arr-durOf(mode,d)
-    back=max(back,arr+15)
-    oPlace[o+ob]=place;oGo[o+ob]=((dep|0)+1440)%1440;oBack[o+ob]=(back|0)%1440;oMode[o+ob]=mode;oOut[o+ob]=outdoor?1:0;ob++
-   }
-   const pick=(kinds,R,salt)=>{let l=nearPlaces(X,Z,kinds,R,5);return l.length?l[floor(hh(r,salt)*l.length)]:-1}
-   const anyOf=(k,salt)=>{let l=byKind[k];return l.length?l[floor(hh(r,salt)*l.length)]:-1}
-   let u1=hh(r,21),u2=hh(r,22),u3=hh(r,23),u4=hh(r,24)
-   if(role===1){
-    let sc=pick([2],3500,30);if(sc<0)sc=anyOf(2,31)
-    if(u1<.6)out(sc,6*60+25+u2*35,12*60+u3*40);else out(sc,12*60+15+u2*35,17*60+20+u3*40)
-    if(u4<.35)out(pick([8,9],2000,32),(u1<.6?15*60:18*60+30)+u2*60,(u1<.6?17*60:20*60)+u3*50,true)
-   }else if(role===2){
-    out(u1<.7?poiIdx.cocota:poiIdx.galeaoEstr,6*60+30+u2*90,16*60+u3*300)
-    if(u4<.3)out(pick([8,9,6],2500,33),19*60+u2*40,21*60+u3*90,true)
-    else if(u4<.42)out(pick([0],1800,48),21*60+30+u2*90,23*60+50+u3*200,false,true)
-   }else if(role===3||role===6){
-    let w,start=6*60+tri(r)*180,len=8*60+u3*120
-    // plantão da noite: aeroporto, shopping, padaria e taxistas da madrugada
-    if(hh(r,29)<(role===6?.35:.05)){
-     let nw=role===6?[poiIdx.cocota,poiIdx.galeao,poiIdx.plaza][floor(u1*3)]:u1<.5?poiIdx.galeao:u1<.7?poiIdx.plaza:pick([0],1500,45)
-     let st=20*60+30+u2*150;out(nw,st,st+7*60+u3*90,false,true)
-     if(u4<.3)out(pick([1,0],1500,46),11*60+u2*120,12*60+u2*120+u3*40)
-     continue
-    }
-    if(role===6)w=[poiIdx.cocota,poiIdx.galeao,poiIdx.plaza][floor(u1*3)]
-    else if(u1<.08)w=poiIdx.galeao
-    else if(u1<.19)w=poiIdx.cocota
-    else if(u1<.25)w=poiIdx.plaza
-    else if(u1<.29)w=pick([2],3000,34)
-    else if(u1<.52)w=pick([0,1],2600,35)
-    else w=anyOf(u2<.8?0:1,36)
-    if(w===poiIdx.cocota)start=5*60+45+tri(r)*100
-    if(rCar[r]>=0&&hh(r,27)<.22&&w>=0&&hypot(PX[w]-X,PZ[w]-Z)>380){
-     // almoça em casa: vai, volta no almoço, vai de novo
-     let lunch=11*60+30+hh(r,28)*90
-     out(w,start,lunch);out(w,lunch+50,start+len)
-    }else out(w,start,start+len)
-    if(u4<.22)out(pick([1,0],1200,37),start+len+40+u2*60,start+len+70+u2*80)
-    else if(u4<.42)out(pick([8,9,6],2200,38),19*60+u2*45,20*60+30+u3*80,true)
-    else if(rAge[r]<40&&u4<.52)out(pick([0],1800,47),21*60+u2*100,23*60+40+u3*210,false,true)
-   }else if(role===4){
-    out(pick([1,0],1500,39),8*60+30+u1*150,9*60+40+u1*150+u2*50)
-    if(u2<.5)out(pick([1],4000,43),11*60+u3*120,12*60+u3*120+u4*50)
-    if(u3<.55)out(pick([8,9,7],1500,40),15*60+30+u2*90,17*60+u4*90,true)
-   }else if(role===5){
-    out(pick([0],900,41),6*60+20+u1*180,7*60+u1*180+u2*50,u3<.4)
-    if(u2<.35)out(pick([1],4000,44),10*60+u3*150,11*60+u3*150+u4*40)
-    if(u4<.6)out(pick([8,9,7],1200,42),15*60+u2*120,16*60+30+u2*120+u3*60,true)
-   }
+ }
+ // ---------- escolas onde há crianças (uma grade de 800 m) ----------
+ const SG=800,kidCell=new Map,schType=new Int8Array(N).fill(-1)
+ for(let r=0;r<N;r++){
+  let a=rAge[r],i=rHome[r],h=homes[i],ty=-1
+  if(a<=3){if(hh(r,120)<.35)ty=0}
+  else if(a<=17){ty=!h[7]&&hh(i,121)<.16?3:a<=14?1:2}
+  if(ty<0)continue
+  schType[r]=ty
+  let key=floor(h[0]/SG)+','+floor(h[1]/SG)+':'+ty;kidCell.set(key,(kidCell.get(key)||0)+1)
+ }
+ const schools=[]
+ // candidatos: casas grandes, sem ser favela nem comércio
+ const candCell=new Map
+ for(let i=0;i<Hn;i++){let h=homes[i];if(h[7]||isPlace[i]||h[5]>3||h[2]*h[3]<90)continue;let key=floor(h[0]/SG)+','+floor(h[1]/SG);if(!candCell.has(key))candCell.set(key,[]);candCell.get(key).push(i)}
+ for(let l of candCell.values())l.sort((a,b)=>homes[b][2]*homes[b][3]-homes[a][2]*homes[a][3])
+ for(let [key,n] of kidCell){
+  let [cell,ty]=key.split(':'),T=SCH[+ty],need=Math.ceil(n/(T.cap*T.sh.length)),l=candCell.get(cell)
+  if(!l){let [gx,gz]=cell.split(',').map(Number);for(let a=-1;a<=1&&!l;a++)for(let b=-1;b<=1&&!l;b++)l=candCell.get((gx+a)+','+(gz+b))}
+  if(!l)continue
+  for(let j=0;j<need&&l.length;j++){
+   let i=l.splice(floor(hh(schools.length,9)*min(l.length,6)),1)[0],c=curbOf(i);if(!c)continue
+   let p=addPlace(c[0],c[1],2,i)
+   schools.push({p,ty:+ty,used:T.sh.map(()=>0),i})
   }
  }
- // ---------- índice das saídas por horário (para achar quem está a caminho) ----------
+ // ---------- grandes lugares da Ilha ----------
+ const POI={cocota:4,plaza:3,luso:6,ajuda:7,galeao:5,aviao:8,bica:9,zumbi:9,bandeira:9,pitang:9,ribeira:9,monero:8,bancarios:8,jg:8,paranapua:8,dende:8,cacuia:8,galeaoEstr:8}
+ let poiIdx={}
+ for(let id in POI){try{let p=spot(id);poiIdx[id]=addPlace(p.X,p.Z,POI[id],-1-Object.keys(poiIdx).length)}catch(e){}}
+ // hospital, polo naval, base aérea: perto dos lugares conhecidos, na rua mais próxima
+ const onRoad=(X,Z)=>{let q=near(X,Z);return q.s?[q.X,q.Z]:[X,Z]}
+ try{let p=spot('cacuia'),a=onRoad(p.X+180,p.Z+140);poiIdx.hospital=addPlace(a[0],a[1],10,-50)}catch(e){}
+ try{let p=spot('ribeira'),a=onRoad(p.X+120,p.Z-60);poiIdx.naval=addPlace(a[0],a[1],11,-51)}catch(e){}
+ try{let p=spot('galeao'),a=onRoad(p.X+700,p.Z-420);poiIdx.base=addPlace(a[0],a[1],11,-52)}catch(e){}
+ // saída da Ilha: a ponta da Linha Vermelha mais longe do centro da Ilha
+ {let cx=0,cz=0;for(let k=0;k<Hn;k+=50){cx+=homes[k][0];cz+=homes[k][1]}cx/=Hn/50;cz/=Hn/50
+  let best=null,bd=-1;for(let s of streets)if(s.name==='Linha Vermelha')for(let [X,Z] of [[s.x,s.z],[s.X,s.Z]]){let d=hypot(X-cx,Z-cz);if(d>bd){bd=d;best=[X,Z]}}
+  if(best)poiIdx.saida=addPlace(best[0],best[1],12,-53)}
+ let Pn=px.length
+ const PX=new Float32Array(px),PZ=new Float32Array(pz),PK=new Uint8Array(pk),PH=new Int32Array(ph)
+ const GS=300,pg=new Map
+ for(let p=0;p<Pn;p++){let key=floor(PX[p]/GS)+','+floor(PZ[p]/GS);if(!pg.has(key))pg.set(key,[]);pg.get(key).push(p)}
+ let byKind=[];for(let k=0;k<13;k++)byKind[k]=[];for(let p=0;p<Pn;p++)byKind[PK[p]].push(p)
+ const farCache=new Map
+ function nearPlaces(X,Z,kinds,R,maxN){
+  let gx=floor(X/GS),gz=floor(Z/GS)
+  if(R>600){
+   let key=gx+','+gz+':'+kinds.join('.'),l=farCache.get(key)
+   if(!l){let cx=(gx+.5)*GS,cz=(gz+.5)*GS,all=[];for(let k of kinds)for(let p of byKind[k])all.push([hypot(PX[p]-cx,PZ[p]-cz),p]);all.sort((u,v)=>u[0]-v[0]);l=all.slice(0,10).map(v=>v[1]);farCache.set(key,l)}
+   let out=[];for(let p of l){let d=hypot(PX[p]-X,PZ[p]-Z);if(d<R)out.push([d,p])}
+   out.sort((u,v)=>u[0]-v[0]);return out.slice(0,maxN||6).map(v=>v[1])
+  }
+  let out=[],n=Math.ceil(R/GS)
+  for(let a=-n;a<=n;a++)for(let b=-n;b<=n;b++){let l=pg.get((gx+a)+','+(gz+b));if(l)for(let p of l)if(kinds.includes(PK[p])){let d=hypot(PX[p]-X,PZ[p]-Z);if(d<R)out.push([d,p])}}
+  out.sort((u,v)=>u[0]-v[0]);return out.slice(0,maxN||6).map(v=>v[1])
+ }
+ // ---------- empregadores e vagas ----------
+ const empP=[],empET=[],empCap=[],placeEmp=new Int32Array(Pn).fill(-1)
+ const addEmp=(p,et,cap)=>{placeEmp[p]=empP.length;empP.push(p);empET.push(ETK.indexOf(et));empCap.push(max(1,cap|0))}
+ for(let p=0;p<Pn;p++){
+  let k=PK[p],i=PH[p]
+  if(k===0){let nm=P8.shop[floor(hh(i,52)*P8.shop.length)],et=SHOP_ET[nm]||'loja';addEmp(p,et,ET[et].n*(.7+hh(i,53)*.6))}
+  else if(k===1){let m=floor(hh(i,51)*3);addEmp(p,'supermercado',[120,55,150][m]*(.8+hh(i,54)*.4))}
+  else if(k===2){let s=schools.find(s=>s.p===p);addEmp(p,'escola',SCH[s?s.ty:1].staff)}
+ }
+ const big={plaza:'shopping',cocota:'barcas',galeao:'aeroporto',luso:'clube',ajuda:'igreja',hospital:'hospital',naval:'naval',base:'base'}
+ for(let id in big)if(poiIdx[id]!==undefined)addEmp(poiIdx[id],big[id],ET[big[id]].n)
+ for(let p of byKind[8])addEmp(p,'praca',ET.praca.n)
+ for(let p of byKind[9])addEmp(p,'praia',ET.praia.n)
+ const En=empP.length,empUsed=new Int32Array(En),EG=900,eg=new Map
+ for(let e=0;e<En;e++){let p=empP[e];if(PK[p]>=3&&PK[p]!==8&&PK[p]!==9)continue;let key=floor(PX[p]/EG)+','+floor(PZ[p]/EG);if(!eg.has(key))eg.set(key,[]);eg.get(key).push(e)}
+ const empOf={};for(let id in big)if(poiIdx[id]!==undefined)empOf[id]=placeEmp[poiIdx[id]]
+ // ---------- quem trabalha onde ----------
+ const rJob=new Int32Array(N).fill(JOB_NONE),rTitle=new Int16Array(N).fill(-1),rSal=new Uint16Array(N),rShift=new Int8Array(N).fill(-1),rSchool=new Int16Array(N).fill(-1),rSchSh=new Int8Array(N)
+ const pickTitle=(et,salt)=>{let l=ET[et].t,tw=l.reduce((a,b)=>a+b[3],0),u=salt*tw;for(let a of l){u-=a[3];if(u<=0)return a.id}return l[l.length-1].id}
+ const setJob=(r,job,et,day)=>{
+  let ti=pickTitle(et,hh(r,210,day)),T=TT[ti]
+  rJob[r]=job;rTitle[r]=ti;rShift[r]=T.sh[floor(hh(r,211,day)*T.sh.length)];rSal[r]=Math.round(T.sal*(.85+hh(r,212,day)*.35)/10)
+ }
+ const workers=[];for(let r=0;r<N;r++)if(rRole[r]===3||rRole[r]===6)workers.push(r)
+ workers.sort((a,b)=>hh(a,199)-hh(b,199))
+ const tryEmp=(e)=>{if(e===undefined||e<0||empUsed[e]>=empCap[e])return false;empUsed[e]++;return true}
+ for(let r of workers){
+  if(rRole[r]===6){rJob[r]=JOB_AUTO;setJob(r,JOB_AUTO,'taxi',0);rJob[r]=JOB_AUTO;continue}
+  let u=hh(r,200)
+  if(u<.09){rJob[r]=JOB_NONE;continue}
+  if(u<.20){setJob(r,JOB_AUTO,'auto',0);continue}
+  let h=homes[rHome[r]],v=hh(r,201),e=-1
+  const bigTry=(id)=>{let x=empOf[id];if(tryEmp(x))e=x}
+  if(v<.10)bigTry('galeao');else if(v<.13)bigTry('naval');else if(v<.155)bigTry('base');else if(v<.17)bigTry('hospital');else if(v<.19)bigTry('plaza');else if(v<.195)bigTry('cocota')
+  if(e<0){
+   let gx=floor(h[0]/EG),gz=floor(h[1]/EG)
+   for(let k=0;k<10&&e<0;k++){let a=floor(hh(r,203,k)*3)-1,b=floor(hh(r,204,k)*3)-1,l=eg.get((gx+a)+','+(gz+b));if(!l)continue;let c=l[floor(hh(r,205,k)*l.length)];if(tryEmp(c))e=c}
+  }
+  if(e>=0){setJob(r,e,ETK[empET[e]],0);continue}
+  setJob(r,hh(r,202)<.72?JOB_PONTE:JOB_BARCAS,'fora',0)
+ }
+ // ---------- matrícula: escola mais próxima com vaga, no turno possível ----------
+ const byType=[[],[],[],[]];for(let s=0;s<schools.length;s++)byType[schools[s].ty].push(s)
+ const kids=[];for(let r=0;r<N;r++)if(schType[r]>=0)kids.push(r)
+ kids.sort((a,b)=>hh(a,130)-hh(b,130))
+ for(let r of kids){
+  let ty=schType[r],h=homes[rHome[r]],T=SCH[ty],l=byType[ty].map(s=>[hypot(PX[schools[s].p]-h[0],PZ[schools[s].p]-h[1]),s]).sort((a,b)=>a[0]-b[0])
+  let pref=T.sh.length>1?(rAge[r]<=8||ty===2?(hh(r,131)<.6?0:1):(hh(r,131)<.45?0:1)):0
+  for(let [d,s] of l){let S=schools[s],done=false;for(let sh of [pref,1-pref]){if(sh>=T.sh.length)continue;if(S.used[sh]<T.cap){S.used[sh]++;rSchool[r]=s;rSchSh[r]=sh;done=true;break}}if(done)break}
+ }
+ // ---------- rotinas: cada um com seu horário ----------
+ const OUT=3,oWk=new Uint8Array(N*OUT),oPlace=new Int32Array(N*OUT).fill(-1),oGo=new Uint16Array(N*OUT),oBack=new Uint16Array(N*OUT),oMode=new Uint8Array(N*OUT),oOut=new Uint8Array(N*OUT)
+ const homeOv=new Map
+ const hOf=(r)=>{let v=homeOv.get(r);return v===undefined?rHome[r]:v}
+ function plan(r,day=0){
+  let i=hOf(r),h=homes[i],X=h[0],Z=h[1],role=rRole[r],o=r*OUT,ob=0,age=rAge[r]
+  for(let j=0;j<OUT;j++){oPlace[o+j]=-1;oMode[o+j]=0;oOut[o+j]=0;oWk[o+j]=ALL}
+  let wk=ALL
+  const out=(place,arr,back,outdoor,mode)=>{
+   if(!(place>=0)||ob>=OUT)return
+   let d=hypot(PX[place]-X,PZ[place]-Z),car=rCar[r]>=0&&!(POP&&POP.carGone&&POP.carGone.has(r))
+   if(!mode){
+    if(role===6)mode=2
+    else if(age<18)mode=d<1200?1:3
+    else if(car&&d>(age>=60?250:380))mode=2
+    else if(d<(age>=65?600:900))mode=1
+    else mode=3
+   }
+   let dep=arr-durOf(mode,d)
+   back=max(back,arr+15)
+   oPlace[o+ob]=place;oGo[o+ob]=(((dep|0)%1440)+1440)%1440;oBack[o+ob]=(((back|0)%1440)+1440)%1440;oMode[o+ob]=mode;oOut[o+ob]=outdoor?1:0;oWk[o+ob]=wk;ob++
+  }
+  const pick=(kinds,R,salt)=>{let l=nearPlaces(X,Z,kinds,R,5);return l.length?l[floor(hh(r,salt,day%7)*l.length)]:-1}
+  let u1=hh(r,21),u2=hh(r,22),u3=hh(r,23),u4=hh(r,24,day%7)
+  // escola: entra e sai no horário do turno (os pequenos vão com um adulto)
+  if(rSchool[r]>=0){
+   let S=schools[rSchool[r]],T=SCH[S.ty],sh=T.sh[rSchSh[r]]
+   wk=WD5;out(S.p,sh[0]-5-u2*15,sh[1]+u3*10);wk=ALL
+   if(age>=8&&u4<.3)out(pick([8,9],1500,32),(sh[1]<13*60?15*60:18*60+20)+u2*50,(sh[1]<13*60?17*60:19*60+40)+u3*40,true)
+   return
+  }
+  if(role===0)return
+  if(role===2){
+   let fd=u1<.65
+   wk=WD5;out(fd?poiIdx.saida:poiIdx.cocota,(u2<.7?8*60:u2<.9?13*60:18*60+30)-25,(u2<.7?16*60:u2<.9?18*60+20:22*60+30)+u3*30,false,fd&&rCar[r]>=0?2:3);wk=ALL
+   if(u4<.3)out(pick([8,9,6],2500,33),19*60+u2*40,21*60+u3*90,true)
+   else if(u4<.42)out(pick([0],1800,48),21*60+30+u2*90,23*60+50+u3*200)
+   return
+  }
+  if(role===3||role===6){
+   let job=rJob[r],sh=rShift[r]>=0?SHIFT[rShift[r]]:null
+   if(job===JOB_NONE){
+    // desempregado: sai para procurar emprego e entregar currículo
+    wk=WD6;out(u1<.5?poiIdx.plaza:pick([0,1],2500,49),9*60+u2*90,11*60+30+u3*60);wk=ALL
+    if(u4<.4)out(pick([8,9],1500,50),15*60+u2*60,17*60+u3*60,true)
+    return
+   }
+   if(job===JOB_AUTO&&role!==6){
+    if(u4<.5)out(pick([1,0],1500,51),10*60+u2*240,11*60+u2*240+u3*40)
+    if(u3<.3)out(pick([8,9,6],2000,52),18*60+30+u2*60,20*60+u3*60,true)
+    return
+   }
+   let w,early=10+u2*20
+   if(role===6)w=[poiIdx.cocota,poiIdx.galeao,poiIdx.plaza][floor(u1*3)]
+   else if(job===JOB_PONTE){w=poiIdx.saida;early=40+u2*30}
+   else if(job===JOB_BARCAS){w=poiIdx.cocota;early=35+u2*20}
+   else w=empP[job]
+   let s0=sh[0],s1=sh[1];if(s1<s0)s1+=1440
+   let mode=job===JOB_PONTE?(rCar[r]>=0&&hh(r,206)<.8?2:3):0
+   wk=workDays(r,role===6?'taxi':job>=0?ETK[empET[job]]:'fora')
+   out(w,s0-early,s1+(job===JOB_PONTE||job===JOB_BARCAS?40:3)+u3*12,false,mode)
+   // depois do trabalho: mercado, praça ou bar
+   let end=s1%1440
+   if(end>=12*60&&end<=20*60){
+    if(u4<.25)out(pick([1,0],1200,37),end+40+u2*40,end+70+u2*60)
+    else if(u4<.45)out(pick([8,9,6],2200,38),max(end+60,19*60)+u2*45,max(end+150,20*60+30)+u3*80,true)
+    else if(age<40&&u4<.55)out(pick([0],1800,47),21*60+u2*100,23*60+40+u3*210)
+   }else if(end<12*60&&u4<.4)out(pick([1,0],1500,46),11*60+u2*120,12*60+u2*120+u3*40)
+   return
+  }
+  if(role===4){
+   out(pick([1,0],1500,39),8*60+30+u1*150,9*60+40+u1*150+u2*50)
+   if(u2<.5)out(pick([1],4000,43),11*60+u3*120,12*60+u3*120+u4*50)
+   if(u3<.55)out(pick([8,9,7],1500,40),15*60+30+u2*90,17*60+u4*90,true)
+   return
+  }
+  if(role===5){
+   out(pick([0],900,41),6*60+20+u1*180,7*60+u1*180+u2*50,u3<.4)
+   if(u2<.35)out(pick([1],4000,44),10*60+u3*150,11*60+u3*150+u4*40)
+   if(u4<.6)out(pick([8,9,7],1200,42),15*60+u2*120,16*60+30+u2*120+u3*60,true)
+  }
+ }
+ for(let r=0;r<N;r++)plan(r)
+ // ---------- índices ----------
  const B=144,bucket=[];for(let b=0;b<B;b++)bucket[b]=[]
  for(let r=0;r<N;r++)for(let j=0;j<OUT;j++){let o=r*OUT+j;if(oPlace[o]<0||oMode[o]===0)continue
   bucket[floor(oGo[o]/10)].push(o*2);bucket[floor(oBack[o]/10)].push(o*2+1)}
  const buckets=bucket.map(b=>Int32Array.from(b))
- // quem está em cada lugar ao ar livre (praça, praia, porta da padaria)
- const atPlace=new Map
- for(let o=0;o<N*OUT;o++){if(oPlace[o]<0||!oOut[o])continue;let p=oPlace[o];if(!atPlace.has(p))atPlace.set(p,[]);atPlace.get(p).push(o)}
- const carAt=new Map
- for(let o=0;o<N*OUT;o++){if(oPlace[o]<0||oMode[o]!==2)continue;let p=oPlace[o];if(!carAt.has(p))carAt.set(p,[]);carAt.get(p).push(o)}
- POP={PX,PZ,PK,PH,Pn,nearPlaces,byKind,poiIdx,hFirst,cFirst,rHome,rAge,rRole,rCar,oPlace,oGo,oBack,oMode,oOut,OUT,N,C,buckets,atPlace,carAt,pRoad:new Map,
+ const atPlace=new Map,carAt=new Map
+ for(let o=0;o<N*OUT;o++){if(oPlace[o]<0)continue;let p=oPlace[o]
+  if(oOut[o]){if(!atPlace.has(p))atPlace.set(p,[]);atPlace.get(p).push(o)}
+  if(oMode[o]===2){if(!carAt.has(p))carAt.set(p,[]);carAt.get(p).push(o)}}
+ POP={oWk,setJob,tryEmp,eg,EG,pickTitle,workers,PX,PZ,PK,PH,Pn,nearPlaces,byKind,poiIdx,hFirst,cFirst,rHome,rAge,rRole,rCar,oPlace,oGo,oBack,oMode,oOut,OUT,N,C,buckets,atPlace,carAt,pRoad:new Map,
+  rJob,rTitle,rSal,rShift,rSchool,rSchSh,schools,empP,empET,empCap,empUsed,placeEmp,En,homeOv,plan,extra:[],
+  carGone:new Set,carOv:new Map,news:[],changes:new Map,
   active:new Map,done:new Set,lent:new Set,routes:new Map,scan:0,tick:0,prevMin:CLK.min,firstPass:true,ms:0,astar:0}
+ for(let b=0;b<B;b++)POP.extra.push([])
  POP.initMs=Math.round(performance.now()-T0)
  return POP
+}
+function today(o){return (POP.oWk[o]>>dow())&1}
+function homeOf(r){let v=POP.homeOv.get(r);return v===undefined?POP.rHome[r]:v}
+// refaz a rotina de alguém (mudou de emprego, de casa...) e põe as novas saídas no índice
+function replan(r){
+ let P=POP;P.plan(r,CLK.day)
+ for(let j=0;j<P.OUT;j++){let o=r*P.OUT+j;if(P.oPlace[o]<0)continue
+  P.extra[floor(P.oGo[o]/10)].push(o*2);P.extra[floor(P.oBack[o]/10)].push(o*2+1)
+  let p=P.oPlace[o]
+  if(P.oOut[o]){if(!P.atPlace.has(p))P.atPlace.set(p,[]);P.atPlace.get(p).push(o)}
+  if(P.oMode[o]===2){if(!P.carAt.has(p))P.carAt.set(p,[]);P.carAt.get(p).push(o)}}
 }
 // ---------- identidade de cada morador ----------
 function popName(r){
@@ -4391,7 +4570,7 @@ function popName(r){
 function homeStreet(i){let h=city.homes[i],q=near(h[0],h[1]);return q.s?.name||''}
 function emB(b){return /^(Praia|Freguesia|Portuguesa|Ribeira|Cidade|Ilha|Vila|Ponta)/.test(b)?'na ':/^Pitangueiras/.test(b)?'nas ':/^Bancários/.test(b)?'nos ':'no '}
 function popAddress(r){
- let P=POP,i=P.rHome[r],h=city.homes[i],k=r-P.hFirst[i],st=homeStreet(i),num=10+floor(hh(i,30)*980)
+ let P=POP,i=homeOf(r),h=city.homes[i],k=r-P.hFirst[P.rHome[r]],st=homeStreet(i),num=10+floor(hh(i,30)*980)
  let bairro=districts[h[6]]?.[0]||'Ilha do Governador'
  let where=(st?st:'rua sem nome')+', '+num,prep=!st?'numa ':/^(Largo|Beco|Caminho|Morro|Parque|Conjunto|Condomínio)/.test(st)?'no ':'na '
  if(h[5]>=4)where+=', apartamento '+((floor(k/4)%max(1,h[5]-1)+1)*100+(k%4)+1)
@@ -4399,14 +4578,30 @@ function popAddress(r){
 }
 function placeName(p){
  let P=POP,k=P.PK[p]
- if(k>=3){for(let id in P.poiIdx)if(P.poiIdx[id]===p)return {cocota:'as Barcas do Cocotá',plaza:'o Ilha Plaza',luso:'o Luso-Brasileiro',ajuda:'a igreja de N. Sra. da Ajuda',galeao:'o Galeão',aviao:'a Praça do Avião',bica:'a Praia da Bica',zumbi:'a Praia do Zumbi',bandeira:'a Praia da Bandeira',pitang:'a Praia das Pitangueiras',ribeira:'a Praia da Ribeira',monero:'a praça do Moneró',bancarios:'a praça dos Bancários',jg:'a praça do Jardim Guanabara',paranapua:'a praça da Paranapuã',dende:'a praça do Dendê',cacuia:'a praça da Cacuia',galeaoEstr:'a praça da Estrada do Galeão'}[id]||'um lugar da Ilha'}
+ if(P.special&&P.special.has(p))return P.special.get(p).art+P.special.get(p).name
+ if(k>=3){for(let id in P.poiIdx)if(P.poiIdx[id]===p)return {cocota:'as Barcas do Cocotá',plaza:'o Ilha Plaza',luso:'o Luso-Brasileiro',ajuda:'a igreja de N. Sra. da Ajuda',galeao:'o Aeroporto do Galeão',aviao:'a Praça do Avião',bica:'a Praia da Bica',zumbi:'a Praia do Zumbi',bandeira:'a Praia da Bandeira',pitang:'a Praia das Pitangueiras',ribeira:'a Praia da Ribeira',monero:'a praça do Moneró',bancarios:'a praça dos Bancários',jg:'a praça do Jardim Guanabara',paranapua:'a praça da Paranapuã',dende:'a praça do Dendê',cacuia:'a praça da Cacuia',galeaoEstr:'a praça da Estrada do Galeão',hospital:'o Hospital Municipal Paulino Werneck',naval:'o Polo Naval da Ribeira',base:'a Base Aérea do Galeão',saida:'a Linha Vermelha'}[id]||'um lugar da Ilha'}
  let i=P.PH[p],st=i>=0?homeStreet(i):''
- if(k===2)return 'a Escola Municipal '+P8.school[floor(hh(i,50)*P8.school.length)]
+ if(k===2){let S=P.schools.find(s=>s.p===p),ty=S?S.ty:1;return (ty>=2?'o ':'a ')+SCH[ty].n+' '+P8.school[floor(hh(i,50)*P8.school.length)]}
  let n=k===1?P8.market[floor(hh(i,51)*3)]:P8.shop[floor(hh(i,52)*P8.shop.length)]
- return (/^[AEIOU]/.test(n)?'o ':['Padaria','Farmácia','Lanchonete','Loja de roupas','Oficina','Papelaria','Academia','Ótica','Loja de material de construção','Sorveteria','Barbearia','Clínica'].includes(n)?'a ':'o ')+n+(st?' da '+st:'')
+ return (['Padaria','Farmácia','Lanchonete','Loja de roupas','Oficina','Papelaria','Academia','Ótica','Loja de material de construção','Sorveteria','Barbearia','Clínica'].includes(n)?'a ':'o ')+n+(st?' da '+st:'')
 }
+// o que a pessoa faz da vida (cargo, local, salário)
+function jobInfo(r){
+ let P=POP,j=P.rJob[r],ti=P.rTitle[r],age=P.rAge[r],role=P.rRole[r]
+ if(P.rSchool[r]>=0){let S=P.schools[P.rSchool[r]],sh=SCH[S.ty].sh[P.rSchSh[r]];return {txt:(age<=3?'Fica n':'Estuda n')+placeName(S.p),place:S.p,shift:sh,kid:true}}
+ if(role===0)return {txt:'Fica em casa com a família'}
+ if(role===2)return {txt:'Faz faculdade'+(P.oPlace[r*P.OUT]===P.poiIdx.cocota?' no Centro (vai de barca)':' no Fundão')}
+ if(role===4)return {txt:'Cuida da casa'}
+ if(role===5)return {txt:'Aposentad'+(popName(r).fem?'a':'o')}
+ if(j===JOB_NONE)return {txt:'Desempregad'+(popName(r).fem?'a':'o')+', procurando emprego',none:true}
+ let T=TT[ti],sh=SHIFT[P.rShift[r]],sal=P.rSal[r]*10
+ let where=j>=0?placeName(P.empP[j]):j===JOB_PONTE?'fora da Ilha (vai pela Linha Vermelha)':j===JOB_BARCAS?'fora da Ilha (vai de barca)':'por conta própria'
+ return {txt:T.n+(j>=0?' n'+where:j===JOB_AUTO?'':' '+where),title:T.n,place:j>=0?P.empP[j]:null,shift:sh,sal,where}
+}
+function brl(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')}
 function carOf(r){
- let P=POP,i=P.rHome[r],s=P.rCar[r];if(s<0)return null
+ let P=POP,i=P.rHome[r],s=P.rCar[r];if(s<0||P.carGone.has(r))return null
+ let ov=P.carOv.get(r);if(ov)return {kind:ov.kind,color:ov.color,id:P.cFirst[i]+s,year:ov.year}
  if(P.rRole[r]===6)return {kind:6,color:0xffffff,id:P.cFirst[i]+s}
  let u=hh(i,s,60),kind=u<.2?1:u<.4?2:u<.56?3:u<.7?4:u<.78?8:u<.85?9:u<.91?7:u<.95?12:11
  let color=[7].includes(kind)?0xffffff:kind===12?[0xf2f2f0,0xd9d4c4,0xbfc4c8,0xe8d9a0][floor(hh(i,s,61)*4)]:kind===9||kind===11?[0xd23a1f,0x2a6fae,0xe6c229,0x2f8f5a,0x1a1a1a,0xf2f2f0][floor(hh(i,s,61)*6)]:vehicleColours[floor(hh(i,s,61)*vehicleColours.length)]
@@ -4423,14 +4618,15 @@ function placeRoad(p){
  }
  P.pRoad.set(p,c);return c
 }
-function parkSpot(o){
+function parkSpot(o,alt){
  let P=POP,p=P.oPlace[o],c=placeRoad(p);if(!c)return null
- let r=c.e.r,slot=floor(hh(o,91)*c.nS),u=cl(c.u0+(slot-(c.nS-1)/2)*6.4,6,max(6,r.len-7))
- let [X,Z]=pointOn(c.e,u,r.w-.95)
- return {X,Z,a:atan2(c.e.s,c.e.c),slot,p,u,e:c.e}
+ let r=c.e.r,slot=floor(hh(o,alt?92:91)*c.nS),u=cl(c.u0+(slot-(c.nS-1)/2)*6.4+(alt?3.2:0),6,max(6,r.len-7))
+ // alt: em cima da calçada (meio-fio), quando as vagas da rua estão tomadas
+ let [X,Z]=pointOn(c.e,u,alt?r.w+.55:r.w-.95)
+ return {X,Z,a:atan2(c.e.s,c.e.c),slot:slot+(alt?1000:0),p,u,e:c.e,walk:!!alt}
 }
 function legEnds(o,leg){
- let P=POP,r=floor(o/P.OUT),h=city.homes[P.rHome[r]],p=P.oPlace[o]
+ let P=POP,r=floor(o/P.OUT),h=city.homes[homeOf(r)],p=P.oPlace[o]
  let home=[h[0],h[1]],pl=[P.PX[p],P.PZ[p]]
  if(P.oMode[o]===2){let sp=parkSpot(o);if(sp)pl=[sp.X,sp.Z]}
  return leg?[pl,home]:[home,pl]
@@ -4443,7 +4639,7 @@ function durOf(m,len){
 }
 function legDur(o,leg,len){return durOf(POP.oMode[o],len)}
 // chegada prevista ao destino de uma saída
-function arrOf(o){let P=POP,h=city.homes[P.rHome[(o/P.OUT)|0]],p=P.oPlace[o];return P.oGo[o]+durOf(P.oMode[o],hypot(P.PX[p]-h[0],P.PZ[p]-h[1]))}
+function arrOf(o){let P=POP,h=city.homes[homeOf((o/P.OUT)|0)],p=P.oPlace[o];return P.oGo[o]+durOf(P.oMode[o],hypot(P.PX[p]-h[0],P.PZ[p]-h[1]))}
 // now está entre a e b (minutos, com a virada da meia-noite)
 function inSpan(now,a,b){a=((a%1440)+1440)%1440;b=((b%1440)+1440)%1440;if(b<a)b+=1440;if(now<a)now+=1440;return now>=a&&now<b}
 // ---------- rotas: carros preferem as vias principais; pedestres, o caminho mais curto ----------
@@ -4567,6 +4763,8 @@ function popDrive(o,goal){
   if(left<1.5){
    o.arrived=true;o.parkT=1e9;o.dest=null
    if(o.key!==undefined){POP.done.add(o.key);POP.active.delete(o.key)}
+   if(o.trip>=0&&o.trip!==undefined&&POP.PK[POP.oPlace[o.trip]]===12&&o.leg===0)o.exitOk=true
+   if(o.onArrive)o.onArrive(o)
   }
  }
  return goal
@@ -4582,7 +4780,7 @@ function popClock(dt){
  CLK.min+=dt*CLK.scale/60
  // salva sozinho a cada 30 s de jogo
  if(dt>0){if(!CLK.started){CLK.started=true;saveUI()}CLK.saveT=(CLK.saveT||0)+dt;if(CLK.saveT>30){CLK.saveT=0;gameSave(false)}}
- if(CLK.min>=1440){CLK.min-=1440;CLK.day++;if(POP){POP.done.clear();POP.lent.clear()}}
+ if(CLK.min>=1440){CLK.min-=1440;CLK.day++;if(POP){POP.done.clear();POP.lent.clear();popDay()}if(typeof vidaDay==='function')vidaDay()}
  let el=$('clk');if(el){let m=floor(CLK.min),s=String(floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');if(el.textContent!==s)el.textContent=s}
 }
 function clockTxt(m){m=floor(m)%1440;return floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'')}
@@ -4597,15 +4795,16 @@ function popTick(){
  // varre um pedaço das saídas em andamento a cada chamada
  let cand=[],first=P.firstPass
  let b1=floor(now/10),span=first?17:3
- let lists=[];for(let k=0;k<span;k++){let b=b1-k;if(b<0)b+=144;lists.push(P.buckets[b])}
- if(!first){let k=P.scan++%17,b=b1-k;if(b<0)b+=144;lists=[P.buckets[b],P.buckets[b1]]}
+ let lists=[],bs=[];for(let k=0;k<span;k++){let b=b1-k;if(b<0)b+=144;lists.push(P.buckets[b],P.extra[b]);bs.push(b,b)}
+ if(!first){let k=P.scan++%17,b=b1-k;if(b<0)b+=144;lists=[P.buckets[b],P.extra[b],P.buckets[b1],P.extra[b1]];bs=[b,b,b1,b1]}
  const homes=city.homes,OUT=P.OUT,PX=P.PX,PZ=P.PZ
- for(let L of lists)for(let q=0;q<L.length;q++){
+ for(let li=0;li<lists.length;li++){let L=lists[li],bk=bs[li];for(let q=0;q<L.length;q++){
   let v=L[q],o=v>>1,leg=v&1,key=v
   let dep=leg?P.oBack[o]:P.oGo[o],m=P.oMode[o]
+  if(P.oPlace[o]<0||floor(dep/10)!==bk||!today(o))continue
   let el=now-dep;if(el<0)el+=1440;if(el>240)continue
   // sem alocar nada: casa e lugar direto dos vetores
-  let h=homes[P.rHome[(o/OUT)|0]],pl=P.oPlace[o],ax0=leg?PX[pl]:h[0],az0=leg?PZ[pl]:h[1],bx0=leg?h[0]:PX[pl],bz0=leg?h[1]:PZ[pl]
+  let h=homes[homeOf((o/OUT)|0)],pl=P.oPlace[o],ax0=leg?PX[pl]:h[0],az0=leg?PZ[pl]:h[1],bx0=leg?h[0]:PX[pl],bz0=leg?h[1]:PZ[pl]
   let Ld=hypot(bx0-ax0,bz0-az0)
   if(Ld>40&&hypot((ax0+bx0)/2-x,(az0+bz0)/2-t)>Ld/2+(m===2?R_CAR+80:R_WALK+60))continue
   if(m===2){let sp=parkSpot(o);if(sp){if(leg){ax0=sp.X;az0=sp.Z}else{bx0=sp.X;bz0=sp.Z}}}
@@ -4622,7 +4821,7 @@ function popTick(){
   let r=floor(o/P.OUT),car=m===2?carOf(r):null
   if(m===2&&(!car||P.lent.has(car.id)))continue
   cand.push({key,o,leg,f,el,dur,A,Bp,m,d:hypot(X-x,Z-t)-(car&&wantKind&&car.kind===wantKind?400:0),car})
- }
+ }}
  busCands(P,now,cand)
  cand.sort((a,b)=>a.d-b.d)
  P.scanMs=performance.now()-t0;P.scanMax=max(P.scanMax||0,P.scanMs)
@@ -4635,6 +4834,7 @@ function popTick(){
  }
  if(wantKind&&!first)errand(P,wantKind)
  if(P.tick%8===4||first)parkedPresence(P,now,first)
+ if(P.tick%8===6||first)homeCars(P,now,first)
  // gente ao ar livre: praças, praias e porta da padaria
  if(P.tick++%8===0||first)presence(P,now,first)
  P.firstPass=false
@@ -4654,6 +4854,8 @@ function spawnCarLeg(c,first){
  let pk=c.leg===1&&c.o>=0?P.active.get('pk'+c.o):null
  for(let q of flow)if(q!==pk&&q.x!==undefined&&hypot(q.x-X,q.z-Z)<q.len+fleet[c.car.kind].l+4){D.coll++;return false}
  if(pk){let i=flow.indexOf(pk);if(i>=0)flow.splice(i,1);P.active.delete('pk'+c.o)}
+ // saindo de casa: o carro estacionado na porta é o mesmo que sai
+ if(c.leg===0&&c.o>=0){let r=floor(c.o/P.OUT),hc=P.active.get('hc'+r);if(hc){let i=flow.indexOf(hc);if(i>=0)flow.splice(i,1);P.active.delete('hc'+r)}}
  D.ok++
  let o={e,u:at.u,kind:c.car.kind,v:start?0:7+hh(c.key,3)*3,len:fleet[c.car.kind].l,color:c.car.color,stall:0,dwell:start?1.5:0,
   route:rt.edges,ri:at.i,destU:rt.du,key:c.key,res:c.res!==undefined?c.res:c.o>=0?floor(c.o/P.OUT):undefined,carId:c.car.id,trip:c.o,leg:c.leg,line:c.line}
@@ -4670,7 +4872,7 @@ function doorOf(i){
 }
 function spawnWalkLeg(c,first){
  let P=POP,r=floor(c.o/P.OUT)
- let A=c.leg?c.A:doorOf(P.rHome[r]),Bp=c.leg?doorOf(P.rHome[r]):c.Bp
+ let A=c.leg?c.A:doorOf(homeOf(r)),Bp=c.leg?doorOf(homeOf(r)):c.Bp
  if(c.m===3){
   // vai de ônibus: caminha até o ponto mais próximo e espera lá
   let st=busStopNear(c.leg?Bp:A);if(!st)return false
@@ -4701,7 +4903,7 @@ function spawnWalkLeg(c,first){
  let w={X,Z,u:pos.u,L:Lw,r:rd,speed:pos.dir*(rAgeSpeed(r)),size:.9+hh(r,70)*.18,res:r,key:c.key,trip:c.o,leg:c.leg,
   wr:rt.roads,wi:pos.i,du:rt.ub,goal:Bp,toBus:!!c.bus,want:hh(r,71)<.12}
  if(start){w.X=A[0];w.Z=A[1];w.path={X,Z,r:rd,u:pos.u,L:Lw,sp:w.speed,cross:false,look:0,wait:0}}
- walkers.push(w);P.active.set(c.key,w)
+ walkers.push(w);P.active.set(c.key,w);addCompanion(w,c)
  return true
 }
 function rAgeSpeed(r){let a=POP.rAge[r];return a>=70?.85:a>=60?1.05:a<12?1.25:1.15+hh(r,72)*.45}
@@ -4728,7 +4930,7 @@ function presence(P,now,first){
  for(let p of list){
   let ids=P.atPlace.get(p);if(!ids)continue
   let here=[]
-  for(let o of ids){if(inSpan(now,arrOf(o)+3,P.oBack[o]))here.push(o)}
+  for(let o of ids){if(P.oPlace[o]===p&&P.oOut[o]&&today(o)&&inSpan(now,arrOf(o)+3,P.oBack[o]))here.push(o)}
   if(!here.length)continue
   // pontos de encontro perto do lugar
   let anchors=[];for(let a of LIFE.anch.values())if(hypot(a.X-P.PX[p],a.Z-P.PZ[p])<70)anchors.push(a)
@@ -4759,7 +4961,7 @@ function popStand(o){
  o.group=null
  if(o.bus){o.gone=true;o.boarded=true;return}
  // volta pra casa a pé pela rota
- let A=[o.X,o.Z],home=doorOf(P.rHome[o.res]),rt=walkRoute(A,home)
+ let A=[o.X,o.Z],home=doorOf(homeOf(o.res)),rt=walkRoute(A,home)
  P.active.delete(o.key);P.done.add(o.key);o.key=o.trip*2+1;P.done.add(o.key);P.active.set(o.key,o)
  if(!rt||rt.len>2500){o.gone=true;return}
  let rd=rt.roads[0],sp=rAgeSpeed(o.res)
@@ -4864,23 +5066,25 @@ function popTalk(w){
   let cars=[];for(let q=P.hFirst[i];q<P.hFirst[i+1];q++){let c=carOf(q);if(c)cars.push(c.kind===6?'o táxi':'um '+fleet[c.kind].name)}
   L.push([who,'Lá em casa somos '+n+'. '+(cars.length?'A gente tem '+(cars.length===1?'um carro só: '+cars[0]:cars.length+' carros: '+cars.join(' e '))+'.':'Carro a gente não tem, vai de ônibus mesmo.')])
  }
- // rotina
- let o0=r*P.OUT,rot=[]
+ // trabalho ou escola, com horário
+ let J=jobInfo(r),o0=r*P.OUT,rot=[]
  for(let j=0;j<P.OUT;j++){let o=o0+j;if(P.oPlace[o]<0)continue;rot.push(o)}
  let how=(o)=>P.oMode[o]===2?(P.rRole[r]===6?'de táxi':'de carro'):P.oMode[o]===3?'de ônibus':'a pé'
- if(rot.length){
-  let o=rot[0],pn=placeName(P.oPlace[o])
-  let what=role===1?'Estudo n'+pn:role===2?(P.oPlace[o]===P.poiIdx.cocota?'Faço faculdade no Centro: pego a barca no Cocotá':'Faço faculdade no Fundão: vou pra Estrada do Galeão pegar o ônibus'):role===6?'Sou taxista, meu ponto é n'+pn:role===3?'Trabalho n'+pn:role===4?'Cuido da casa. De manhã passo n'+pn:'Sou aposentad'+(ela?'a':'o')+'. Cedinho vou n'+pn
-  L.push([who,what+'. Saio às '+clockTxt(P.oGo[o])+' '+how(o)+', chego às '+clockTxt(arrOf(o))+' e volto lá pelas '+clockTxt(P.oBack[o])+'.'])
-  if(rot[1]!==undefined){let o2=rot[1];L.push([who,'Depois ainda dou uma passada n'+placeName(P.oPlace[o2])+', das '+clockTxt(arrOf(o2))+' às '+clockTxt(P.oBack[o2])+'.'])}
- }else L.push([who,age>=65?'Hoje fico em casa, vendo a vida passar da janela.':'Hoje é dia de folga, tô só dando uma volta.'])
+ if(J.kid&&rot.length){let o=rot[0];L.push([who,J.txt+', no turno da '+(J.shift[0]<12*60?'manhã':'tarde')+': entro às '+clockTxt(J.shift[0])+' e saio às '+clockTxt(J.shift[1])+'. Saio de casa às '+clockTxt(P.oGo[o])+' '+how(o)+(age<10&&P.oMode[o]===1?' com alguém lá de casa':'')+'.'])}
+ else if(J.shift&&rot.length){let o=rot[0];L.push([who,'Sou '+J.txt.charAt(0).toLowerCase()+J.txt.slice(1)+', ganho uns '+brl(J.sal)+' por mês. Meu turno é das '+clockTxt(J.shift[0])+' às '+clockTxt(J.shift[1])+'; saio de casa às '+clockTxt(P.oGo[o])+' '+how(o)+'.'])}
+ else if(rot.length){let o=rot[0];L.push([who,J.txt+'. Hoje vou n'+placeName(P.oPlace[o])+': saio às '+clockTxt(P.oGo[o])+' '+how(o)+' e volto lá pelas '+clockTxt(P.oBack[o])+'.'])}
+ else L.push([who,J.txt+'. '+(age>=65?'Hoje fico em casa, vendo a vida passar da janela.':'Hoje é dia de ficar em casa.')])
+ if(rot.length&&!today(rot[0])&&(J.kid||J.shift)){let dd=[];for(let k=0;k<7;k++)if(P.oWk[rot[0]]>>k&1)dd.push(DIAS[k]);L.push([who,J.kid?'Mas hoje é '+DIAS[dow()]+', não tem aula!':'Mas hoje é minha folga. Trabalho '+(dd.length===5&&P.oWk[rot[0]]===31?'de segunda a sexta':dd.length===6&&P.oWk[rot[0]]===63?'de segunda a sábado':dd.join(', '))+'.'])}
+ if(rot.length>1&&!J.kid){let o2=rot[1];L.push([who,'Depois ainda passo n'+placeName(P.oPlace[o2])+', das '+clockTxt(arrOf(o2))+' às '+clockTxt(P.oBack[o2])+'.'])}
  // agora
  let now
- if(w.bus)now='Agora tô esperando o ônibus aqui no ponto.'
+ if(w.with!==undefined)now='Agora tô '+(w.leg===1?'trazendo ':'levando ')+(popName(w.with).fem?'a ':'o ')+popName(w.with).first+(w.leg===1?' da escola.':' pra escola.')
+ else if(w.bus)now='Agora tô esperando o ônibus aqui no ponto.'
  else if(w.leg===2)now='Agora tô aqui de bobeira até umas '+clockTxt(w.until||P.oBack[w.trip])+'.'
  else if(w.leg===1)now='Agora tô voltando pra casa.'
  else if(w.trip>=0)now='Agora tô indo pr'+placeName(P.oPlace[w.trip])+'.'
  else now='Agora tô indo resolver umas coisas.'
+ if(typeof vidaTalk==='function'&&VIDA.on)return vidaTalk(w,L,now)
  L.push([who,now+' Bom passeio pela Ilha!'])
  say(L)
 }
@@ -4888,8 +5092,8 @@ function popTalk(w){
 function popLend(o){
  if(!POP||o.res===undefined)return null
  let P=POP;P.lent.add(o.carId);if(o.key!==undefined){P.done.add(o.key);P.active.delete(o.key)}
- let r=o.res,goal=o.trip>=0?legEnds(o.trip,o.leg)[1]:doorOf(P.rHome[r]),A=[o.x,o.z]
- if(hypot(goal[0]-A[0],goal[1]-A[1])>1500)goal=doorOf(P.rHome[r])
+ let r=o.res,goal=o.trip>=0?legEnds(o.trip,o.leg)[1]:doorOf(homeOf(r)),A=[o.x,o.z]
+ if(hypot(goal[0]-A[0],goal[1]-A[1])>1500)goal=doorOf(homeOf(r))
  let rt=walkRoute(A,goal);if(!rt||rt.len>2500)return {res:r}
  let rd=rt.roads[0],sp=rAgeSpeed(r),dir=rt.roads.length===1?(rt.ub>=rt.ua?1:-1):((rt.roads[1].na===rd.na||rt.roads[1].nb===rd.na)?-1:1)
  let lat=(o.x-rd.x)*rd.cos-(o.z-rd.z)*rd.sin,L=(lat<0?-1:1)*(rd.w+1.1),[X,Z]=pointOn(rd.drive[0],rt.ua,L)
@@ -4912,9 +5116,10 @@ function popHour(m){
 // o carro chegou: vira carro estacionado e o dono vai a pé até a porta
 function parkNow(o){
  let P=POP;o.parkedDone=true
- if(o.kind===5||o.res===undefined||o.trip===undefined||o.trip<0||o.leg!==0)return
+ if(o.kind===5||o.res===undefined||o.trip===undefined||o.trip<0||o.exitOk)return
+ if(o.leg===1){homePark(o);return}
  let r=o.e.r,d0=r.drive[0],[X,Z]=pointOn(o.e,o.u,r.w+1.1)
- o.static=true;o.v=0;o.dwell=1e9;o.parked=true
+ o.static=true;o.v=0;o.dwell=1e9;o.parked=true;o.curb=max(o.curb||0,1)
  let key='pk'+o.trip;P.active.set(key,o);o.key=key
  let u0=cl((X-d0.x)*d0.s+(Z-d0.z)*d0.c,1,r.len-1),L0=(X-d0.x)*d0.c-(Z-d0.z)*d0.s
  let p=P.oPlace[o.trip],goal=[P.PX[p],P.PZ[p]],ph=P.PH[p]
@@ -4932,24 +5137,148 @@ function parkedPresence(P,now,first){
   if(P.active.has(q.trip*2+1)||!v6seen(q.x,q.z)){flow.splice(j,1);if(P.active.get(q.key)===q)P.active.delete(q.key)}}
  let cnt=0;for(let q of flow)if(q.parked)cnt++
  if(cnt>=40)return
- let list=P.nearPlaces(x,t,[0,1,2,3,4,5,6,7,8,9],R_CAR,30)
+ let list=P.nearPlaces(x,t,[0,1,2,3,4,5,6,7,8,9,10,11],R_CAR,30)
  for(let p of list){
   let ids=P.carAt.get(p);if(!ids)continue
   let used=new Set;for(let q of flow)if(q.parked&&q.trip!==undefined&&P.oPlace[q.trip]===p&&q.slot!==undefined)used.add(q.slot)
   for(let o of ids){
-   if(!inSpan(now,arrOf(o)+1,P.oBack[o]))continue
+   if(P.oPlace[o]!==p||P.oMode[o]!==2||!today(o)||!inSpan(now,arrOf(o)+1,P.oBack[o]))continue
    let key='pk'+o;if(P.active.has(key))continue
    let r=floor(o/P.OUT),car=carOf(r);if(!car||P.lent.has(car.id))continue
-   let sp=parkSpot(o);if(!sp||used.has(sp.slot))continue
+   let sp=parkSpot(o);if(sp&&used.has(sp.slot))sp=parkSpot(o,1);if(!sp||used.has(sp.slot))continue
    let d=hypot(sp.X-x,sp.Z-t);if(d>R_CAR)continue
    if(!first&&d<70&&v6seen(sp.X,sp.Z))continue
    if(flow.some(q=>q.x!==undefined&&hypot(q.x-sp.X,q.z-sp.Z)<q.len+fleet[car.kind].l+1))continue
    used.add(sp.slot)
-   let s=staticCar(car.kind,car.color,sp.X,sp.Z,sp.a,{key,res:r,carId:car.id,trip:o,leg:0,parked:true,slot:sp.slot})
+   let s=staticCar(car.kind,car.color,sp.X,sp.Z,sp.a,{key,res:r,carId:car.id,trip:o,leg:0,parked:true,slot:sp.slot,curb:1})
    P.active.set(key,s)
    if(++cnt>=40)return
   }
  }
+}
+// ---------- v10: carros na porta de casa (rua e calçada) ----------
+function homeSpot(r){
+ let P=POP,i=P.rHome[r],h=city.homes[i],q=near(h[0],h[1]),rd=q.s;if(!rd||!rd.drive||!rd.drive.length)return null
+ let e=rd.drive[0],u0=cl((h[0]-e.x)*e.s+(h[1]-e.z)*e.c,0,rd.len),lat=(h[0]-e.x)*e.c-(h[1]-e.z)*e.s,side=lat<0?-1:1
+ let nc=P.cFirst[i+1]-P.cFirst[i],s=P.rCar[r],curb=max(2,floor((h[2]+3)/5.6))
+ // os primeiros na rua, junto ao meio-fio; quando falta vaga, em cima da calçada
+ let walk=s>=curb,k=walk?s-curb:s,n=walk?nc-curb:min(nc,curb)
+ let u=cl(u0+(k-(n-1)/2)*5.6+(walk?2.8:0),5,max(5,rd.len-5))
+ let [X,Z]=pointOn(e,u,side*(walk?rd.w+.55:rd.w-.95))
+ return {X,Z,a:atan2(e.s,e.c)+(side<0?PI:0),walk}
+}
+function carOut(r,now){
+ let P=POP
+ for(let j=0;j<P.OUT;j++){let o=r*P.OUT+j;if(P.oPlace[o]<0||P.oMode[o]!==2||!today(o))continue
+  let h=city.homes[homeOf(r)],p=P.oPlace[o],d=durOf(2,hypot(P.PX[p]-h[0],P.PZ[p]-h[1]))
+  if(inSpan(now,P.oGo[o]-1,P.oBack[o]+d+2))return true
+  if(P.active.has('pk'+o)||P.active.has(o*2)||P.active.has(o*2+1))return true}
+ return false
+}
+function homePark(o){
+ // voltou para casa: fica estacionado na porta até a próxima saída
+ let P=POP,r=o.res,key='hc'+r
+ if(P.active.has(key)){let q=P.active.get(key),i=flow.indexOf(q);if(i>=0&&q!==o)flow.splice(i,1)}
+ o.static=true;o.v=0;o.dwell=1e9;o.parked=true;o.hc=true;o.curb=max(o.curb||0,1);o.key=key;o.trip=undefined;o.route=null
+ P.active.set(key,o)
+}
+function homeCars(P,now,first){
+ if(!P.hgrid){P.hgrid=new Map;let H=city.homes;for(let i=0;i<H.length;i++){if(P.cFirst[i+1]===P.cFirst[i])continue;let k=floor(H[i][0]/100)+','+floor(H[i][1]/100);if(!P.hgrid.has(k))P.hgrid.set(k,[]);P.hgrid.get(k).push(i)}}
+ // quem saiu leva o carro (se ninguém estiver olhando)
+ for(let j=flow.length-1;j>=0;j--){let q=flow[j];if(!q.hc)continue
+  if(!carOut(q.res,now)||P.active.get(q.key)!==q)continue
+  if(!v6seen(q.x,q.z)){flow.splice(j,1);P.active.delete(q.key)}}
+ let cnt=0;for(let q of flow)if(q.hc)cnt++
+ if(cnt>=36)return
+ let gx=floor(x/100),gz=floor(t/100),R=2,cand=[]
+ for(let a=-R;a<=R;a++)for(let b=-R;b<=R;b++){let l=P.hgrid.get((gx+a)+','+(gz+b));if(l)for(let i of l){let h=city.homes[i],d=hypot(h[0]-x,h[1]-t);if(d<200)cand.push([d,i])}}
+ cand.sort((a,b)=>a[0]-b[0])
+ for(let [d0,i] of cand){
+  for(let r=P.hFirst[i];r<P.hFirst[i+1];r++){
+   if(P.rCar[r]<0||P.homeOv.has(r)||P.active.has('hc'+r))continue
+   let car=carOf(r);if(!car||P.lent.has(car.id)||(typeof VIDA!=='undefined'&&VIDA.sold&&VIDA.sold.has(car.id)))continue
+   if(carOut(r,now))continue
+   let sp=homeSpot(r);if(!sp)continue
+   let d=hypot(sp.X-x,sp.Z-t);if(d>R_CAR)continue
+   if(!first&&d<70&&v6seen(sp.X,sp.Z))continue
+   if(flow.some(q=>q.x!==undefined&&hypot(q.x-sp.X,q.z-sp.Z)<(q.len+fleet[car.kind].l)*.5+.6))continue
+   let s=staticCar(car.kind,car.color,sp.X,sp.Z,sp.a,{key:'hc'+r,res:r,carId:car.id,parked:true,hc:true,curb:1})
+   P.active.set('hc'+r,s)
+   if(++cnt>=36)return
+  }
+ }
+}
+// ---------- v10: criança pequena vai para a escola com um adulto da casa ----------
+function companionOf(r){
+ let P=POP,i=P.rHome[r],best=-1,bs=-1
+ for(let q=P.hFirst[i];q<P.hFirst[i+1];q++){if(P.rAge[q]<18||q===r)continue
+  let sc=(P.rRole[q]===4?5:P.rRole[q]===5?4:P.rJob[q]===JOB_NONE?3:1)+hh(q,77)
+  if(sc>bs){bs=sc;best=q}}
+ return best
+}
+function addCompanion(w,c){
+ let P=POP,r=w.res;if(P.rAge[r]>=10||P.rSchool[r]<0||c.bus)return
+ let o=c.o;if(P.oPlace[o]!==P.schools[P.rSchool[r]].p)return
+ let a=companionOf(r);if(a<0)return
+ let side=Math.sign(w.L)||1,k={...w,res:a,key:'cp'+c.key,size:.9+hh(a,70)*.18,L:w.L+side*.7,with:r,want:false}
+ if(w.path)k.path={...w.path,L:w.path.L+side*.7};k.wr=w.wr
+ walkers.push(k);w.withAdult=a
+}
+// ---------- v10: a vida segue: contratações, demissões, promoções, carro novo ----------
+function popDay(){
+ let P=POP;if(!P)return
+ let day=CLK.day,news=[],hired=0,fired=0,prom=0,cars=0
+ const hood=r=>{let h=city.homes[homeOf(r)];return districts[h[6]]?.[0]||'Ilha'}
+ const note=(r,txt)=>{if(news.length<14&&hh(r,day,301)<.25)news.push({day,txt:popName(r).full+' ('+hood(r)+') '+txt})}
+ const change=r=>{P.changes.set(r,{j:P.rJob[r],ti:P.rTitle[r],sal:P.rSal[r],sh:P.rShift[r]});replan(r)}
+ for(let r of P.workers){
+  if(P.rRole[r]!==3||(typeof VIDA!=='undefined'&&VIDA.on&&VIDA.spouse===r&&false))continue
+  let j=P.rJob[r],u=hh(r,day,300)
+  if(j>=0||j===JOB_PONTE||j===JOB_BARCAS){
+   if(u<.0022){let t=TT[P.rTitle[r]].n;if(j>=0)P.empUsed[j]--;P.rJob[r]=JOB_NONE;P.rTitle[r]=-1;P.rShift[r]=-1;fired++;note(r,'foi demitid'+(popName(r).fem?'a':'o')+' do cargo de '+t+'.');change(r);continue}
+   if(u>.9965){let T=TT[P.rTitle[r]],l=ET[T.et].t,up=l.filter(a=>a[1]>T.sal).sort((a,b)=>a[1]-b[1])[0]
+    if(up&&hh(r,day,302)<.4){P.rTitle[r]=up.id;P.rSal[r]=Math.round(up[1]*(.9+hh(r,day,303)*.25)/10);note(r,'foi promovid'+(popName(r).fem?'a':'o')+' a '+up[0]+'.')}
+    else{P.rSal[r]=Math.round(P.rSal[r]*1.1);note(r,'ganhou aumento.')}
+    prom++;change(r)}
+   continue
+  }
+  if(j===JOB_NONE&&u<.07){
+   let h=city.homes[homeOf(r)],gx=floor(h[0]/P.EG),gz=floor(h[1]/P.EG),e=-1
+   for(let k=0;k<14&&e<0;k++){let a=floor(hh(r,day,310+k)*3)-1,b=floor(hh(r,day,330+k)*3)-1,l=P.eg.get((gx+a)+','+(gz+b));if(!l)continue;let c=l[floor(hh(r,day,350+k)*l.length)];if(P.tryEmp(c))e=c}
+   if(e>=0)P.setJob(r,e,ETK[P.empET[e]],day+1)
+   else if(hh(r,day,304)<.5)P.setJob(r,hh(r,day,305)<.72?JOB_PONTE:JOB_BARCAS,'fora',day+1)
+   else continue
+   hired++;let ji=jobInfo(r);note(r,'conseguiu emprego: '+ji.txt+'.');change(r)
+  }
+ }
+ // troca de carro: quem ganha bem compra um melhor, quem aperta vende
+ for(let k=0;k<160;k++){
+  let r=floor(hh(day,k,320)*P.N);if(P.rCar[r]<0||P.carGone.has(r))continue
+  let sal=(P.rSal[r]||150)*10,cur=carOf(r);if(!cur)continue
+  let kind=sal>9000?[3,11,0][floor(hh(r,day,321)*3)]:sal>4000?[2,3,8][floor(hh(r,day,322)*3)]:[1,2,9][floor(hh(r,day,323)*3)]
+  if(kind===cur.kind)continue
+  P.carOv.set(r,{kind,color:vehicleColours[floor(hh(r,day,324)*vehicleColours.length)],year:2026-floor(hh(r,day,325)*(sal>9000?3:12))})
+  cars++;note(r,'trocou de carro: agora anda de '+fleet[kind].name+'.')
+ }
+ P.stats={day,hired,fired,prom,cars,unemp:P.workers.reduce((a,r)=>a+(P.rRole[r]===3&&P.rJob[r]===JOB_NONE?1:0),0)}
+ news.push({day,txt:'Emprego na Ilha: '+hired+' contratações, '+fired+' demissões e '+prom+' promoções ontem. Desempregados: '+P.stats.unemp.toLocaleString('pt-BR')+'.'})
+ P.news=news.concat(P.news).slice(0,60)
+ // limpa entradas repetidas do índice extra
+ for(let b=0;b<P.extra.length;b++)if(P.extra[b].length>400)P.extra[b]=[...new Set(P.extra[b])]
+}
+function popSaveState(){
+ let P=POP;if(!P)return null
+ return {ch:[...P.changes].map(([r,c])=>[r,c.j,c.ti,c.sal,c.sh]),ov:[...P.carOv].map(([r,c])=>[r,c.kind,c.color,c.year||0]),gone:[...P.carGone],news:P.news.slice(0,30),stats:P.stats||null}
+}
+function popLoadState(s){
+ let P=POP;if(!P||!s)return
+ for(let [r,j,ti,sal,sh] of s.ch||[]){
+  if(P.rJob[r]>=0)P.empUsed[P.rJob[r]]--
+  P.rJob[r]=j;P.rTitle[r]=ti;P.rSal[r]=sal;P.rShift[r]=sh;if(j>=0)P.empUsed[j]++
+  P.changes.set(r,{j,ti,sal,sh});replan(r)}
+ for(let [r,kind,color,year] of s.ov||[])P.carOv.set(r,{kind,color,year})
+ for(let r of s.gone||[]){P.carGone.add(r);replan(r)}
+ P.news=s.news||[];P.stats=s.stats||null
 }
 // ---------- salvar para continuar depois ----------
 const SAVE_KEY='ilhagt-save'
@@ -4957,7 +5286,8 @@ function gameSave(manual){
  if(!DI||!CLK.started)return
  let st={v:1,at:Date.now(),min:CLK.min,day:CLK.day,x,t,yaw,onFoot:!!onFoot,car:carIndex,color:material(11).color.getHex(),
   park:DI.park?{x:DI.park.x,t:DI.park.t,yaw:DI.park.yaw,kind:DI.park.kind,color:DI.park.color}:null,
-  energy:DI.energy,tank:DI.tank,gun:DI.gun,lent:POP?[...POP.lent]:[],where:locationLabel||''}
+  energy:DI.energy,tank:DI.tank,gun:DI.gun,lent:POP?[...POP.lent]:[],where:locationLabel||'',pop:popSaveState()}
+ if(typeof vidaSave==='function')st.vida=vidaSave()
  try{localStorage.setItem(SAVE_KEY,JSON.stringify(st));save()}catch(e){if(manual)toast('Não deu para salvar neste navegador.');return}
  if(manual)toast('Jogo salvo · dia '+(CLK.day+1)+' · '+clockTxt(CLK.min)+(st.where?' · '+st.where:''))
  saveUI()
@@ -4967,6 +5297,7 @@ function gameLoad(){
  let st=savedGame();if(!st)return false
  CLK.min=st.min;CLK.day=st.day||0
  popInit();POP.done.clear();POP.active.clear();POP.lent=new Set(st.lent||[]);POP.firstPass=true;POP.groups&&POP.groups.clear()
+ if(st.pop&&!POP.loaded){POP.loaded=true;popLoadState(st.pop)}
  if(DI){DI.energy=st.energy??DI.energy;DI.tank=st.tank??DI.tank;if(st.gun!==undefined)DI.gun=st.gun;DI.park=null}
  if(st.park){takeCar(st.park.kind);material(11).color.setHex(st.park.color);x=st.park.x;t=st.park.t;yaw=st.park.yaw}
  else{takeCar(st.car);material(11).color.setHex(st.color);x=st.x;t=st.t;yaw=st.yaw}
@@ -4977,18 +5308,21 @@ function gameLoad(){
  }
  lastSpot={X:x,Z:t,a:yaw}
  clearTraffic();popClock(0)
+ vidaLoad(st.vida,st)
  document.querySelectorAll('#hourPick button').forEach(b=>b.classList.remove('on'))
  return true
 }
 function saveUI(){
  let s=savedGame(),c=$('contBtn'),b=$('saveBtn');if(!c)return
  c.hidden=!s||!!CLK.started
+ let vb=$('vidaBtn');if(vb)vb.hidden=!!CLK.started
  if(s){let m=floor(s.min);c.textContent='CONTINUAR · DIA '+((s.day||0)+1)+' · '+String(floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
  b.hidden=!CLK.started
 }
 {
  let c=$('contBtn'),b=$('saveBtn')
  if(c)c.onclick=e=>{e.stopPropagation();if(gameLoad()){CLK.started=true;saveUI();play()}}
+ let vb=$('vidaBtn');if(vb)vb.onclick=e=>{e.stopPropagation();if(savedGame()&&!confirm('Começar uma vida nova? O jogo salvo será substituído.'))return;vidaStart(false)}
  if(b)b.onclick=e=>{e.stopPropagation();gameSave(true)}
  addEventListener('pagehide',()=>gameSave(false))
  document.addEventListener('visibilitychange',()=>{if(document.hidden)gameSave(false)})
@@ -4996,6 +5330,962 @@ function saveUI(){
 }
 
 document.querySelectorAll('#hourPick button').forEach(b=>{b.classList.toggle('on',+b.dataset.m===430);b.onclick=e=>{e.stopPropagation();popHour(+b.dataset.m)}})
+// ================= VIDA NA ILHA (v10): o seu personagem vive a Ilha =================
+var VIDA={on:false}
+const DOW_TXT=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo']
+const BUS_FARE=4.7
+// preço do carro zero (ou de referência) de cada modelo
+const CARP={0:690000,1:74000,2:105000,3:178000,4:199000,6:95000,7:92000,8:139000,9:38000,11:420000,12:260000}
+function carValue(c){
+ let age=max(0,2026+floor(CLK.day/365)-c.year),km=c.km||0,b=CARP[c.kind]||80000
+ if(c.kind===9)return Math.round(b*(.55+.45*max(0,1-km/400000))/100)*100
+ return Math.round(max(b*.1,b*Math.pow(.87,age)*(1-min(.45,km/500000)))/100)*100
+}
+function carTxt(c){return fleet[c.kind].name+' '+c.year+(c.km?' · '+Math.round(c.km/1000)+' mil km':' · 0 km')}
+function money(v){return (v<0?'− ':'')+'R$ '+Math.round(abs(v)).toLocaleString('pt-BR')}
+// ---------- lugares do jogador: lojas de carro, móveis ----------
+const DEALERS=[
+ {id:'dende',name:'Feirão do Dendê',sub:'Carros populares, aceita troca',kinds:[1,2,9,8,4,1,2,9],age:[9,24],mk:1.08,dx:70},
+ {id:'galeaoEstr',name:'Ilha Veículos Seminovos',sub:'Seminovos com garantia de 3 meses',kinds:[1,2,3,8,4,2,3,1],age:[2,8],mk:1.12,dx:-80},
+ {id:'jg',name:'Guanabara Prime Motors',sub:'Zero km e esportivos',kinds:[1,2,3,8,4,11,0,3],age:[0,1],mk:1,dx:90}
+]
+const STORES=[
+ {id:'cacuia',name:'Móveis Popular da Cacuia',sub:'Preço baixo, entrega em 1 dia',tier:1,dx:-60},
+ {id:'paranapua',name:'Casa & Conforto Paranapuã',sub:'Móveis e eletros',tier:2,dx:70},
+ {id:'plaza',name:'Magazine do Ilha Plaza',sub:'Linha completa e premium',tier:3,dx:60}
+]
+// catálogo de itens para casa: id, nome, preço, tamanho (l, p, a), loja mínima, ação
+const ITEMS=[
+ ['colchao','Colchão de solteiro',290,.9,1.9,.2,1,'sleep'],['cama1','Cama de solteiro',690,1,2,.5,1,'sleep'],['cama2','Cama de casal',1490,1.45,2,.55,2,'sleep'],['camaq','Cama box queen',3200,1.6,2.05,.6,3,'sleep'],
+ ['berco','Berço',890,.7,1.3,.95,2,'baby'],['fogareiro','Fogareiro 2 bocas',160,.55,.35,.15,1,'cook'],['fogao','Fogão 4 bocas',990,.55,.6,.85,1,'cook'],['geladeira','Geladeira simples',1890,.6,.65,1.5,1,'fridge'],
+ ['geladeira2','Geladeira inox duplex',4300,.8,.75,1.85,3,'fridge'],['micro','Micro-ondas',590,.5,.38,.3,2,'cook'],['pia','Pia com armário',480,1.2,.55,.88,1,''],['mesa2','Mesa com 2 cadeiras',420,.8,.8,.75,1,'eat'],
+ ['mesa6','Mesa de jantar 6 lugares',2300,1.8,.95,.76,3,'eat'],['sofa2','Sofá 2 lugares',1100,1.5,.85,.85,1,'rest'],['sofa3','Sofá retrátil 3 lugares',2900,2.2,1,.9,2,'rest'],['poltrona','Poltrona',750,.85,.85,.95,2,'rest'],
+ ['tv32','TV 32 polegadas',1150,.75,.2,.48,1,'tv'],['tv55','Smart TV 55 polegadas',3300,1.25,.25,.75,2,'tv'],['rack','Rack',450,1.6,.42,.5,1,''],['tapete','Tapete',220,2,1.4,.02,1,''],
+ ['ventilador','Ventilador',160,.45,.45,1.3,1,''],['ar','Ar-condicionado',2100,.9,.25,.3,2,''],['guarda2','Guarda-roupa 2 portas',680,.9,.5,1.9,1,''],['guarda6','Guarda-roupa casal',1900,1.9,.55,2.1,2,''],
+ ['comoda','Cômoda',560,.9,.45,.9,1,''],['escriv','Escrivaninha',390,1.1,.55,.76,1,''],['pc','Computador',2800,.6,.4,.45,2,'pc'],['estante','Estante de livros',520,.9,.35,1.8,2,'read'],
+ ['espelho','Espelho de chão',180,.5,.05,1.6,1,''],['lavar','Máquina de lavar',2200,.6,.6,.95,2,''],['planta','Vaso de planta',90,.45,.45,1.1,1,''],['quadro','Quadro',140,.8,.04,.6,1,''],
+ ['luminaria','Luminária de chão',130,.35,.35,1.6,1,''],['videogame','Videogame',3600,.35,.3,.1,3,'game'],['aquario','Aquário',450,.8,.35,.5,2,''],['churras','Churrasqueira',780,.7,.5,1,2,'']
+].map(a=>({id:a[0],name:a[1],price:a[2],w:a[3],d:a[4],h:a[5],tier:a[6],act:a[7]}))
+const ITEM=Object.fromEntries(ITEMS.map(i=>[i.id,i]))
+// preço do m² por bairro
+const PM2={'Jardim Guanabara':8600,'Moneró':6900,'Portuguesa':5600,'Jardim Carioca':5100,'Cacuia':4500,'Ribeira':4900,'Zumbi':4800,'Pitangueiras':5200,'Praia da Bandeira':5400,'Cocotá':5300,'Bancários':4300,'Freguesia':4400,'Tauá':4100,'Galeão':3800}
+// ---------- endereços dos negócios ----------
+function bizPos(b){
+ if(b.pos)return b.pos
+ let s=spot(b.id),q=near(s.X+b.dx,s.Z+b.dx*.6,true),rd=q.s
+ let e=rd.drive[0],u=cl((q.X-e.x)*e.s+(q.Z-e.z)*e.c,8,max(8,rd.len-8)),side=hh(b.dx,9)<.5?-1:1
+ let [X,Z]=pointOn(e,u,side*(rd.w+2.2)),[cx,cz]=pointOn(e,u,side*(rd.w-1))
+ b.pos={X,Z,cx,cz,a:atan2(e.s,e.c),side,e,u,rd};return b.pos
+}
+// placa do negócio (para achar de longe)
+function bizSign(b,col){
+ if(b.sign)return
+ let p=bizPos(b),c=document.createElement('canvas');c.width=512;c.height=160
+ let g=c.getContext('2d');g.fillStyle=col;g.fillRect(0,0,512,160);g.fillStyle='#fff';g.font='bold 46px Arial';g.textAlign='center';g.fillText(b.name.toUpperCase(),256,70,490);g.font='26px Arial';g.fillText(b.sub,256,118,490)
+ let tex=new T.CanvasTexture(c),m=new T.Mesh(new T.PlaneGeometry(6.4,2),new T.MeshBasicMaterial({map:tex,side:T.DoubleSide}))
+ let Y=base(p.X,p.Z);m.position.set(p.X,Y+4.6,-p.Z);m.rotation.y=PI/2-p.a;scene.add(m)
+ for(let k of [-1,1]){let pl=new T.Mesh(new T.BoxGeometry(.14,4.2,.14),new T.MeshLambertMaterial({color:0x444c55}));pl.position.set(p.X+sin(p.a)*k*2.8,Y+2.1,-(p.Z+cos(p.a)*k*2.8));scene.add(pl)}
+ b.sign=m
+}
+// ---------- começo de uma vida nova ----------
+function vidaNew(){
+ let P=popInit(),D=spot('dende'),best=-1,bd=1e9,H=city.homes
+ for(let i=0;i<H.length;i++){let h=H[i];if(!h[7]||h[5]>2)continue;let d=hypot(h[0]-D.X,h[1]-D.Z);if(d<bd&&near(h[0],h[1]).dist<14){bd=d;best=i}}
+ let job=vidaFirstJob(best)
+ VIDA={on:true,v:1,name:'Você',money:250,fome:85,sono:90,humor:70,xp:0,day0:0,
+  home:{i:best,kind:'barraco',own:false,rent:380,price:0,area:16,loan:0},
+  job,car:null,inOwn:false,carAt:null,items:[{id:'colchao',x:-1,z:-1.2,r:0},{id:'fogareiro',x:1.1,z:-1.6,r:0},{id:'mesa2',x:.9,z:.6,r:0}],box:[],food:3,
+  rel:{},spouse:-1,kids:[],preg:null,loans:[],deliv:[],log:[],today:{},sold:new Set,soldStock:[],applied:null,target:null,lastPay:0,stats:{worked:0,late:0,falta:0},moved:[]}
+ vidaNote('Começou a vida na Ilha: solteiro, morando num barraco no Dendê, com '+money(250)+' no bolso.')
+ if(job)vidaNote('Primeiro emprego: '+job.title+' n'+placeName(job.p)+'.')
+ return VIDA
+}
+function vidaFirstJob(hi){
+ let P=POP,h=city.homes[hi],best=null,bd=1e9
+ for(let e=0;e<P.En;e++){let et=ETK[P.empET[e]];if(!['supermercado','mercadinho','padaria','lanchonete','hortifruti'].includes(et))continue
+  let p=P.empP[e],d=hypot(P.PX[p]-h[0],P.PZ[p]-h[1]);if(d<bd&&d>150){bd=d;best=e}}
+ if(best===null)return null
+ let et=ETK[P.empET[best]],l=ET[et].t.slice().sort((a,b)=>a[1]-b[1]),T=l[0]
+ return vidaMakeJob(best,T.id,1)
+}
+function vidaMakeJob(e,ti,shift){
+ let P=POP,T=TT[ti],sh=SHIFT[shift!==undefined&&T.sh.includes(shift)?shift:T.sh.find(s=>SHIFT[s][1]>SHIFT[s][0])??T.sh[0]]
+ if(sh[1]<sh[0])sh=SHIFT[1]
+ return {e,p:P.empP[e],ti,title:T.n,sal:T.sal,sh:[sh[0],sh[1]],days:31,since:CLK.day,worked:0,late:0,falta:0,warn:0,streak:0}
+}
+function vidaNote(txt){VIDA.log.unshift({day:CLK.day,min:floor(CLK.min),txt});VIDA.log.length=min(VIDA.log.length,80)}
+function homeDoor(){return VIDA.home?doorOf(VIDA.home.i):[0,0]}
+function jobDoor(){let P=POP,p=VIDA.job.p,i=P.PH[p];return i>=0?doorOf(i):[P.PX[p],P.PZ[p]]}
+function workday(d){return VIDA.job&&(VIDA.job.days>>((d??CLK.day)%7)&1)}
+// ---------- início do jogo no modo vida ----------
+function vidaStart(load){
+ document.body.classList.add('vida')
+ if(!load){
+  vidaNew();CLK.day=0;CLK.min=VIDA.job?max(5*60,VIDA.job.sh[0]-95):6*60
+  let [X,Z]=homeDoor(),q=near(X,Z,true)
+  lastSpot={X:q.X,Z:q.Z,a:atan2(q.s.sin,q.s.cos)}
+  reset();vidaFoot(X,Z)
+  DI.money=VIDA.money
+  if(POP){POP.done.clear();POP.active.clear();POP.firstPass=true}
+  clearTraffic();CLK.started=true;saveUI();play()
+  say([['Você','Mais um dia na Ilha. Barraco pequeno, mas é meu canto… pelo menos até o fim do mês, que o aluguel é '+money(VIDA.home.rent)+'.'],
+   ['Você','Entro às '+clockTxt(VIDA.job.sh[0])+' como '+VIDA.job.title.toLowerCase()+' n'+placeName(VIDA.job.p)+'. Dá pra ir a pé ou de ônibus (R$ 4,70).'],
+   ['Dica','Toque em CELULAR (ou tecla V) para ver horários, vagas, carros, imóveis, móveis e contatos. O ponto do trabalho é batido com F na porta.']])
+ }
+ vidaUI()
+}
+function vidaFoot(X,Z){
+ if(DI.park&&DI.park.mine)vidaParkMine()
+ onFoot=true;DI.park=null;x=X;t=Z;y=H(x,t)+.9;vx=vt=vy=0;DI.hero.v=0;VIDA.inOwn=false
+ car.visible=false;for(let w of wheels)w.p.visible=false
+}
+// o carro do jogador estacionado vira um carro parado de verdade, que fica onde foi deixado
+function vidaParkMine(){
+ let p=DI.park;if(!p)return
+ VIDA.carAt={x:p.x,t:p.t,yaw:p.yaw}
+ for(let j=flow.length-1;j>=0;j--)if(flow[j].mine)flow.splice(j,1)
+ staticCar(p.kind,p.color,p.x,p.t,p.yaw,{keep:true,mine:true});DI.park=null
+}
+function vidaMineStatic(){for(let o of flow)if(o.mine)return o;return null}
+function vidaRestoreCar(){
+ if(!VIDA.car||!VIDA.carAt||VIDA.inOwn)return
+ if(vidaMineStatic())return
+ let a=VIDA.carAt;staticCar(VIDA.car.kind,VIDA.car.color,a.x,a.t,a.yaw,{keep:true,mine:true})
+}
+// ---------- salvar ----------
+function vidaSave(){
+ if(!VIDA.on)return null
+ let m=vidaMineStatic();if(m)VIDA.carAt={x:m.x,t:m.z,yaw:m.a}
+ if(!onFoot&&VIDA.inOwn)VIDA.carAt={x,t,yaw}
+ if(DI.park&&DI.park.mine)VIDA.carAt={x:DI.park.x,t:DI.park.t,yaw:DI.park.yaw}
+ VIDA.money=DI.money
+ return JSON.parse(JSON.stringify({...VIDA,sold:[...VIDA.sold],deliv:VIDA.deliv.map(d=>({...d,truck:undefined,st:d.st==='a caminho'?'agendada':d.st}))}))
+}
+function vidaLoad(v,st){
+ if(!v){VIDA={on:false};document.body.classList.remove('vida');return}
+ VIDA={...v,sold:new Set(v.sold||[])};DI.money=v.money
+ let P=POP
+ // quem casou com você e os vizinhos que se mudaram continuam onde estavam
+ for(let [r,i] of VIDA.moved||[]){P.homeOv.set(r,i);replan(r)}
+ if(VIDA.spouse>=0){P.homeOv.set(VIDA.spouse,VIDA.home.i);replan(VIDA.spouse)}
+ if(VIDA.job&&VIDA.job.e>=0)P.empUsed[VIDA.job.e]++
+ document.body.classList.add('vida')
+ if(st&&!st.park&&!VIDA.inOwn){vidaFoot(st.x,st.t);yaw=st.yaw}
+ if(DI.park&&VIDA.car&&DI.park.kind===VIDA.car.kind&&VIDA.carAt&&hypot(DI.park.x-VIDA.carAt.x,DI.park.t-VIDA.carAt.t)<3)DI.park.mine=true
+ else if(!DI.park)vidaRestoreCar()
+ vidaUI()
+}
+// ---------- o tempo passa ----------
+function vidaNeeds(m,sleeping){
+ VIDA.fome=cl(VIDA.fome-m/13,0,100)
+ VIDA.sono=sleeping?cl(VIDA.sono+m/4.2,0,100):cl(VIDA.sono-m/11.5,0,100)
+}
+function vidaTick(dt){
+ if(!VIDA.on||!running)return
+ let gm=dt*CLK.scale/60;vidaNeeds(gm,false)
+ // quilometragem do seu carro
+ if(!onFoot&&VIDA.inOwn&&VIDA.car){let d=hypot(x-(VIDA.lx??x),t-(VIDA.lt??t));if(d<40)VIDA.car.km+=d}
+ VIDA.lx=x;VIDA.lt=t
+ if(VIDA.money!==DI.money)VIDA.money=DI.money
+ VIDA.chk=(VIDA.chk||0)-dt
+ if(VIDA.chk<=0){VIDA.chk=.5;vidaCheck();vidaLots();vidaTrucks()}
+ if(VIDA.sono<=0&&!VIDA.faint){VIDA.faint=true;say([['Você','Não aguento mais… preciso dormir.']],()=>{vidaSleep(6*60,'Você desmaiou de sono no meio da rua. Acordou dolorido, 6 horas depois.',true);VIDA.faint=false})}
+ if(VIDA.fome<=0&&(VIDA.hungerT||0)<elapsed){VIDA.hungerT=elapsed+40;toast('Você está com muita fome: coma numa padaria, lanchonete ou em casa.')}
+}
+// confere ponto, faltas e entregas
+function vidaCheck(){
+ let J=VIDA.job,now=CLK.min,td=VIDA.today
+ if(J&&workday()&&CLK.day>=J.since&&!td.in&&!td.falta&&now>J.sh[0]+120&&now<J.sh[1]){
+  td.falta=true;J.falta++;J.streak=0;VIDA.stats.falta++
+  vidaNote('Faltou ao trabalho n'+placeName(J.p)+'.')
+  if(J.falta>=3)vidaFired('faltou 3 vezes')
+  else big('VOCÊ FALTOU AO TRABALHO','Falta '+J.falta+' de 3: na terceira, demissão')
+ }
+ // saiu do trabalho sem bater o ponto de saída
+ if(J&&td.in&&!td.out){let [X,Z]=jobDoor();if(hypot(X-x,Z-t)>220&&now<J.sh[1]-5){vidaClockOut(true)}}
+ for(let d of VIDA.deliv)if(d.st!=='entregue'&&vidaDue(d)>=0&&!d.truck)vidaDeliver(d,casaIsOpen())
+}
+function vidaDue(d){return (CLK.day-d.day)*1440+CLK.min-d.min}
+// ---------- trabalho ----------
+function vidaClockIn(){
+ let J=VIDA.job,now=CLK.min,late=now-J.sh[0]
+ VIDA.today.in=now;VIDA.today.late=late>10
+ if(late>10){J.late++;VIDA.stats.late++;J.streak=0;toast('Ponto batido às '+clockTxt(now)+' · atrasado '+Math.round(late)+' min');if(J.late%4===0){J.warn++;say([['Gerente','Mais um atraso, hein? Quatro atrasos contam como uma falta.']]);J.falta++;if(J.falta>=3)return vidaFired('chegou atrasado demais')}}
+ else toast('Ponto batido às '+clockTxt(now)+' · bom trabalho!')
+ sfx('coin')
+}
+function vidaClockOut(early){
+ let J=VIDA.job,td=VIDA.today,now=CLK.min
+ let len=J.sh[1]-J.sh[0],done=cl((now-max(td.in,J.sh[0]))/len,0,1)
+ let pay=J.sal/22*(early?done:1)*(td.late?.93:1)
+ td.out=now;DI.money+=Math.round(pay);J.worked++;VIDA.xp++;VIDA.stats.worked++
+ if(early){J.warn++;J.streak=0;big('SAIU MAIS CEDO','Pagou só '+Math.round(done*100)+'% do dia · '+money(pay))}
+ else{J.streak++;toast('Fim do turno: '+money(pay)+' na conta · dias trabalhados: '+J.worked);sfx('coin')}
+ vidaNote((early?'Saiu mais cedo do':'Trabalhou o dia n')+placeName(J.p).replace(/^(o|a) /,' ')+': '+money(pay)+'.')
+ // promoção: quem não falta nem atrasa sobe
+ if(J.streak>=8){J.streak=0;vidaPromote()}
+}
+function vidaPromote(){
+ let J=VIDA.job,T=TT[J.ti],l=ET[T.et].t.filter(a=>a[1]>J.sal).sort((a,b)=>a[1]-b[1])[0]
+ if(l&&l[1]<J.sal*1.9){J.ti=l.id;J.title=l[0];J.sal=l[1];let s=SHIFT[l[2][0]];if(s[1]>s[0])J.sh=[s[0],s[1]];big('PROMOÇÃO!','Agora você é '+l[0]+' · '+money(l[1])+' por mês');vidaNote('Promovido a '+l[0]+' ('+money(l[1])+'/mês).')}
+ else{J.sal=Math.round(J.sal*1.08);big('AUMENTO!','Seu salário foi para '+money(J.sal)+' por mês');vidaNote('Ganhou aumento: '+money(J.sal)+'/mês.')}
+ sfx('ok')
+}
+function vidaFired(why){
+ let J=VIDA.job;if(!J)return
+ POP.empUsed[J.e]--;vidaNote('Foi demitido d'+placeName(J.p)+' porque '+why+'.')
+ big('VOCÊ FOI DEMITIDO','Procure vagas no celular · aba TRABALHO');VIDA.job=null
+}
+function vidaQuit(){let J=VIDA.job;if(!J)return;POP.empUsed[J.e]--;vidaNote('Pediu demissão d'+placeName(J.p)+'.');VIDA.job=null;toast('Você pediu demissão.')}
+function vidaWorkSkip(){
+ let J=VIDA.job,m=J.sh[1]-CLK.min
+ vidaSkip(m,'Trabalhando até as '+clockTxt(J.sh[1])+'…',()=>vidaClockOut(false))
+}
+// vagas do dia: empregadores com vaga sobrando
+function vidaVagas(){
+ let P=POP,day=CLK.day;if(VIDA.vg&&VIDA.vg.day===day)return VIDA.vg.list
+ let list=[],seen=new Set,free=[]
+ // vagas abertas (sobra de vaga) e de reposição (alguém saiu)
+ for(let e=0;e<P.En;e++)if(P.empUsed[e]<P.empCap[e])free.push(e)
+ free.sort((a,b)=>hh(a,day,499)-hh(b,day,499))
+ for(let k=0;k<400&&list.length<10;k++){
+  let e=k<free.length?free[k]:floor(hh(day,k,500)*P.En),et=ETK[P.empET[e]];if(seen.has(e)||et==='fora'||et==='auto'||et==='taxi')continue
+  seen.add(e)
+  let l=ET[et].t.filter(a=>a[2].some(s=>SHIFT[s][1]>SHIFT[s][0])),tw=l.reduce((a,b)=>a+b[3],0),u=hh(day,k,501)*tw,T=l[0];for(let a of l){u-=a[3];if(u<=0){T=a;break}}
+  if(!T)continue
+  let sal=Math.round(T[1]*(.95+hh(day,k,502)*.15)/10)*10,req=sal<2000?0:sal<3000?5:sal<5000?14:sal<9000?30:55
+  list.push({e,ti:T.id,title:T[0],sal,req,shift:T[2].find(s=>SHIFT[s][1]>SHIFT[s][0]),id:day+'_'+k})
+ }
+ list.sort((a,b)=>a.sal-b.sal);VIDA.vg={day,list};return list
+}
+function vidaApply(v){
+ if(VIDA.xp<v.req){toast('Essa vaga pede '+v.req+' dias de experiência. Você tem '+VIDA.xp+'.');return}
+ VIDA.applied={...v,day:CLK.day};let p=POP.empP[v.e]
+ VIDA.target={X:POP.PX[p],Z:POP.PZ[p],label:'Entrevista: '+v.title}
+ toast('Entrevista marcada: vá até '+placeName(p)+' hoje ou amanhã, das 8h às 18h');vidaPhone(false)
+}
+function vidaInterview(){
+ let v=VIDA.applied,ok=hh(v.e,CLK.day,503)<.5+VIDA.xp*.012+(VIDA.humor-50)/300+vidaFriendsAt(v.e)*.08
+ VIDA.applied=null;VIDA.target=null
+ if(!ok){say([['Recrutadora','Obrigada por vir! Infelizmente escolhemos outro candidato. Continue tentando.']]);vidaNote('Fez entrevista para '+v.title+', mas não passou.');return}
+ if(VIDA.job)POP.empUsed[VIDA.job.e]--
+ POP.empUsed[v.e]++
+ let J=vidaMakeJob(v.e,v.ti,v.shift);J.sal=v.sal;J.since=CLK.day+1;VIDA.job=J
+ say([['Recrutadora','Parabéns, a vaga é sua! Você começa amanhã: '+J.title+', das '+clockTxt(J.sh[0])+' às '+clockTxt(J.sh[1])+', de segunda a sexta, '+money(J.sal)+' por mês.']])
+ vidaNote('Contratado como '+J.title+' n'+placeName(J.p)+' ('+money(J.sal)+'/mês).');VIDA.today.newJob=true;sfx('ok')
+}
+function vidaFriendsAt(e){let n=0;for(let r in VIDA.rel)if(VIDA.rel[r].a>=40&&POP.rJob[r]===e)n++;return n}
+// ---------- pular o tempo: dormir, trabalhar, ônibus ----------
+function vidaSkip(mins,txt,done,sleeping){
+ mins=max(0,Math.round(mins))
+ let f=$('vFade');f.querySelector('b').textContent=txt;f.querySelector('i').textContent='';f.hidden=false;f.style.opacity=1
+ running=false;cancelAnimationFrame(runId)
+ let left=mins,t0=performance.now()
+ const stepT=()=>{
+  let k=min(left,90);left-=k
+  CLK.min+=k;vidaNeeds(k,sleeping)
+  if(CLK.min>=1440){CLK.min-=1440;CLK.day++;if(POP){POP.done.clear();POP.lent.clear();popDay()}vidaDay()}
+  vidaCheck()
+  f.querySelector('i').textContent=DOW_TXT[CLK.day%7]+' · '+clockTxt(CLK.min)
+  if(left>0)setTimeout(stepT,14)
+  else setTimeout(()=>{
+   if(POP){POP.done.clear();POP.active.clear();POP.firstPass=true;POP.groups&&POP.groups.clear()}
+   clearTraffic();vidaRestoreCar();popClock(0)
+   f.style.opacity=0;setTimeout(()=>f.hidden=true,400)
+   if(casaIsOpen()){if(CASA.win)CASA.win.material.color.setHex(CLK.min>6*60&&CLK.min<18.5*60?0xbfe3f5:0x1b2a4a)}else play()
+   done&&done()
+  },max(0,500-(performance.now()-t0)))
+ }
+ stepT()
+}
+function vidaSleep(mins,txt,faint){
+ VIDA.today.slept=true
+ vidaSkip(mins,txt||'Dormindo…',()=>{if(!faint)VIDA.sono=max(VIDA.sono,100*min(1,mins/420));toast('Bom dia! '+DOW_TXT[CLK.day%7]+', '+clockTxt(CLK.min))},true)
+}
+function sleepUntil(h){let m=h*60-CLK.min;if(m<60)m+=1440;return m}
+// ---------- a cada virada de dia: contas, gravidez, crianças ----------
+function vidaDay(){
+ if(!VIDA.on)return
+ let bills=[],H=VIDA.home
+ if(!H.own)bills.push(['Aluguel ('+(H.kind)+')',H.rent/30])
+ bills.push(['Luz, água e gás',3+H.area*.12])
+ bills.push(['Mercado de casa',0])
+ if(VIDA.car)bills.push(['Seguro, IPVA e manutenção do carro',carValue(VIDA.car)*.00016+6])
+ for(let L of VIDA.loans){if(L.left<=0)continue;bills.push([L.what+' ('+L.n+'x)',L.inst/30]);L.left-=L.inst/30;if(L.left<=1){L.left=0;vidaNote('Terminou de pagar: '+L.what+'.')}}
+ if(VIDA.kids.length)bills.push(['Despesas com '+VIDA.kids.length+' filho'+(VIDA.kids.length>1?'s':''),VIDA.kids.length*18])
+ let tot=0;for(let b of bills)tot+=b[1]
+ DI.money-=Math.round(tot);VIDA.bills={day:CLK.day,list:bills.filter(b=>b[1]>0),tot}
+ VIDA.loans=VIDA.loans.filter(L=>L.left>0)
+ // família
+ if(VIDA.preg&&CLK.day>=VIDA.preg.due){let fem=hh(CLK.day,7,77)<.5,nm=(fem?P8.f:P8.m)[floor(hh(CLK.day,8,77)*(fem?P8.f:P8.m).length)]
+  VIDA.kids.push({name:nm,fem,born:CLK.day});VIDA.preg=null;big('NASCEU '+(fem?'A ':'O ')+nm.toUpperCase()+'!','Parabéns! A família cresceu');vidaNote('Nasceu '+(fem?'a':'o')+' '+nm+'.')}
+ if(VIDA.spouse>=0)vidaAff(VIDA.spouse,VIDA.today.home?1:-1,true)
+ if(DI.money<-3000&&!VIDA.debtWarn){VIDA.debtWarn=true;big('NOME NO VERMELHO','Dívida alta: sem financiamento até pagar')}
+ if(DI.money>=0)VIDA.debtWarn=false
+ VIDA.today={}
+}
+// ---------- comer ----------
+function vidaEat(where,price,amt){
+ if(price&&DI.money<price){toast('Sem dinheiro para comer aqui.');return}
+ DI.money-=price;VIDA.fome=min(100,VIDA.fome+amt);VIDA.humor=min(100,VIDA.humor+3);sfx('coin')
+ toast((where||'Comeu')+(price?' · − '+money(price):''))
+}
+// ---------- ônibus ----------
+function vidaBusMenu(){
+ let opts=[],add=(label,X,Z)=>{let d=hypot(X-x,Z-t);if(d<250)return;opts.push({t:label+' · '+(d/1000).toFixed(1).replace('.',',')+' km',fn:()=>vidaBus(label,X,Z)})}
+ let [hx,hz]=homeDoor();add('Casa',hx,hz)
+ if(VIDA.job){let [jx,jz]=jobDoor();add('Trabalho ('+placeName(VIDA.job.p).replace(/^(o|a) /,'')+')',jx,jz)}
+ if(VIDA.target)add(VIDA.target.label,VIDA.target.X,VIDA.target.Z)
+ for(let id of ['cocota','plaza','bica','jg','cacuia','galeaoEstr','dende','ribeira','paranapua','monero','bancarios','pitang']){let s=spot(id);add(s.name,s.X,s.Z)}
+ vidaAsk('Ônibus · passagem R$ 4,70','Para onde você vai? O tempo de viagem passa na hora.',opts.slice(0,14))
+}
+function vidaBus(label,X,Z){
+ if(DI.money<BUS_FARE){toast('Sem dinheiro para a passagem.');return}
+ // ponto de ônibus mais perto do destino
+ let best=null,bd=1e9;for(let a of LIFE.anch.values())if(a.kind==='bus'){let d=hypot(a.X-X,a.Z-Z);if(d<bd){bd=d;best=a}}
+ let to=best&&bd<700?[best.X+best.ox*.6,best.Z+best.oz*.6]:[X,Z]
+ let d=hypot(X-x,Z-t),m=5+hh(CLK.day,floor(CLK.min),9)*10+durOf(2,d)*1.6
+ DI.money-=BUS_FARE
+ vidaSkip(m,'De ônibus até '+label+'…',()=>{vidaFoot(to[0],to[1]);toast('Chegou: '+label+(bd>350?' · desça e ande mais um pouco':''))})
+}
+// ---------- casa: entrar ----------
+function vidaEnter(){if(typeof casaOpen==='function')casaOpen()}
+// ---------- carros: lojas e classificados ----------
+function dealerStock(di){
+ let D=DEALERS[di],w=floor(CLK.day/7),out=[]
+ for(let k=0;k<8;k++){
+  let id='D'+di+'_'+w+'_'+k;if(VIDA.soldStock.includes(id))continue
+  let kind=D.kinds[floor(hh(di,w,k*3+1)*D.kinds.length)],age=D.age[0]+floor(hh(di,w,k*3+2)*(D.age[1]-D.age[0]+1))
+  if(kind===9)age=max(age,30+floor(hh(di,k,7)*12))
+  if((kind===0||kind===11)&&di<2)kind=2
+  let c={kind,year:2026-age,km:age?floor(age*(8000+hh(di,w,k*3+3)*9000)):0,color:kind===9||kind===11?[0xd23a1f,0x2a6fae,0xe6c229,0x2f8f5a,0x1a1a1a,0xf2f2f0][floor(hh(di,w,k)*6)]:vehicleColours[floor(hh(di,w,k*3+4)*vehicleColours.length)]}
+  c.price=Math.round(carValue(c)*D.mk*(.96+hh(di,w,k*3+5)*.08)/100)*100;c.id=id;c.di=di;out.push(c)
+ }
+ return out
+}
+function classifieds(){
+ let P=POP,day=CLK.day;if(VIDA.cl&&VIDA.cl.day===day)return VIDA.cl.list
+ let list=[]
+ for(let k=0;k<300&&list.length<10;k++){
+  let r=floor(hh(day,k,700)*P.N),c=carOf(r);if(!c||c.kind===6||c.kind===5||P.rAge[r]<18||VIDA.sold.has(c.id)||r===VIDA.spouse)continue
+  let year=c.year||2026-floor(hh(r,701)*20),km=floor((2026-year)*(7000+hh(r,702)*10000))
+  let car={kind:c.kind,color:c.color,year,km},v=carValue(car)
+  list.push({r,car,price:Math.round(v*(.9+hh(r,day,703)*.14)/100)*100,id:c.id})
+ }
+ VIDA.cl={day,list};return list
+}
+function vidaPay(what,price,cb){
+ // à vista ou financiado (entrada de 20%)
+ let opts=[]
+ if(DI.money>=price)opts.push({t:'À vista · '+money(price),fn:()=>{DI.money-=price;cb()}})
+ let ent=Math.round(price*.2/100)*100
+ if(price>1500&&DI.money>=ent&&DI.money>-3000){
+  for(let n of price>200000?[60,120,360]:[12,24,48]){let tot=(price-ent)*(1+.017*n*(price>200000?.45:1)),inst=tot/n
+   if(!VIDA.job||inst>VIDA.job.sal*.45)continue
+   opts.push({t:'Entrada '+money(ent)+' + '+n+'x de '+money(inst),fn:()=>{DI.money-=ent;VIDA.loans.push({what,n,inst,left:tot});cb()}})}
+ }
+ if(!opts.length){toast('Dinheiro insuficiente: '+money(price)+(price>1500?' (ou entrada de '+money(ent)+')':''));return}
+ vidaAsk(what,'Como você quer pagar?',opts)
+}
+function vidaGiveCar(c,X,Z,a){
+ // o carro novo fica estacionado ali, pronto para você
+ for(let j=flow.length-1;j>=0;j--)if(flow[j].mine)flow.splice(j,1)
+ if(DI.park&&DI.park.mine)DI.park=null
+ VIDA.car={kind:c.kind,color:c.color,year:c.year,km:c.km||0}
+ VIDA.carAt={x:X,t:Z,yaw:a};VIDA.inOwn=false
+ staticCar(c.kind,c.color,X,Z,a,{keep:true,mine:true})
+ vidaNote('Comprou um '+carTxt(c)+'.');big('CARRO NOVO!',carTxt(c)+' · está estacionado aqui perto');sfx('ok')
+}
+function vidaTradeVal(){return VIDA.car?Math.round(carValue(VIDA.car)*.85/100)*100:0}
+function vidaDropMine(){
+ for(let j=flow.length-1;j>=0;j--)if(flow[j].mine)flow.splice(j,1)
+ if(DI.park&&DI.park.mine)DI.park=null
+ if(VIDA.inOwn&&!onFoot){let X=x,Z=t;exitCar();DI.park=null;vidaFoot(x,t)}
+}
+function vidaBuyStock(c){
+ let D=DEALERS[c.di],tv=vidaTradeVal(),price=c.price-tv
+ let what=carTxt(c)
+ const go=()=>{
+  if(VIDA.car){vidaNote('Deu o '+carTxt(VIDA.car)+' na troca ('+money(tv)+').');vidaDropMine()}
+  VIDA.soldStock.push(c.id);let p=bizPos(D),[X,Z]=pointOn(p.e,p.u+26,p.side*(p.rd.w-1))
+  vidaGiveCar(c,X,Z,p.a);vidaLots(true)}
+ if(price<=0){vidaAsk(what,'Seu carro vale mais na troca: você ainda recebe '+money(-price)+'.',[{t:'Fechar negócio',fn:()=>{DI.money-=price;go()}}]);return}
+ vidaPay(what+(tv?' (com troca: '+money(tv)+')':''),price,go)
+}
+function vidaDealer(di){
+ let D=DEALERS[di],tv=vidaTradeVal()
+ vidaAsk(D.name,D.sub+(VIDA.car?' · seu '+fleet[VIDA.car.kind].name+' vale '+money(tv)+' na troca.':''),
+  dealerStock(di).map(c=>({t:carTxt(c)+' · '+money(c.price),fn:()=>vidaBuyStock(c)})).concat(VIDA.car?[{t:'Vender o meu carro para a loja · '+money(Math.round(tv*.92/100)*100),fn:()=>{let v=Math.round(tv*.92/100)*100;vidaNote('Vendeu o '+carTxt(VIDA.car)+' por '+money(v)+'.');vidaDropMine();VIDA.car=null;VIDA.carAt=null;DI.money+=v;toast('Carro vendido: + '+money(v))}}]:[]))
+}
+function vidaSeller(L){
+ let r=L.r,nm=popName(r),tv=vidaTradeVal(),rel=VIDA.rel[r]
+ let opts=[{t:'Comprar por '+money(L.price),fn:()=>vidaPay(carTxt(L.car)+' de '+nm.first,L.price,()=>vidaGetResidentCar(L,false))}]
+ if(!L.haggled)opts.push({t:'Pechinchar',fn:()=>{L.haggled=true;let ok=hh(r,CLK.day,704)<.45+(rel?rel.a/200:0);if(ok){L.price=Math.round(L.price*.92/100)*100;say([[nm.first,'Tá bom, faço por '+money(L.price)+', mas é o último preço.']],()=>vidaSeller(L))}else{vidaAff(r,-3);say([[nm.first,'Não, o preço é esse aí. O carro tá inteiro, pode olhar.']],()=>vidaSeller(L))}}})
+ if(VIDA.car)opts.push({t:'Trocar pelo meu '+fleet[VIDA.car.kind].name+' (vale '+money(tv)+')',fn:()=>{let dif=L.price-tv;if(hh(r,CLK.day,705)<.35&&dif<0){say([[nm.first,'Teu carro é bom, mas não quero voltar dinheiro. Só vendo.']]);return}
+  vidaPay('Troca com '+nm.first+(dif>0?' (diferença)':''),max(0,dif),()=>{if(dif<0)DI.money-=dif;vidaGetResidentCar(L,true)})}})
+ vidaAsk(nm.full+' vende '+carTxt(L.car),'Anúncio: '+money(L.price)+'. Mora '+popAddress(r).prep+popAddress(r).where+'.',opts)
+}
+function vidaGetResidentCar(L,trade){
+ let P=POP,r=L.r,nm=popName(r)
+ let hc=P.active.get('hc'+r),X=x+2,Z=t,a=yaw
+ if(hc){X=hc.x;Z=hc.z;a=hc.a;let i=flow.indexOf(hc);if(i>=0)flow.splice(i,1);P.active.delete('hc'+r)}
+ else{let sp=homeSpot(r);if(sp){X=sp.X;Z=sp.Z;a=sp.a}}
+ if(trade&&VIDA.car){P.carOv.set(r,{kind:VIDA.car.kind,color:VIDA.car.color,year:VIDA.car.year});vidaNote('Trocou de carro com '+nm.full+'.');vidaDropMine()}
+ else{P.carGone.add(r);replan(r);if(VIDA.car){vidaDropMine();vidaNote('O '+carTxt(VIDA.car)+' antigo foi vendido a um ferro-velho por '+money(carValue(VIDA.car)*.6)+'.');DI.money+=Math.round(carValue(VIDA.car)*.6)}}
+ VIDA.sold.add(L.id);vidaAff(r,5)
+ vidaGiveCar(L.car,X,Z,a)
+ VIDA.cl=null
+}
+// pátio das lojas de carro: os carros à venda aparecem estacionados na frente
+function vidaLots(force){
+ for(let di=0;di<DEALERS.length;di++){
+  let D=DEALERS[di],p=bizPos(D),d=hypot(p.X-x,p.Z-t)
+  bizSign(D,'#b0172f')
+  if(d>220){D.lot=null;continue}
+  if(D.lot&&!force&&D.lot.every(o=>flow.includes(o)))continue
+  if(D.lot)for(let o of D.lot){let i=flow.indexOf(o);if(i>=0)flow.splice(i,1)}
+  D.lot=[];let st=dealerStock(di)
+  st.forEach((c,k)=>{let [X,Z]=pointOn(p.e,p.u+(k-3.5)*5.4,p.side*(p.rd.w+(k%2?.6:.4)));if(hypot(X-x,Z-t)<3)return
+   let o=staticCar(c.kind,c.color,X,Z,p.a+(k%2?0:PI),{lot:c,curb:1});D.lot.push(o)})
+ }
+ for(let S of STORES)bizSign(S,'#1b6fae')
+}
+// ---------- imóveis ----------
+function homeInfo(i){
+ let P=POP,h=city.homes[i],bairro=districts[h[6]]?.[0]||'Ilha',fav=!!h[7],bld=h[5]>=4
+ let kind=fav?(h[2]*h[3]<40?'barraco':'casa na comunidade'):bld?'apartamento':'casa'
+ let area=bld?Math.round(45+hh(i,601)*85):Math.round(min(260,h[2]*h[3]*min(2,h[5]||1)*.8))
+ let pm=fav?1500+hh(i,602)*500:(PM2[bairro]||4500)*(.85+hh(i,603)*.3)
+ let price=Math.round(area*pm/1000)*1000,rent=Math.round(price*.0045/10)*10
+ let rooms=area<30?0:area<60?1:area<90?2:area<140?3:4
+ return {i,kind,area,price,rent,bairro,bld,fav,rooms,addr:homeStreet(i)||'rua sem nome',floor:bld?1+floor(hh(i,604)*(h[5]-1)):0}
+}
+function listings(){
+ let w=floor(CLK.day/7);if(VIDA.ls&&VIDA.ls.w===w)return VIDA.ls.list
+ let H=city.homes,list=[],seen=new Set
+ for(let k=0;k<200&&list.length<18;k++){
+  let i=floor(hh(w,k,600)*H.length);if(seen.has(i)||i===VIDA.home.i||near(H[i][0],H[i][1]).dist>16)continue;seen.add(i)
+  let L=homeInfo(i);L.sale=k%3!==1;list.push(L)
+ }
+ list.sort((a,b)=>a.price-b.price);VIDA.ls={w,list};return list
+}
+function vidaHomeDeal(L){
+ let cur=VIDA.home,what=(L.kind==='apartamento'?'Apartamento':L.kind.charAt(0).toUpperCase()+L.kind.slice(1))+' '+L.area+' m² · '+L.bairro
+ const move=()=>{
+  // vende o imóvel atual, se for seu
+  if(cur.own){let v=Math.round(homeInfo(cur.i).price*.95),debt=0;for(let Ln of VIDA.loans)if(Ln.home){debt+=Ln.left;Ln.left=0}DI.money+=v-debt;vidaNote('Vendeu o imóvel antigo por '+money(v)+(debt?' (quitou '+money(debt)+' do financiamento)':'')+'.')}
+  VIDA.home={i:L.i,kind:L.kind,own:L.sale,rent:L.sale?0:L.rent,price:L.price,area:L.area,loan:0}
+  // a família que morava lá se muda (para outra casa do mesmo bairro)
+  let P=POP;if(!L.bld)for(let r=P.hFirst[L.i];r<P.hFirst[L.i+1];r++){if(r===VIDA.spouse)continue;let j=floor(hh(r,606)*city.homes.length);P.homeOv.set(r,j);VIDA.moved.push([r,j]);replan(r)}
+  if(VIDA.spouse>=0){P.homeOv.set(VIDA.spouse,L.i);replan(VIDA.spouse)}
+  vidaNote((L.sale?'Comprou ':'Alugou ')+what+' '+(L.kind==='apartamento'?'no ':'na ')+L.addr+'.');big(L.sale?'CASA PRÓPRIA!':'MUDANÇA!',what+(L.sale?'':' · aluguel '+money(L.rent)+'/mês'));sfx('ok')
+  VIDA.ls=null;VIDA.target=null
+ }
+ if(!L.sale){vidaAsk('Alugar: '+what,'Aluguel de '+money(L.rent)+' por mês (cobrado por dia), mais 1 mês de caução.',[{t:'Assinar contrato · caução '+money(L.rent),fn:()=>{if(DI.money<L.rent){toast('Precisa de '+money(L.rent)+' para a caução.');return}DI.money-=L.rent;move()}}]);return}
+ let price=Math.round(L.price*1.03)
+ vidaPay('Comprar: '+what+' (com ITBI e cartório)',price,()=>{let Ln=VIDA.loans[VIDA.loans.length-1];if(Ln&&Ln.what.startsWith('Comprar'))Ln.home=true;move()})
+}
+// ---------- lojas de móveis e entrega ----------
+function vidaStore(si,online){
+ let S=STORES[si],items=ITEMS.filter(i=>i.tier<=S.tier)
+ vidaAsk(S.name+(online?' · site':''),S.sub+'. Escolha o item: a entrega é marcada em seguida.',items.map(it=>({t:it.name+' · '+money(it.price*(S.tier===1?.94:S.tier===3?1.08:1)),fn:()=>vidaBuyItem(S,it,online)})))
+}
+function vidaBuyItem(S,it,online){
+ let price=Math.round(it.price*(S.tier===1?.94:S.tier===3?1.08:1))+(online?39:0)
+ let slots=[],d0=CLK.day
+ for(let k=1;k<=4;k++){let day=d0+(S.tier===1?k:k+(k>2?1:0));for(let m of [9*60,14*60,19*60])if(slots.length<9)slots.push([day,m])}
+ const pick=()=>vidaAsk('Entrega: '+it.name,'Escolha dia e hora. O caminhão da transportadora chega na sua porta nesse horário.',slots.map(([day,m])=>({t:(day===d0+1?'Amanhã':DOW_TXT[day%7])+' às '+clockTxt(m),fn:()=>{
+  VIDA.deliv.push({id:'E'+d0+'_'+floor(CLK.min)+'_'+it.id,item:it.id,store:S.id,day,min:m,st:'agendada'})
+  vidaNote('Comprou '+it.name+' n'+S.name.replace(/^Móveis/,'a Móveis')+'; entrega '+(day===d0+1?'amanhã':DOW_TXT[day%7].toLowerCase())+' às '+clockTxt(m)+'.')
+  toast('Entrega marcada: '+(day===d0+1?'amanhã':DOW_TXT[day%7])+' às '+clockTxt(m))}})))
+ vidaPay(it.name+(online?' (frete R$ 39)':''),price,pick)
+}
+function vidaDeliver(d,byTruck){
+ d.st='entregue';VIDA.box.push(d.item)
+ vidaNote('Entrega feita: '+ITEM[d.item].name+(byTruck?' (você recebeu na porta).':' (o vizinho recebeu e deixou na sua casa).'))
+ toast('Chegou: '+ITEM[d.item].name+' · monte em casa (CASA → MODO OBRA)',4000)
+}
+// o caminhão sai da loja na hora certa e chega na sua porta no horário marcado
+function vidaTrucks(){
+ let P=POP;if(!P)return
+ for(let d of VIDA.deliv){
+  if(d.st==='entregue')continue
+  let S=STORES.find(s=>s.id===d.store),A=bizPos(S),[hx,hz]=homeDoor()
+  let len=hypot(hx-A.X,hz-A.Z),dur=durOf(2,len),due=vidaDue(d)
+  if(d.truck){let o=d.truck
+   if(!flow.includes(o)){if(due>=0)vidaDeliver(d,false);continue}
+   // chegou na porta: para, entrega e depois vai embora
+   if(!o.static&&hypot(o.x-hx,o.z-hz)<30){o.static=true;o.v=0;o.dwell=1e9;o.curb=1;if(o.kx===undefined)kick(o,0)}
+   if(o.static&&due>=-1)o.onArrive(o)
+   continue}
+  if(due>=0)continue
+  if(hypot(hx-x,hz-t)>R_CAR+100)continue
+  rtInit();let rt=routeFor('tr'+d.id,2,[A.cx,A.cz],[hx,hz]);if(!rt)continue
+  // onde o caminhão está agora para chegar na hora marcada (anda uns 7 m/s)
+  let rem=-due*60/CLK.scale*7;if(rem>rt.len)continue
+  let at=carAt(rt,rt.len-rem),e=rt.edges[at.i],[X,Z]=pointOn(e,at.u,0)
+  if(hypot(X-x,Z-t)>R_CAR+60)continue
+  let o={e,u:at.u,kind:12,v:6,len:fleet[12].l,color:0xf2f2f0,stall:0,dwell:0,route:rt.edges,ri:at.i,destU:rt.du,keep:true,truck:d.id}
+  o.next=nextLink(o);aimCar(o,0);flow.push(o);v6spawned(o);o.dest=null
+  o.onArrive=q=>{if(q.done)return;q.done=true;q.keep=false;let dd=VIDA.deliv.find(z=>z.id===q.truck);if(dd&&dd.st!=='entregue'){vidaDeliver(dd,hypot(q.x-x,q.z-t)<60);say([['Entregador','Entrega da loja '+S.name+'! '+ITEM[dd.item].name+'. Assina aqui, por favor.']])}
+   setTimeout(()=>{let w=setInterval(()=>{let i=flow.indexOf(q);if(i<0){clearInterval(w);return}if(!v6seen(q.x,q.z)||hypot(q.x-x,q.z-t)>120){flow.splice(i,1);clearInterval(w)}},1000)},25000)}
+  d.truck=o;d.st='a caminho'
+ }
+}
+// ---------- relacionamentos ----------
+const REL_TXT={'-1':'inimigo','0':'conhecido','1':'contato','2':'amigo','3':'namoro','4':'casados'}
+function vidaRel(r){let R=VIDA.rel[r];if(!R){R=VIDA.rel[r]={a:0,st:0,met:CLK.day,last:-1,n:popName(r).full}}return R}
+function vidaAff(r,d,quiet){
+ let R=vidaRel(r),old=R.st;R.a=cl(R.a+d,-100,100)
+ if(R.a<=-35&&R.st>=0&&R.st<3){R.st=-1;if(!quiet)big('NOVO INIMIGO',R.n+' não vai com a sua cara');vidaNote(R.n+' virou seu inimigo.')}
+ else if(R.st===-1&&R.a>-10)R.st=0
+ else if(R.st>=1&&R.st<2&&R.a>=45){R.st=2;if(!quiet)big('NOVA AMIZADE',R.n+' agora é seu amigo');vidaNote('Fez amizade com '+R.n+'.')}
+ return R
+}
+function vidaFriend(r){let R=VIDA.rel[r];return R&&R.a>=40&&R.st>=2}
+function single(r){let P=POP;return P.rAge[r]>=18&&P.rAge[r]<=70&&hh(r,400)<.5&&r!==VIDA.spouse}
+function vidaTalk(w,L,now){
+ let r=w.res,R=VIDA.rel[r],nm=popName(r),first=!R||R.a<5
+ R=vidaRel(r)
+ let lines=first?L:[L[0],[nm.first,['Oi de novo! ','E aí, sumido! ','Opa, tudo certo? '][floor(Math.random()*3)]+(R.st===-1?'O que você quer agora?':now)]]
+ if(R.st===4)lines=[[nm.first,'Oi, amor! '+now]]
+ say(lines,()=>vidaTalkMenu(w))
+}
+function vidaTalkMenu(w){
+ let r=w.res,R=vidaRel(r),nm=popName(r),P=POP,ela=nm.fem,o=[]
+ const reply=(d,txt,after)=>{let today=R.last===CLK.day;R.last=CLK.day;vidaAff(r,today?Math.sign(d)*min(abs(d),2):d);say([[nm.first,txt]],after)}
+ o.push({t:'Bater papo',fn:()=>{VIDA.humor=min(100,VIDA.humor+2);reply(4+floor(hh(r,CLK.day,410)*6),['Pois é, a Ilha tá cada vez mais movimentada.','Viu o preço do pão? Tá um absurdo!','Domingo tem churrasco lá em casa, aparece!','Essa obra na Estrada do Galeão não acaba nunca.','O Cocotá de noite tá bonito demais.'][floor(hh(r,CLK.day,411)*5)])}})
+ o.push({t:'Elogiar',fn:()=>R.a>10?reply(6,'Ah, obrigad'+(ela?'a':'o')+'! Você também é gente boa.'):reply(-3,'Hã… valeu. A gente mal se conhece.')})
+ if(R.st===0)o.push({t:'Pedir o telefone',fn:()=>{if(R.a>=15){R.st=1;vidaNote('Pegou o telefone de '+R.n+'.');say([[nm.first,'Claro! Anota aí. Me manda mensagem.']]);toast(R.n+' agora está nos seus contatos')}else reply(-2,'Melhor não, a gente acabou de se conhecer.')}})
+ if(R.st>=1&&R.st<3)o.push({t:'Chamar para um açaí (R$ 24)',fn:()=>{if(DI.money<24)return toast('Sem dinheiro.');if(R.a<20)return reply(-2,'Hoje não dá, fica pra próxima.');DI.money-=24;VIDA.fome=min(100,VIDA.fome+20);vidaSkip(40,'Tomando açaí com '+nm.first+'…',()=>{vidaAff(r,12);VIDA.humor=min(100,VIDA.humor+8);toast('Vocês se divertiram · amizade +12')})}})
+ if(R.st===2&&single(r)&&!(VIDA.spouse>=0)&&!Object.values(VIDA.rel).some(q=>q.st===3))o.push({t:'Chamar para sair (encontro)',fn:()=>{if(R.a>=60&&hh(r,CLK.day,412)<.75){R.st=3;R.since=CLK.day;vidaNote('Começou a namorar '+R.n+'.');say([[nm.first,'Achei que você nunca ia chamar! Vamos sim.']],()=>big('NAMORANDO',R.n))}else reply(-4,'Ah… gosto de você como amig'+(ela?'a':'o')+'.')}})
+ if(R.st===3)o.push({t:'Pedir em casamento',fn:()=>{if(R.a>=85&&CLK.day-R.since>=4){R.st=4;VIDA.spouse=r;P.homeOv.set(r,VIDA.home.i);replan(r);vidaNote('Casou com '+R.n+'! Agora vocês moram juntos.');say([[nm.first,'SIM! Mil vezes sim!']],()=>big('CASAMENTO!',R.n+' vai morar com você'))}else reply(-6,'Calma, ainda é cedo pra isso…')}})
+ if(R.st===4&&!VIDA.preg)o.push({t:'Conversar sobre ter um filho',fn:()=>{if(R.a>=70&&VIDA.home.area>=30){VIDA.preg={due:CLK.day+7};vidaNote('Vocês vão ter um bebê!');say([[nm.first,'Vamos! Vai ser lindo. Em uma semana a família cresce.']],()=>big('BEBÊ A CAMINHO','Nasce em 7 dias'))}else reply(-2,VIDA.home.area<30?'Num barraco desse tamanho? Primeiro uma casa maior.':'Ainda não, vamos esperar mais um pouco.')}})
+ if(carOf(r)&&R.st>=2)o.push({t:'Pedir o carro emprestado',fn:()=>reply(1,'Se ele estiver aqui na rua, pode pegar. Cuida bem, hein!')})
+ o.push({t:'Provocar',fn:()=>{reply(-22,['Qual é a tua, hein?','Vai procurar o que fazer!','Tá me tirando?'][floor(Math.random()*3)]);w.scared=3}})
+ o.push({t:'Tchau',fn:()=>{}})
+ let info=REL_TXT[R.st]+' · afinidade '+Math.round(R.a)+(single(r)?' · solteir'+(nm.fem?'a':'o'):'')
+ vidaAsk(nm.full,info,o)
+}
+function vidaWet(w){
+ if(!VIDA.on||w.res===undefined)return
+ let R=vidaAff(w.res,-12);if(R.st===-1&&(VIDA.wetT||0)<elapsed){VIDA.wetT=elapsed+6;toast(R.n+': "Você me paga!"')}
+}
+// ---------- ação contextual ----------
+function vidaContext(pv){
+ if(!VIDA.on)return null
+ let P=POP,now=CLK.min,J=VIDA.job
+ if(!onFoot){
+  if(VIDA.inOwn&&pv<2){let [hx,hz]=homeDoor();if(hypot(hx-x,hz-t)<30)return {k:'F',txt:'Estacionar na sua vaga e sair',fn:()=>{let sp=vidaVaga();if(sp){x=sp.X;t=sp.Z;yaw=sp.a;seat()}exitCar()}}}
+  return null
+ }
+ let [hx,hz]=homeDoor()
+ if(hypot(hx-x,hz-t)<4.5)return {k:'F',txt:'Entrar em casa',fn:vidaEnter}
+ if(J){let [jx,jz]=jobDoor(),d=hypot(jx-x,jz-t)
+  if(d<16&&workday()){let td=VIDA.today
+   if(!td.in&&now>=J.sh[0]-90&&now<J.sh[1]-30&&!td.falta&&CLK.day>=J.since)return {k:'F',txt:'Bater o ponto de entrada'+(now>J.sh[0]+10?' (atrasado)':''),fn:vidaClockIn}
+   if(td.in&&!td.out&&now>=J.sh[1]-5)return {k:'F',txt:'Bater o ponto de saída',fn:()=>vidaClockOut(false)}
+   if(td.in&&!td.out)return {k:'F',txt:'Trabalhar até o fim do turno ('+clockTxt(J.sh[1])+')',fn:vidaWorkSkip}
+  }}
+ if(VIDA.applied){let p=P.empP[VIDA.applied.e],i=P.PH[p],[ax,az]=i>=0?doorOf(i):[P.PX[p],P.PZ[p]]
+  if(hypot(ax-x,az-t)<16){if(now>=8*60&&now<=18*60)return {k:'F',txt:'Fazer a entrevista: '+VIDA.applied.title,fn:vidaInterview};return {k:'',txt:'O RH atende das 8h às 18h',fn:null}}}
+ for(let di=0;di<DEALERS.length;di++){let p=bizPos(DEALERS[di]);if(hypot(p.X-x,p.Z-t)<6)return {k:'F',txt:'Ver carros: '+DEALERS[di].name,fn:()=>vidaDealer(di)}}
+ for(let si=0;si<STORES.length;si++){let p=bizPos(STORES[si]);if(hypot(p.X-x,p.Z-t)<9)return {k:'F',txt:'Ver móveis: '+STORES[si].name,fn:()=>vidaStore(si,false)}}
+ // imóveis e carros anunciados que você foi ver
+ if(VIDA.target&&VIDA.target.home!==undefined){let L=VIDA.target.L,[dx,dz]=doorOf(L.i);if(hypot(dx-x,dz-t)<9)return {k:'F',txt:(L.sale?'Comprar':'Alugar')+' este imóvel ('+(L.sale?money(L.price):money(L.rent)+'/mês')+')',fn:()=>vidaHomeDeal(L)}}
+ if(VIDA.target&&VIDA.target.seller){let L=VIDA.target.seller,[dx,dz]=doorOf(homeOf(L.r));if(hypot(dx-x,dz-t)<14)return {k:'F',txt:'Negociar o '+fleet[L.car.kind].name+' de '+popName(L.r).first,fn:()=>vidaSeller(L)}}
+ // ponto de ônibus
+ for(let a of LIFE.anch.values())if(a.kind==='bus'&&hypot(a.X-x,a.Z-t)<5)return {k:'F',txt:'Pegar ônibus (R$ 4,70)',fn:vidaBusMenu}
+ // comer na padaria, lanchonete, bar
+ let l=P.nearPlaces(x,t,[0,1],30,3)
+ for(let p of l){let nm=placeName(p),i=P.PH[p],[dx,dz]=i>=0?doorOf(i):[P.PX[p],P.PZ[p]];if(hypot(dx-x,dz-t)>7)continue
+  if(/Padaria|Lanchonete|Bar|Restaurante|Sorveteria/.test(nm))return {k:'F',txt:'Comer '+(/Padaria/.test(nm)?'pão na chapa e café (R$ 12)':/Restaurante/.test(nm)?'um prato feito (R$ 26)':'um lanche (R$ 18)'),fn:()=>vidaEat('Comeu n'+nm,/Padaria/.test(nm)?12:/Restaurante/.test(nm)?26:18,/Padaria/.test(nm)?35:/Restaurante/.test(nm)?70:50)}
+  if(P.PK[p]===1||/Mercadinho|Hortifrúti|Açougue/.test(nm))return {k:'F',txt:'Fazer compras para casa: 6 refeições (R$ 75)',fn:()=>{if(DI.money<75)return toast('Sem dinheiro.');DI.money-=75;VIDA.food+=6;toast('Comida em casa: '+VIDA.food+' refeições')}}
+ }
+ return null
+}
+// vaga do jogador na porta de casa
+function vidaVaga(){
+ let [hx,hz]=homeDoor(),q=near(hx,hz),rd=q.s;if(!rd)return null
+ let e=rd.drive[0],u=cl((hx-e.x)*e.s+(hz-e.z)*e.c,4,max(4,rd.len-4)),lat=(hx-e.x)*e.c-(hz-e.z)*e.s,side=lat<0?-1:1
+ let [X,Z]=pointOn(e,u,side*(rd.w-.95));return {X,Z,a:atan2(e.s,e.c)}
+}
+// ---------- marcadores ----------
+function vidaMarks(list){
+ if(!VIDA.on)return
+ let [hx,hz]=homeDoor();list.push([hx,hz,0x6fd3ff])
+ if(VIDA.job){let [jx,jz]=jobDoor();list.push([jx,jz,0xffa63c])}
+ if(VIDA.target)list.push([VIDA.target.X,VIDA.target.Z,0x8ff0a4])
+ for(let d of VIDA.deliv)if(d.truck&&flow.includes(d.truck))list.push([d.truck.x,d.truck.z,0xffffff])
+}
+// painel de objetivo do modo vida
+function vidaObj(){
+ let J=VIDA.job,now=CLK.min,td=VIDA.today,s='',dist=(X,Z)=>{let d=hypot(X-x,Z-t);return d>950?(d/1000).toFixed(1).replace('.',',')+' km':Math.round(d)+' m'}
+ s+='<small>'+DOW_TXT[CLK.day%7].toUpperCase()+' · DIA '+(CLK.day+1)+'</small>'
+ if(J){let [jx,jz]=jobDoor()
+  if(!workday())s+='<b>Folga hoje</b><p>Trabalho: '+J.title+' · volta '+(CLK.day%7===5?'segunda':'amanhã')+' às '+clockTxt(J.sh[0])+'</p>'
+  else if(CLK.day<J.since)s+='<b>Emprego novo começa amanhã</b><p>'+J.title+' · '+clockTxt(J.sh[0])+'</p>'
+  else if(td.falta)s+='<b>Você faltou hoje</b><p>Faltas: '+J.falta+'/3</p>'
+  else if(!td.in&&now<J.sh[0]+120)s+='<b>Entrar às '+clockTxt(J.sh[0])+'</b><p>'+J.title+' · '+placeName(J.p)+' · '+dist(jx,jz)+'</p>'
+  else if(td.in&&!td.out)s+='<b>Trabalhando até '+clockTxt(J.sh[1])+'</b><p>'+(now>=J.sh[1]-5?'Bata o ponto de saída':'Fique por perto ou pule o turno')+'</p>'
+  else s+='<b>Dia de trabalho cumprido</b><p>Amanhã: '+clockTxt(J.sh[0])+'</p>'
+ }else s+='<b>Sem emprego</b><p>Veja vagas no CELULAR · TRABALHO</p>'
+ if(VIDA.applied)s+='<p style="color:#8ff0a4">Entrevista: '+VIDA.applied.title+'</p>'
+ else if(VIDA.target)s+='<p style="color:#8ff0a4">'+VIDA.target.label+' · '+dist(VIDA.target.X,VIDA.target.Z)+'</p>'
+ let nx=VIDA.deliv.find(d=>d.st!=='entregue');if(nx)s+='<p>Entrega: '+ITEM[nx.item].name+' · '+(nx.day===CLK.day?'hoje':DOW_TXT[nx.day%7])+' '+clockTxt(nx.min)+(nx.truck?' · caminhão a caminho':'')+'</p>'
+ return s
+}
+// ---------- interface: barra de status, celular, escolhas ----------
+function vidaUI(){
+ if($('vBar'))return
+ document.body.insertAdjacentHTML('beforeend',`<button id=vBar></button><div id=vPhone hidden><div class=ph><div class=phh><b>CELULAR</b><button id=vClose>✕</button></div><nav id=vTabs></nav><section id=vBody></section></div></div>
+ <div id=vAsk hidden><div class=box><b id=vAskT></b><p id=vAskP></p><div id=vAskO></div><button id=vAskX>Fechar</button></div></div><div id=vFade hidden><b></b><i></i></div>`)
+ $('vBar').onclick=e=>{e.stopPropagation();vidaPhone(true)}
+ $('vClose').onclick=e=>{e.stopPropagation();vidaPhone(false)}
+ $('vAskX').onclick=e=>{e.stopPropagation();vidaAskClose()}
+ addEventListener('keydown',e=>{if(!VIDA.on||e.repeat)return;let k=e.key.toLowerCase();if((k==='v'||k==='tab')&&(running||!$('vPhone').hidden)&&$('vAsk').hidden&&!casaIsOpen()){e.preventDefault();vidaPhone($('vPhone').hidden)}if(k==='escape'){if(!$('vAsk').hidden)vidaAskClose();else if(!$('vPhone').hidden)vidaPhone(false)}})
+ setInterval(vidaBar,500)
+}
+function casaIsOpen(){return typeof CASA!=='undefined'&&CASA.open}
+function vidaBar(){
+ let b=$('vBar');if(!b)return
+ if(!VIDA.on){b.hidden=true;return}
+ b.hidden=false
+ let h='<i>📱</i> '+money(DI.money)+' <u class="'+(VIDA.fome<25?'low':'')+'">🍽 '+Math.round(VIDA.fome)+'</u><u class="'+(VIDA.sono<25?'low':'')+'">💤 '+Math.round(VIDA.sono)+'</u>'
+ if(h!==b.dataset.h){b.dataset.h=h;b.innerHTML=h}
+}
+let vAskStack=null
+function vidaAsk(title,txt,opts){
+ if(running){running=false;cancelAnimationFrame(runId);vAskStack='play'}
+ $('vAskT').textContent=title;$('vAskP').textContent=txt
+ let o=$('vAskO');o.innerHTML=''
+ for(let op of opts){let b=document.createElement('button');b.textContent=op.t;if(op.dis){b.disabled=true}
+  b.onclick=e=>{e.stopPropagation();$('vAsk').hidden=true;let resume=vAskStack;vAskStack=null;if(resume==='play'&&!casaIsOpen())play();op.fn&&op.fn()};o.appendChild(b)}
+ $('vAsk').hidden=false
+}
+function vidaAskClose(){$('vAsk').hidden=true;if(vAskStack==='play'&&!casaIsOpen()&&$('vPhone').hidden)play();vAskStack=null}
+// ---------- o celular ----------
+let vTab='hoje'
+function vidaPhone(open){
+ if(open){if(running){running=false;cancelAnimationFrame(runId);vidaPhone.resume=true}$('vPhone').hidden=false;vidaTabs()}
+ else{$('vPhone').hidden=true;if(vidaPhone.resume&&!casaIsOpen()){vidaPhone.resume=false;play()}}
+}
+function vidaTabs(){
+ let tabs=[['hoje','Hoje'],['trab','Trabalho'],['cont','Contatos'],['carros','Carros'],['imov','Imóveis'],['casa','Casa'],['news','Notícias']]
+ $('vTabs').innerHTML=tabs.map(([k,n])=>'<button data-t='+k+(k===vTab?' class=on':'')+'>'+n+'</button>').join('')
+ $('vTabs').querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();vTab=b.dataset.t;vidaTabs()})
+ let B=$('vBody'),h='',P=POP,J=VIDA.job
+ const btn=(id,txt,cls)=>'<button data-a="'+id+'"'+(cls?' class='+cls:'')+'>'+txt+'</button>'
+ const acts={}
+ if(vTab==='hoje'){
+  let H=VIDA.home,hi=homeInfo(H.i)
+  h+='<h3>'+DOW_TXT[CLK.day%7]+', dia '+(CLK.day+1)+' · '+clockTxt(CLK.min)+'</h3>'
+  h+='<div class=kv><span>Dinheiro</span><b>'+money(DI.money)+'</b><span>Fome</span><b>'+bar(VIDA.fome)+'</b><span>Sono</span><b>'+bar(VIDA.sono)+'</b><span>Humor</span><b>'+bar(VIDA.humor)+'</b></div>'
+  h+='<p><b>Casa:</b> '+H.kind+' '+H.area+' m² · '+hi.addr+', '+hi.bairro+' · '+(H.own?'própria':'aluguel '+money(H.rent)+'/mês')+'<br>Comida em casa: '+VIDA.food+' refeições</p>'
+  h+='<p><b>Trabalho:</b> '+(J?J.title+' · '+clockTxt(J.sh[0])+'–'+clockTxt(J.sh[1])+' · seg a sex':'desempregado')+'</p>'
+  h+='<p><b>Carro:</b> '+(VIDA.car?carTxt(VIDA.car)+' · vale '+money(carValue(VIDA.car)):'nenhum (ônibus R$ 4,70)')+'</p>'
+  if(VIDA.spouse>=0||VIDA.kids.length||VIDA.preg)h+='<p><b>Família:</b> '+(VIDA.spouse>=0?'casado com '+popName(VIDA.spouse).full:'')+(VIDA.kids.length?' · filhos: '+VIDA.kids.map(k=>k.name+' ('+floor((CLK.day-k.born)/12)+' anos)').join(', '):'')+(VIDA.preg?' · bebê chega '+(VIDA.preg.due-CLK.day<=1?'amanhã':'em '+(VIDA.preg.due-CLK.day)+' dias'):'')+'</p>'
+  if(VIDA.bills)h+='<p><b>Contas de ontem:</b> '+VIDA.bills.list.map(b=>b[0]+' '+money(b[1])).join(' · ')+' = <b>'+money(VIDA.bills.tot)+'</b></p>'
+  if(VIDA.loans.length)h+='<p><b>Parcelas:</b> '+VIDA.loans.map(L=>L.what+': falta '+money(L.left)).join(' · ')+'</p>'
+  h+=btn('mkHome','Marcar casa no mapa')+(J?btn('mkJob','Marcar trabalho no mapa'):'')+(VIDA.target?btn('noTgt','Tirar marcador verde'):'')
+  acts.mkHome=()=>{let [X,Z]=homeDoor();VIDA.target={X,Z,label:'Casa'};vidaPhone(false)}
+  acts.mkJob=()=>{let [X,Z]=jobDoor();VIDA.target={X,Z,label:'Trabalho'};vidaPhone(false)}
+  acts.noTgt=()=>{VIDA.target=null;vidaTabs()}
+  h+='<h4>Diário</h4><ul class=log>'+VIDA.log.slice(0,12).map(l=>'<li><i>D'+(l.day+1)+' '+clockTxt(l.min)+'</i> '+l.txt+'</li>').join('')+'</ul>'
+ }
+ if(vTab==='trab'){
+  if(J)h+='<h3>'+J.title+'</h3><p>'+placeName(J.p)+'<br>'+money(J.sal)+'/mês (pago por dia: '+money(J.sal/22)+') · '+clockTxt(J.sh[0])+' às '+clockTxt(J.sh[1])+', segunda a sexta</p><div class=kv><span>Dias trabalhados</span><b>'+J.worked+'</b><span>Atrasos</span><b>'+J.late+'</b><span>Faltas</span><b>'+J.falta+'/3</b><span>Rumo à promoção</span><b>'+J.streak+'/8 dias sem atraso</b></div>'+btn('quit','Pedir demissão','warn')
+  else h+='<h3>Desempregado</h3><p>Escolha uma vaga e vá até o lugar para a entrevista (8h às 18h).</p>'
+  acts.quit=()=>vidaAsk('Pedir demissão?','Você perde o emprego atual.',[{t:'Sim, pedir demissão',fn:()=>{vidaQuit();vidaPhone(true)}},{t:'Não',fn:()=>vidaPhone(true)}])
+  h+='<h4>Vagas na Ilha hoje · sua experiência: '+VIDA.xp+' dias</h4>'
+  vidaVagas().forEach((v,k)=>{let p=P.empP[v.e],sh=SHIFT[v.shift];h+='<div class=card><b>'+v.title+'</b> · '+money(v.sal)+'/mês<br><small>'+placeName(p)+' · '+clockTxt(sh[0])+'–'+clockTxt(sh[1])+' · '+(v.req?'pede '+v.req+' dias de experiência':'sem experiência')+'</small>'+btn('ap'+k,VIDA.applied&&VIDA.applied.id===v.id?'Entrevista marcada':'Candidatar-se',VIDA.xp<v.req?'dim':'')+'</div>';acts['ap'+k]=()=>vidaApply(v)})
+ }
+ if(vTab==='cont'){
+  let l=Object.entries(VIDA.rel).sort((a,b)=>b[1].a-a[1].a)
+  h+='<h3>Contatos e conhecidos</h3>'+(l.length?'':'<p>Converse com as pessoas na rua (F) para conhecer gente. Com afinidade, peça o telefone, vire amigo, namore, case.</p>')
+  for(let [r,R] of l){r=+r;h+='<div class=card><b>'+R.n+'</b> · '+REL_TXT[R.st]+' '+bar((R.a+100)/2)+'<br><small>'+P.rAge[r]+' anos · '+jobInfo(r).txt+'</small>'+(R.st>=1?btn('call'+r,'Ligar'):'')+btn('find'+r,'Onde mora?')+'</div>'
+   acts['call'+r]=()=>{if(R.called===CLK.day)return toast('Vocês já se falaram hoje.');R.called=CLK.day;vidaAff(r,3);VIDA.humor=min(100,VIDA.humor+2);toast('Você ligou para '+R.n+' · afinidade +3');vidaTabs()}
+   acts['find'+r]=()=>{let [X,Z]=doorOf(homeOf(r));VIDA.target={X,Z,label:'Casa de '+R.n};vidaPhone(false)}}
+ }
+ if(vTab==='carros'){
+  h+='<h3>Carros</h3><p>'+(VIDA.car?'Seu carro: '+carTxt(VIDA.car)+' · vale '+money(carValue(VIDA.car))+' (na troca '+money(vidaTradeVal())+')':'Você ainda não tem carro.')+'</p>'
+  if(VIDA.car)h+=btn('mkCar','Onde está meu carro?');acts.mkCar=()=>{let m=vidaMineStatic(),a=m?{x:m.x,t:m.z}:VIDA.carAt;if(a){VIDA.target={X:a.x,Z:a.t,label:'Seu carro'};vidaPhone(false)}}
+  h+='<h4>Lojas</h4>'
+  DEALERS.forEach((D,di)=>{let st=dealerStock(di);h+='<div class=card><b>'+D.name+'</b><br><small>'+D.sub+' · '+st.length+' carros · de '+money(min(...st.map(c=>c.price)))+' a '+money(max(...st.map(c=>c.price)))+'</small>'+btn('dl'+di,'Ir até a loja')+'</div>';acts['dl'+di]=()=>{let p=bizPos(D);VIDA.target={X:p.X,Z:p.Z,label:D.name};vidaPhone(false)}})
+  h+='<h4>Classificados da Ilha (moradores vendendo)</h4>'
+  classifieds().forEach((L,k)=>{let ad=popAddress(L.r);h+='<div class=card><b>'+carTxt(L.car)+'</b> · '+money(L.price)+'<br><small>'+popName(L.r).full+' · '+ad.where+', '+ad.bairro+'</small>'+btn('cl'+k,'Ir ver o carro')+'</div>';acts['cl'+k]=()=>{let [X,Z]=doorOf(homeOf(L.r));VIDA.target={X,Z,label:'Ver carro de '+popName(L.r).first,seller:L};vidaPhone(false)}})
+ }
+ if(vTab==='imov'){
+  let hi=homeInfo(VIDA.home.i)
+  h+='<h3>Imóveis</h3><p>Você mora: '+VIDA.home.kind+' '+VIDA.home.area+' m², '+hi.bairro+(VIDA.home.own?' (seu, vale '+money(hi.price)+')':' · aluguel '+money(VIDA.home.rent)+'/mês')+'</p>'
+  for(let [k,L] of listings().entries()){h+='<div class=card><b>'+(L.sale?'VENDE':'ALUGA')+' · '+L.kind+' '+L.area+' m²</b>'+(L.rooms?' · '+L.rooms+' quarto'+(L.rooms>1?'s':''):'')+'<br><small>'+L.addr+', '+L.bairro+(L.bld?' · '+L.floor+'º andar':'')+'</small><br><b class=pr>'+(L.sale?money(L.price):money(L.rent)+'/mês')+'</b>'+btn('vi'+k,'Visitar')+'</div>'
+   acts['vi'+k]=()=>{let [X,Z]=doorOf(L.i);VIDA.target={X,Z,label:'Visitar imóvel ('+L.bairro+')',home:L.i,L};vidaPhone(false)}}
+ }
+ if(vTab==='casa'){
+  h+='<h3>Casa</h3><p>Itens na casa: '+VIDA.items.length+' · caixas para montar: '+VIDA.box.length+'</p>'
+  let ds=VIDA.deliv.filter(d=>d.st!=='entregue');if(ds.length)h+='<h4>Entregas marcadas</h4>'+ds.map(d=>'<div class=card>'+ITEM[d.item].name+' · '+(d.day===CLK.day?'hoje':DOW_TXT[d.day%7])+' às '+clockTxt(d.min)+' · '+d.st+'</div>').join('')
+  h+='<h4>Lojas (na loja o frete é grátis; pelo site, R$ 39)</h4>'
+  STORES.forEach((S,si)=>{h+='<div class=card><b>'+S.name+'</b><br><small>'+S.sub+'</small>'+btn('st'+si,'Comprar pelo site')+btn('go'+si,'Ir até a loja')+'</div>';acts['st'+si]=()=>{vidaPhone(false);vidaStore(si,true)};acts['go'+si]=()=>{let p=bizPos(S);VIDA.target={X:p.X,Z:p.Z,label:S.name};vidaPhone(false)}})
+ }
+ if(vTab==='news'){
+  h+='<h3>Notícias da Ilha</h3>'
+  let n=(P.news||[]).slice(0,25);h+=n.length?n.map(q=>'<div class=card><small>Dia '+(q.day+1)+'</small><br>'+q.txt+'</div>').join(''):'<p>As notícias chegam a cada virada de dia: quem foi contratado, demitido, promovido, quem trocou de carro.</p>'
+  if(P.stats)h+='<p>Desemprego na Ilha: '+(P.stats.unemp/P.workers.length*100).toFixed(1).replace('.',',')+'%</p>'
+ }
+ B.innerHTML=h
+ B.querySelectorAll('button[data-a]').forEach(b=>b.onclick=e=>{e.stopPropagation();acts[b.dataset.a]&&acts[b.dataset.a]()})
+}
+function bar(v){return '<i class=bar><u style="width:'+cl(v,0,100)+'%"></u></i>'}
+{
+ let st=document.createElement('style');st.textContent=`
+body.inside>*:not(#casa,#vAsk,#vPhone,#vFade,#vBar,#v6toast,#v6big,canvas:not(#mini):not(#large),script,style){visibility:hidden!important}
+body.vida #fleetPicker,body.vida .garage,body.vida #hourPick{display:none!important}
+#vBar{position:fixed;z-index:4;top:10px;left:50%;transform:translateX(-50%);background:#071824e0;color:#fff;border:1px solid #ffffff40;border-radius:20px;padding:6px 14px;font:700 13px Arial;display:flex;gap:10px;align-items:center;cursor:pointer;white-space:nowrap}
+#vBar u{text-decoration:none;font-weight:600;color:#cfe}#vBar u.low{color:#ff6b6b;animation:v6b .7s infinite alternate}#vBar i{font-style:normal}
+body:has(#panel:not([hidden])) #vBar,body:has(#atlas:not([hidden])) #vBar{display:none}
+#vPhone{position:fixed;inset:0;z-index:20;background:#0009;display:flex;align-items:center;justify-content:center}
+#vPhone .ph{width:min(430px,94vw);height:min(720px,92vh);background:#0b1b29;border:2px solid #ffffff30;border-radius:22px;display:flex;flex-direction:column;overflow:hidden;color:#fff;font:14px Arial}
+#vPhone .phh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#071420}#vPhone .phh button{background:none;border:none;color:#fff;font-size:20px;padding:2px 8px}
+#vTabs{display:flex;overflow-x:auto;gap:4px;padding:6px;background:#0a1824;flex:none}#vTabs button{flex:none;padding:7px 10px;border-radius:14px;border:1px solid #ffffff30;background:none;color:#cfe;font-size:12px}#vTabs button.on{background:#ffbf44;color:#081621;border-color:#ffbf44}
+#vBody{overflow-y:auto;padding:10px 14px 30px;flex:1}#vBody h3{margin:6px 0 8px;font-size:17px}#vBody h4{margin:14px 0 6px;color:#ffbf44;font-size:13px;letter-spacing:1px}#vBody p{margin:6px 0;line-height:1.4;color:#dde}
+#vBody .card{background:#122638;border-radius:10px;padding:9px 11px;margin:6px 0;line-height:1.35}#vBody .card small{color:#aac}#vBody .pr{color:#8ff0a4}
+#vBody button{margin:6px 6px 0 0;padding:7px 11px;border-radius:9px;border:1px solid #8ff0a4;background:#0e2a22;color:#8ff0a4;font-size:12px}#vBody button.warn{border-color:#ff6b6b;color:#ff8b8b;background:#2a1010}#vBody button.dim{opacity:.45}
+#vPhone b,#vAsk b{font-style:normal;font-family:Arial;letter-spacing:0;text-transform:none}#vPhone .phh b{font-size:15px;letter-spacing:2px}#vBody .kv b{font-size:14px}
+#vBody .card b{font-size:14px}#vBody small,#vAsk small{letter-spacing:0;font-size:12px;text-transform:none;font-family:Arial}
+#vBody .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;margin:8px 0}#vBody .kv span{color:#aac}
+.bar{display:inline-block;width:90px;height:7px;border-radius:4px;background:#ffffff22;overflow:hidden;vertical-align:middle}.bar u{display:block;height:100%;background:linear-gradient(90deg,#ff7a45,#8ff0a4)}
+#vBody .log{padding-left:16px;margin:4px 0;color:#cdd;font-size:12px;line-height:1.5}#vBody .log i{color:#89a}
+#vAsk{position:fixed;inset:0;z-index:25;background:#0008;display:flex;align-items:center;justify-content:center}
+#vAsk .box{width:min(460px,94vw);max-height:88vh;overflow-y:auto;background:#0b1b29;border:2px solid #ffbf44;border-radius:16px;padding:14px 16px;color:#fff;font:14px Arial}
+#vAsk b{font-size:16px}#vAsk p{color:#cdd;margin:6px 0 10px}#vAskO{display:flex;flex-direction:column;gap:6px}#vAskO button{text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #ffffff40;background:#122638;color:#fff;font-size:13px}#vAskO button:hover{border-color:#ffbf44}
+#vAskX{margin-top:10px;padding:8px 14px;border-radius:9px;background:none;border:1px solid #ffffff40;color:#aab}
+#vFade{position:fixed;inset:0;z-index:30;background:#05101a;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font:700 20px Arial;transition:opacity .4s;gap:10px}#vFade i{font-style:normal;color:#ffbf44;font-size:28px}
+#vFade[hidden],#vPhone[hidden],#vAsk[hidden],#vBar[hidden]{display:none!important}
+#vidaBtn{background:#8ff0a4;color:#081621;border-color:#8ff0a4;margin-right:10px}#vidaBtn[hidden]{display:none}
+@media (max-height:500px){#vBar{top:4px;font-size:11px;padding:4px 10px}}
+`;document.head.appendChild(st)
+}
+
+// ================= CASA POR DENTRO (v10): monte e viva a sua casa =================
+var CASA={open:false}
+function roomSize(){
+ let H=VIDA.home,a=max(12,H.area)
+ if(H.kind==='barraco')return {W:3.6,D:4.4,h:2.35,wall:'brick',floor:0x8d8a84}
+ let ar=min(a,170),W=Math.round(sqrt(ar*1.25)*2)/2,D=Math.round(ar/W*2)/2
+ return {W,D,h:2.7,wall:H.kind==='casa na comunidade'?'paint2':'paint',floor:H.kind==='apartamento'?0xc9b08c:H.kind==='casa'?0xb98f63:0xb8b2a6}
+}
+function casaBrickTex(){
+ let c=document.createElement('canvas');c.width=c.height=256;let g=c.getContext('2d')
+ g.fillStyle='#9a5a3c';g.fillRect(0,0,256,256)
+ for(let r=0;r<16;r++)for(let k=0;k<5;k++){let o=r%2?25:0;g.fillStyle=['#b4643f','#a65a37','#bf7048','#9c5333'][(r*7+k*3)%4];g.fillRect(k*51+o-25,r*16+1,49,14)}
+ let t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t
+}
+function casaFloorTex(col,kind){
+ let c=document.createElement('canvas');c.width=c.height=256;let g=c.getContext('2d'),C=new T.Color(col)
+ g.fillStyle='#'+C.getHexString();g.fillRect(0,0,256,256)
+ if(kind==='wood'){for(let k=0;k<8;k++){g.fillStyle='rgba(0,0,0,'+(.04+(k%3)*.03)+')';g.fillRect(0,k*32,256,31);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(((k*97)%256),k*32,2,32)}}
+ else{g.strokeStyle='rgba(0,0,0,.18)';g.lineWidth=2;for(let k=0;k<=4;k++){g.beginPath();g.moveTo(k*64,0);g.lineTo(k*64,256);g.stroke();g.beginPath();g.moveTo(0,k*64);g.lineTo(256,k*64);g.stroke()}}
+ let t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t
+}
+// ---------- modelos dos móveis (caixas e cilindros) ----------
+function mbox(g,w,h,d,x,y,z,col,o={}){let m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshLambertMaterial({color:col,...o}));m.position.set(x,y,z);g.add(m);return m}
+function mcyl(g,r1,r2,h,x,y,z,col,o={},seg=16){let m=new T.Mesh(new T.CylinderGeometry(r1,r2,h,seg),new T.MeshLambertMaterial({color:col,...o}));m.position.set(x,y,z);g.add(m);return m}
+function itemModel(id){
+ let I=ITEM[id],g=new T.Group(),w=I.w,d=I.d,h=I.h,W=0xf4f4f2,DK=0x2a2c30,WD=0x8a5a36,WL=0xb98b5e
+ const legs=(lw,ld,lh,col)=>{for(let a of [-1,1])for(let b of [-1,1])mbox(g,.05,lh,.05,a*(lw/2-.04),lh/2,b*(ld/2-.04),col)}
+ switch(id){
+  case 'colchao':mbox(g,w,.18,d,0,.09,0,0x6e8fb8);mbox(g,.5,.1,.3,0,.23,-d/2+.22,0xf2f2f2);break
+  case 'cama1':case 'cama2':case 'camaq':{let col=id==='camaq'?0x3d3f48:WD;mbox(g,w,.3,d,0,.15,0,col);mbox(g,w-.06,.22,d-.08,0,.41,.02,0xf3efe6);mbox(g,w-.04,.06,d*.62,0,.54,d*.18,id==='cama1'?0x4f87c9:id==='cama2'?0xc95b5b:0x8a9bb0);mbox(g,w,id==='camaq'?1.1:.9,.08,0,id==='camaq'?.55:.45,-d/2+.04,col);for(let k of id==='cama1'?[0]:[-1,1])mbox(g,.5,.12,.3,k*w/4,.58,-d/2+.26,0xffffff);break}
+  case 'berco':legs(w,d,.9,0xf6e7d0);mbox(g,w,.1,d,0,.35,0,0xf6e7d0);mbox(g,w-.08,.1,d-.08,0,.44,0,0xffffff);for(let k=-5;k<=5;k++){mbox(g,.025,.5,.025,k*w/11,.65,d/2-.02,0xf6e7d0);mbox(g,.025,.5,.025,k*w/11,.65,-d/2+.02,0xf6e7d0)}mbox(g,w,.04,.04,0,.9,d/2-.02,0xf6e7d0);mbox(g,w,.04,.04,0,.9,-d/2+.02,0xf6e7d0);break
+  case 'fogareiro':mbox(g,w,.1,d,0,.05,0,0xcfd2d6);for(let k of [-1,1])mcyl(g,.09,.09,.03,k*.14,.115,0,0x222222);break
+  case 'fogao':mbox(g,w,.85,d,0,.425,0,W);mbox(g,w-.08,.4,.02,0,.38,d/2+.005,0x222222);for(let a of [-1,1])for(let b of [-1,1])mcyl(g,.07,.07,.025,a*.13,.86,b*.13,0x222222);mbox(g,w,.06,.04,0,.82,d/2-.02,0xdddddd);break
+  case 'geladeira':case 'geladeira2':{let col=id==='geladeira2'?0xb8bcc2:W;mbox(g,w,h,d,0,h/2,0,col);mbox(g,w+.005,.01,d+.005,0,h*.62,0,0x777777);mbox(g,.03,.35,.04,w/2-.07,h*.75,d/2+.02,0x888888);mbox(g,.03,.45,.04,w/2-.07,h*.35,d/2+.02,0x888888);if(id==='geladeira2')mbox(g,.01,h*.6,.01,0,h*.68,d/2+.003,0x777777);break}
+  case 'micro':legs(.6,.45,.75,0x6b4a2e);mbox(g,.62,.04,.47,0,.77,0,0x6b4a2e);mbox(g,w,h,d,0,.79+h/2,0,W);mbox(g,w*.62,h*.7,.01,-.05,.79+h/2,d/2+.005,0x1d2a33);break
+  case 'pia':mbox(g,w,.84,d,0,.42,0,0xe9e3d6);mbox(g,w+.02,.04,d+.02,0,.86,0,0x9aa0a6);mbox(g,.45,.02,.35,-.15,.88,0,0x6f777e);mcyl(g,.015,.015,.25,-.15,1,-d/2+.08,0xbbbbbb);for(let k of [-1,1])mbox(g,.01,.6,.01,k*w/4,.42,d/2+.005,0xb0a898);break
+  case 'mesa2':case 'mesa6':{let col=id==='mesa6'?0x5a3a22:WL;legs(w,d,.74,col);mbox(g,w,.04,d,0,.76,0,col);let ch=id==='mesa6'?[[-.55,-1],[0,-1],[.55,-1],[-.55,1],[0,1],[.55,1]]:[[0,-1],[0,1]];for(let [cx,cz] of ch){let z=cz*(d/2+.25);mbox(g,.42,.04,.42,cx,.45,z,col);for(let a of [-1,1])for(let b of [-1,1])mbox(g,.035,.45,.035,cx+a*.18,.225,z+b*.18,col);mbox(g,.42,.45,.04,cx,.7,z+cz*.19,col)}break}
+  case 'sofa2':case 'sofa3':case 'poltrona':{let col=id==='sofa2'?0x6f7f5a:id==='sofa3'?0x5a6475:0xa0523a;mbox(g,w,.42,d,0,.21,0,col);mbox(g,w,.5,.2,0,.62,-d/2+.1,col);for(let k of [-1,1])mbox(g,.16,.6,d,k*(w/2-.08),.3,0,col);let n=id==='sofa3'?3:id==='sofa2'?2:1;for(let k=0;k<n;k++)mbox(g,(w-.32)/n-.03,.12,d-.28,-w/2+.16+(k+.5)*(w-.32)/n,.47,.08,new T.Color(col).multiplyScalar(1.15).getHex());break}
+  case 'tv32':case 'tv55':mbox(g,w,h,.05,0,.12+h/2,0,0x111111);mbox(g,w-.04,h-.04,.01,0,.12+h/2,.03,0x1d3550,{emissive:0x0a1a2a});mbox(g,.3,.02,.18,0,.01,0,0x222222);mbox(g,.05,.12,.04,0,.07,0,0x222222);break
+  case 'rack':mbox(g,w,h,d,0,h/2,0,0x3b2a1e);mbox(g,w-.06,.02,d-.04,0,h*.5,.01,0x2b1e14);for(let k of [-1,0,1])mbox(g,.4,h*.35,.01,k*.5,h*.26,d/2+.005,0x4a3626);break
+  case 'tapete':{let m=mbox(g,w,.015,d,0,.008,0,0xb0413e);mbox(g,w-.3,.017,d-.3,0,.009,0,0xe2c48e);mbox(g,w-.6,.019,d-.6,0,.01,0,0x7a2f2d);break}
+  case 'ventilador':mcyl(g,.18,.2,.04,0,.02,0,0x333333);mcyl(g,.02,.02,1,0,.52,0,0x999999);{let m=mcyl(g,.22,.22,.12,0,1.1,0,0xe8e8e8,{transparent:true,opacity:.7});m.rotation.x=PI/2}break
+  case 'ar':mbox(g,w,h,d,0,2.05,0,W);mbox(g,w-.1,.03,.02,0,1.93,d/2,0xbbbbbb);break
+  case 'guarda2':case 'guarda6':{let col=id==='guarda6'?0xe8ddca:0x9a6b45;mbox(g,w,h,d,0,h/2,0,col);let n=id==='guarda6'?4:2;for(let k=1;k<n;k++)mbox(g,.01,h-.1,.01,-w/2+k*w/n,h/2,d/2+.005,0x555555);for(let k=0;k<n;k++)mbox(g,.02,.18,.03,-w/2+(k+.5)*w/n+(k%2?-.08:.08),h*.5,d/2+.02,0x777777);break}
+  case 'comoda':mbox(g,w,h,d,0,h/2,0,0xa87850);for(let k=0;k<3;k++){mbox(g,w-.06,.01,.01,0,.12+k*.27,d/2+.005,0x5a3a22);mbox(g,.12,.03,.03,0,.25+k*.27,d/2+.02,0xc0a060)}break
+  case 'escriv':case 'pc':legs(w,d,.74,0x9b7a58);mbox(g,w,.04,d,0,.76,0,0xd8c3a0);if(id==='pc'){mbox(g,.5,.32,.03,0,1.02,-.08,0x111111);mbox(g,.46,.28,.01,0,1.02,-.06,0x2a5f8f,{emissive:0x0b2238});mbox(g,.06,.12,.06,0,.84,-.1,0x222222);mbox(g,.4,.02,.13,0,.79,.1,0x333333);mbox(g,.18,.42,.42,.26,.21,0,0x1a1a1a)}else{mbox(g,.25,.2,.18,-.25,.88,-.1,0x4a6fa5)}break
+  case 'estante':mbox(g,w,h,.03,0,h/2,-d/2+.015,0x7a5233);for(let k of [-1,1])mbox(g,.03,h,d,k*(w/2-.015),h/2,0,0x7a5233);for(let k=0;k<5;k++){mbox(g,w,.03,d,0,.02+k*h/4.6,0,0x7a5233);if(k<4)for(let b=0;b<6;b++)mbox(g,.1,.24+((b*7+k)%3)*.03,d*.7,-w/2+.12+b*.13,.17+k*h/4.6,0,[0xb03a2e,0x2e6db0,0x3e8e41,0xd4a017,0x6c3483,0xe67e22][(b+k)%6])}break
+  case 'espelho':mbox(g,w,h,.05,0,h/2+.05,0,0x6b4a2e);mbox(g,w-.06,h-.06,.01,0,h/2+.05,.03,0xcde6f0,{emissive:0x2a3a44});break
+  case 'lavar':mbox(g,w,h,d,0,h/2,0,W);{let m=mcyl(g,.2,.2,.02,0,h*.47,d/2+.005,0x334455,{},24);m.rotation.x=PI/2}mbox(g,w,.12,.02,0,h-.07,d/2+.005,0xdddddd);break
+  case 'planta':mcyl(g,.17,.13,.3,0,.15,0,0xb5653a);for(let k=0;k<5;k++){let m=new T.Mesh(new T.SphereGeometry(.16,10,8),new T.MeshLambertMaterial({color:[0x2f7d32,0x3d8b40,0x1e6b2a][k%3]}));m.position.set(sin(k*1.3)*.1,.45+k*.12,cos(k*1.3)*.1);g.add(m)}break
+  case 'quadro':mbox(g,w,h,.04,0,1.5,0,0x3a2a1a);{let c=document.createElement('canvas');c.width=128;c.height=96;let q=c.getContext('2d');q.fillStyle='#7ec8e3';q.fillRect(0,0,128,60);q.fillStyle='#e9c46a';q.fillRect(0,60,128,36);q.fillStyle='#f4a261';q.beginPath();q.arc(90,30,14,0,7);q.fill();q.fillStyle='#2a9d8f';q.beginPath();q.moveTo(0,62);q.lineTo(40,25);q.lineTo(80,62);q.fill();let m=new T.Mesh(new T.PlaneGeometry(w-.08,h-.08),new T.MeshBasicMaterial({map:new T.CanvasTexture(c)}));m.position.set(0,1.5,.025);g.add(m)}break
+  case 'luminaria':mcyl(g,.14,.16,.03,0,.015,0,0x333333);mcyl(g,.015,.015,1.4,0,.72,0,0x888888);mcyl(g,.1,.2,.25,0,1.48,0,0xfff1c4,{emissive:0x8a7a40});break
+  case 'videogame':mbox(g,.3,.08,.25,0,.04,0,0x111111);mbox(g,.15,.03,.08,.3,.015,.15,0x222222);break
+  case 'aquario':legs(w,d,.55,0x333333);mbox(g,w,.03,d,0,.56,0,0x333333);mbox(g,w,.45,d,0,.8,0,0x5fb3e0,{transparent:true,opacity:.45});mbox(g,w-.04,.05,d-.04,0,.6,0,0xd9c08c);break
+  case 'churras':mbox(g,w,.8,d,0,.4,0,0xa0522d);mbox(g,w-.1,.02,d-.1,0,.81,0,0x333333);mbox(g,w,.35,.1,0,1.0,-d/2+.05,0xa0522d);break
+  default:mbox(g,w,h,d,0,h/2,0,0x999999)
+ }
+ g.userData.id=id;return g
+}
+function personMesh(seed,size,fem){
+ let g=new T.Group(),sk=[0xf0c8a0,0xc68a5a,0x8d5524,0xe0ac69][floor(hh(seed,1)*4)],sh=vehicleColours[floor(hh(seed,2)*vehicleColours.length)]
+ mbox(g,.32*size,.5*size,.2*size,0,.5*size,0,0x2d3a4a);mbox(g,.38*size,.5*size,.24*size,0,1.02*size,0,sh)
+ let hd=new T.Mesh(new T.SphereGeometry(.13*size,12,10),new T.MeshLambertMaterial({color:sk}));hd.position.y=1.42*size;g.add(hd)
+ let hr=new T.Mesh(new T.SphereGeometry(.14*size,12,10,0,PI*2,0,PI*(fem?.75:.45)),new T.MeshLambertMaterial({color:[0x1a1209,0x4a2d16,0x8a6a3a,0x222222][floor(hh(seed,3)*4)]}));hr.position.y=1.45*size;g.add(hr)
+ return g
+}
+// ---------- montar a cena ----------
+function casaBuild(){
+ let S=new T.Scene,R=roomSize(),{W,D,h}=R
+ S.background=new T.Color(0x0d1720)
+ S.add(new T.HemisphereLight(0xffffff,0x6a5a4a,.85));let L=new T.DirectionalLight(0xfff2dd,.75);L.position.set(3,8,5);S.add(L)
+ let ft=casaFloorTex(R.floor,VIDA.home.kind==='casa'||VIDA.home.kind==='apartamento'?'wood':'tile');ft.repeat.set(W/2,D/2)
+ let fl=new T.Mesh(new T.PlaneGeometry(W,D),new T.MeshLambertMaterial({map:ft}));fl.rotation.x=-PI/2;S.add(fl)
+ let walls=[],wm=R.wall==='brick'?new T.MeshLambertMaterial({map:(()=>{let t=casaBrickTex();t.repeat.set(2,1);return t})()}):new T.MeshLambertMaterial({color:R.wall==='paint2'?0xe8d9a8:0xeeeae2})
+ const wall=(w,x,z,ry,nx,nz)=>{let m=new T.Mesh(new T.BoxGeometry(w,h,.12),wm);m.position.set(x,h/2,z);m.rotation.y=ry;m.userData.n=[nx,nz];S.add(m);walls.push(m);return m}
+ wall(W+.12,0,-D/2,0,0,-1);wall(W+.12,0,D/2,0,0,1);wall(D,-W/2,0,PI/2,-1,0);wall(D,W/2,0,PI/2,1,0)
+ // janela e porta
+ let win=new T.Mesh(new T.PlaneGeometry(1.1,.9),new T.MeshBasicMaterial({color:CLK.min>6*60&&CLK.min<18.5*60?0xbfe3f5:0x1b2a4a}));win.position.set(W*.15,1.5,-D/2+.07);S.add(win);CASA.win=win
+ let door=mbox(S,.9,2.05,.05,-W/2+.75,1.03,D/2-.07,R.wall==='brick'?0x6c7a84:0x7a5233);door.userData.door=true
+ // paredes internas (quartos)
+ let rooms=homeInfo(VIDA.home.i).rooms
+ if(VIDA.home.kind!=='barraco')for(let k=0;k<min(rooms,3);k++){let x=-W/2+W*(k+1)/(min(rooms,3)+1.6);let m=new T.Mesh(new T.BoxGeometry(.1,h*.96,D*.45),wm);m.position.set(x,h*.48,-D/2+D*.225);S.add(m);walls.push(m);m.userData.n=[0,0];m.userData.inner=true}
+ CASA.scene=S;CASA.walls=walls;CASA.R=R;CASA.objs=[];CASA.fam=[]
+ for(let it of VIDA.items)casaAdd(it)
+ // família
+ let fam=[];if(VIDA.spouse>=0)fam.push({seed:VIDA.spouse,size:1,fem:popName(VIDA.spouse).fem})
+ for(let k of VIDA.kids){let age=floor((CLK.day-k.born)/12);fam.push({seed:k.born*7+3,size:min(1,.45+age*.05),fem:k.fem})}
+ for(let f of fam){let m=personMesh(f.seed,f.size,f.fem);m.position.set((hh(f.seed,5)-.5)*W*.6,0,(hh(f.seed,6)-.5)*D*.6);S.add(m);CASA.fam.push({m,tx:m.position.x,tz:m.position.z,t:0})}
+ let me=personMesh(4242,1,false);me.position.set(-W/2+.75,0,D/2-.6);S.add(me);CASA.me=me
+ CASA.cam=new T.PerspectiveCamera(50,innerWidth/innerHeight,.1,100)
+ CASA.yaw=CASA.yaw??.7;CASA.pitch=.85;CASA.dist=max(W,D)*1.15+2.5
+}
+function casaAdd(it){
+ let m=itemModel(it.id);m.position.set(it.x,0,it.z);m.rotation.y=-(it.r||0)*PI/2;m.userData.it=it
+ CASA.scene.add(m);CASA.objs.push(m);return m
+}
+function casaFoot(it){let I=ITEM[it.id],q=(it.r||0)%2;return [q?I.d:I.w,q?I.w:I.d]}
+function casaClamp(it){let [fw,fd]=casaFoot(it),R=CASA.R;it.x=cl(Math.round(it.x*10)/10,-R.W/2+fw/2+.07,R.W/2-fw/2-.07);it.z=cl(Math.round(it.z*10)/10,-R.D/2+fd/2+.07,R.D/2-fd/2-.07)}
+// ---------- abrir e fechar ----------
+function casaOpen(){
+ running=false;cancelAnimationFrame(runId)
+ CASA.open=true;document.body.classList.add('inside');CASA.mode='viver';CASA.sel=null;VIDA.today.home=true
+ casaBuild()
+ if(!$('casa')){document.body.insertAdjacentHTML('beforeend',`<div id=casa><div class=top><b id=casaT></b><span id=casaS></span></div><div id=casaBtns></div><div id=casaInv></div><div id=casaTip></div></div>`);casaInput()}
+ $('casa').hidden=false
+ casaUI();CASA.last=performance.now();CASA.raf=requestAnimationFrame(casaLoop)
+ toast('Em casa. Toque nos móveis para usar · MODO OBRA para arrumar')
+}
+function casaClose(){
+ CASA.open=false;document.body.classList.remove('inside');cancelAnimationFrame(CASA.raf);$('casa').hidden=true
+ CASA.scene.traverse(o=>{if(o.geometry)o.geometry.dispose()})
+ let [X,Z]=homeDoor();vidaFoot(X,Z);let q=near(X,Z);if(q.s)yaw=atan2(X-q.X,Z-q.Z)+PI
+ if(POP){POP.done.clear();POP.active.clear();POP.firstPass=true}
+ clearTraffic();vidaRestoreCar();play()
+}
+function casaLoop(now){
+ if(!CASA.open)return
+ let dt=cl((now-CASA.last)/1000,0,.1);CASA.last=now
+ if($('vFade').hidden&&$('vAsk').hidden&&$('vPhone').hidden){popClock(dt);vidaNeeds(dt*CLK.scale/60,false);CASA.chk=(CASA.chk||0)-dt;if(CASA.chk<=0){CASA.chk=.5;vidaCheck()}}
+ // a família anda pela casa
+ let R=CASA.R
+ for(let f of CASA.fam){f.t-=dt;if(f.t<=0){f.t=3+Math.random()*5;f.tx=(Math.random()-.5)*R.W*.7;f.tz=(Math.random()-.5)*R.D*.7}
+  let p=f.m.position,dx=f.tx-p.x,dz=f.tz-p.z,d=hypot(dx,dz);if(d>.05){p.x+=dx/d*min(d,dt*.8);p.z+=dz/d*min(d,dt*.8);f.m.rotation.y=atan2(dx,dz)}}
+ // câmera em volta; as paredes do lado da câmera somem
+ let c=CASA.cam,cy=sin(CASA.pitch)*CASA.dist,ch=cos(CASA.pitch)*CASA.dist
+ c.position.set(sin(CASA.yaw)*ch,cy,cos(CASA.yaw)*ch);c.lookAt(0,.6,0)
+ c.aspect=innerWidth/innerHeight;c.updateProjectionMatrix()
+ for(let w of CASA.walls){let [nx,nz]=w.userData.n;w.visible=w.userData.inner||nx*sin(CASA.yaw)+nz*cos(CASA.yaw)<.35}
+ if(CASA.hl!==CASA.sel){
+  const glow=(o,on)=>o&&o.traverse(m=>{if(!m.material||!m.material.emissive)return;if(m.userData.e0===undefined)m.userData.e0=m.material.emissive.getHex();m.material.emissive.setHex(on?0x4a3a00:m.userData.e0)})
+  glow(CASA.hl,false);glow(CASA.sel,true);CASA.hl=CASA.sel}
+ ren.render(CASA.scene,c)
+ let s=clockTxt(CLK.min)+' · '+money(DI.money)+' · 🍽 '+Math.round(VIDA.fome)+' · 💤 '+Math.round(VIDA.sono)+' · conforto '+casaComfort()
+ if($('casaS').textContent!==s)$('casaS').textContent=s
+ CASA.raf=requestAnimationFrame(casaLoop)
+}
+function casaComfort(){let v=0;for(let it of VIDA.items)v+=ITEM[it.id].price;return Math.round(min(100,sqrt(v/VIDA.home.area)*2.2))}
+// ---------- interface da casa ----------
+function casaUI(){
+ let H=VIDA.home
+ $('casaT').textContent=(H.kind==='apartamento'?'Seu apartamento':H.kind==='barraco'?'Seu barraco':'Sua casa')+' · '+H.area+' m²'
+ let b=[['sair','SAIR DE CASA'],['modo',CASA.mode==='obra'?'TERMINAR OBRA':'MODO OBRA'],['tel','CELULAR']]
+ if(CASA.mode==='obra'&&CASA.sel)b.push(['gir','GIRAR'],['guard','GUARDAR'],['vend','VENDER'])
+ $('casaBtns').innerHTML=b.map(([k,n])=>'<button data-k='+k+'>'+n+'</button>').join('')
+ $('casaBtns').querySelectorAll('button').forEach(e=>e.onclick=ev=>{ev.stopPropagation();casaBtn(e.dataset.k)})
+ let inv=$('casaInv')
+ if(CASA.mode==='obra'){
+  inv.hidden=false
+  inv.innerHTML='<small>CAIXAS PARA MONTAR ('+VIDA.box.length+')</small>'+(VIDA.box.length?VIDA.box.map((id,k)=>'<button data-i='+k+'>'+ITEM[id].name+'</button>').join(''):'<i>Nada guardado. Compre móveis nas lojas ou pelo celular.</i>')
+  inv.querySelectorAll('button').forEach(e=>e.onclick=ev=>{ev.stopPropagation();let k=+e.dataset.i,id=VIDA.box.splice(k,1)[0],it={id,x:0,z:0,r:0};casaFree(it);VIDA.items.push(it);CASA.sel=casaAdd(it);casaUI()})
+  $('casaTip').textContent=CASA.sel?'Arraste '+ITEM[CASA.sel.userData.it.id].name+' pelo chão':'Toque num móvel para mover · arraste o fundo para girar a câmera'
+ }else{inv.hidden=true;$('casaTip').textContent='Toque num móvel para usar · arraste para girar a câmera'}
+}
+function casaFree(it){
+ let R=CASA.R
+ for(let k=0;k<60;k++){it.x=(hh(k,1)-.5)*(R.W-1);it.z=(hh(k,2)-.5)*(R.D-1);casaClamp(it);if(!casaHit(it))return}
+}
+function casaHit(it){let [w,d]=casaFoot(it);for(let o of VIDA.items){if(o===it||ITEM[o.id].id==='tapete'||it.id==='tapete'||o.id==='quadro'||o.id==='ar')continue;let [w2,d2]=casaFoot(o);if(abs(o.x-it.x)<(w+w2)/2-.02&&abs(o.z-it.z)<(d+d2)/2-.02)return true}return false}
+function casaBtn(k){
+ if(k==='sair')return casaClose()
+ if(k==='tel')return vidaPhone(true)
+ if(k==='modo'){CASA.mode=CASA.mode==='obra'?'viver':'obra';CASA.sel=null;return casaUI()}
+ let m=CASA.sel;if(!m)return
+ let it=m.userData.it
+ if(k==='gir'){it.r=((it.r||0)+1)%4;casaClamp(it);m.rotation.y=-it.r*PI/2;m.position.set(it.x,0,it.z)}
+ if(k==='guard'||k==='vend'){
+  CASA.scene.remove(m);CASA.objs.splice(CASA.objs.indexOf(m),1);VIDA.items.splice(VIDA.items.indexOf(it),1);CASA.sel=null
+  if(k==='guard')VIDA.box.push(it.id);else{let v=Math.round(ITEM[it.id].price*.45);DI.money+=v;toast('Vendeu '+ITEM[it.id].name+' por '+money(v))}
+  casaUI()}
+}
+function casaUse(it){
+ let I=ITEM[it.id],o=[],has=a=>VIDA.items.some(q=>ITEM[q.id].act===a)
+ if(I.act==='sleep'){
+  for(let h of [5,6,7])o.push({t:'Dormir até as '+h+'h',fn:()=>vidaSleep(sleepUntil(h),'Dormindo até as '+h+'h…')})
+  o.push({t:'Cochilar 2 horas',fn:()=>vidaSleep(120,'Cochilando…')})
+ }
+ if(['cook','fridge','eat'].includes(I.act)){
+  if(VIDA.food>0&&(has('cook')||has('fridge')))o.push({t:'Comer em casa (sobram '+VIDA.food+' refeições)',fn:()=>{VIDA.food--;vidaSkip(30,'Comendo em casa…',()=>{VIDA.fome=min(100,VIDA.fome+(has('eat')?65:55));VIDA.humor=min(100,VIDA.humor+(has('eat')?5:2));toast('Barriga cheia!')})}})
+  else o.push({t:VIDA.food?'Precisa de fogão, fogareiro ou geladeira':'Sem comida em casa: compre no mercado',dis:true})
+  if((VIDA.spouse>=0||VIDA.kids.length)&&VIDA.food>=2&&has('cook'))o.push({t:'Fazer janta para a família (2 refeições)',fn:()=>{VIDA.food-=2;vidaSkip(60,'Cozinhando para a família…',()=>{VIDA.fome=100;VIDA.humor=min(100,VIDA.humor+10);if(VIDA.spouse>=0)vidaAff(VIDA.spouse,5);toast('Janta em família · humor +10')})}})
+ }
+ if(I.act==='tv'||I.act==='game')o.push({t:(I.act==='tv'?'Ver TV':'Jogar videogame')+' por 1 hora',fn:()=>vidaSkip(60,I.act==='tv'?'Vendo TV…':'Jogando…',()=>{VIDA.humor=min(100,VIDA.humor+12);toast('Humor +12')})})
+ if(I.act==='rest')o.push({t:'Descansar 1 hora',fn:()=>vidaSkip(60,'Descansando no sofá…',()=>{VIDA.sono=min(100,VIDA.sono+12);VIDA.humor=min(100,VIDA.humor+5)},true)})
+ if(I.act==='pc'){o.push({t:'Procurar vagas',fn:()=>{vTab='trab';vidaPhone(true)}});o.push({t:'Fazer curso online 2 horas (+3 dias de experiência)',fn:()=>vidaSkip(120,'Estudando…',()=>{VIDA.xp+=3;toast('Experiência +3 dias')})})}
+ if(I.act==='read')o.push({t:'Ler um livro 1 hora (+1 dia de experiência)',fn:()=>vidaSkip(60,'Lendo…',()=>{VIDA.xp+=1;VIDA.humor=min(100,VIDA.humor+6)})})
+ if(I.act==='baby')o.push({t:VIDA.kids.length?'Brincar com '+VIDA.kids[VIDA.kids.length-1].name:'O berço está vazio por enquanto',dis:!VIDA.kids.length,fn:()=>vidaSkip(30,'Brincando com o bebê…',()=>{VIDA.humor=min(100,VIDA.humor+15)})})
+ if(!o.length)o.push({t:'Só enfeite: deixa a casa mais confortável',dis:true})
+ vidaAsk(I.name,'O que fazer?',o)
+}
+// ---------- toque e mouse ----------
+function casaInput(){
+ let el=$('casa'),ray=new T.Raycaster,ptr=new T.Vector2,drag=null,moved=0,last=null,pts=new Map
+ const hit=(e)=>{ptr.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(ptr,CASA.cam)}
+ const floorAt=()=>{let o=ray.ray.origin,d=ray.ray.direction;if(abs(d.y)<1e-4)return null;let k=-o.y/d.y;return k>0?[o.x+d.x*k,o.z+d.z*k]:null}
+ const pick=()=>{let l=ray.intersectObjects(CASA.objs,true);if(!l.length)return null;let o=l[0].object;while(o&&!o.userData.it)o=o.parent;return o}
+ el.addEventListener('pointerdown',e=>{if(e.target!==el)return;pts.set(e.pointerId,[e.clientX,e.clientY]);el.setPointerCapture(e.pointerId);moved=0;last=[e.clientX,e.clientY]
+  hit(e);let o=pick();drag=null
+  if(CASA.mode==='obra'&&o){CASA.sel=o;drag=o;casaUI()}})
+ el.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return
+  let p=pts.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);moved+=abs(dx)+abs(dy)
+  if(pts.size===2){let [a,b]=[...pts.values()],dd=hypot(a[0]-b[0],a[1]-b[1]);if(CASA.pinch)CASA.dist=cl(CASA.dist*CASA.pinch/dd,3,30);CASA.pinch=dd;return}
+  if(drag){hit(e);let f=floorAt();if(f){let it=drag.userData.it,ox=it.x,oz=it.z;it.x=f[0];it.z=f[1];casaClamp(it);if(casaHit(it)){it.x=ox;it.z=oz}drag.position.set(it.x,0,it.z)}return}
+  CASA.yaw-=dx*.008;CASA.pitch=cl(CASA.pitch+dy*.005,.35,1.35)})
+ const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);CASA.pinch=0
+  if(moved<8&&!drag){hit(e);let o=pick();if(CASA.mode==='obra'){CASA.sel=o;casaUI()}else if(o)casaUse(o.userData.it)}
+  drag=null}
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)
+ el.addEventListener('wheel',e=>{e.preventDefault();CASA.dist=cl(CASA.dist*(1+Math.sign(e.deltaY)*.1),3,30)},{passive:false})
+ let st=document.createElement('style');st.textContent=`
+#casa{position:fixed;inset:0;z-index:15;touch-action:none;user-select:none;-webkit-user-select:none}
+#casa .top{position:absolute;top:10px;left:12px;right:12px;display:flex;flex-direction:column;gap:2px;color:#fff;font:700 15px Arial;pointer-events:none;text-shadow:0 1px 3px #000}
+#casa .top span{font-weight:600;font-size:12px;color:#cfe}
+#casaBtns{position:absolute;right:12px;top:54px;display:flex;flex-direction:column;gap:8px}
+#casaBtns button{padding:10px 14px;border-radius:11px;border:1px solid #ffffff50;background:#0b1b29d8;color:#fff;font:700 12px Arial;letter-spacing:1px}
+#casaInv{position:absolute;left:10px;right:10px;bottom:12px;display:flex;gap:6px;overflow-x:auto;background:#071824d0;padding:8px;border-radius:12px;color:#fff;font:12px Arial;align-items:center}
+#casaInv[hidden]{display:none}#casaInv small{flex:none;color:#ffbf44;font-weight:700;margin-right:6px}#casaInv button{flex:none;padding:8px 10px;border-radius:9px;border:1px solid #8ff0a4;background:#0e2a22;color:#8ff0a4;font-size:12px}
+#casaTip{position:absolute;left:12px;bottom:76px;color:#fff;font:12px Arial;opacity:.8;pointer-events:none;text-shadow:0 1px 3px #000}
+#casa[hidden]{display:none}`;document.head.appendChild(st)
+}
+
 T.DefaultLoadingManager.onLoad=()=>{frame(performance.now());$('loading').remove();window.ready=true}
 
 $('dataLink').onclick=()=>{let {names,roads,homes,coast,real}=city;$('dataLink').href=URL.createObjectURL(new Blob([JSON.stringify({credit:'OpenStreetMap contributors, ODbL 1.0 via BBBike, adapted for Ilha GT',projection:'Local metres: x=(longitude+43.2)*102620, z=(latitude+22.81)*110740',names,roads,homes,coast,real})],{type:'application/json'}))}

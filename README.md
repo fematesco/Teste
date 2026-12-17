@@ -86,6 +86,67 @@ O lançador de tortas virou um arsenal de verão:
 - **Onde está o carro de cada um**: quem chega de carro estaciona sempre na mesma vaga perto do destino, desce e entra a pé. O carro fica lá até a hora de voltar (ao passar perto, o jogo mostra de quem é e onde o dono está) e depois sai da vaga para levar o dono para casa.
 - **Salvar e continuar depois**: o jogo salva sozinho a cada 30 segundos, ao pausar e ao fechar a página; na pausa há o botão **SALVAR JOGO**. Ao abrir de novo, **CONTINUAR** volta ao mesmo dia e hora, no mesmo lugar, a pé ou no carro, com o carro estacionado onde ficou, a energia, a água e a missão.
 
+## Vida na Ilha (v10)
+
+No menu, **VIDA NA ILHA** começa uma vida nova; **PASSEIO LIVRE** é o modo de antes.
+
+- **Começo humilde**: você começa solteiro, morando num barraco de 16 m² no Morro do Dendê (aluguel R$ 380), sem carro e com R$ 250. O primeiro emprego é simples, numa lanchonete, padaria ou mercado perto de casa, de segunda a sexta.
+- **Trabalho com horário**: vá até a porta do trabalho e bata o ponto (F). Chegar mais de 10 minutos depois da hora é atraso, e quatro atrasos valem uma falta. Não aparecer é falta; com três faltas, você é demitido. O salário do dia entra ao bater o ponto de saída; sair mais cedo paga só a parte trabalhada. Oito dias seguidos sem atraso dão promoção (cargo e salário melhores) ou aumento.
+- **Pular o tempo**: depois de bater o ponto, **Trabalhar até o fim do turno** pula direto para a saída. Em casa, a cama ou o colchão deixam **dormir até 5h, 6h ou 7h**, ou cochilar 2 horas. Ônibus, açaí com amigos, TV, cursos e refeições também passam o tempo na hora.
+- **Fome, sono e humor**: coma na padaria, na lanchonete ou no restaurante, ou compre comida no mercado e coma em casa (precisa de fogão, fogareiro ou geladeira). Quem não dorme acaba desmaiando no meio da rua.
+- **Ônibus**: em qualquer ponto de ônibus, F mostra os destinos (casa, trabalho, o marcador verde, bairros). A passagem custa R$ 4,70 e a viagem leva o tempo do trajeto. No modo vida não há teletransporte pelo mapa.
+- **Contas todo dia**: aluguel, luz, água e gás (conforme o tamanho da casa), seguro, IPVA e manutenção do carro, parcelas dos financiamentos e despesas dos filhos. O extrato aparece no celular.
+- **Celular** (botão no alto da tela ou tecla V), com as abas:
+  - **Hoje**: resumo do dia e diário;
+  - **Trabalho**: seu emprego e as vagas da Ilha (cargo, salário, turno e experiência pedida). Candidate-se e vá até o lugar, das 8h às 18h, para a entrevista;
+  - **Contatos**: amigos e conhecidos;
+  - **Carros**: as 3 lojas e os classificados dos moradores;
+  - **Imóveis**: casas e apartamentos à venda e para alugar;
+  - **Casa**: lojas de móveis e entregas marcadas;
+  - **Notícias**: quem foi contratado, demitido ou promovido e quem trocou de carro.
+- **Lojas de carros para todo bolso**:
+  - **Feirão do Dendê**: populares antigos, a partir de uns R$ 8 mil;
+  - **Ilha Veículos Seminovos**: na Estrada do Galeão;
+  - **Guanabara Prime Motors**: zero km e esportivos, até uns R$ 680 mil, no Jardim Guanabara.
+
+  Os carros à venda ficam no pátio na frente da loja. Dá para pagar à vista ou financiar com entrada de 20%, e seu carro entra na troca.
+- **Carros usados dos moradores**: nos classificados, moradores de verdade anunciam o próprio carro. Vá até a casa do vendedor e negocie: comprar, pechinchar ou trocar pelo seu. O morador passa a andar com o carro que era seu.
+- **Imóveis**: o preço do m² muda conforme o bairro, do Jardim Guanabara às comunidades. Visite o imóvel e, na porta, compre (à vista ou financiado) ou alugue. Ao mudar, os móveis vão junto; se o imóvel antigo era seu, ele é vendido.
+- **Móveis com entrega marcada**: compre nas lojas (Móveis Popular da Cacuia, Casa & Conforto Paranapuã, Magazine do Ilha Plaza) ou pelo site, e escolha o dia e a hora da entrega. Nessa hora, um caminhão-baú branco sai da loja e para na sua porta. Se você não estiver lá, o vizinho recebe.
+- **Casa por dentro**: em casa, a cena vira um cômodo visto de cima, com paredes que somem do lado da câmera. Há 36 móveis modelados, entre eles camas, berço, fogões, geladeiras, sofás, TVs, guarda-roupas, computador, estante, máquina de lavar, plantas, quadros, aquário e churrasqueira.
+  - **MODO OBRA**: monta o que está nas caixas, arrasta os móveis, gira, guarda ou vende.
+  - **Fora do modo obra**: toque num móvel para usá-lo, por exemplo dormir, comer, ver TV, estudar no computador ou ler.
+- **Relacionamentos**: converse com as pessoas na rua. Bater papo e elogiar aumentam a afinidade: primeiro pegue o telefone, depois saia para um açaí até virar amizade, chame para um encontro e namore, e por fim peça em casamento. Quem casa com você muda para a sua casa e passa a sair de lá para trabalhar. Casados podem ter filhos: o bebê nasce em 7 dias e aparece em casa. Provocar alguém ou molhar a pessoa com a pistola de água cria inimigos. No modo vida, só amigos emprestam o carro.
+- **Seu carro e sua vaga**: o carro que você compra fica estacionado onde você deixou, mesmo depois de salvar e voltar, e aparece no mapa. Perto de casa, **Estacionar na sua vaga** deixa o carro na porta.
+
+## Empregos, escolas e a vida da Ilha (v10)
+
+- **Vagas de verdade**: a Ilha tem cerca de 4 mil empregadores com número de vagas. São padarias, mercados, farmácias, oficinas, bares, restaurantes, supermercados, clínicas e escolas, além de:
+  - o Aeroporto do Galeão (18 mil vagas);
+  - o Ilha Plaza;
+  - as barcas;
+  - o Hospital Municipal Paulino Werneck;
+  - o Polo Naval da Ribeira;
+  - a Base Aérea.
+
+  Ao todo são cerca de 58 mil vagas na Ilha. Dos 198 mil trabalhadores, uns 55 mil trabalham na Ilha, 99 mil trabalham fora (pela Linha Vermelha ou de barca), 26 mil por conta própria e uns 9% estão desempregados.
+- **Cargo, salário e turno**: cada trabalhador tem cargo, salário e turno, por exemplo:
+  - padeiro às 5h30;
+  - caixa das 6h às 14h;
+  - garçom das 13h às 21h30;
+  - plantão noturno no aeroporto e no hospital.
+
+  O comércio abre de segunda a sábado; escolas, a Base, o Polo Naval e quem trabalha fora vão de segunda a sexta; quem trabalha todo dia tem uma folga por semana. Quem trabalha fora sai pela Linha Vermelha e o carro some no fim da via.
+- **Escolas para todas as crianças**: 236 escolas, criadas conforme a quantidade de crianças em cada região:
+  - creches de 1 a 3 anos (7h30 às 16h30);
+  - escolas municipais de 4 a 14 anos (manhã das 7h às 11h30 ou tarde das 13h às 17h30);
+  - colégios estaduais de 15 a 17 anos;
+  - colégios particulares.
+
+  Cada criança tem escola, turno e horários de entrada e saída. As menores de 10 anos que vão a pé vão acompanhadas de um adulto da casa. Sábado e domingo não tem aula.
+- **A vida muda todo dia**: na virada do dia há contratações, demissões, promoções e aumentos, e quem ganha bem troca de carro. As rotinas mudam junto: quem é contratado passa a ir para o novo emprego. As mudanças ficam salvas.
+- **Estacionamento para todos**: à noite e fora dos horários de saída, os carros dos moradores ficam na porta de casa. Os primeiros ficam junto ao meio-fio e, quando falta vaga, sobem na calçada. Nos destinos também: quando a rua enche, os carros estacionam na calçada. Quem sai de casa leva o mesmo carro que estava parado na porta.
+
 ## Controles de toque (iPad e celular)
 
 - **A pé**: joystick analógico. Encoste o polegar em qualquer ponto da metade esquerda da tela e arraste: para cima anda, inclinando vira, empurrando até o fim corre.

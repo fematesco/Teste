@@ -1,6 +1,29 @@
-# Ilha GT • Ilha do Governador
+# Vida na Ilha • Ilha do Governador
 
-Jogo de direção em mundo aberto (Three.js) pela Ilha do Governador, Rio de Janeiro, com ruas e prédios do OpenStreetMap. Abra `index.html` no navegador.
+Jogo de gerenciamento de vida em mundo aberto (Three.js) na Ilha do Governador, Rio de Janeiro, com ruas e prédios do OpenStreetMap. Abra `index.html` no navegador.
+
+## Versão 11: a Ilha é o mundo
+
+O jogo deixou de ser de ação: agora é sobre levar a vida, evoluir e aproveitar oportunidades.
+
+- **Ninguém sai da Ilha**: todos os empregos e estudos estão dentro dela. Grandes lugares empregam muita gente: Aeroporto do Galeão (32 mil vagas), Centro Empresarial do Cocotá e da Cacuia (10 mil cada), Polo Industrial do Tauá e Distrito Industrial do Galeão (9 mil cada), Polo Naval (6 mil), Ilha Plaza (5,2 mil), Universidade da Ilha (4 mil), Base Aérea (4 mil), hospital (3,2 mil), Região Administrativa (2,8 mil), Faculdade Paranapuã, garagem de ônibus, Estádio Luso-Brasileiro e supermercados maiores. São cerca de 158 mil vagas, e o desemprego fica perto de 9%.
+- **Escala 5x1** para todo trabalhador (o seu personagem também): 5 dias de trabalho, 1 de folga, que roda pelos dias da semana. Escolas continuam de segunda a sexta.
+- **Salário todo dia e contas uma vez por semana**: o dia trabalhado cai na conta ao bater o ponto de saída. Aluguel, luz, água, gás, celular, IPTU, carro, parcelas, filhos, cursos, academia e multas vencem juntos no domingo à meia-noite. É preciso guardar dinheiro durante a semana. Faltou: multa de 2%, juros, nome sujo; duas semanas sem aluguel dão despejo.
+- **Banco**: cheque especial (8% ao mês), empréstimo do Banco da Ilha (1,1% por semana, pede emprego e nome limpo), Financeira Rápida (3,5%) e o agiota do beco (10%, e a dívida cresce se atrasar). Parcelas semanais pela tabela Price; dá para quitar antes. Financiamentos de carro e imóvel também viraram semanais.
+- **Imóveis para renda**: ao se mudar, você pode manter o imóvel antigo e alugá-lo; também dá para comprar imóveis só para alugar. A renda (menos 10% da imobiliária) entra no domingo.
+- **Vender o que comprou**: móveis vão para o brechó na hora (35%) ou para um anúncio que vende em 1 a 3 dias (cerca de 65%); o carro pode ser anunciado.
+- **Bicos**: panfletos, lava-jato, mudança, garçom extra, entregas de bicicleta, feira livre, aulas particulares, motorista de aplicativo, freela no computador, consertos e plantões. Rendem dinheiro, mas tomam tempo, energia e tempo com a família.
+- **Carreira**: a promoção não tem meta. Todo dia há uma chance pequena, que cresce com o tempo de casa (atrasos e faltas derrubam; hora extra e bom humor ajudam). Cargos melhores pedem formação.
+- **Estudo**: supletivo do ensino médio, autoescola, informática, técnicos (mecânica, enfermagem) e faculdades (administração, pedagogia, sistemas, direito, enfermagem, engenharia, medicina) e escola de aviação. As aulas acontecem nas escolas, na faculdade, na universidade ou na autoescola, e algumas também online no computador de casa. Sem carteira, você não dirige.
+- **Amigos e presentes**: amigos podem indicar vaga onde trabalham ou ligar oferecendo uma. Flores, chocolate, livro, perfume, relógio e joia aproximam as pessoas.
+- **Família**: depois de casar, o laço com a família precisa ser cultivado. Jantar juntos, praia, cinema, jogo no estádio, churrasco, brincar com as crianças e chegar cedo em casa aumentam o laço; hora extra e bicos afastam. Com o laço baixo por muito tempo, vem o divórcio (e a pensão).
+- **Lazer**: praia, cinema e praça de alimentação no Ilha Plaza, jogo da Portuguesa no Luso aos domingos, bar, academia, caminhada nas praças e churrasco em casa. Humor alto ajuda nas entrevistas e na promoção.
+- **Mercado e peso**: compra da semana ou do mês, econômica (comida rápida) ou saudável (comida caseira). Sem geladeira cabem só 10 refeições. Comida rápida tem mais calorias e engorda aos poucos; a saudável mantém ou emagrece. Tudo gasta caloria: o metabolismo, cada tipo de trabalho, andar, correr, academia. De carro gasta pouco; de ônibus você anda até o ponto. 7.700 kcal = 1 kg. A aba Saúde mostra peso, IMC e o balanço do dia.
+- **GPS**: todo destino vira rota no minimapa, a mais rápida considerando a velocidade máxima de cada rua (Linha Vermelha 90 km/h, avenidas principais 60, ruas coletoras 50, orla 40, ruas de bairro 30, vielas da comunidade 20). Mostra a próxima manobra, a distância, o tempo estimado e a hora de chegada. No modo Vida, na rua, o relógio anda no ritmo real do trânsito da Ilha, então a hora prevista é a hora em que você chega.
+- **Direção educada**: placa de velocidade máxima na tela (pisca quando você passa do limite), 30 radares pela Ilha com multas de R$ 130, R$ 195 ou R$ 880 e 4, 5 ou 7 pontos; com 20 pontos a carteira fica suspensa por 7 dias. Bater em outro carro custa o conserto dele; atropelar alguém custa caro. O trânsito da Ilha também respeita os limites.
+- **Mecânico**: o dano do carro fica no carro. Só se conserta numa oficina (preço e horas conforme o estrago) ou chamando o guincho pelo celular.
+- **Sem armas e sem pegar carro dos outros**: a pistola d'água, as missões de doces, os fiscais e o "com licença, me empresta?" saíram. O passeio livre ficou só para explorar.
+
 
 ## Novidades desta versão
 - **Aeroporto do Galeão**: pistas 10/28 e 15/33 pintadas no terreno e no mapa; aviões pousando e decolando com luzes de navegação, estroboscópicas, trem de pouso e ronco de turbina.

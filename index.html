@@ -487,7 +487,7 @@ button.learn-move:hover,button.learn-move:focus-visible{border-color:#ff8a7a;bac
 .tier-ladder b{display:block;margin-top:4px}.tier-ladder span,.tier-ladder small{display:block;color:#b3cbd9}
 @media(max-width:640px){.tier-ladder{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-/* v8.7: HUD compacto — mensagens não cobrem a tela */
+/* v8.8: HUD compacto — mensagens não cobrem a tela */
 #quest.mini{width:auto;max-width:38vw;padding:4px 9px;opacity:.9}
 #quest.mini span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
 #quest.mini small{margin-top:1px}
@@ -502,7 +502,7 @@ button.learn-move:hover,button.learn-move:focus-visible{border-color:#ff8a7a;bac
  #chapter-card b{font-size:30px}#chapter-card small{font-size:12px}#chapter-card{top:30%}
 }
 
-/* v8.7: smartphone */
+/* v8.8: smartphone */
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 input,textarea{-webkit-user-select:text;user-select:text}
 button,canvas,#joystick{touch-action:manipulation}
@@ -541,7 +541,7 @@ button,canvas,#joystick{touch-action:manipulation}
  #player-plate,#right-col{margin-top:env(safe-area-inset-top)}
 }
 
-/* v8.7: selo de captura */
+/* v8.8: selo de captura */
 #target-plate{pointer-events:auto}
 .cap-tog{display:block;margin:5px auto 0;font:800 12px system-ui,sans-serif;border-radius:12px;padding:3px 12px;cursor:pointer;
  background:#2a1416;color:#ffb3a8;border:1px solid #a5463c;touch-action:manipulation}
@@ -551,7 +551,7 @@ button,canvas,#joystick{touch-action:manipulation}
 @keyframes capWin{to{box-shadow:0 0 0 2px #ffd23e,0 0 14px #ffd23e}}
 #filter.cap-off{color:#ffb3a8;border-color:#a5463c}
 
-/* v8.7: menus modernos */
+/* v8.8: menus modernos */
 .panel-screen{background:radial-gradient(ellipse at 50% 30%,rgba(18,34,60,.55),rgba(3,8,16,.78));backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
 .panel-screen .panel-card{background:linear-gradient(160deg,rgba(26,42,68,.97),rgba(9,16,30,.98));border:1px solid rgba(255,255,255,.09);
  border-radius:20px;box-shadow:0 28px 70px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.07);color:#e9eef6;animation:cardIn .22s ease-out}
@@ -588,7 +588,7 @@ button,canvas,#joystick{touch-action:manipulation}
 #menu .panel-card{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
 @media(max-width:850px),(max-height:560px){#menu-tabs button{padding:7px 10px;font-size:12px}#menu-title{font-size:26px}.close-x{width:34px;height:34px}}
 
-/* v8.7 culturas */
+/* v8.8 culturas */
 #city-card{position:fixed;left:50%;top:18%;transform:translate(-50%,-12px);z-index:40;pointer-events:none;opacity:0;
  text-align:center;padding:12px 26px 14px;border-radius:16px;background:linear-gradient(180deg,#0b1426ee,#0b1426c4);
  border:1.5px solid var(--trim,#efc588);box-shadow:0 10px 40px #0008,0 0 24px color-mix(in srgb,var(--trim,#efc588) 35%,transparent);
@@ -604,7 +604,7 @@ button,canvas,#joystick{touch-action:manipulation}
 .shop-row.deal{border-color:#e3c46b99!important;background:linear-gradient(90deg,#e3c46b1c,transparent)}
 .shop-row s{color:#8b95a8;font-size:.85em}.deal-tag{font-style:normal;font-weight:800;color:#1a1200;background:#ffd35a;border-radius:6px;padding:0 5px;font-size:.8em}
 
-/* v8.7 recantos */
+/* v8.8 recantos */
 .rec-head{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,#16351f,#13213a);border:1px solid #7dff9a55;margin-bottom:8px}
 .rec-head b{color:#bfffd0;font-size:16px}.rec-head span{color:#cfe3d6;font-size:12.5px}.rec-head span b{font-size:inherit;color:#fff}
 .rec-info{padding:8px 10px;border-radius:10px;background:#0f1c2e;border:1px solid #ffffff1a;margin:6px 0;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
@@ -621,13 +621,13 @@ button,canvas,#joystick{touch-action:manipulation}
 .rec-row button{font-size:11px;padding:4px 8px;flex:none}
 .fauna span.unseen img{filter:brightness(0) opacity(.5)}
 
-/* v8.7 toque e fila de golpes */
+/* v8.8 toque e fila de golpes */
 #hotbar .hot-slot>*{pointer-events:none}
 #hotbar .hot-slot,#btn-auto{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #hotbar .hot-slot.queued{box-shadow:0 0 0 3px #ffe27a,0 0 16px #ffd23e;animation:qpulse .45s ease-in-out infinite alternate}
 @keyframes qpulse{from{transform:scale(1)}to{transform:scale(.94)}}
 
-/* v8.7 • botão grande de captura */
+/* v8.8 • botão grande de captura */
 #filter{display:none!important}
 #btn-cap{position:relative;width:76px;background:linear-gradient(#1f8a52,#0e4a2b);border-color:#7dffb0;color:#eafff1;box-shadow:0 0 0 2px #051829,0 0 14px #3ddc8499,inset 0 2px #fff3;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #btn-cap .cap-ico{font-size:24px;line-height:1;filter:drop-shadow(0 1px #0008)}
@@ -1374,13 +1374,13 @@ g.PIW_SAVE={save,load,clear,exportJson,importJson,VERSION};
    rotas de caça ao redor e ZONAS DE SPAWN CONTROLADAS (leash + respawn). */
 (function(g){'use strict';
 const W=1024,H=640,TILE=48,KA=14,KB=11;
-/* v8.7 • mapa compacto (1/4 da área): 40 regiões de 128×128 casas, cada uma com âncora de cidade e de gruta */
+/* v8.8 • mapa compacto (1/4 da área): 40 regiões de 128×128 casas, cada uma com âncora de cidade e de gruta */
 function cellOf(x,y){return Math.max(0,Math.min(7,x>>7))+8*Math.max(0,Math.min(4,y>>7))}
 function cityXY(a,b){const x=a===0?48:a===1?176:a*128+64;return [x,b===0?(a<2?114:36):b*128+50]}
 function caveXY(a,b){if(b===0&&a===0)return [16,114];if(b===0&&a===1)return [239,64];const [x]=cityXY(a,b);return [x,b?b*128+100:86]}
 const CITY=[],CAVE=[];for(let i=0;i<40;i++){CITY.push(cityXY(i%8,i>>3));CAVE.push(caveXY(i%8,i>>3))}
 function hash(x,y){let h=(x*374761393+y*668265263)^0x5bf03635;h=(h^(h>>13))*1274126177;return((h^(h>>16))>>>0)/2147483647;}
-/* v8.7 • relevo: ruído suave, platôs com penhascos e rampas, lagos, rios e estradas sinuosas */
+/* v8.8 • relevo: ruído suave, platôs com penhascos e rampas, lagos, rios e estradas sinuosas */
 const h01=(x,y)=>hash(x,y)%1;
 function vnoise(x,y,s,seed){const fx=x/s,fy=y/s,ix=Math.floor(fx),iy=Math.floor(fy),tx=fx-ix,ty=fy-iy,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),k=seed*7919;
  const a=h01(ix+k,iy-k),b=h01(ix+1+k,iy-k),c=h01(ix+k,iy+1-k),d=h01(ix+1+k,iy+1-k);
@@ -1662,7 +1662,7 @@ for(let x=26;x<=90;x+=16)SPAWN_ZONES.push({id:'vale'+x,name:'Vale Sul',cx:x,cy:8
 for(const n of TRAINERS){n.reward*=3;if(n.gym){n.gym=false;n.exhibition=true}}
 for(const b of BUILDINGS)if(b.type==='gym'){b.name=b.name.replace('Ginásio','Arena');b.leader||='gym1'}
 const atlas=[],urban=new Map(),cityTiles=new Map();
-/* v8.7 • Cada cidade com sua cultura: chão, árvores, cores, monumento, povo e especialidade. */
+/* v8.8 • Cada cidade com sua cultura: chão, árvores, cores, monumento, povo e especialidade. */
 const CULTURES={
  forest:{titles:['Vila Arbórea','Aldeia das Copas'],motto:'Aqui cada árvore guarda o nome de um ancestral.',floor:['grass','grass','grassdark'],path:'dirt',tree:'tree',deco:'bush',
   hue:78,sat:1,bri:.95,type:'grass',item:'miracle-seed',extra:['silver-powder'],ball:'net-ball',stone:'#7f9a62',ped:'#5a3d22',trim:'#a3e06b',
@@ -1755,7 +1755,7 @@ function regionBiome0(x,y){
  if(w>99||h<21)return p.edge;
  return p.main
 }
-/* v8.7 • selvagens fiéis à região: espécies dos recantos mais próximos (e da fauna do bioma), no nível do lugar */
+/* v8.8 • selvagens fiéis à região: espécies dos recantos mais próximos (e da fauna do bioma), no nível do lugar */
 const ZCACHE=new Map(),RAREX=new Set([793,794,795,796,797,798,799,803,804,805,806,984,985,986,987,988,989,990,991,992,993,994,995,1005,1006,1009,1010,1020,1021,1022,1023]);
 function zoneAt(x,y){
  const key=y*W+x;if(ZCACHE.has(key))return ZCACHE.get(key);
@@ -1774,7 +1774,7 @@ function zoneAt(x,y){
   }
  }
  ZCACHE.set(key,z);return z}
-/* v8.7 • o nível cresce com a distância real de Aurora; a Liga segue essa ordem (anéis que se abrem pelo mapa) */
+/* v8.8 • o nível cresce com a distância real de Aurora; a Liga segue essa ordem (anéis que se abrem pelo mapa) */
 function LVD(d){return 2+88*Math.pow(Math.min(1.1,d/1065),1.15)}
 const RANK=(()=>{const D=i=>Math.hypot(CITY[i][0]-43,CITY[i][1]-37),ids=[...Array(40).keys()].sort((i,j)=>D(i)-D(j)||i-j),r=[];ids.forEach((id,k)=>r[id]=k);return r})();
 for(let id=0;id<40;id++){
@@ -1806,7 +1806,7 @@ function nearbyBuildings(x,y){
  return list
 }
 BIOME_PT.cave='Gruta de cristal';
-/* v8.7 • Recantos: cada uma das 1025 espécies tem um lugar fixo no continente */
+/* v8.8 • Recantos: cada uma das 1025 espécies tem um lugar fixo no continente */
 const FAM2B={};for(const k in family)if(k!=='cave')for(const t of family[k])(FAM2B[t]||=[]).push(k);
 const NESTS=[],NEST_AT=new Map(),NEST_BY_SID=new Map(),NEST_PROV=Array.from({length:40},()=>[]);
 function bstOf(s){let t=0;for(const k in s.base)t+=s.base[k];return t}
@@ -1887,11 +1887,11 @@ function nestsNear(x,y,r){const out=[],a0=Math.max(0,(x-r)>>7),a1=Math.min(7,(x+
  for(let a=a0;a<=a1;a++)for(let b=b0;b<=b1;b++){ensureProv(a+8*b);}
  for(let a=a0;a<=a1;a++)for(let b=b0;b<=b1;b++)for(const n of NEST_PROV[a+8*b])if(Math.abs(n.x-x)<=r&&Math.abs(n.y-y)<=r)out.push(n);return out}
 
-/* v8.7 • estágio evolutivo coerente com o nível: nada de Dragonite Nv. 10 */
+/* v8.8 • estágio evolutivo coerente com o nível: nada de Dragonite Nv. 10 */
 const PREV=new Map();
 for(const s of g.PIW_SPECIES){const ev=s.evolution;
  for(const t of new Set([...(s.branches||[]),...(ev&&ev.to?[ev.to]:[])]))if(!PREV.has(t))PREV.set(t,{from:s.id,min:ev&&ev.to===t&&ev.trigger==='level-up'&&ev.minLevel||0})}
-/* v8.7 • campo de nível contínuo: sobe aos poucos ao longo de todo o mapa */
+/* v8.8 • campo de nível contínuo: sobe aos poucos ao longo de todo o mapa */
 function levelField(x,y){return Math.min(100,LVD(Math.hypot(x-43,y-37)))}
 /* recantos: nível do lugar onde estão (+0 a +2 pelos mais fortes da região) */
 for(const q of atlas){const list=NEST_PROV[q.id].filter(n=>!n.legend);
@@ -1936,7 +1936,7 @@ const RANGED_PHYSICAL=new Set(['razor-leaf','rock-throw','rock-slide','stone-edg
 const CONTACT_EXTRA=new Set(['vine-whip','thunder-punch','fire-punch','ice-punch','mega-punch','karate-chop','scratch','bite','crunch','slash','wing-attack','peck','drill-peck','headbutt','body-slam','take-down','double-edge','mega-kick','jump-kick','low-kick','seismic-toss','submission','strength','horn-attack','fury-attack','double-kick','rolling-kick','stomp','thrash','pound','pay-day','quick-attack','extreme-speed','aqua-jet','mach-punch','bullet-punch','shadow-sneak','sucker-punch','iron-tail','dragon-claw','metal-claw','steel-wing','poison-jab','x-scissor','night-slash','psycho-cut','leaf-blade','close-combat','brick-break','cross-chop','sky-uppercut','hammer-arm','wood-hammer','flare-blitz','brave-bird','volt-tackle','wild-charge','aqua-tail','dragon-tail','play-rough','drain-punch','giga-impact','hyper-fang','super-fang','crunch','fire-fang','ice-fang','thunder-fang','poison-fang','lick','astonish','shadow-claw','shadow-punch','spectral-thief']);
 function moveData(name){return (g.PIW_MOVES||{})[name];}
 /* Cooldown em segundos: poder alto / PP baixo = espera maior. Prioridade encurta. */
-/* v8.7 • golpes supremos: os mais poderosos do jogo, com recarga relativamente curta para serem marcantes */
+/* v8.8 • golpes supremos: os mais poderosos do jogo, com recarga relativamente curta para serem marcantes */
 const ULT_SET=new Set(['hyper-beam','giga-impact','blast-burn','hydro-cannon','frenzy-plant','rock-wrecker','roar-of-time','spacial-rend','eruption','water-spout','v-create','draco-meteor','overheat','leaf-storm','psycho-boost','explosion','self-destruct','head-smash','prismatic-laser','origin-pulse','precipice-blades','judgment','meteor-beam','light-of-ruin','shadow-force','boomburst','dragon-energy','clangorous-soul','eternabeam','dynamax-cannon','fleur-cannon','solar-beam','solar-blade','focus-punch','outrage','thunder','fire-blast','hydro-pump','blizzard','earthquake']);
 function isUltimate(move){return !!move&&move.power>0&&(ULT_SET.has(move.name)&&move.power>=100||move.power>=140)}
 function cooldownFor(move){
@@ -2083,7 +2083,7 @@ function chooseAiMove(entity,foeMon,distTiles,now){
   return best;}
 /* Spawn controlado: pode repor nesta zona agora? */
 function canSpawn(zone,aliveCount,lastSpawnAt,now,playerDistTiles){
-  if(aliveCount>=Math.max(1,Math.round(zone.max/4)))return false; /* v8.7 • 1/4 dos selvagens */
+  if(aliveCount>=Math.max(1,Math.round(zone.max/4)))return false; /* v8.8 • 1/4 dos selvagens */
   if(lastSpawnAt&&now-lastSpawnAt<zone.respawn*2)return false;
   if(playerDistTiles>34)return false;          /* longe demais: não simula */
   if(lastSpawnAt&&now-lastSpawnAt<zone.respawn)return false;
@@ -2148,7 +2148,7 @@ let viewW=960,viewH=640,dpr=1;
 function resize(){dpr=Math.min(2,window.devicePixelRatio||1);viewW=window.innerWidth;viewH=window.innerHeight;
  canvas.width=viewW*dpr;canvas.height=viewH*dpr;
  /* v6.4: câmera mais afastada; zoomScale vem da roda do mouse / Config */
- /* v8.7: zoom por casas visíveis; celular ≈13 casas no lado curto */
+ /* v8.8: zoom por casas visíveis; celular ≈13 casas no lado curto */
  const sh=Math.min(viewW,viewH),lg=Math.max(viewW,viewH);
  zoom=(sh<620?Math.max(.46,Math.min(1.05,Math.max(sh/(48*11.2),lg/(48*24))))
   :Math.max(.52,Math.min(1,Math.min(viewW/1380,viewH/900))))*zoomScale;}
@@ -2543,7 +2543,7 @@ function drawGroundTile(c,x,y){
  if(!W.old(x,y))relief(c,x,y);
  c.restore()
 }
-/* v8.7 • relevo: platôs iluminados, faces de penhasco, rampas e sombra projetada */
+/* v8.8 • relevo: platôs iluminados, faces de penhasco, rampas e sombra projetada */
 function relief(c,x,y){
  const L=W.levelAt(x,y),up=W.levelAt(x,y-1);
  if(L>0){c.fillStyle='rgba(255,244,205,'+(L*.085)+')';c.fillRect(0,0,48,48)}
@@ -2650,7 +2650,7 @@ function drawTree(c,x,y,kind,seed){
    c.fillStyle='rgba(255,255,255,.65)';c.beginPath();c.arc(fx-1.2,fy-1.2,1.3,0,7);c.fill();
    c.fillStyle='#d92b3a';}}
 }
-/* v8.7 • tingimento cultural das construções (cache por imagem+cultura) */
+/* v8.8 • tingimento cultural das construções (cache por imagem+cultura) */
 const tintCache={};
 function tintedStamp(i,cu){
  const src=scenery[i];if(!src)return null;const key=i+'|'+cu.hue+'|'+cu.sat+'|'+cu.bri;
@@ -2811,7 +2811,7 @@ function nature(c,x,y,kind,seed){
  if(lamp)glow(c,x,y-70,74,'#ffad36',isNight()?.69:.24);
  c.restore();return true;
 }
-/* v8.7 • prédios desenhados pelo próprio jogo, no estilo de cada cultura */
+/* v8.8 • prédios desenhados pelo próprio jogo, no estilo de cada cultura */
 const BSTYLE={
  classic:{wall:'plank',wc:'#f1e2c2',roof:'tile',rc:'#b4533a',trim:'#6e4a2c',base:'#8d877c',door:'#7a4a28',deco:'flowers'},
  forest:{wall:'log',wc:'#9b6a3d',roof:'thatch',rc:'#8a8f3a',trim:'#4a3220',base:'#6f6a5a',door:'#5a3a1e',deco:'moss'},
@@ -3743,7 +3743,7 @@ function updateActive(dt){
  else ent.moving=false;
  if(foe&&Math.abs(foe.x-ent.x)>6){ent.dir=foe.x>ent.x?1:-1;ent.back=foe.y<ent.y-Math.abs(foe.x-ent.x)}}
 let auto=false,nextAttack=0,huntDelay=0;
-/* v8.7 • Selo de Captura: regra geral (🎯) + escolha por Pokémon, sem pausar a luta. */
+/* v8.8 • Selo de Captura: regra geral (🎯) + escolha por Pokémon, sem pausar a luta. */
 const CAP_MODES={new:{icon:'🎯',name:'Novos',desc:'captura espécies que faltam na Pokédex, shiny e chefes'},
  all:{icon:'🎯',name:'Todos',desc:'captura todo selvagem que você enfrentar'},
  none:{icon:'⚔️',name:'Só lutar',desc:'nenhuma captura sozinha; toque no alvo para marcar um'}};
@@ -3757,7 +3757,7 @@ function refreshCapChip(){const b=$('filter');if(!b||!state)return;const m=CAP_M
  b.textContent=m.icon+' '+m.name;b.classList.toggle('cap-off',!on);
  const k=$('btn-cap');if(k){k.classList.toggle('off',!on);k.setAttribute('aria-pressed',String(on));$('cap-state').textContent=on?'ON':'OFF';$('cap-label').textContent=on?(capMode()==='new'?'Só novos':'Captura'):'Só lutar'}}
 function cycleCapMode(){toggleCapture()}
-/* v8.7 • um só botão grande: captura LIGADA (a ball sai sozinha na janela de HP) ou DESLIGADA (só luta) */
+/* v8.8 • um só botão grande: captura LIGADA (a ball sai sozinha na janela de HP) ou DESLIGADA (só luta) */
 function toggleCapture(force){const on=force!=null?!!force:capMode()==='none',s=state.settings;
  s.capMode=on?(CAP_MODES[s.capOnMode]&&s.capOnMode!=='none'?s.capOnMode:'all'):'none';
  for(const w of wilds)w.capPick=null;refreshCapChip();updateTargetPlate();
@@ -3842,7 +3842,7 @@ function study(m,ask){
  for(const lesson of P.species(m.speciesId).learnset){
   const name=lesson.name;
   if(lesson.level>m.level||memory.has(name)||!B.moveData(name))continue;
-  /* v8.7 • como nos jogos: só oferece golpes do nível que acabou de alcançar (ou do nível da evolução) */
+  /* v8.8 • como nos jogos: só oferece golpes do nível que acabou de alcançar (ou do nível da evolução) */
   if(lesson.level<=from&&m.moves.length>=4)continue;
   memory.add(name);
   const pp=B.moveData(name).pp;
@@ -3877,6 +3877,8 @@ function advance(m,amount){
  }
  refreshHotbar();refreshHudSoon();return events
 }
+/* quantas espécies aprendem cada golpe: golpes exclusivos e Z-moves ficam fora do tutor */
+const MOVE_USERS={};for(const s of PIW_SPECIES)for(const n of new Set((s.learnset||[]).map(l=>l.name)))MOVE_USERS[n]=(MOVE_USERS[n]||0)+1;
 function lessons(pane,m){
  const sp=P.species(m.speciesId),ev=sp.evolution;
  study(m);
@@ -3893,20 +3895,28 @@ function lessons(pane,m){
  }
  const coming=sp.learnset.filter(s=>s.level>m.level&&!m.learned.includes(s.name)).slice(0,3);
  let info=document.createElement('p');info.textContent=coming.length?'Próximos golpes · '+coming.map(s=>C.pretty(s.name)+' (Nv. '+s.level+')').join(' · '):'Todos os golpes por nível foram liberados.';panel.append(info);
- panel.append(document.createTextNode('Golpes aprendidos · '+m.learned.length+' • Trocar um dos quatro atalhos'));
+ /* v8.8 • Relembrar: qualquer golpe da lista da espécie (e das formas anteriores) até o nível atual volta de graça */
+ const fam=[];{let id=m.speciesId;for(let k=0;k<4&&id;k++){fam.push(id);id=PIW_SPECIES.find(s=>(s.branches||[]).includes(id)||s.evolution?.to===id)?.id}}
+ const remind=new Set();for(const id of fam)for(const s of P.species(id).learnset||[])if(s.level<=m.level&&B.moveData(s.name))remind.add(s.name);
+ const extra=[...new Set([...m.learned,...remind])].filter(n=>B.moveData(n)&&!m.moves.some(s=>s.name===n));
+ panel.append(document.createTextNode('🔁 Relembrar golpes · '+extra.length+' disponíveis de graça • escolha o atalho e o golpe'));
  const slot=document.createElement('select'),skill=document.createElement('select');
  slot.className=skill.className='places';
  m.moves.forEach((s,i)=>slot.add(new Option((i+1)+' · '+C.pretty(s.name),i)));
- const extra=m.learned.filter(n=>!m.moves.some(s=>s.name===n));
  const label=n=>{const v=B.moveData(n);return C.pretty(n)+' · '+C.TYPE_PT[v.type]+(v.power?' · '+v.power:' · Suporte')};
  for(const name of extra)skill.add(new Option(label(name),name));
- const book=document.createElement('details');book.innerHTML='<summary>Academia · '+Object.keys(PIW_MOVES).length+' golpes</summary><p>Treino livre por ₽500. Regras especiais adaptadas para combate em tempo real.</p>';
+ /* v8.8 • Tutor: só golpes compatíveis (tipos do Pokémon, Normal, e os que a família aprende em níveis futuros) */
+ const types=P.species(m.speciesId).types,famAll=new Set();for(const id of fam)for(const s of P.species(id).learnset||[])famAll.add(s.name);
+ {const nx=P.species(m.speciesId);for(const id of [nx.evolution?.to,...(nx.branches||[])].filter(Boolean))for(const s of P.species(id).learnset||[])famAll.add(s.name)}
+ const tutorOk=n=>{const v=B.moveData(n);if(!v||remind.has(n))return false;if(famAll.has(n))return true;return (MOVE_USERS[n]||0)>=6&&v.power>0&&v.power<120&&(types.includes(v.type)||v.type==='normal'&&v.power<=90)};
+ const price=n=>famAll.has(n)?1500:1000+(B.moveData(n).power||40)*25;
+ const book=document.createElement('details');book.innerHTML='<summary>🎓 Tutor de golpes · novos golpes compatíveis</summary><p>Ensina golpes do tipo do Pokémon, golpes Normais simples e os que a família dele aprende mais tarde. Golpes esquecidos voltam de graça na lista acima.</p>';
  const find=document.createElement('input'),list=document.createElement('select');find.placeholder='Buscar golpe';find.className=list.className='places';
  function search(){
-  list.innerHTML='';for(const n of Object.keys(PIW_MOVES).sort())if(!m.learned.includes(n)&&C.pretty(n).toLowerCase().includes(find.value.trim().toLowerCase()))list.add(new Option(label(n),n))
+  list.innerHTML='';for(const n of Object.keys(PIW_MOVES).sort())if(!m.learned.includes(n)&&tutorOk(n)&&C.pretty(n).toLowerCase().includes(find.value.trim().toLowerCase()))list.add(new Option(label(n)+' · ₽'+price(n),n))
  }
  book.ontoggle=()=>{if(book.open)search()};find.oninput=search;book.append(find,list);
- action(book,'Aprender por ₽500',()=>{if(!list.value||state.money<500)return toast('Selecione um golpe e confira seu saldo.');state.money-=500;m.learned.push(list.value);profile(m);autosave()});
+ action(book,'Aprender com o tutor',()=>{const n=list.value;if(!n||state.money<price(n))return toast('Selecione um golpe e confira seu saldo.');state.money-=price(n);m.learned.push(n);if(m.moves.length<4)m.moves.push({name:n,pp:1,maxpp:1});else queueLearn(m,n);refreshHotbar();profile(m);autosave()});
  if(extra.length){
   panel.append(slot,skill);
   action(panel,'Equipar golpe',()=>{
@@ -4455,7 +4465,7 @@ function shinyTick(){
   }
   function arc(from,to,n){
    if(a.dead||a.captured||a.kind==='active'&&a!==activeEnt||to.dead||to.captured||ballsFx.length||to.kind==='active'&&to!==activeEnt)return;
-   /* v8.7: o raio percorre o caminho 30% mais devagar e só acerta quando chega */
+   /* v8.8: o raio percorre o caminho 30% mais devagar e só acerta quando chega */
    effects.push({kind:'chain',x:from.x,y:from.y-26,dx:to.x-from.x,dy:to.y-from.y,t:0,dur:.46,travel:.186});
    later(()=>{
    if(a.dead||a.captured||to.dead||to.captured||ballsFx.length)return;
@@ -4763,7 +4773,7 @@ function hpClass(r){return r>.5?'':r>.22?'low':'crit';}
 function refreshParty(){
  const box=$('party-list');
  if(!state){box.innerHTML='';return;}
- /* v8.7 • slots fixos (não são recriados no meio da luta) e trocam no primeiro toque */
+ /* v8.8 • slots fixos (não são recriados no meio da luta) e trocam no primeiro toque */
  while(box.children.length>state.party.length)box.lastChild.remove();
  while(box.children.length<state.party.length){const d=document.createElement('div');d._i=box.children.length;bindTap(d,()=>switchActive(d._i));box.appendChild(d)}
  state.party.forEach((mon,i)=>{
@@ -4809,7 +4819,7 @@ function moveIcon(mv){
  return '<svg viewBox="0 0 12 12" aria-hidden="true">'+Object.keys(paths).map(k=>'<path fill="'+pal[k]+'" d="'+paths[k]+'"/>').join('')+'</svg>'
 }
 
-/* v8.7 • toque confiável: os botões não são recriados durante a luta e respondem no pointerdown */
+/* v8.8 • toque confiável: os botões não são recriados durante a luta e respondem no pointerdown */
 function bindTap(el,fn){let last=-1e9;
  el.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();last=performance.now();fn(e)});
  el.addEventListener('click',e=>{if(performance.now()-last<800)return;fn(e)});}
@@ -5360,7 +5370,7 @@ LOOKS.seraphine={skin:'#f3d3b6',hair:'#fff2c4',shirt:'#f7f1ff',pants:'#c9a227',c
 Object.assign(SPEAKERS,{ignis:{name:'Ignis • Elite dos Quatro',look:LOOKS.ignis},marina:{name:'Marina • Elite dos Quatro',look:LOOKS.marina},
  morrigan:{name:'Morrigan • Elite dos Quatro',look:LOOKS.morrigan},kael:{name:'Titã Kael • Elite dos Quatro',look:LOOKS.kael},
  seraphine:{name:'Campeã Seraphine',look:LOOKS.seraphine}});
-/* v8.7 • Liga Mítica: Elite dos Quatro e Campeã com Pokémon míticos e lendários. */
+/* v8.8 • Liga Mítica: Elite dos Quatro e Campeã com Pokémon míticos e lendários. */
 const LEAGUE=[
  {id:'lg_e1',leagueOrder:0,name:'Elite Ignis',x:62,y:13,look:LOOKS.ignis,color:'#ff7a12',reward:15000,
   dialog:'Que as chamas decidam!',party:[[244,55],[146,56],[494,57],[721,58]]},
@@ -5805,7 +5815,7 @@ function drawStoryMarker(c){
  c.restore();}
 function storyMapDots(dot){if(!S)return;for(const t of stepTargets())dot(t[0]+.5,t[1]+.5,4.5,'#ffd23e');}
 /* ----- interação ----- */
-/* v8.7 • moradores com cultura própria em cada cidade */
+/* v8.8 • moradores com cultura própria em cada cidade */
 const SKINS=['#f3d3b6','#e8bf98','#c98a5e','#9c6a46','#6b4a32','#f0c9a8'];
 function cityFolk(){
  const out=[];
@@ -5836,7 +5846,7 @@ function folkInteract(npc){
  return true;
 }
 let lastCity=-2,cityCardT=null;
-/* v8.7 • Recantos: descoberta, desenho no mapa, rastreio e selos regionais */
+/* v8.8 • Recantos: descoberta, desenho no mapa, rastreio e selos regionais */
 const nestName=n=>C.pretty(P.species(n.sid).name);
 let nestT=0,recProv=null;
 function nestTick(){
@@ -5998,7 +6008,7 @@ function storyBoot(fresh){
 }
 
 
-/* ================= v8.7 • ARENA INTERNA DOS GINÁSIOS ================= */
+/* ================= v8.8 • ARENA INTERNA DOS GINÁSIOS ================= */
 let INT=null,pwT=0;
 function pauseWatch(force){
  const t=performance.now();if(!force&&t-pwT<400)return;pwT=t;if(!paused||!started)return;
@@ -6232,7 +6242,7 @@ function bootWorld(){
   state.settings ||= {};state.settings.hunt=true
  }
  if((state.version||0)>=6&&state.mapv!==2){
-  /* v8.7 • mapa encolheu para 1024×640: cada região leva seus pontos para a nova posição */
+  /* v8.8 • mapa encolheu para 1024×640: cada região leva seus pontos para a nova posição */
   const OW=2048,isOld=(x,y)=>x<224&&y<96;
   const mapXY=(x,y,strict)=>{if(isOld(x,y))return [x,y];const a=Math.min(7,x>>8),b=Math.min(4,y>>8),i=a+8*b,c=W.CITY[i];
    let nx=Math.max(a*128+2,Math.min(a*128+125,Math.round(c[0]+((x&255)-128)/2))),ny=Math.max(b*128+2,Math.min(b*128+125,Math.round(c[1]+((y&255)-128)/2)));
@@ -6372,7 +6382,7 @@ requestAnimationFrame(frame);
 })();
 
 </script>
-<script>/* v8.7: guarda uma cópia para abrir sem internet (só quando hospedado) */
+<script>/* v8.8: guarda uma cópia para abrir sem internet (só quando hospedado) */
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>

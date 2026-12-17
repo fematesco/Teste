@@ -74,11 +74,11 @@ body:has(#atlas:not([hidden])) #osm{z-index:7}
 #places button:nth-child(n+9):hover{color:#182b37}
 #atlas p{font-size:13px}
 #tip{font-size:14px;font-weight:bold;text-shadow:0 2px 6px #000,0 0 18px #000;pointer-events:none}
-#clk{color:#ffbf44;font-weight:900;margin-right:9px;font-variant-numeric:tabular-nums}#hourPick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:1.4vh 0}#hourPick small{width:100%}#hourPick button{padding:6px 9px;font-size:10px;opacity:.7}#hourPick button.on,#hourPick button.on:hover{opacity:1;border-color:#ffbf44;background:#ffbf44;color:#081621}@media(max-height:500px){#hourPick{margin:4px 0}#hourPick small{display:none}#hourPick button{padding:4px 6px;font-size:9px}}@media(pointer:fine) and (min-width:761px) and (min-height:500px){body #v6btns{top:auto;bottom:calc(3vw + 292px);flex-direction:row}}
+#clk{color:#ffbf44;font-weight:900;margin-right:9px;font-variant-numeric:tabular-nums}#hourPick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:1.4vh 0}#hourPick small{width:100%}#hourPick button{padding:6px 9px;font-size:10px;opacity:.7}#hourPick button.on,#hourPick button.on:hover{opacity:1;border-color:#ffbf44;background:#ffbf44;color:#081621}@media(max-height:500px){#hourPick{margin:4px 0}#hourPick small{display:none}#hourPick button{padding:4px 6px;font-size:9px}}#contBtn{background:#ffbf44;color:#081621;border-color:#ffbf44;margin-right:10px}#saveBtn{border-color:#8ff0a4;color:#8ff0a4}#contBtn[hidden],#saveBtn[hidden]{display:none}@media(pointer:fine) and (min-width:761px) and (min-height:500px){body #v6btns{top:auto;bottom:calc(3vw + 292px);flex-direction:row}}
 </style><body>
 <div id=loading><b>ILHA <em>GT</em>　 /　 CARREGANDO</b></div>
 <header><b>ILHA <em>GT</em></b><div id=loc><small>RIO DE JANEIRO</small><span id=clk>07:10</span><span id=street></span></div><div><span id=time></span><button id=garageBtn title="Garagem e som (G)">GARAGEM</button><button id=mapBtn>MAPA</button> <button id=cam aria-label="Alternar câmera" title="Câmera (C)"><svg width="16" height="13" viewBox="0 0 20 16" fill="none" stroke="white" stroke-width="2"><path d="M1 4h4l2-3h6l2 3h4v11H1Z"/><circle cx="10" cy="9" r="3.4"/></svg></button> <button id=mute aria-label="Som" title="Som (N)">SOM</button> <button id=pause aria-label="Pausar">II</button> <button id=reset aria-label="Reiniciar">↻</button></div></header>
-<div id=panel><label>RIO DE JANEIRO　 /　 MUNDO ABERTO</label><b id=title>Ilha do <br><em>Governador</em></b><div id=desc>Doce Ilha: o Barão do Adoçante quer acabar com os doces da Ilha. Ande a pé, peça carros com licença, use armas de água e ajude a Tia das Balas, a Dona Clacluda e o Fábio Júnior a manter a Ilha adoçada.</div><div id=fleetPicker><button id=prevCar aria-label="Veículo anterior">‹</button><div><small id=vehicleNo></small><b id=modelName></b><span id=modelDesc></span></div><button id=nextCar aria-label="Próximo veículo">›</button></div><div class="garage"><div id="swatches"><button aria-label="Laranja solar" title="Laranja solar" class="swatch selected" style="--col:#fb560b" data-color="#fb560b"></button><button aria-label="Vermelho" title="Vermelho" class="swatch " style="--col:#e00915" data-color="#e00915"></button><button aria-label="Azul elétrico" title="Azul elétrico" class="swatch " style="--col:#0169ef" data-color="#0169ef"></button><button aria-label="Pérola" title="Pérola" class="swatch " style="--col:#dededc" data-color="#dededc"></button><button aria-label="Grafite" title="Grafite" class="swatch " style="--col:#323842" data-color="#323842"></button></div><button id=orbit>GIRAR CARRO ↻</button></div><div id=hourPick><small>HORA DO DIA</small><button data-m=430>MANHÃ 7h10</button><button data-m=720>ALMOÇO 12h</button><button data-m=1050>FIM DE TARDE 17h30</button><button data-m=1200>NOITE 20h</button></div><div class=mixers><span>Motor <input aria-label="Motor e efeitos" type=range id=effects value=55></span><span>Música <input aria-label="Música" type=range id=music value=28></span></div><div><button id=start>JOGAR</button><button id=goMap>ABRIR MAPA</button></div><details id=credits><summary>Créditos</summary><div>Adaptação do <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a>, de Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, sob <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Modelo original de Unity Fan (CC0). Materiais, placa, suspensão e geometria adaptados. Ruas, costa e base dos edifícios © colaboradores do OpenStreetMap, via BBBike. Base adaptada sob <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> • <a id="dataLink" download="ilha-osm.json" href="#">baixar dados</a>. Relevo aproximado, adaptado do Mapzen Terrain Tiles / SRTM. Texturas e panoramas de Poly Haven (CC0). Motor Three.js. Personagens inspirados em figuras populares da Ilha são homenagens fictícias e carinhosas: falas, papéis e situações do jogo são inventados.</div></details><div id=help>WASD anda ou dirige　 •　 F sai, entra ou pede carro　 •　 Espaço esguicha　 •　 1-3 armas　 •　 Shift corre　 •　 C câmera　 •　 M mapa　 •　 G garagem</div></div>
+<div id=panel><label>RIO DE JANEIRO　 /　 MUNDO ABERTO</label><b id=title>Ilha do <br><em>Governador</em></b><div id=desc>Doce Ilha: o Barão do Adoçante quer acabar com os doces da Ilha. Ande a pé, peça carros com licença, use armas de água e ajude a Tia das Balas, a Dona Clacluda e o Fábio Júnior a manter a Ilha adoçada.</div><div id=fleetPicker><button id=prevCar aria-label="Veículo anterior">‹</button><div><small id=vehicleNo></small><b id=modelName></b><span id=modelDesc></span></div><button id=nextCar aria-label="Próximo veículo">›</button></div><div class="garage"><div id="swatches"><button aria-label="Laranja solar" title="Laranja solar" class="swatch selected" style="--col:#fb560b" data-color="#fb560b"></button><button aria-label="Vermelho" title="Vermelho" class="swatch " style="--col:#e00915" data-color="#e00915"></button><button aria-label="Azul elétrico" title="Azul elétrico" class="swatch " style="--col:#0169ef" data-color="#0169ef"></button><button aria-label="Pérola" title="Pérola" class="swatch " style="--col:#dededc" data-color="#dededc"></button><button aria-label="Grafite" title="Grafite" class="swatch " style="--col:#323842" data-color="#323842"></button></div><button id=orbit>GIRAR CARRO ↻</button></div><div id=hourPick><small>HORA DO DIA</small><button data-m=430>MANHÃ 7h10</button><button data-m=720>ALMOÇO 12h</button><button data-m=1050>FIM DE TARDE 17h30</button><button data-m=1200>NOITE 20h</button></div><div class=mixers><span>Motor <input aria-label="Motor e efeitos" type=range id=effects value=55></span><span>Música <input aria-label="Música" type=range id=music value=28></span></div><div><button id=contBtn hidden>CONTINUAR</button><button id=start>JOGAR</button><button id=goMap>ABRIR MAPA</button><button id=saveBtn hidden>SALVAR JOGO</button></div><details id=credits><summary>Créditos</summary><div>Adaptação do <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a>, de Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, sob <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Modelo original de Unity Fan (CC0). Materiais, placa, suspensão e geometria adaptados. Ruas, costa e base dos edifícios © colaboradores do OpenStreetMap, via BBBike. Base adaptada sob <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> • <a id="dataLink" download="ilha-osm.json" href="#">baixar dados</a>. Relevo aproximado, adaptado do Mapzen Terrain Tiles / SRTM. Texturas e panoramas de Poly Haven (CC0). Motor Three.js. Personagens inspirados em figuras populares da Ilha são homenagens fictícias e carinhosas: falas, papéis e situações do jogo são inventados.</div></details><div id=help>WASD anda ou dirige　 •　 F sai, entra ou pede carro　 •　 Espaço esguicha　 •　 1-3 armas　 •　 Shift corre　 •　 C câmera　 •　 M mapa　 •　 G garagem</div></div>
 <canvas id=mini width=370 height=370></canvas><div id=atlas hidden><section><button id=return>VOLTAR</button><b>Ilha do Governador</b><p>Arraste para explorar. Amplie com a roda do mouse ou dois dedos. Toque na rua para selecionar.</p><div id=mapFrame><canvas id=large width=1600 height=960></canvas><div id=mapTools><button id=minus aria-label="Reduzir">−</button><span id=zoomTag>1×</span><button id=plus aria-label="Ampliar">+</button><button id=follow>Meu carro</button><button id=allMap>Ilha</button></div><button id=jump hidden></button></div><div id=places></div><small>As vias destacadas em amarelo têm asfalto regular.</small></section></div><a id=osm href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a><div id=tip></div>
 <footer><div class=pad><button id=a>‹</button><button id=d>›</button></div><div id=hud><span id=gear></span><span id=speed>0</span> <em>km/h</em><small id=surface>TERRA</small></div><div class=pad><button id=s>FREIO</button><button id=w style="border-color:#ffc457">GÁS</button></div></footer>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
@@ -2087,7 +2087,7 @@ function traffic(dt){
  if(elapsed>=nextSpawn){seedFlow();nextSpawn=elapsed+.25}
  for(let m of crowd.values())m.count=0
  for(let j=flow.length-1;j>=0;j--){
- let o=flow[j];if(o.static){if(v6static(o,dt))flow.splice(j,1);continue}
+ let o=flow[j];if(o.static){if(v6static(o,dt)){popGone(o);flow.splice(j,1)}continue}
  let r=o.e.r,bus=o.kind===5,S=sin(o.a),K=cos(o.a),d=hypot(x-o.x,t-o.z)
  if(v6gone(o,d)){popGone(o);flow.splice(j,1);continue}
  let goal=(bus?9.5:r.quality===1?7.5:13.6)*(fleet[o.kind].cruise||1)
@@ -2322,7 +2322,7 @@ function step(dt){
 }
 function menu(title,desc,btn){running=false;cancelAnimationFrame(runId);volume();keys={};$('panel').hidden=false;$('title').textContent=title;$('desc').textContent=desc;$('start').textContent=btn}
 function play(){if(done)reset();running=true;$('panel').hidden=true}
-function pause(){if(running){repairCar();vista=-1;menu('Garagem','Escolha o carro ou ajuste o som.','CONTINUAR');frame(performance.now())}else play()}
+function pause(){if(running){gameSave(false);repairCar();vista=-1;menu('Garagem','Escolha o carro ou ajuste o som.','CONTINUAR');frame(performance.now())}else play()}
 $('garageBtn').onclick=pause
 $('pause').onclick=pause;$('reset').onclick=()=>{let q=near(x,t,true);if(q.s)lastSpot={X:q.X,Z:q.Z,a:atan2(q.s.sin,q.s.cos)};reset();play()};$('start').onclick=()=>play()
 function control(k,v){if(inMap||!'wasd'.split('').includes(k))return;if(v&&!running&&!done&&window.ready)play();keys[k]=v;$(k).classList.toggle('on',v)}
@@ -3490,6 +3490,7 @@ function context(){
  }
  if(best){
   let g=fleet[best.kind]
+  if(best.static&&best.res!==undefined)return {k:'',txt:'Carro de '+popName(best.res).first+' ('+g.name+'), estacionado: '+(popName(best.res).fem?'ela':'ele')+' está n'+placeName(POP.oPlace[best.trip]),fn:null}
   if(best.static)return {k:'F',txt:'Entrar no '+g.name,fn:()=>boardCar(best,best.kind,best.color)}
   if(best.asked&&best.refuse)return null
   if(best.v>2.5)return {k:'',txt:'Espere o '+g.name+' parar',fn:null}
@@ -4218,7 +4219,10 @@ html body #tjoy i{width:46px;height:46px;margin:-23px 0 0 -23px}
 
 // ===== Ilha viva: cada morador tem casa, rotina e destino; cada carro tem dono e viagem =====
 // Relógio do jogo: 1 s real = 6 s na Ilha (um dia dura 4 horas de jogo)
-var CLK={min:7*60+10,day:0,scale:6}
+// um dia inteiro dura 50 minutos reais: 1 s real = 28,8 s na Ilha
+var CLK={min:7*60+10,day:0,scale:1440/50}
+// a agenda de cada viagem anda 4x mais rápido que o carro visto de perto, para o trajeto caber no dia de 50 min
+const SCHED=4
 var POP=null
 function hh(a,b=0,c=0){let h=Math.imul(a|0,374761393)^Math.imul((b|0)+7,668265263)^Math.imul((c|0)+13,2246822519);h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;h=Math.imul(h^(h>>>15),2246822519);h^=h>>>13;return (h>>>0)/4294967296}
 const P8={
@@ -4309,9 +4313,12 @@ function popInit(){
     let d=hypot(PX[place]-X,PZ[place]-Z),car=rCar[r]>=0,mode
     if(role===6)mode=2
     else if(car&&d>(rAge[r]>=60?250:380))mode=2
-    else if(d<(rAge[r]>=65?950:1700))mode=1
+    else if(d<(rAge[r]>=65?600:900))mode=1
     else mode=3
-    oPlace[o+ob]=place;oGo[o+ob]=max(0,min(1439,go|0));oBack[o+ob]=night?(back|0)%1440:min(1439,max(oGo[o+ob]+10,back|0));oMode[o+ob]=mode;oOut[o+ob]=outdoor?1:0;ob++
+    // go é a hora de chegar: sai de casa antes, conforme a distância
+    let arr=go,dep=arr-durOf(mode,d)
+    back=max(back,arr+15)
+    oPlace[o+ob]=place;oGo[o+ob]=((dep|0)+1440)%1440;oBack[o+ob]=(back|0)%1440;oMode[o+ob]=mode;oOut[o+ob]=outdoor?1:0;ob++
    }
    const pick=(kinds,R,salt)=>{let l=nearPlaces(X,Z,kinds,R,5);return l.length?l[floor(hh(r,salt)*l.length)]:-1}
    const anyOf=(k,salt)=>{let l=byKind[k];return l.length?l[floor(hh(r,salt)*l.length)]:-1}
@@ -4368,7 +4375,9 @@ function popInit(){
  // quem está em cada lugar ao ar livre (praça, praia, porta da padaria)
  const atPlace=new Map
  for(let o=0;o<N*OUT;o++){if(oPlace[o]<0||!oOut[o])continue;let p=oPlace[o];if(!atPlace.has(p))atPlace.set(p,[]);atPlace.get(p).push(o)}
- POP={PX,PZ,PK,PH,Pn,nearPlaces,byKind,poiIdx,hFirst,cFirst,rHome,rAge,rRole,rCar,oPlace,oGo,oBack,oMode,oOut,OUT,N,C,buckets,atPlace,
+ const carAt=new Map
+ for(let o=0;o<N*OUT;o++){if(oPlace[o]<0||oMode[o]!==2)continue;let p=oPlace[o];if(!carAt.has(p))carAt.set(p,[]);carAt.get(p).push(o)}
+ POP={PX,PZ,PK,PH,Pn,nearPlaces,byKind,poiIdx,hFirst,cFirst,rHome,rAge,rRole,rCar,oPlace,oGo,oBack,oMode,oOut,OUT,N,C,buckets,atPlace,carAt,pRoad:new Map,
   active:new Map,done:new Set,lent:new Set,routes:new Map,scan:0,tick:0,prevMin:CLK.min,firstPass:true,ms:0,astar:0}
  POP.initMs=Math.round(performance.now()-T0)
  return POP
@@ -4404,17 +4413,39 @@ function carOf(r){
  return {kind,color,id:P.cFirst[i]+s}
 }
 // pernas da viagem: o = índice da saída, leg = 0 ida / 1 volta
+// vaga fixa de cada carro perto do destino (sempre a mesma, todo dia)
+function placeRoad(p){
+ let P=POP;if(P.pRoad.has(p))return P.pRoad.get(p)
+ let X=P.PX[p],Z=P.PZ[p];rtInit();let r=nearOK(X,Z),c=null
+ if(r&&r.drive.length){
+  let e=r.drive.find(e=>(X-e.x)*e.c-(Z-e.z)*e.s>0)||r.drive[0]
+  c={e,u0:cl((X-e.x)*e.s+(Z-e.z)*e.c,0,r.len),nS:P.PK[p]>=3?16:P.PK[p]===1?8:4}
+ }
+ P.pRoad.set(p,c);return c
+}
+function parkSpot(o){
+ let P=POP,p=P.oPlace[o],c=placeRoad(p);if(!c)return null
+ let r=c.e.r,slot=floor(hh(o,91)*c.nS),u=cl(c.u0+(slot-(c.nS-1)/2)*6.4,6,max(6,r.len-7))
+ let [X,Z]=pointOn(c.e,u,r.w-.95)
+ return {X,Z,a:atan2(c.e.s,c.e.c),slot,p,u,e:c.e}
+}
 function legEnds(o,leg){
  let P=POP,r=floor(o/P.OUT),h=city.homes[P.rHome[r]],p=P.oPlace[o]
  let home=[h[0],h[1]],pl=[P.PX[p],P.PZ[p]]
+ if(P.oMode[o]===2){let sp=parkSpot(o);if(sp)pl=[sp.X,sp.Z]}
  return leg?[pl,home]:[home,pl]
 }
-function legDur(o,leg,len){
- // minutos de jogo previstos para a viagem (movimento é em tempo real; o relógio corre 6x)
- let P=POP,m=P.oMode[o],v=m===2?8.5:m===1?1.3:1.3
+function durOf(m,len){
+ // minutos da Ilha previstos para a viagem, pela distância em linha reta
+ let v=m===2?8.5:1.3
  if(m===3)len=min(len,420)
- return len*1.3/v*CLK.scale/60
+ return len*1.3/v/SCHED*CLK.scale/60
 }
+function legDur(o,leg,len){return durOf(POP.oMode[o],len)}
+// chegada prevista ao destino de uma saída
+function arrOf(o){let P=POP,h=city.homes[P.rHome[(o/P.OUT)|0]],p=P.oPlace[o];return P.oGo[o]+durOf(P.oMode[o],hypot(P.PX[p]-h[0],P.PZ[p]-h[1]))}
+// now está entre a e b (minutos, com a virada da meia-noite)
+function inSpan(now,a,b){a=((a%1440)+1440)%1440;b=((b%1440)+1440)%1440;if(b<a)b+=1440;if(now<a)now+=1440;return now>=a&&now<b}
 // ---------- rotas: carros preferem as vias principais; pedestres, o caminho mais curto ----------
 var RT=null
 function rtInit(){
@@ -4524,7 +4555,11 @@ function routeNext(o){
  return R[i+1]||null
 }
 function popDrive(o,goal){
- if(o.arrived||!o.route)return goal
+ if(o.arrived){
+  let r=o.e.r;if(!o.parkedDone&&o.v<.3&&o.curb>max(0,r.w-.95-(r.one?.32*r.w:r.w*.465))-.15)parkNow(o)
+  return goal
+ }
+ if(!o.route)return goal
  if(o.ri===o.route.length-1&&o.e===o.route[o.ri]){
   // freia para parar na porta do destino
   let left=o.destU-o.u
@@ -4545,6 +4580,8 @@ function popClear(){if(!POP)return;POP.active.clear();POP.firstPass=true}
 // ---------- relógio ----------
 function popClock(dt){
  CLK.min+=dt*CLK.scale/60
+ // salva sozinho a cada 30 s de jogo
+ if(dt>0){if(!CLK.started){CLK.started=true;saveUI()}CLK.saveT=(CLK.saveT||0)+dt;if(CLK.saveT>30){CLK.saveT=0;gameSave(false)}}
  if(CLK.min>=1440){CLK.min-=1440;CLK.day++;if(POP){POP.done.clear();POP.lent.clear()}}
  let el=$('clk');if(el){let m=floor(CLK.min),s=String(floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');if(el.textContent!==s)el.textContent=s}
 }
@@ -4571,6 +4608,7 @@ function popTick(){
   let h=homes[P.rHome[(o/OUT)|0]],pl=P.oPlace[o],ax0=leg?PX[pl]:h[0],az0=leg?PZ[pl]:h[1],bx0=leg?h[0]:PX[pl],bz0=leg?h[1]:PZ[pl]
   let Ld=hypot(bx0-ax0,bz0-az0)
   if(Ld>40&&hypot((ax0+bx0)/2-x,(az0+bz0)/2-t)>Ld/2+(m===2?R_CAR+80:R_WALK+60))continue
+  if(m===2){let sp=parkSpot(o);if(sp){if(leg){ax0=sp.X;az0=sp.Z}else{bx0=sp.X;bz0=sp.Z}}}
   let dur=legDur(o,leg,Ld)
   if(el>dur*1.15+2)continue
   if(P.active.has(key)||P.done.has(key))continue
@@ -4596,6 +4634,7 @@ function popTick(){
   else if(spawnWalkLeg(c,first))nw++
  }
  if(wantKind&&!first)errand(P,wantKind)
+ if(P.tick%8===4||first)parkedPresence(P,now,first)
  // gente ao ar livre: praças, praias e porta da padaria
  if(P.tick++%8===0||first)presence(P,now,first)
  P.firstPass=false
@@ -4612,7 +4651,9 @@ function spawnCarLeg(c,first){
  if(d>R_CAR){D.far++;return false}
  if(!start&&!first&&(d<55||v6seen(X,Z))){D.seen++;return false}
  if(start&&d<7){D.near++;return false}
- for(let q of flow)if(q.x!==undefined&&hypot(q.x-X,q.z-Z)<q.len+fleet[c.car.kind].l+4){D.coll++;return false}
+ let pk=c.leg===1&&c.o>=0?P.active.get('pk'+c.o):null
+ for(let q of flow)if(q!==pk&&q.x!==undefined&&hypot(q.x-X,q.z-Z)<q.len+fleet[c.car.kind].l+4){D.coll++;return false}
+ if(pk){let i=flow.indexOf(pk);if(i>=0)flow.splice(i,1);P.active.delete('pk'+c.o)}
  D.ok++
  let o={e,u:at.u,kind:c.car.kind,v:start?0:7+hh(c.key,3)*3,len:fleet[c.car.kind].l,color:c.car.color,stall:0,dwell:start?1.5:0,
   route:rt.edges,ri:at.i,destU:rt.du,key:c.key,res:c.res!==undefined?c.res:c.o>=0?floor(c.o/P.OUT):undefined,carId:c.car.id,trip:c.o,leg:c.leg,line:c.line}
@@ -4687,7 +4728,7 @@ function presence(P,now,first){
  for(let p of list){
   let ids=P.atPlace.get(p);if(!ids)continue
   let here=[]
-  for(let o of ids){let a=P.oGo[o],b=P.oBack[o];if(now>=a+12&&now<b)here.push(o)}
+  for(let o of ids){if(inSpan(now,arrOf(o)+3,P.oBack[o]))here.push(o)}
   if(!here.length)continue
   // pontos de encontro perto do lugar
   let anchors=[];for(let a of LIFE.anch.values())if(hypot(a.X-P.PX[p],a.Z-P.PZ[p])<70)anchors.push(a)
@@ -4830,8 +4871,8 @@ function popTalk(w){
  if(rot.length){
   let o=rot[0],pn=placeName(P.oPlace[o])
   let what=role===1?'Estudo n'+pn:role===2?(P.oPlace[o]===P.poiIdx.cocota?'Faço faculdade no Centro: pego a barca no Cocotá':'Faço faculdade no Fundão: vou pra Estrada do Galeão pegar o ônibus'):role===6?'Sou taxista, meu ponto é n'+pn:role===3?'Trabalho n'+pn:role===4?'Cuido da casa. De manhã passo n'+pn:'Sou aposentad'+(ela?'a':'o')+'. Cedinho vou n'+pn
-  L.push([who,what+'. Saio às '+clockTxt(P.oGo[o])+' '+how(o)+' e volto lá pelas '+clockTxt(P.oBack[o])+'.'])
-  if(rot[1]!==undefined){let o2=rot[1];L.push([who,'Depois ainda dou uma passada n'+placeName(P.oPlace[o2])+', das '+clockTxt(P.oGo[o2])+' às '+clockTxt(P.oBack[o2])+'.'])}
+  L.push([who,what+'. Saio às '+clockTxt(P.oGo[o])+' '+how(o)+', chego às '+clockTxt(arrOf(o))+' e volto lá pelas '+clockTxt(P.oBack[o])+'.'])
+  if(rot[1]!==undefined){let o2=rot[1];L.push([who,'Depois ainda dou uma passada n'+placeName(P.oPlace[o2])+', das '+clockTxt(arrOf(o2))+' às '+clockTxt(P.oBack[o2])+'.'])}
  }else L.push([who,age>=65?'Hoje fico em casa, vendo a vida passar da janela.':'Hoje é dia de folga, tô só dando uma volta.'])
  // agora
  let now
@@ -4866,6 +4907,92 @@ function popHour(m){
  clearTraffic()
  document.querySelectorAll('#hourPick button').forEach(b=>b.classList.toggle('on',+b.dataset.m===m))
  popClock(0)
+}
+
+// o carro chegou: vira carro estacionado e o dono vai a pé até a porta
+function parkNow(o){
+ let P=POP;o.parkedDone=true
+ if(o.kind===5||o.res===undefined||o.trip===undefined||o.trip<0||o.leg!==0)return
+ let r=o.e.r,d0=r.drive[0],[X,Z]=pointOn(o.e,o.u,r.w+1.1)
+ o.static=true;o.v=0;o.dwell=1e9;o.parked=true
+ let key='pk'+o.trip;P.active.set(key,o);o.key=key
+ let u0=cl((X-d0.x)*d0.s+(Z-d0.z)*d0.c,1,r.len-1),L0=(X-d0.x)*d0.c-(Z-d0.z)*d0.s
+ let p=P.oPlace[o.trip],goal=[P.PX[p],P.PZ[p]],ph=P.PH[p]
+ if(ph>=0)goal=doorOf(ph)
+ let du=cl((goal[0]-d0.x)*d0.s+(goal[1]-d0.z)*d0.c,1,r.len-1),sp=rAgeSpeed(o.res)*(du>=u0?1:-1)
+ let w={X:o.x,Z:o.z,u:u0,L:L0,r,speed:sp,size:.9+hh(o.res,70)*.18,res:o.res,key:'ar'+o.trip,trip:o.trip,leg:0,
+  wr:[r],wi:0,du,goal,path:{X,Z,r,u:u0,L:L0,sp,cross:false,look:0,wait:0}}
+ walkers.push(w)
+}
+// carros estacionados agora perto do jogador: quem chegou ao destino e ainda não foi embora
+function parkedPresence(P,now,first){
+ // quem já foi embora leva o carro (se ninguém estiver olhando, ou se a volta já está na rua)
+ for(let j=flow.length-1;j>=0;j--){let q=flow[j];if(!q.parked||q.trip===undefined)continue
+  if(inSpan(now,arrOf(q.trip),P.oBack[q.trip]+2))continue
+  if(P.active.has(q.trip*2+1)||!v6seen(q.x,q.z)){flow.splice(j,1);if(P.active.get(q.key)===q)P.active.delete(q.key)}}
+ let cnt=0;for(let q of flow)if(q.parked)cnt++
+ if(cnt>=40)return
+ let list=P.nearPlaces(x,t,[0,1,2,3,4,5,6,7,8,9],R_CAR,30)
+ for(let p of list){
+  let ids=P.carAt.get(p);if(!ids)continue
+  let used=new Set;for(let q of flow)if(q.parked&&q.trip!==undefined&&P.oPlace[q.trip]===p&&q.slot!==undefined)used.add(q.slot)
+  for(let o of ids){
+   if(!inSpan(now,arrOf(o)+1,P.oBack[o]))continue
+   let key='pk'+o;if(P.active.has(key))continue
+   let r=floor(o/P.OUT),car=carOf(r);if(!car||P.lent.has(car.id))continue
+   let sp=parkSpot(o);if(!sp||used.has(sp.slot))continue
+   let d=hypot(sp.X-x,sp.Z-t);if(d>R_CAR)continue
+   if(!first&&d<70&&v6seen(sp.X,sp.Z))continue
+   if(flow.some(q=>q.x!==undefined&&hypot(q.x-sp.X,q.z-sp.Z)<q.len+fleet[car.kind].l+1))continue
+   used.add(sp.slot)
+   let s=staticCar(car.kind,car.color,sp.X,sp.Z,sp.a,{key,res:r,carId:car.id,trip:o,leg:0,parked:true,slot:sp.slot})
+   P.active.set(key,s)
+   if(++cnt>=40)return
+  }
+ }
+}
+// ---------- salvar para continuar depois ----------
+const SAVE_KEY='ilhagt-save'
+function gameSave(manual){
+ if(!DI||!CLK.started)return
+ let st={v:1,at:Date.now(),min:CLK.min,day:CLK.day,x,t,yaw,onFoot:!!onFoot,car:carIndex,color:material(11).color.getHex(),
+  park:DI.park?{x:DI.park.x,t:DI.park.t,yaw:DI.park.yaw,kind:DI.park.kind,color:DI.park.color}:null,
+  energy:DI.energy,tank:DI.tank,gun:DI.gun,lent:POP?[...POP.lent]:[],where:locationLabel||''}
+ try{localStorage.setItem(SAVE_KEY,JSON.stringify(st));save()}catch(e){if(manual)toast('Não deu para salvar neste navegador.');return}
+ if(manual)toast('Jogo salvo · dia '+(CLK.day+1)+' · '+clockTxt(CLK.min)+(st.where?' · '+st.where:''))
+ saveUI()
+}
+function savedGame(){try{let s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');return s&&s.v===1?s:null}catch(e){return null}}
+function gameLoad(){
+ let st=savedGame();if(!st)return false
+ CLK.min=st.min;CLK.day=st.day||0
+ popInit();POP.done.clear();POP.active.clear();POP.lent=new Set(st.lent||[]);POP.firstPass=true;POP.groups&&POP.groups.clear()
+ if(DI){DI.energy=st.energy??DI.energy;DI.tank=st.tank??DI.tank;if(st.gun!==undefined)DI.gun=st.gun;DI.park=null}
+ if(st.park){takeCar(st.park.kind);material(11).color.setHex(st.park.color);x=st.park.x;t=st.park.t;yaw=st.park.yaw}
+ else{takeCar(st.car);material(11).color.setHex(st.color);x=st.x;t=st.t;yaw=st.yaw}
+ vx=vt=vy=ry=rp=rr=steer=0;onFoot=false;seat()
+ if(st.onFoot){
+  if(st.park)exitCar()
+  onFoot=true;x=st.x;t=st.t;yaw=st.yaw;y=H(x,t)+.9;if(DI)DI.hero.v=0
+ }
+ lastSpot={X:x,Z:t,a:yaw}
+ clearTraffic();popClock(0)
+ document.querySelectorAll('#hourPick button').forEach(b=>b.classList.remove('on'))
+ return true
+}
+function saveUI(){
+ let s=savedGame(),c=$('contBtn'),b=$('saveBtn');if(!c)return
+ c.hidden=!s||!!CLK.started
+ if(s){let m=floor(s.min);c.textContent='CONTINUAR · DIA '+((s.day||0)+1)+' · '+String(floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+ b.hidden=!CLK.started
+}
+{
+ let c=$('contBtn'),b=$('saveBtn')
+ if(c)c.onclick=e=>{e.stopPropagation();if(gameLoad()){CLK.started=true;saveUI();play()}}
+ if(b)b.onclick=e=>{e.stopPropagation();gameSave(true)}
+ addEventListener('pagehide',()=>gameSave(false))
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)gameSave(false)})
+ saveUI()
 }
 
 document.querySelectorAll('#hourPick button').forEach(b=>{b.classList.toggle('on',+b.dataset.m===430);b.onclick=e=>{e.stopPropagation();popHour(+b.dataset.m)}})

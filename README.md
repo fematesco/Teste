@@ -81,7 +81,10 @@ O lançador de tortas virou um arsenal de verão:
 - **Gente nas praças e praias**: quem tem passeio marcado fica em rodinhas na praça, na orla ou na porta da padaria até a hora de voltar, e então vai para casa a pé pelas ruas.
 - **Conversar**: chegue perto de alguém a pé e aperte F (ou o botão de ação) para **conversar**. A pessoa para, vira para você e conta nome, idade, onde mora, quantos moram na casa ou no prédio, quais carros a família tem, onde trabalha ou estuda, os horários da rotina e o que está fazendo agora.
 - **Carro emprestado tem dono**: ao pedir um carro com licença, quem responde é o dono pelo nome; ele desce e segue a pé até onde ia. Se a missão pede um tipo de carro e não tem nenhum por perto, um vizinho que tem esse carro sai para resolver alguma coisa.
-- **Relógio da Ilha**: a hora aparece no alto da tela (1 segundo real = 6 segundos na Ilha). No painel inicial dá para escolher a hora do dia: manhã, almoço, fim de tarde ou noite. De madrugada as ruas ficam quase vazias; na hora do rush, cheias.
+- **Dia de 50 minutos**: um dia inteiro na Ilha dura 50 minutos reais (1 segundo real = 28,8 segundos na Ilha) e todo mundo cumpre a rotina dentro desse ciclo. A hora aparece no alto da tela; no painel inicial dá para escolher manhã, almoço, fim de tarde ou noite. De madrugada as ruas ficam quase vazias; na hora do rush, cheias.
+- **Mesmo lugar, mesmo momento, mesmo carro**: a posição de cada carro e de cada pessoa é calculada só pela agenda do dia (saída marcada para chegar na hora). Passando pelo mesmo lugar no mesmo momento do ciclo, em qualquer dia, você encontra os mesmos carros nos mesmos pontos.
+- **Onde está o carro de cada um**: quem chega de carro estaciona sempre na mesma vaga perto do destino, desce e entra a pé. O carro fica lá até a hora de voltar (ao passar perto, o jogo mostra de quem é e onde o dono está) e depois sai da vaga para levar o dono para casa.
+- **Salvar e continuar depois**: o jogo salva sozinho a cada 30 segundos, ao pausar e ao fechar a página; na pausa há o botão **SALVAR JOGO**. Ao abrir de novo, **CONTINUAR** volta ao mesmo dia e hora, no mesmo lugar, a pé ou no carro, com o carro estacionado onde ficou, a energia, a água e a missão.
 
 ## Controles de toque (iPad e celular)
 

@@ -487,7 +487,7 @@ button.learn-move:hover,button.learn-move:focus-visible{border-color:#ff8a7a;bac
 .tier-ladder b{display:block;margin-top:4px}.tier-ladder span,.tier-ladder small{display:block;color:#b3cbd9}
 @media(max-width:640px){.tier-ladder{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-/* v7.5: HUD compacto — mensagens não cobrem a tela */
+/* v7.6: HUD compacto — mensagens não cobrem a tela */
 #quest.mini{width:auto;max-width:38vw;padding:4px 9px;opacity:.9}
 #quest.mini span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
 #quest.mini small{margin-top:1px}
@@ -502,7 +502,7 @@ button.learn-move:hover,button.learn-move:focus-visible{border-color:#ff8a7a;bac
  #chapter-card b{font-size:30px}#chapter-card small{font-size:12px}#chapter-card{top:30%}
 }
 
-/* v7.5: smartphone */
+/* v7.6: smartphone */
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 input,textarea{-webkit-user-select:text;user-select:text}
 button,canvas,#joystick{touch-action:manipulation}
@@ -540,6 +540,16 @@ button,canvas,#joystick{touch-action:manipulation}
  #bottom-bar{margin-bottom:env(safe-area-inset-bottom)}
  #player-plate,#right-col{margin-top:env(safe-area-inset-top)}
 }
+
+/* v7.6: selo de captura */
+#target-plate{pointer-events:auto}
+.cap-tog{display:block;margin:5px auto 0;font:800 12px system-ui,sans-serif;border-radius:12px;padding:3px 12px;cursor:pointer;
+ background:#2a1416;color:#ffb3a8;border:1px solid #a5463c;touch-action:manipulation}
+.cap-tog.on{background:#3a2a0e;color:#ffe08a;border-color:#ffd23e}
+.cap-tog .mb{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 5px -1px 0;border:1.5px solid #1b1b1b;background:linear-gradient(#e3352c 0 44%,#1b1b1b 44% 56%,#f5f5f5 56%)}
+.cap-tog.win{animation:capWin .6s ease-in-out infinite alternate}
+@keyframes capWin{to{box-shadow:0 0 0 2px #ffd23e,0 0 14px #ffd23e}}
+#filter.cap-off{color:#ffb3a8;border-color:#a5463c}
 </style>
 <!--
 Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
@@ -796,7 +806,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <p>Saia de Aurora pelo oeste. Selecione um Pokémon selvagem e use o primeiro golpe do seu parceiro. Quando a vida do alvo estiver baixa, lance uma Poké Bola.</p>
 <dl><dt>WASD / Setas</dt><dd>Caminhe em oito direções ou clique no chão para traçar uma rota. Segure Shift para correr.</dd>
 <dt>Tab</dt><dd>Mire no selvagem mais próximo ou toque nele.</dd>
-<dt>T / Auto</dt><dd>Escolhe o alvo e usa golpes eficazes. Continua até a vitória. Use Filtro para escolher a espécie ou o tipo e configurar a pausa para captura.</dd>
+<dt>T / Auto</dt><dd>Escolhe o alvo e usa golpes eficazes. Continua até a vitória. O botão 🎯 alterna o selo de captura (Novos, Todos, Só lutar); segure-o para filtrar espécie ou tipo. C marca ou desmarca o alvo atual.</dd>
 <dt>Botão direito</dt><dd>Use o primeiro golpe de dano no terreno. No celular, mantenha o dedo sobre o local.</dd>
 <dt>1 – 4</dt><dd>Use um golpe. Seu parceiro se aproxima se precisar.</dd>
 <dt>B / V</dt><dd>Lance a bola ou troque o tipo de bola.</dd>
@@ -1773,7 +1783,7 @@ let viewW=960,viewH=640,dpr=1;
 function resize(){dpr=Math.min(2,window.devicePixelRatio||1);viewW=window.innerWidth;viewH=window.innerHeight;
  canvas.width=viewW*dpr;canvas.height=viewH*dpr;
  /* v6.4: câmera mais afastada; zoomScale vem da roda do mouse / Config */
- /* v7.5: zoom por casas visíveis; celular ≈13 casas no lado curto */
+ /* v7.6: zoom por casas visíveis; celular ≈13 casas no lado curto */
  const sh=Math.min(viewW,viewH),lg=Math.max(viewW,viewH);
  zoom=(sh<620?Math.max(.42,Math.min(.95,Math.max(sh/(48*13),lg/(48*28))))
   :Math.max(.48,Math.min(.92,Math.min(viewW/1600,viewH/1060))))*zoomScale;}
@@ -2678,6 +2688,8 @@ function applyResult(atk,def,slotName,res){
   }
   impact(def.x,def.y,move,Math.atan2(def.y-atk.y,def.x-atk.x),res.crit,res.damage,atk);
   def.mon.hp=Math.max(0,def.mon.hp-res.damage);
+  if(def.mon.hp<=0&&def.kind==='wild'&&atk.kind==='active'&&capIntent(def)){def.mon.hp=1;
+   floater(def.x,def.y-def.size-58,'CONTIDO','#ffd23e',true);}
   def.flash=.22;
   const dx=def.x-atk.x,dy=def.y-atk.y,d=Math.hypot(dx,dy)||1;
   const impulse=Math.min(330,96+move.power*1.2)*(res.crit?1.35:1);
@@ -2964,7 +2976,7 @@ function updateStatusTicks(ent,dt){
  else if(mon.status==='poison'){dmg=Math.floor(max/8);col='#a33ea1';label='VENENO';}
  else if(mon.status==='badly-poisoned'){ent.badPoison++;dmg=Math.floor(max*ent.badPoison/16);
   col='#a33ea1';label='VENENO+';}
- if(dmg>0){mon.hp=Math.max(0,mon.hp-dmg);ent.flash=.18;
+ if(dmg>0){mon.hp=Math.max(ent.kind==='wild'&&capIntent(ent)?Math.min(1,mon.hp):0,mon.hp-dmg);ent.flash=.18;
   floater(ent.x,ent.y-ent.size,'-'+dmg,col);log(monName(mon)+' sofreu com '+label.toLowerCase()+'.');
   checkFaint(ent,ent.leechFrom);}
  if(ent.leechFrom&&!ent.leechFrom.dead&&mon.hp>0){
@@ -3090,13 +3102,45 @@ function updateActive(dt){
  else ent.moving=false;
  if(foe&&Math.abs(foe.x-ent.x)>6){ent.dir=foe.x>ent.x?1:-1;ent.back=foe.y<ent.y-Math.abs(foe.x-ent.x)}}
 let auto=false,nextAttack=0,huntDelay=0;
+/* v7.6 • Selo de Captura: regra geral (🎯) + escolha por Pokémon, sem pausar a luta. */
+const CAP_MODES={new:{icon:'🎯',name:'Novos',desc:'captura espécies que faltam na Pokédex, shiny e chefes'},
+ all:{icon:'🎯',name:'Todos',desc:'captura todo selvagem que você enfrentar'},
+ none:{icon:'⚔️',name:'Só lutar',desc:'nenhuma captura sozinha; toque no alvo para marcar um'}};
+function capMode(){const m=state?.settings?.capMode;return CAP_MODES[m]?m:'new'}
+function capIntent(e){
+ if(!e||e.kind!=='wild'||e.dead)return false;
+ if(e.capPick!=null)return e.capPick;
+ const m=capMode();if(m==='none')return false;if(m==='all')return true;
+ return !state.caught[e.mon.speciesId]||!!e.mon.shiny||!!e.boss||!!e.storyBoss}
+function refreshCapChip(){const b=$('filter');if(!b||!state)return;const m=CAP_MODES[capMode()];
+ b.textContent=m.icon+' '+m.name;b.classList.toggle('cap-off',capMode()==='none');}
+function cycleCapMode(){const order=['new','all','none'],m=order[(order.indexOf(capMode())+1)%3];
+ state.settings.capMode=m;for(const w of wilds)w.capPick=null;refreshCapChip();updateTargetPlate();
+ const d=CAP_MODES[m];toast(d.icon+' Selo de captura • '+d.name+': '+d.desc,2200);A.sfx.click();autosave();}
+function toggleCapPick(){const f=targetEnt;if(!f||f.kind!=='wild'||f.dead||f.captured)return;
+ f.capPick=!capIntent(f);A.sfx.select();updateTargetPlate();
+ floater(f.x,f.y-(f._visualH||f.size)-46,f.capPick?'CAPTURAR ✓':'SÓ LUTAR',f.capPick?'#ffd23e':'#ff8a7a',true);}
+/* Arremesso reflexo: com o selo, a bola sai sozinha quando o HP entra na janela. */
+let reflexAt=0;
+function capReflex(){
+ if(auto||!started||paused||menuOpen||ballsFx.length||nowSec<reflexAt)return;
+ const f=targetEnt;if(!f||!capIntent(f)||f.captured)return;
+ if(f.mon.hp>maxHp(f.mon)*(state.settings.captureHp||25)/100)return;
+ if(dist(player,f)>8.5*TILE)return;
+ if(!Object.keys(C.BALLS).some(k=>state.bag[k]>0)){reflexAt=nowSec+6;toast('Sem Poké Balls para o selo de captura',1600);return}
+ reflexAt=nowSec+1.4;floater(player.x,player.y-118,'ARREMESSO!','#ffd23e',true);throwBall(true);}
 function wanted(e){
  if(e.skip>nowSec)return false;
  if(e.kind!=='wild')return true;
  let s=state.settings;
  return (!s.targetType||P.species(e.mon.speciesId).types.includes(s.targetType))&&(!s.targetId||e.mon.speciesId==s.targetId)
 }
-$('filter').onclick=()=>openMenu('auto');
+{const fb=$('filter');let hold=null,long=false;
+ fb.onpointerdown=()=>{long=false;clearTimeout(hold);hold=setTimeout(()=>{long=true;openMenu('auto')},520)};
+ fb.onpointerup=fb.onpointerleave=()=>clearTimeout(hold);
+ fb.oncontextmenu=e=>{e.preventDefault()};
+ fb.onclick=()=>{if(long)return;if(started&&!paused)cycleCapMode()};
+ fb.title='Selo de captura: toque para alternar, segure para ajustes';}
 function filters(body){
  const s=state.settings;
  s.captureHp ||= 20;
@@ -3106,7 +3150,7 @@ function filters(body){
   label.className='pick';label.append(title,el);
   for(const [v,n] of list)el.add(new Option(n,v));
   el.value=String(s[key]??'');
-  el.onchange=()=>{s[key]=key==='captureHp'?+el.value:el.value;
+  el.onchange=()=>{s[key]=key==='captureHp'?+el.value:el.value;if(key==='capMode'){for(const w of wilds)w.capPick=null;refreshCapChip();}
    if(key==='targetType')s.targetId='';
    if(targetEnt&&!wanted(targetEnt))setTarget(null);
    pendingMove=null;autosave();renderMenu()};
@@ -3114,10 +3158,11 @@ function filters(body){
  }
  select('targetType','Tipo',[['','Todos os tipos'],...C.TYPES.map(t=>[t,C.TYPE_PT[t]])]);
  select('targetId','Espécie',[['','Qualquer espécie'],...PIW_SPECIES.filter(p=>!s.targetType||p.types.includes(s.targetType)).sort((a,b)=>a.name.localeCompare(b.name)).map(p=>[p.id,C.pretty(p.name)])]);
- select('capture','Captura automática',[['','Desligada • lutar até vencer'],['low','Capturar quando o HP estiver baixo']]);
- if(s.capture==='low'){
-  select('captureHp','Arremessar a ball com HP do selvagem em',[[10,'até 10%'],[20,'até 20%'],[30,'até 30%'],[40,'até 40%'],[50,'até 50%']]);
-  const tip=document.createElement('p');tip.innerHTML='<small>O parceiro enfraquece o alvo evitando golpes que o derrubariam e arremessa a ball quando o HP chega ao limite. Se escapar, tenta de novo. A captura também dá XP.</small>';body.append(tip)}
+ s.capMode=capMode();
+ select('capMode','🎯 Selo de captura',[['new','Novos • espécies que faltam, shiny e chefes'],['all','Todos os selvagens'],['none','Só lutar']]);
+ {
+  select('captureHp','Arremessar a ball quando o HP estiver em',[[10,'até 10%'],[20,'até 20%'],[25,'até 25%'],[30,'até 30%'],[40,'até 40%'],[50,'até 50%']]);
+  const tip=document.createElement('p');tip.innerHTML='<small>Pokémon com o selo (mini Poké Ball sobre o nome) não desmaiam pelos seus golpes (golpe contido) e a ball é arremessada sozinha quando o HP entra na janela, com ou sem Auto. Toque em Capturar/Lutar na placa do alvo (ou tecle C) para mudar só aquele Pokémon. O botão 🎯 na tela alterna a regra; segure-o para abrir estes ajustes.</small>';body.append(tip)}
  const count=wilds.filter(e=>wanted(e)&&!e.dead&&!e.captured&&dist(player,e)<9*TILE).length;
  const p=document.createElement('p');p.textContent=count+' alvos próximos • '+(auto?'Auto ligado':'Auto desligado');body.append(p);
  action(body,auto?'Desligar Auto':'Ativar Auto',()=>{closeMenu();toggleAuto()})
@@ -3299,7 +3344,7 @@ function toggleAuto(on=!auto,notice=true){
  if(pendingMove?.auto||on)pendingMove=null;
  $('btn-auto').setAttribute('aria-pressed',String(on));
  $('auto-label').textContent=on?'Auto ON':'Auto';
- if(notice)toast(on?(state.settings.capture==='low'?'Auto ligado • Captura com HP até '+(state.settings.captureHp||20)+'%':'Batalha automática até a vitória'):'Batalha automática desligada',1800)
+ if(notice)toast(on?'Auto ligado • '+CAP_MODES[capMode()].icon+' '+CAP_MODES[capMode()].name:'Batalha automática desligada',1800)
 }
 $('btn-auto').onclick=()=>{if(!paused)toggleAuto()};
 function autoBattle(){
@@ -3318,12 +3363,12 @@ function autoBattle(){
  }
  if(dist(f,player)>10*TILE){setTarget(null);return}
  /* v6.4: captura automática só com HP baixo */
- const capture=state.settings.capture==='low'&&f.kind==='wild';
+ const capture=capIntent(f);
  const autoBall=()=>{pendingMove=null;
   if(dist(f,player)>8.5*TILE){f.skip=nowSec+2;setTarget(null);return}
   if(!Object.keys(C.BALLS).some(k=>state.bag[k]>0)){toggleAuto(false,false);toast('Auto pausado • Compre bolas no Mart');return}
   throwBall(true);nextAttack=nowSec+.7};
- if(capture&&f.mon.hp<=maxHp(f.mon)*(state.settings.captureHp||20)/100)return autoBall();
+ if(capture&&f.mon.hp<=maxHp(f.mon)*(state.settings.captureHp||25)/100)return autoBall();
  if(pendingMove){
   if(pendingMove.auto&&nowSec-pendingMove.since>4){
    f.skip=nowSec+8;setTarget(null)
@@ -3656,6 +3701,12 @@ function drawNameplate(c,ent){
  if(mon.status){c.font='900 9.5px "Segoe UI",sans-serif';
   c.fillStyle='#f7d02c';c.strokeText(STATUS_PT[mon.status]||'',ent.x+bw/2+17,by+6);
   c.fillText(STATUS_PT[mon.status]||'',ent.x+bw/2+17,by+6);}
+ if(capIntent(ent)){const win=ratio<=(state.settings.captureHp||25)/100,cx=bx-11,cy=by+3,r=win?7+Math.sin(nowSec*10)*1.2:6;
+  if(win){c.save();c.shadowColor='#ffd23e';c.shadowBlur=10;}
+  c.fillStyle='#e3352c';c.beginPath();c.arc(cx,cy,r,Math.PI,0);c.fill();c.fillStyle='#f5f5f5';c.beginPath();c.arc(cx,cy,r,0,Math.PI);c.fill();
+  if(win)c.restore();
+  c.strokeStyle='#1b1b1b';c.lineWidth=1.4;c.beginPath();c.arc(cx,cy,r,0,7);c.moveTo(cx-r,cy);c.lineTo(cx+r,cy);c.stroke();
+  c.fillStyle='#fff';c.beginPath();c.arc(cx,cy,r*.32,0,7);c.fill();c.stroke();}
  if(ent===targetEnt){c.fillStyle='#ff3b30';
   const ay=y-24+Math.sin(nowSec*6)*3;
   c.beginPath();c.moveTo(ent.x-8,ay);c.lineTo(ent.x+8,ay);c.lineTo(ent.x,ay+11);
@@ -4102,7 +4153,10 @@ function updateTargetPlate(){
   '<div class="thp"><div style="width:'+clamp(mon.hp/max*100,0,100)+'%"></div></div>'+
   '<div class="tsub">'+sp.types.map(t=>C.TYPE_PT[t]).join(' / ')+' • HP '+mon.hp+'/'+max+
   (targetEnt.kind==='trainer-mon'?' • de '+targetEnt.trainer.def.name:' selvagem')+
-  (mon.status?' • '+(B.AILMENT_PT[mon.status]||mon.status):'')+'</div>';}
+  (mon.status?' • '+(B.AILMENT_PT[mon.status]||mon.status):'')+'</div>'+
+  (targetEnt.kind==='wild'?(()=>{const on=capIntent(targetEnt),win=on&&mon.hp<=max*(state.settings.captureHp||25)/100;
+   return '<button class="cap-tog'+(on?' on':'')+(win?' win':'')+'">'+(on?'<i class="mb"></i>Capturar':'⚔ Lutar')+'</button>'})():'');}
+$('target-plate').addEventListener('pointerdown',e=>{if(e.target.closest('.cap-tog')){e.preventDefault();toggleCapPick();}});
 function refreshHud(){
  if(!state)return;
  $('hud-name').textContent=state.name+(state.badges.length?'  🏅×'+state.badges.length:'');
@@ -4405,8 +4459,7 @@ function renderConfig(body){
   row.innerHTML='<div><b>'+label+'</b></div>';
   const b=document.createElement('button');b.textContent='Alternar';b.onclick=fn;
   row.appendChild(b);body.appendChild(row);return b;};
- mk('Captura automática • '+(state.settings.capture==='low'?'HP até '+(state.settings.captureHp||20)+'%':'Desligada'),()=>{
-  state.settings.capture=state.settings.capture==='low'?'':'low';state.settings.captureHp ||= 20;renderMenu();autosave()});
+ mk('Selo de captura • '+CAP_MODES[capMode()].icon+' '+CAP_MODES[capMode()].name+' • HP até '+(state.settings.captureHp||25)+'%',()=>{cycleCapMode();renderMenu()});
  mk('Distância da câmera • '+Math.round(100/zoomScale)+'%',()=>{
   const steps=[1.3,1,.85,.7];setZoomScale(steps[(steps.findIndex(v=>Math.abs(v-zoomScale)<.02)+1)%steps.length]);renderMenu();autosave()});
  mk('Som: '+(A.isMuted()?'desligado':'ligado'),()=>{
@@ -4470,6 +4523,7 @@ window.addEventListener('keydown',e=>{
  if(k==='t')toggleAuto();
  else if(k>='1'&&k<='4')playerUseMove(parseInt(k,10)-1);
  else if(k==='b')throwBall();
+ else if(k==='c')toggleCapPick();
  else if(k==='v'){const balls=Object.keys(C.BALLS).filter(b=>state.bag[b]>0);
   if(balls.length){const i=balls.indexOf(selectedBall);
    selectedBall=balls[(i+1)%balls.length];refreshBallLabel();
@@ -4569,7 +4623,7 @@ LOOKS.seraphine={skin:'#f3d3b6',hair:'#fff2c4',shirt:'#f7f1ff',pants:'#c9a227',c
 Object.assign(SPEAKERS,{ignis:{name:'Ignis • Elite dos Quatro',look:LOOKS.ignis},marina:{name:'Marina • Elite dos Quatro',look:LOOKS.marina},
  morrigan:{name:'Morrigan • Elite dos Quatro',look:LOOKS.morrigan},kael:{name:'Titã Kael • Elite dos Quatro',look:LOOKS.kael},
  seraphine:{name:'Campeã Seraphine',look:LOOKS.seraphine}});
-/* v7.5 • Liga Mítica: Elite dos Quatro e Campeã com Pokémon míticos e lendários. */
+/* v7.6 • Liga Mítica: Elite dos Quatro e Campeã com Pokémon míticos e lendários. */
 const LEAGUE=[
  {id:'lg_e1',leagueOrder:0,name:'Elite Ignis',x:62,y:13,look:LOOKS.ignis,color:'#ff7a12',reward:15000,
   dialog:'Que as chamas decidam!',party:[[244,55],[146,56],[494,57],[721,58]]},
@@ -4628,7 +4682,7 @@ const STORY=[
     {t:'Por que eu?',reply:[L('lumen','Porque seu parceiro confia em você. Os ecos respondem a laços assim. Tome estas Poké Balls.')]}]}],
   reward:{items:{'poke-ball':5,'potion':2}}},
  {ch:'Prólogo • Um Eco em Aurora',goal:'Capture 2 Pokémon selvagens',type:'capture',n:2,
-  intro:[L('lumen','Capture dois Pokémon. Use a Poké Ball (B) quando o HP deles estiver baixo, ou ligue a captura automática no Filtro.')],
+  intro:[L('lumen','Capture dois Pokémon. Veja a mini Poké Ball sobre o nome dos selvagens: com ela, seu parceiro segura o golpe final e a Poké Ball sai sozinha quando o HP fica baixo.')],
   done:[L('lumen','Os dados chegaram! Espere… há um sinal estranho vindo da Planície Oeste. Parece… uma máquina drenando energia.')]},
  {ch:'Prólogo • Um Eco em Aurora',goal:'Investigue o sinal na Planície Oeste',type:'defeat',npc:'s_grunt1',
   talk:[L('recruta','Ei, pirralho! A Ordem do Eclipse está medindo os ecos daqui. Dê o fora!'),
@@ -5078,7 +5132,8 @@ function bootWorld(){
  }
  state.settings ||= {};delete state.settings.hunt;
  if(state.settings.capture&&state.settings.capture!=='low'){state.settings.captureHp=state.settings.capture==='weak'?50:20;state.settings.capture='low'}
- state.settings.captureHp ||= 20;setZoomScale(state.settings.zoom||1);
+ state.settings.captureHp ||= 25;setZoomScale(state.settings.zoom||1);
+ if(!CAP_MODES[state.settings.capMode])state.settings.capMode=state.settings.capture==='low'?'all':'new';refreshCapChip();
  stateTick=0;
  for(const p of state.party.concat(state.box)){p.tier ||=5;study(p)}
  state.bossTimes||={};
@@ -5163,7 +5218,7 @@ function frame(ts){
   updateSpawns(dt);
   for(const e of wilds.slice())if(Math.abs(e.x-player.x)<26*TILE)updateWild(e,dt);
   for(const e of trainerMons.slice())updateTrainerMon(e,dt);
-  autoBattle();updateActive(dt);shinyTick();storyTick(dt);
+  autoBattle();capReflex();updateActive(dt);shinyTick();storyTick(dt);
   updateProjectiles(dt);updateBalls(dt);updateFx(dt);updateAmbient(dt);
   for(const e of wilds.concat(trainerMons,activeEnt?[activeEnt]:[])){
    if(e.flash>0)e.flash-=dt;
@@ -5193,7 +5248,7 @@ requestAnimationFrame(frame);
 })();
 
 </script>
-<script>/* v7.5: guarda uma cópia para abrir sem internet (só quando hospedado) */
+<script>/* v7.6: guarda uma cópia para abrir sem internet (só quando hospedado) */
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>

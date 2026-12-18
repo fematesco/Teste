@@ -150,7 +150,7 @@ function climaFrame(dt) {
   if (scene.fog.density !== clFogLast) clFogBase = scene.fog.density
   scene.fog.density = clFogLast = clFogBase * (1 + .9 * rain + .25 * cloud)
  } catch (e) {}
- let show = !off && fx !== 'simples' && rain > .02 && !(typeof VIDA !== 'undefined' && VIDA.inOwn)
+ let show = !off && fx !== 'simples' && window.GFX_CHUVA !== 'simples' && rain > .02 && !(typeof VIDA !== 'undefined' && VIDA.inOwn)
  if (clRain) { clRain.visible = show; if (show) { CLU.amt.value = rain; CLU.time.value = elapsed; CLU.cpos.value.copy(cam.position) } }
  climaSound(off ? 0 : rain)
  climaHud()

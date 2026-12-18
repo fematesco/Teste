@@ -18,10 +18,41 @@ Jogo de gerenciamento de vida em mundo aberto (Three.js) na Ilha do Governador, 
   - `node tests/transito.test.js`: carro contorna obstáculo, ninguém fica preso, semáforos abrem e fecham.
   - `node tests/p2.test.js`: entregas com rota, carrinho de lanche, compra de empresa, semana do negócio, fluxo de caixa, save, pedestres no sinal e mão única.
   - `node tests/p3.test.js`: clima e noite, calendário de eventos (movimento sobe e volta), notícias com GPS, índice dos bairros, fases dos filhos, sucessão, receitas, conserto, animais, mecânico, balcão, pesca e save.
+  - `node tests/p4.test.js`: filhos pela cidade, visita dentro de casa, cinco espécies de animais, carro do cliente na rua, salário por bairro, perfis gráficos, acessibilidade (texto, contraste, leitor de tela, legendas, teclas), som ambiente e PWA offline.
   - `node tests/empresas.test.js`: aba Empresas (busca, filtros, ordenação), consequências diárias, notícias, save e celular.
   - Todos aceitam o arquivo como argumento, por exemplo `node tests/empresas.test.js $PWD/vida-na-ilha-sem-ia.html`.
   - `node tests/perf.test.js`: compara o desempenho com a v15.
+- **Instalar / offline e pacote:** servido por http(s) (GitHub Pages, `python3 -m http.server`), o jogo pode ser instalado e abre sem internet (`manifest.webmanifest`, `sw.js`, `icons/`). `python3 tools/build.py --pacote` gera `dist/vida-na-ilha/` e `dist/vida-na-ilha.zip` para qualquer servidor estático, conferidos sem chave.
+- **Manuais:** `docs/MANUAL.md` (jogador) e `docs/DESENVOLVIMENTO.md` (arquitetura, build, módulos, eventos, save, desempenho, testes).
 - **Documentos:** `docs/ETAPAS.md` traz o relatório de cada etapa do plano de evolução; `docs/AUDITORIA.md`, a auditoria do código; `assets/CREDITS.md`, os créditos da arte.
+
+## Versão 22 (P3+ e etapa P4): a família na rua e o polimento
+
+- **👧 Filhos pela cidade:**
+  - nos dias de semana as crianças saem de casa e **andam pela calçada até a escola real mais próxima**: Escola Municipal até 14 anos, colégio depois. Ficam lá até 12h30 e voltam a pé;
+  - irmãos andam lado a lado e não um em cima do outro;
+  - adolescentes encontram amigos na praça no fim da tarde; no fim de semana as crianças brincam na calçada;
+  - você vê cada filho na rua com o nome em cima, e ele cumprimenta quando você passa perto;
+  - ☰ → Família → "Na rua agora" mostra onde cada um está, com GPS.
+- **🏠 Visitas ao vivo:** na hora marcada, com você em casa, a visita **aparece dentro da casa 3D** e anda pelos cômodos. Toque nela para conversar, servir comida da despensa, ver TV juntos ou encerrar.
+- **🐾 Mais animais:**
+  - além de cão e gato: **coelho, calopsita (na gaiola) e tartaruga**;
+  - cães com raça (vira-lata, vira-lata caramelo, salsicha, poodle, pastor e labrador), orelhas, coleira e manchas;
+  - cada espécie tem modelo, comida, brincadeira, espaço mínimo e kit de adoção próprios.
+- **🔧 Carro do cliente na rua:** no bico de mecânico (ou no turno da oficina), o carro do cliente **fica estacionado no meio-fio** com um cone, e o dono espera ao lado. Depois do conserto ele entra e vai embora dirigindo.
+- **🏘️ Salário pelo bairro:**
+  - as vagas pagam conforme o índice do bairro da empresa, mostrado como "(Bairro +x%)";
+  - na virada do mês o seu salário acompanha a valorização. Ele nunca é reduzido por isso.
+- **⚙️ Perfis gráficos** (☰ → Jogo → Gráficos):
+  - Automático, Econômico, Equilibrado ou Alto: resolução, sombras, quantidade de carros e pessoas, neblina, distância de visão e chuva;
+  - o automático detecta o aparelho e desce um nível sozinho se ficar lento.
+- **♿ Acessibilidade** (☰ → Jogo → Acessibilidade):
+  - texto 115% ou 130%, alto contraste e menos movimento;
+  - legendas dos sons e avisos mais longos, lidos pelo leitor de tela;
+  - perguntas pelo teclado (1–9);
+  - **todas as teclas remapeáveis**.
+- **🔊 Som ambiente:** mar na orla, cidade e gente, pássaros de dia, grilos à noite e batucada nos eventos festivos, com volume próprio.
+- **📲 Instalar e jogar offline (PWA)**, **pacote estático** (`--pacote`), **manual do jogador** e **guia de desenvolvimento**.
 
 ## Versão 21 (etapa P3): profundidade
 

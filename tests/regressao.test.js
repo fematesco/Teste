@@ -26,8 +26,8 @@ async function run(b, label, ctxOpts) {
  let v = await p.evaluate(() => DI.hero.v); await p.evaluate(() => { keys.w = false })
  let d = await p.evaluate(a => Math.hypot(x - a[0], t - a[1]), a)
  ok(v > 3 && d > .3, label + ': anda', {v: +v.toFixed(1), d: +d.toFixed(1)})
- // dirigir: entra num carro e acelera
- let car = await p.evaluate(() => { DI.money += 0; vidaGiveCar({kind: 1, color: 0xffffff, year: 2015, km: 1000}, x + 4, t, yaw); let m = vidaMineStatic(); if (m) { x = m.x - 1; t = m.z }; return !!m })
+ // dirigir: entra num carro estacionado no meio da rua mais próxima e acelera ao longo dela
+ let car = await p.evaluate(() => { DI.money += 0; let q = near(x, t), r = q.s, ya = Math.atan2(r.sin, r.cos); vidaGiveCar({kind: 1, color: 0xffffff, year: 2015, km: 1000}, q.X, q.Z, ya); let m = vidaMineStatic(); if (m) { x = m.x - Math.cos(ya) * 1.5; t = m.z + Math.sin(ya) * 1.5 }; return !!m })
  await p.waitForTimeout(500)
  await p.evaluate(() => { VIDA.cnh = VIDA.cnh || {}; VIDA.cnh.has = true; v6action() }); await p.waitForTimeout(800)
  let inCar = await p.evaluate(() => !onFoot)

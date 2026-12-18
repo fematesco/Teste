@@ -720,12 +720,12 @@ Para jogar: abra o HTML.
 
 - **Clima:** não há relâmpago, vento nem poças desenhadas; a chuva não molha os carros.
 - **Calendário:** os eventos são fixos (9 tipos); a IA ainda não cria eventos novos.
-- **Visitas:** ainda não entram na casa 3D como figuras.
-- **Família:** os filhos não saem pela cidade como moradores visíveis.
+- **Visitas:** ainda não entram na casa 3D como figuras (resolvido na P3+).
+- **Família:** os filhos não saem pela cidade como moradores visíveis (resolvido na P3+).
 - **Sucessão:** só para filho adulto; não há herança dividida entre irmãos.
-- **Animais:** só cão e gato, com um modelo simples de blocos; o gato não sai de casa.
-- **Mecânico:** o carro do cliente não aparece na rua; o diagnóstico é por painel.
-- **Bairros:** o índice não muda o salário das vagas.
+- **Animais:** só cão e gato, com um modelo simples de blocos; o gato não sai de casa (resolvido na P3+: cinco espécies).
+- **Mecânico:** o carro do cliente não aparece na rua; o diagnóstico é por painel (o carro na rua foi resolvido na P3+).
+- **Bairros:** o índice não muda o salário das vagas (resolvido na P3+).
 
 ### Próximos passos (P4 · Polimento)
 
@@ -735,3 +735,170 @@ Para jogar: abra o HTML.
 - Otimização.
 - PWA e pacote estático.
 - Documentação final.
+
+---
+
+## P3+ · O que faltava da P3 (versão 22)
+
+### O que funciona
+
+- **Filhos pela cidade** (`src/life/familia-cidade.js`):
+  - cada filho tem um plano do dia reproduzível, calculado pela semente, pelo dia e pela fase;
+  - **dia de semana:** sai de casa entre 6h e 7h, anda pela calçada até a escola real mais próxima (Escola Municipal até 14 anos, colégio depois, ou escola particular), fica até 12h30 e volta;
+  - **adolescentes:** encontram amigos na praça das 16h às 18h em alguns dias;
+  - **fim de semana:** as crianças brincam na calçada das 16h às 17h30;
+  - a rota é a rota a pé real, deslocada para a calçada; irmãos andam lado a lado com saídas escalonadas;
+  - a figura aparece até 260 m do jogador, com o nome em cima, e cumprimenta ao passar perto (uma vez por dia, com ganho de convívio);
+  - "Onde está" e ☰ → Família → "Na rua agora" mostram o trecho do plano, com GPS.
+- **Visitas ao vivo:**
+  - na hora da visita, com o jogador em casa, a casa abre e a visita entra na cena 3D como figura que anda pelos cômodos, com o nome;
+  - tocar nela abre conversar, servir comida da despensa, ver TV juntos ou encerrar;
+  - a visita termina no horário ou se o jogador sair;
+  - a agenda marca o compromisso como cumprido.
+- **Animais:**
+  - cinco espécies: cão (seis raças conforme o porte), gato, coelho, calopsita e tartaruga;
+  - cada espécie tem modelo 3D procedural próprio (orelhas, cauda, coleira e manchas por raça), nome, comida, brincadeira, espaço mínimo e kit;
+  - a calopsita fica numa gaiola fixa;
+  - as geometrias são compartilhadas entre os animais.
+- **Carro do cliente do mecânico:**
+  - um carro da frota (modelo pelo nome do carro do cliente) estaciona no meio-fio da rua mais próxima, do lado certo e alinhado à rua, com o dono ao lado e um cone atrás;
+  - depois do conserto o carro acelera e some em até 7 s ou 70 m;
+  - o carro é removido se o trabalho for abandonado.
+- **Salário pelo bairro** (`src/world/bairros.js`):
+  - as vagas recebem o fator `1 + (índice − 1) × 0,5` do bairro da empresa;
+  - na virada do mês o salário atual sobe com o bairro e nunca desce por causa do índice; quando o índice cai, o jogo só avisa.
+
+### Arquivos
+
+- **Novo:** `src/life/familia-cidade.js`.
+- **Alterados:** `src/life/pets.js`, `src/careers/oficio.js`, `src/world/bairros.js`, `tools/build.py`.
+
+---
+
+## P4 · Polimento (versão 22)
+
+### O que funciona
+
+- **Perfis gráficos** (`src/ui/graficos.js`, `src/patches/p4.py`):
+
+  | | Econômico | Equilibrado | Alto |
+  |---|---|---|---|
+  | Pixel ratio máximo | 1 | 1,5 | 2 |
+  | Sombras | desligadas | 1024 | 2048 |
+  | Carros / pessoas | 20 / 24 | 32 / 40 | 44 / 56 |
+  | Distância de visão | 650 m | 950 m | 1200 m |
+  | Raio dos blocos de detalhe | 180 m | 235 m | 285 m |
+  | Chuva | simples | normal | normal |
+
+  - **Automático:** detecta GPU (WebGL), memória e núcleos. GPU por software ou aparelho fraco começa no Econômico.
+  - **Vigia de fps:** desce um nível depois de 3 janelas seguidas de 4 s abaixo de 17 fps (24 fps no Alto). Só age no automático.
+- **Acessibilidade** (`src/ui/acessibilidade.js`):
+  - texto 115% ou 130%, alto contraste e menos movimento (sem animações e chuva simples);
+  - região aria-live: avisos, notas e títulos de perguntas são lidos;
+  - avisos mais longos (6 s);
+  - legendas para efeitos e som ambiente;
+  - perguntas com foco no primeiro botão e teclas 1–9;
+  - rótulos ARIA nos painéis;
+  - **remapeamento de teclas** para andar, ação, celular, mapa, pausa, câmera e som.
+- **Som ambiente** (`src/audio/ambiente.js`):
+  - mar com ondas perto da água (amostra o terreno a 35, 80 e 140 m);
+  - cidade conforme os carros e pessoas por perto, e gente nos eventos;
+  - pássaros de manhã e à tarde, grilos à noite, batucada (104 bpm) nos eventos festivos;
+  - tudo sintetizado, sem arquivos de áudio;
+  - volume próprio;
+  - silêncio dentro de casa, na pausa ou com o som desligado.
+- **PWA** (`src/pwa/`, `tools/icones.py`):
+  - `manifest.webmanifest`, `sw.js` (cache versionado pelo hash dos builds; rede primeiro para as páginas, cache para o resto) e ícones originais;
+  - só liga em http(s) e quando o manifest existe; em `file://` e no artefato não faz nada;
+  - botão de instalação na aba Jogo;
+  - o `ai.config.local.js` nunca vai para o cache.
+- **Pacote estático:** `python3 tools/build.py --pacote` gera `dist/vida-na-ilha/` (os dois HTML, manifest, sw.js, ícones, assets, manual e LEIAME) e o `.zip`. O build recusa `AIza`, a chave local ou qualquer `*.local.js`.
+- **Documentação:** `docs/MANUAL.md` (jogador) e `docs/DESENVOLVIMENTO.md` (arquitetura, build, ganchos, save, eventos, convenções do mundo, desempenho, acessibilidade, testes, publicação).
+
+### Arquivos
+
+- **Novos:**
+  - `src/patches/p4.py`;
+  - `src/ui/graficos.js`, `src/ui/acessibilidade.js`;
+  - `src/audio/ambiente.js`;
+  - `src/pwa/pwa.js`, `src/pwa/sw.js`, `src/pwa/manifest.webmanifest`;
+  - `tools/icones.py`, `icons/`, `manifest.webmanifest`, `sw.js`;
+  - `docs/MANUAL.md`, `docs/DESENVOLVIMENTO.md`;
+  - `tests/p4.test.js`.
+- **Alterados:** `src/world/clima.js` (chuva simples), `tools/build.py` (PWA e `--pacote`), `README.md`, `.gitignore` (`dist/`).
+
+### Como rodar e testar
+
+```
+python3 tools/build.py --pacote
+node tests/p4.test.js
+node tests/p4.test.js $PWD/vida-na-ilha-sem-ia.html
+cd dist/vida-na-ilha && python3 -m http.server   # http://localhost:8000 → instalar / offline
+```
+
+### Testes executados (P3+ e P4)
+
+- **`p4.test.js`:** 26 de 26 ok nos dois builds. Cobre:
+  - build sem chave e arquivos do PWA;
+  - plano do dia da filha (ida → escola → volta) e escola certa por idade;
+  - figura da criança na rua;
+  - carro do cliente estacionado, saindo e sumindo;
+  - salário pelo bairro (sobe, não desce);
+  - cinco espécies com modelos diferentes;
+  - visita na cena 3D e o menu dela;
+  - três perfis gráficos, detecção automática e vigia de fps;
+  - classes de acessibilidade, aria-live, legenda, foco e tecla 2 nas perguntas, tecla remapeada;
+  - aba Jogo;
+  - som ambiente com mar na orla e silêncio no interior;
+  - configurações mantidas depois de recarregar;
+  - service worker com cache e **o jogo abrindo offline**;
+  - nenhum erro na página.
+- **Suíte completa, versão com IA:** `p0` (24), `p1` (28), `p2` (24), `p3` (29), `regressao` (18), `transito` (7), `empresas` (17), `conversa` (11), `ai` (34), `ride` (21) e `perf`, todos ok.
+- **Suíte completa, versão sem IA:** `p4`, `p0`, `p1`, `p2`, `p3`, `regressao`, `transito`, `conversa` e `empresas`, todos ok.
+- **Falha intermitente:** o `p3` foi rodado 7 vezes na versão com IA, depois do ajuste. Em 6 passou inteiro e em 1 teve uma verificação falhando, que não foi registrada no log. A causa não foi identificada.
+- **Dois testes antigos ajustados:**
+  - **`p3`:** escolhe o perfil Equilibrado antes de conferir as partículas de chuva, porque o Econômico, escolhido sozinho na GPU por software, usa chuva simples de propósito;
+  - **`regressao`:** o carro de teste agora nasce no meio da rua mais próxima. Com mais quadros/s o jogador andava mais longe e o carro nascia na calçada, contra a parede, e chegava a atropelar um pedestre (multa de R$ 2.935, regra antiga do jogo).
+- **Chave:** a chave do `ai.config.local.js` não aparece em nenhum arquivo do repositório, no histórico do Git, nos dois HTML nem no `dist/`; 0 ocorrências de `AIza`.
+
+### Medições (`tests/perf.test.js`, Chromium sem GPU)
+
+| | v21 | v22 |
+|---|---|---|
+| Inicialização | 6,6 s | 5,8 s |
+| Quadros/s parado / andando | 2,8 / 3,0 | 4,0 / 4,6 |
+| Memória JS | 141 MB | 133 MB |
+| Draw calls | 145 | 143 |
+
+- **Perfil usado:** na v22 o automático escolhe Econômico nessa máquina (GPU por software). O ganho vem do perfil: sem sombras, menos carros e pessoas, visão mais curta.
+- **Medição:** o Chromium sem GPU varia ±0,2 quadros/s entre execuções.
+- **Aparelhos reais:** não houve medição em celular ou em GPU de verdade nesta etapa.
+
+### Limitações
+
+- **Filhos:**
+  - andam pela calçada, mas não atravessam na faixa nem esperam o sinal;
+  - dentro da escola não são desenhados;
+  - não pegam ônibus.
+- **Visitas:** a visita anda pela casa, mas não senta nem usa os móveis.
+- **Animais:**
+  - os modelos são procedurais e simples, sem esqueleto;
+  - só o cão sai à rua.
+- **Carro do cliente:** é desenhado parado; ninguém o dirige até a oficina.
+- **Acessibilidade:**
+  - o leitor de tela lê avisos e perguntas, mas não descreve a cena 3D;
+  - o celular não tem navegação completa só por Tab.
+- **Som ambiente:** é sintetizado, não há gravações; não há som de chuva nem de motor dos outros carros.
+- **PWA:**
+  - não funciona em `file://` nem dentro do artefato do Claude;
+  - a IA continua precisando de internet;
+  - o Worker da IA ainda não foi publicado: precisa de uma conta Cloudflare.
+
+### Próximos passos
+
+- **Para jogar com IA pelo GitHub Pages:**
+  1. publicar o Worker (`server/`);
+  2. pôr o segredo `GEMINI_API_KEY` nele;
+  3. configurar o endpoint.
+- **Desempenho:** medir num celular de verdade e ajustar os limites dos perfis.
+- **Mundo:** dar uso de móveis às visitas, deixar os filhos atravessarem na faixa e acrescentar som de chuva.

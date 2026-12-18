@@ -93,7 +93,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 const T=THREE,$=id=>document.getElementById(id),{sin,cos,abs,min,max,sqrt,atan2,hypot,PI}=Math,cl=(x,a,b)=>max(a,min(b,x)),scene=new T.Scene,cam=new T.PerspectiveCamera(57,1,.1,950),ren=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
 document.body.append(ren.domElement)
 let mobile=matchMedia('(pointer:coarse)').matches
-function resize(){cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?72:55;cam.updateProjectionMatrix();ren.setPixelRatio(min(devicePixelRatio,Math.sqrt(1572864/(innerWidth*innerHeight)),1.75)*(window.gq||1));ren.setSize(innerWidth,innerHeight)}
+function resize(){cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?72:55;cam.updateProjectionMatrix();ren.setPixelRatio(min(devicePixelRatio,Math.sqrt(1572864/(innerWidth*innerHeight)),(window.GFX_PR||1.75))*(window.gq||1));ren.setSize(innerWidth,innerHeight)}
 onresize=resize;resize()
 let seed=125,rand=()=> (seed=seed*16807%2147483647)/2147483647
 const loader=new T.TextureLoader(),tex={}
@@ -1337,7 +1337,7 @@ function v5Tick(dt){
  // qualidade adaptativa (resolução)
  if(running&&dt>0){fpsAcc+=dt;fpsN++
   if(fpsAcc>2.5){let avg=fpsAcc/fpsN,old=gq;fpsAcc=fpsN=0
-   if(avg>1/38&&gq>.6)gq=max(.6,gq-.1);else if(avg<1/56&&gq<1)gq=min(1,gq+.05)
+   if(avg>1/38&&gq>(window.GFX_GQMIN||.6))gq=max(window.GFX_GQMIN||.6,gq-.1);else if(avg<1/56&&gq<1)gq=min(1,gq+.05)
    if(old!==gq){window.gq=gq;resize()}}}
 }
 // ---------- lojas, mercados e bairros ----------
@@ -1496,7 +1496,7 @@ function streamOld(){
  if(lastBlock===i+','+j)return
  lastBlock=i+','+j
  let wanted=new Set()
- for(let u=i-2;u<=i+2;u++)for(let v=j-2;v<=j+2;v++){if(hypot(x-u*96-48,t-v*96-48)>235)continue;
+ for(let u=i-2;u<=i+2;u++)for(let v=j-2;v<=j+2;v++){if(hypot(x-u*96-48,t-v*96-48)>(window.GFX_BLK||235))continue;
  let key=u+','+v;wanted.add(key)
  if(!cached.has(key))cached.set(key,createBlock(u,v))
  }
@@ -2389,7 +2389,7 @@ function frame(now){
  v6cam();cam.position.y=max(cam.position.y,H(cam.position.x,-cam.position.z)+1.13)
  cam.lookAt(x+4*s7,y-(onFoot?-.3:portrait?.81:[.56,1.16,.37][cameraMode]),-t-4*c7)
  }
- scene.fog.density=vista>=0?.0032:.0052;cam.fov=fov;cam.updateProjectionMatrix()
+ scene.fog.density=(vista>=0?.0032:.0052)*(window.GFX_FOG||1);cam.fov=fov;cam.updateProjectionMatrix()
  sky.position.copy(cam.position);skylineMesh.position.set(x,92,-t)
  sun.position.set(x+36,y+40,-t-26);sun.target.position.set(x,y,-t-8);sun.target.updateMatrixWorld()
 
@@ -4848,7 +4848,7 @@ function popTick(){
  let t1=performance.now()
  for(let c of cand){
   if(performance.now()-t1>(first?120:2.2))break
-  if(c.m===2&&nc>=36||c.m!==2&&nw>=44)continue
+  if(c.m===2&&nc>=(window.GFX_CARS||36)||c.m!==2&&nw>=(window.GFX_PEDS||44))continue
   if(c.m===2){if(spawnCarLeg(c,first))nc++}
   else if(spawnWalkLeg(c,first))nw++
  }
@@ -13720,7 +13720,7 @@ function climaFrame(dt) {
   if (scene.fog.density !== clFogLast) clFogBase = scene.fog.density
   scene.fog.density = clFogLast = clFogBase * (1 + .9 * rain + .25 * cloud)
  } catch (e) {}
- let show = !off && fx !== 'simples' && rain > .02 && !(typeof VIDA !== 'undefined' && VIDA.inOwn)
+ let show = !off && fx !== 'simples' && window.GFX_CHUVA !== 'simples' && rain > .02 && !(typeof VIDA !== 'undefined' && VIDA.inOwn)
  if (clRain) { clRain.visible = show; if (show) { CLU.amt.value = rain; CLU.time.value = elapsed; CLU.cpos.value.copy(cam.position) } }
  climaSound(off ? 0 : rain)
  climaHud()
@@ -14183,6 +14183,52 @@ PH_EXT.push((tab, h, {row}) => {
  return h + '</div>'
 })
 
+// ---------- salários: vagas acompanham o bairro da empresa (meia elasticidade) ----------
+// Bairro mais caro paga um pouco mais; o salário de quem já trabalha só é reajustado para cima na
+// virada do mês (salário não é reduzido). Metade da variação do índice passa para o salário.
+const BAI_SAL_K = .5
+function baiDaEmpresa(e) {
+ try { if (empInit() && EMPM.bairro[e]) return EMPM.bairro[e] } catch (er) {}
+ try { let p = POP.empP[e]; return baiDe(POP.PX[p], POP.PZ[p]) } catch (er) { return null }
+}
+function baiSalK(b) { return 1 + (baiIdx(b) - 1) * BAI_SAL_K }
+let vidaVagas24 = vidaVagas
+vidaVagas = function () {
+ let novo = !(VIDA.vg && VIDA.vg.day === CLK.day)
+ let l = vidaVagas24.apply(this, arguments)
+ if (novo) try {
+  for (let v of l) { let b = baiDaEmpresa(v.e); if (!b) continue; v.bai = b; v.sal = Math.round(v.sal * baiSalK(b) / 10) * 10 }
+  l.sort((a, c) => a.sal - c.sal)
+ } catch (e) { console.error(e) }
+ return l
+}
+function baiReajusteSalario(old) {
+ let J = VIDA.job; if (!J || J.e == null) return null
+ let b = baiDaEmpresa(J.e); if (!b) return null
+ let k = 1 + (baiIdx(b) / (old[b] || 1) - 1) * BAI_SAL_K
+ if (k <= 1.0005) { vidaNote('💼 Salário mantido em ' + money(J.sal) + ': o índice de ' + b + ' não subiu este mês (salário não é reduzido).'); return 0 }
+ let novo = Math.round(J.sal * k / 10) * 10
+ if (novo > J.sal) { vidaNote('💼 Reajuste pelo custo de vida de ' + b + ': ' + money(J.sal) + ' → ' + money(novo) + ' por mês.'); J.sal = novo }
+ return novo
+}
+let baiVirouMes24 = baiVirouMes
+baiVirouMes = function (m0, m1, old) {
+ let r = baiVirouMes24.apply(this, arguments)
+ if (m1 > m0) try { baiReajusteSalario(old || {}) } catch (e) { console.error(e) }
+ return r
+}
+// a aba Trabalho mostra o bairro e o ajuste na vaga
+PH_EXT.push((tab, h) => {
+ if (tab !== 'trab' || !VIDA.on || !VIDA.vg) return h
+ for (let v of VIDA.vg.list) {
+  if (!v.bai) continue
+  let pct = Math.round((baiSalK(v.bai) - 1) * 1000) / 10
+  if (!pct) continue
+  let s = money(v.sal); if (h.includes(s) && !h.includes(s + ' <small>(')) h = h.replace(s, s + ' <small>(' + v.bai + ' ' + (pct > 0 ? '+' : '') + String(pct).replace('.', ',') + '%)</small>')
+ }
+ return h
+})
+
 // ===== módulo: life/familia.js =====
 // ===================== P3 · família, idade, aposentadoria e sucessão =====================
 // Calendário biológico configurável (padrão: 28 dias de jogo = 1 ano de idade). Idade do jogador
@@ -14473,13 +14519,51 @@ const MEC_CARROS = ['Hatch popular', 'Sedã popular', 'Perua clássica', 'Picape
 function mecCarro(seed) {
  let f = MEC_F[Math.floor(srand('mecF', seed) * MEC_F.length)]
  let car = MEC_CARROS[Math.floor(srand('mecC', seed) * MEC_CARROS.length)]
- let dono = 'Cliente'; try { let r = Math.floor(srand('mecD', seed) * POP.N); dono = popName(r).first } catch (e) {}
- return {f, car, dono, seed, testes: [], min: 35}
+ let dono = 'Cliente', fem = false; try { let r = Math.floor(srand('mecD', seed) * POP.N), nm = popName(r); dono = nm.first; fem = !!nm.fem } catch (e) {}
+ return {f, car, dono, fem, seed, testes: [], min: 35}
 }
+// ---------- o carro do cliente na rua ----------
+// Fica estacionado no meio-fio em frente à oficina (no turno) ou onde você está (bico), com o
+// dono ao lado e um cone; consertado, sai andando pela rua. É um carro parado do próprio trânsito.
+var MEC3D = null
+function mecKind(nome) { let i = fleet.findIndex(f => f && f.desc && f.desc.startsWith(nome)); return i >= 0 ? i : 1 }
+function mecCarroMostra(C) {
+ mecCarroSome()
+ try {
+  let [X0, Z0] = MAN && MAN.modo === 'turno' && VIDA.job ? jobDoor() : [x, t]
+  let q = near(X0, Z0); if (!q.s) return
+  let s = q.s, side = (X0 - q.X) * s.cos - (Z0 - q.Z) * s.sin >= 0 ? 1 : -1, L = side * Math.max(1, s.w - 1.1)
+  let along = 4 * (srand('mecP', C.seed) < .5 ? 1 : -1)
+  let X = q.X + s.cos * L + s.sin * along, Z = q.Z - s.sin * L + s.cos * along, a = side > 0 ? Math.atan2(s.sin, s.cos) : Math.atan2(-s.sin, -s.cos)
+  let kind = mecKind(C.car), cor = vehicleColours[Math.floor(srand('mecCor', C.seed) * vehicleColours.length)]
+  let o = staticCar(kind, cor, X, Z, a, {keep: true, curb: 1, mec: 1})
+  let fem = !!C.fem, dono = personMesh(C.seed * 7 + 1, 1, fem), ox = X + Math.cos(a) * 1.9 * side, oz = Z - Math.sin(a) * 1.9 * side
+  dono.position.set(ox, H(ox, oz), -oz); dono.rotation.y = Math.atan2(X - ox, -(Z - oz)); scene.add(dono)
+  let cone = new T.Mesh(new T.ConeGeometry(.22, .6, 10), new T.MeshLambertMaterial({color: 0xff7a1a})), l = fleet[kind].l + 1.2
+  let cx = X - Math.sin(a) * l, cz = Z - Math.cos(a) * l; cone.position.set(cx, H(cx, cz) + .3, -cz); scene.add(cone)
+  MEC3D = {o, dono, cone, X, Z, a, v: 0, sai: 0}
+ } catch (e) { console.error(e) }
+}
+function mecCarroSome() {
+ let M = MEC3D; if (!M) return
+ MEC3D = null
+ try { let i = flow.indexOf(M.o); if (i >= 0) flow.splice(i, 1); scene.remove(M.dono); scene.remove(M.cone) } catch (e) {}
+}
+function mecCarroSai() { if (MEC3D && !MEC3D.sai) { MEC3D.sai = .01; MEC3D.v = 3; scene.remove(MEC3D.cone) } }
+function mecFrame(dt) {
+ let M = MEC3D; if (!M || !M.sai) return
+ dt = Math.min(dt, .1)
+ if (M.dono.parent) scene.remove(M.dono)          // o dono entrou no carro
+ M.v = Math.min(9, M.v + dt * 3); M.sai += dt
+ M.o.x += Math.sin(M.a) * M.v * dt; M.o.z += Math.cos(M.a) * M.v * dt
+ if (M.sai > 7 || Math.hypot(M.o.x - M.X, M.o.z - M.Z) > 70) mecCarroSome()
+}
+let v6Draw26 = v6Draw
+v6Draw = function (dt) { let r = v6Draw26.apply(this, arguments); try { mecFrame(dt) } catch (e) { console.error(e) } return r }
 function mecTela() {
  let S = MAN, C = S.cur, lv = typeof skLevel === 'function' ? skLevel('mecanica') : 0
  let pistas = C.testes.map(id => { let T = MEC_T.find(q => q[0] === id); return '• ' + T[1].slice(2) + ': <b>' + C.f.t[id] + '</b>' }).join('<br>')
- let h = '<small>' + manCab() + '</small><p><b>' + C.car + '</b> de ' + C.dono + '.<br>Reclamação: “' + C.f.s.join('” e “') + '”.</p>' + (pistas ? '<p>' + pistas + '</p>' : '') +
+ let h = '<small>' + manCab() + '</small><p><b>' + C.car + '</b> de ' + C.dono + (MEC3D ? ' <small>(estacionado na rua, com o cone)</small>' : '') + '.<br>Reclamação: “' + C.f.s.join('” e “') + '”.</p>' + (pistas ? '<p>' + pistas + '</p>' : '') +
   '<p><small>Cada teste gasta tempo. ' + (lv >= 25 ? 'Com Mecânica ' + lv + ', o primeiro teste é grátis. ' : '') + 'Depois, escolha o reparo.</small></p>'
  let b = MEC_T.filter(T => !C.testes.includes(T[0])).map(T => ({t: T[1] + ' (' + T[2] + ' min)', cls: 'alt', fn: () => { if (!(lv >= 25 && !C.testes.length)) C.min += T[2]; C.testes.push(T[0]); mecTela() }}))
  b.push({t: '🛠️ Escolher o reparo', cls: 'ok', fn: mecDiag})
@@ -14495,6 +14579,7 @@ function mecDiag() {
 }
 function mecFim(ok, f) {
  let S = MAN, C = S.cur
+ mecCarroSai()
  manResultado(ok, C.min + 30, ok ? '✓ Acertou: ' + C.f.n.toLowerCase() + '. ' + C.dono + ' saiu satisfeito.' : '✗ Não era isso (' + f.fix.toLowerCase() + '). O defeito era ' + C.f.n.toLowerCase() + '; o carro volta amanhã e a oficina refaz sem cobrar.')
 }
 // ---------- balcão / cozinha ----------
@@ -14551,7 +14636,7 @@ function manFimBtns() {
 }
 function manNovaTarefa() {
  let S = MAN, seed = CLK.day * 100 + S.n + (S.k === 'mec' ? 0 : 50) + OFI.tot[S.k] * 7
- if (S.k === 'mec') { S.cur = mecCarro(seed); mecTela() } else { S.cur = balRodada(seed); balTela() }
+ if (S.k === 'mec') { S.cur = mecCarro(seed); mecCarroMostra(S.cur); mecTela() } else { S.cur = balRodada(seed); balTela() }
 }
 // acertos: 0/1 (mecânico) ou 0..3 pedidos (balcão)
 function manResultado(ok, mins, txt, de) {
@@ -14586,6 +14671,7 @@ function manStart(k, modo) {
 function manEncerrar(simular) {
  let S = MAN; if (!S) return
  MAN = null; manClose()
+ if (MEC3D && !MEC3D.sai) mecCarroSome()
  let q = S.tot ? S.ok / S.tot : 0
  OFI.hist.unshift({day: CLK.day, k: S.k, modo: S.modo, ok: S.ok, tot: S.tot, ganho: S.ganho}); OFI.hist = OFI.hist.slice(0, 20)
  if (S.modo === 'bico') {
@@ -14797,20 +14883,35 @@ PH_EXT.push((tab, h, {btn, acts, row}) => {
 // ===== módulo: life/pets.js =====
 // ===================== P3 · animais de estimação =====================
 // Adoção responsável na Feira de adoção (calendário): cão ou gato com nome, energia, alimentação,
-// afeto e cuidado. Passear com o cachorro é de verdade: ele aparece ao seu lado na rua (modelo
-// leve, feito de caixas) e o passeio conta pela distância andada. Em casa, ele anda pela sala.
+// afeto e cuidado; também coelho, calopsita e tartaruga. Passear com o cachorro é de verdade: ele
+// aparece ao seu lado na rua (modelo procedural leve, por raça) e o passeio conta pela distância.
+// Em casa, os bichos andam pela sala (a calopsita fica na gaiola).
 // Sem sofrimento explícito: se faltar cuidado, o bicho fica carente e o jogo sugere ajuda
 // (passeador ou vizinho) ou reorganizar a rotina.
 if (typeof TX_CAT !== 'undefined' && !TX_CAT.saude) TX_CAT.saude = 'Saúde e animais'
 var PET = {list: [], racao: 0, ajuda: -1, seq: 0, walk: null}
 savePart('pets', () => Object.assign({}, PET, {walk: null}), d => { PET = Object.assign({list: [], racao: 0, ajuda: -1, seq: 0, walk: null}, d || {}); PET.walk = null }, () => { PET = {list: [], racao: 0, ajuda: -1, seq: 0, walk: null} })
-const PET_NOMES = {cao: ['Pipoca', 'Thor', 'Mel', 'Bolinha', 'Paçoca', 'Fred', 'Luna', 'Caramelo'], gato: ['Mingau', 'Frajola', 'Nina', 'Tom', 'Amora', 'Salem', 'Jujuba']}
+const PET_NOMES = {cao: ['Pipoca', 'Thor', 'Mel', 'Bolinha', 'Paçoca', 'Fred', 'Luna', 'Caramelo'], gato: ['Mingau', 'Frajola', 'Nina', 'Tom', 'Amora', 'Salem', 'Jujuba'],
+ coelho: ['Floquinho', 'Pompom', 'Algodão', 'Biscoito', 'Neve'], calopsita: ['Piu', 'Kiwi', 'Sol', 'Penacho', 'Chico'], tartaruga: ['Lentinha', 'Tico', 'Dona Ana', 'Casco', 'Manuelita']}
+// espécies: ícone, nome, o que é "brincar", espaço mínimo da casa (m²) e o que a ONG entrega junto
+const PET_ESP = {
+ cao: {ic: '🐕', n: 'cachorro', brincar: '🧶 Brincar', area: 0, kit: 'coleira'},
+ gato: {ic: '🐈', n: 'gato', brincar: '🧶 Brincar', area: 0, kit: 'caixa de areia'},
+ coelho: {ic: '🐇', n: 'coelho', brincar: '🥕 Soltar no cercadinho', area: 20, kit: 'cercadinho e feno'},
+ calopsita: {ic: '🐦', n: 'calopsita', brincar: '🎵 Assobiar com ela', area: 0, kit: 'gaiola grande'},
+ tartaruga: {ic: '🐢', n: 'tartaruga', brincar: '☀️ Banho de sol', area: 0, kit: 'terrário'}
+}
+function petIc(p) { return (PET_ESP[p.esp] || PET_ESP.cao).ic }
+function petNome(p) { return p.esp === 'cao' ? 'cachorro ' + p.porte + (p.raca ? ' (' + p.raca + ')' : '') : (PET_ESP[p.esp] || PET_ESP.gato).n }
+const PET_RACAS = ['vira-lata caramelo', 'vira-lata', 'pastor', 'poodle', 'salsicha', 'labrador']
 const PET_COR = [0xc8914f, 0x3b2d24, 0xe9dcc6, 0x8a6a4a, 0x2a2a2a, 0xd9a35f, 0x9b9b9b]
 function petOpcoes(day) {
  let out = []
  for (let i = 0; i < 3; i++) {
-  let esp = srand('petE', day, i) < .62 ? 'cao' : 'gato', l = PET_NOMES[esp], nome = l[Math.floor(srand('petN', day, i) * l.length)]
-  out.push({esp, nome, seed: Math.floor(srand('petS', day, i) * 1e6), porte: esp === 'cao' ? (srand('petP', day, i) < .4 ? 'grande' : srand('petP', day, i) < .75 ? 'médio' : 'pequeno') : 'pequeno',
+  let e = srand('petE', day, i), esp = e < .46 ? 'cao' : e < .74 ? 'gato' : e < .84 ? 'coelho' : e < .94 ? 'calopsita' : 'tartaruga', l = PET_NOMES[esp], nome = l[Math.floor(srand('petN', day, i) * l.length)]
+  let porte = esp === 'cao' ? (srand('petP', day, i) < .4 ? 'grande' : srand('petP', day, i) < .75 ? 'médio' : 'pequeno') : 'pequeno'
+  let raca = esp === 'cao' ? (porte === 'pequeno' ? ['vira-lata', 'poodle', 'salsicha'] : porte === 'médio' ? ['vira-lata caramelo', 'vira-lata'] : ['pastor', 'labrador', 'vira-lata caramelo'])[Math.floor(srand('petR', day, i) * 3)] : null
+  out.push({esp, nome, raca, seed: Math.floor(srand('petS', day, i) * 1e6), porte,
    jeito: ['brincalhão', 'calmo', 'curioso', 'carinhoso', 'agitado'][Math.floor(srand('petJ', day, i) * 5)], idade: 1 + Math.floor(srand('petI', day, i) * 6)})
  }
  return out
@@ -14820,20 +14921,20 @@ function petAdocaoUI(I) {
  let area = VIDA.home ? VIDA.home.area : 15
  let ops = petOpcoes(I ? I.day : CLK.day)
  vidaAsk('🐾 Feira de adoção', 'Os voluntários contam a história de cada um. Adoção responsável: comida, passeio (cães), carinho e veterinário. Não tem taxa; a ONG aceita doação.', ops.map(o => {
-  let grande = o.esp === 'cao' && o.porte !== 'pequeno' && area < 25
-  return {t: (o.esp === 'cao' ? '🐕 ' : '🐈 ') + o.nome + ' · ' + (o.esp === 'cao' ? 'cachorro ' + o.porte : 'gato') + ', ' + o.idade + ' ano' + (o.idade > 1 ? 's' : '') + ', ' + o.jeito + (grande ? ' (sua casa é pequena para ele)' : ''), dis: grande,
-   fn: () => vidaAsk('Termo de adoção: ' + o.nome, 'Você se compromete a alimentar, ' + (o.esp === 'cao' ? 'passear pelo menos a cada 2 dias, ' : '') + 'dar carinho e levar ao veterinário. Se a rotina apertar, dá para contratar ajuda.', [
+  let E = PET_ESP[o.esp], grande = (o.esp === 'cao' && o.porte !== 'pequeno' && area < 25) || (E.area && area < E.area)
+  return {t: E.ic + ' ' + o.nome + ' · ' + petNome(o) + ', ' + o.idade + ' ano' + (o.idade > 1 ? 's' : '') + ', ' + o.jeito + (grande ? ' (sua casa é pequena para ' + (o.esp === 'coelho' ? 'o cercadinho' : 'ele') + ')' : ''), dis: grande,
+   fn: () => vidaAsk('Termo de adoção: ' + o.nome, 'Você se compromete a alimentar, ' + (o.esp === 'cao' ? 'passear pelo menos a cada 2 dias, ' : o.esp === 'calopsita' ? 'soltar da gaiola e conversar todo dia, ' : o.esp === 'tartaruga' ? 'dar banho de sol e trocar a água do terrário, ' : '') + 'dar carinho e levar ao veterinário. A ONG entrega junto: ' + E.kit + '. Se a rotina apertar, dá para contratar ajuda.', [
     {t: 'Assinar e levar ' + o.nome + ' para casa', fn: () => petAdotar(o, 0)},
     {t: 'Assinar e doar R$ 50 para a ONG', fn: () => { if (DI.money < 50) return toast('Sem dinheiro para a doação.'); transact({amountCents: -5000, category: 'outros', source: 'ong', note: 'Doação para a ONG de adoção'}); petAdotar(o, 50) }},
     {t: 'Pensar melhor', fn: () => {}}])}
  }).concat([{t: 'Só conhecer os bichos hoje', fn: () => { VIDA.humor = Math.min(100, VIDA.humor + 4); if (I) CAL.done[I.id] = 1 }}]))
 }
 function petAdotar(o, doou) {
- let p = {id: 'p' + (++PET.seq), nome: o.nome, esp: o.esp, porte: o.porte, seed: o.seed, cor: PET_COR[o.seed % PET_COR.length], adot: CLK.day, fome: 80, energia: 50, afeto: 60, cuidado: 70, passeio: CLK.day, idade0: o.idade}
+ let p = {id: 'p' + (++PET.seq), nome: o.nome, esp: o.esp, porte: o.porte, raca: o.raca || null, seed: o.seed, cor: PET_COR[o.seed % PET_COR.length], adot: CLK.day, fome: 80, energia: 50, afeto: 60, cuidado: 70, passeio: CLK.day, idade0: o.idade}
  PET.list.push(p); PET.racao += 10
  try { let I = calDay(CLK.day).find(q => q.def === 'adocao'); if (I) CAL.done[I.id] = 1 } catch (e) {}
  VIDA.humor = Math.min(100, VIDA.humor + 12); if (temFamilia()) vidaFam(8)
- vidaNote((o.esp === 'cao' ? '🐕' : '🐈') + ' Adotou ' + o.nome + '! A ONG deu uma coleira e 10 porções de ração.' + (doou ? ' Você doou ' + money(doou) + '.' : ''))
+ vidaNote(PET_ESP[o.esp].ic + ' Adotou ' + o.nome + '! A ONG deu ' + PET_ESP[o.esp].kit + ' e 10 porções de comida.' + (doou ? ' Você doou ' + money(doou) + '.' : ''))
  toast('🐾 ' + o.nome + ' agora é da família')
  try { POP.news = [{day: CLK.day, txt: '🐾 Feira de adoção: ' + o.nome + ' ganhou um lar.', b: 'Cocotá'}].concat(POP.news || []).slice(0, 60) } catch (e) {}
  emit('PET_ADOPTED', {nome: o.nome, esp: o.esp})
@@ -14858,7 +14959,7 @@ subscribe('DAY_STARTED', () => { try { petDia() } catch (e) { console.error(e) }
 function petAcao(p, k) {
  let V = VIDA
  if (k === 'comer') { if (!PET.racao) return toast('Sem ração. Compre primeiro.'); PET.racao--; p.fome = 100; toast('🥣 ' + p.nome + ' comeu.') }
- if (k === 'brincar') vidaSkip(20, 'Brincando com ' + p.nome + '…', () => { p.afeto = Math.min(100, p.afeto + 12); p.energia = Math.max(0, p.energia - 12); V.humor = Math.min(100, V.humor + 5); vidaRelax(5, p.nome) })
+ if (k === 'brincar') vidaSkip(20, ((PET_ESP[p.esp] || PET_ESP.cao).brincar.replace(/^\S+ /, '')) + ': ' + p.nome + '…', () => { p.afeto = Math.min(100, p.afeto + 12); p.energia = Math.max(0, p.energia - 12); V.humor = Math.min(100, V.humor + 5); vidaRelax(5, p.nome) })
  if (k === 'vet') { if (DI.money < 90) return toast('Sem dinheiro (R$ 90).'); transact({amountCents: -9000, category: 'saude', source: 'veterinario', note: 'Veterinário e banho: ' + p.nome}); vidaSkip(60, 'No veterinário com ' + p.nome + '…', () => { p.cuidado = 100; toast('✓ Vacinas em dia, banho tomado') }) }
  if (k === 'passear') petPasseioIniciar(p)
 }
@@ -14867,21 +14968,90 @@ function petAjuda() { if (DI.money < 120) return toast('Sem dinheiro (R$ 120).')
 
 // ---------- passeio de verdade ----------
 let petMeshW = null
+// modelo procedural leve, arredondado: corpo, cabeça e focinho em elipsoides, orelhas por raça
+// (em pé ou caídas), manchas, coleira, rabo reto ou enrolado; coelho, calopsita (com gaiola em
+// casa) e tartaruga com casco. Geometrias compartilhadas entre os bichos.
+const PET_GEO = {}
+function petGeo(k) {
+ if (PET_GEO[k]) return PET_GEO[k]
+ return PET_GEO[k] = k === 'esf' ? new T.SphereGeometry(.5, 14, 10) : k === 'cap' ? new T.CapsuleGeometry(.5, 1, 4, 10) : k === 'cone' ? new T.ConeGeometry(.5, 1, 10) : k === 'cil' ? new T.CylinderGeometry(.5, .5, 1, 12) : k === 'meia' ? new T.SphereGeometry(.5, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2) : new T.TorusGeometry(.5, .12, 6, 16)
+}
 function petMesh(p) {
- let g = new T.Group(), c = p.cor, dog = p.esp === 'cao', s = dog ? (p.porte === 'grande' ? 1.25 : p.porte === 'médio' ? 1 : .8) : .7
- let mat = new T.MeshLambertMaterial({color: c}), dark = new T.MeshLambertMaterial({color: 0x1d1510})
- const box = (w, h, d, x, y, z, m) => { let b = new T.Mesh(new T.BoxGeometry(w, h, d), m || mat); b.position.set(x, y, z); g.add(b); return b }
- box(.26 * s, .22 * s, .58 * s, 0, .36 * s, 0)
- let head = box(.22 * s, .2 * s, .22 * s, 0, .52 * s, .36 * s)
- box(.1 * s, .08 * s, .1 * s, 0, .48 * s, .5 * s, dark)
- box(.06 * s, (dog ? .1 : .09) * s, .04 * s, -.07 * s, .66 * s, .34 * s); box(.06 * s, (dog ? .1 : .09) * s, .04 * s, .07 * s, .66 * s, .34 * s)
- let legs = []; for (let [lx, lz] of [[-.09, .2], [.09, .2], [-.09, -.2], [.09, -.2]]) legs.push(box(.07 * s, .26 * s, .07 * s, lx * s, .13 * s, lz * s))
- let tail = box(.05 * s, .05 * s, (dog ? .22 : .3) * s, 0, .48 * s, -.38 * s); tail.rotation.x = dog ? -.6 : -1
- g.userData = {legs, tail, head}
+ let g = new T.Group(), c = p.cor, E = p.esp, rs = (n, i) => srand('petM', p.seed, n, i || 0)
+ const M = col => new T.MeshLambertMaterial({color: col})
+ let mat = M(c), dark = M(0x1d1510), clara = M(new T.Color(c).lerp(new T.Color(0xfff6e8), .55).getHex())
+ const part = (geo, sx, sy, sz, x, y, z, m, par) => { let o = new T.Mesh(petGeo(geo), m || mat); o.scale.set(sx, sy, sz); o.position.set(x, y, z); (par || g).add(o); return o }
+ let legs = [], tail = null, head = null
+ if (E === 'cao' || E === 'gato') {
+  let dog = E === 'cao', s = dog ? (p.porte === 'grande' ? 1.25 : p.porte === 'médio' ? 1 : .78) : .68
+  let salsicha = p.raca === 'salsicha', poodle = p.raca === 'poodle', pastor = p.raca === 'pastor'
+  let lh = (salsicha ? .12 : .26) * s, bodyL = (salsicha ? .72 : .56) * s
+  part('cap', .26 * s, bodyL - .26 * s, .26 * s, 0, lh + .14 * s, 0).rotation.x = Math.PI / 2
+  if (poodle) for (let i = 0; i < 3; i++) part('esf', .3 * s, .28 * s, .28 * s, 0, lh + .17 * s, (i - 1) * .18 * s, clara)
+  if (pastor) part('esf', .27 * s, .2 * s, .45 * s, 0, lh + .24 * s, -.02 * s, dark)                       // sela escura do pastor
+  if (!pastor && rs('mancha') < .55) part('esf', .2 * s, .16 * s, .22 * s, (rs('mx') - .5) * .12 * s, lh + .22 * s, (rs('mz') - .5) * .3 * s, rs('mc') < .5 ? dark : clara)
+  head = new T.Group(); head.position.set(0, lh + .34 * s, bodyL * .55); g.add(head)
+  part('esf', .26 * s, .24 * s, .26 * s, 0, 0, 0, poodle ? clara : mat, head)
+  part('esf', .13 * s, .11 * s, (dog ? .2 : .1) * s, 0, -.04 * s, .13 * s, dog ? clara : mat, head)          // focinho
+  part('esf', .05 * s, .04 * s, .04 * s, 0, -.01 * s, (dog ? .23 : .18) * s, dark, head)                     // nariz
+  for (let sx of [-1, 1]) {
+   part('esf', .035 * s, .04 * s, .02 * s, sx * .065 * s, .05 * s, .11 * s, dark, head)                        // olhos
+   let caida = dog && (p.raca === 'labrador' || salsicha || poodle || (p.raca || '').startsWith('vira') && rs('orelha') < .5)
+   if (caida) { let o = part('esf', .06 * s, .16 * s, .1 * s, sx * .13 * s, -.02 * s, -.02 * s, poodle ? clara : dark, head); o.rotation.z = sx * .25 }
+   else { let o = part('cone', .09 * s, (dog ? .16 : .13) * s, .06 * s, sx * .08 * s, .15 * s, -.01 * s, mat, head); o.rotation.z = -sx * .2 }
+  }
+  if (dog) { let col = part('tor', .2 * s, .2 * s, .2 * s, 0, lh + .28 * s, bodyL * .42, M([0xc0392b, 0x2a6fdb, 0x27ae60][Math.floor(rs('col') * 3)])); col.rotation.x = Math.PI / 2 }
+  for (let [lx, lz] of [[-.1, .2], [.1, .2], [-.1, -.2], [.1, -.2]]) {
+   let leg = new T.Group(); leg.position.set(lx * s, lh, lz * s * (bodyL / (.56 * s))); g.add(leg)
+   part('cap', .075 * s, Math.max(.02, lh - .08 * s), .075 * s, 0, -lh / 2, 0, poodle ? clara : mat, leg); legs.push(leg)
+  }
+  tail = new T.Group(); tail.position.set(0, lh + .24 * s, -bodyL * .55); g.add(tail)
+  let enrolado = dog && (p.raca === 'vira-lata caramelo' || rs('rabo') < .3)
+  if (enrolado) part('tor', .1 * s, .1 * s, .1 * s, 0, .07 * s, -.03 * s, mat, tail)
+  else { let tl = part('cap', .05 * s, (dog ? .16 : .3) * s, .05 * s, 0, .06 * s, -.1 * s, mat, tail); tl.rotation.x = dog ? -.9 : -1.2 }
+ } else if (E === 'coelho') {
+  part('esf', .34, .3, .42, 0, .17, 0)
+  head = new T.Group(); head.position.set(0, .3, .2); g.add(head)
+  part('esf', .22, .2, .22, 0, 0, 0, mat, head)
+  for (let sx of [-1, 1]) { let o = part('cap', .05, .2, .03, sx * .05, .2, -.02, mat, head); o.rotation.z = sx * .12; part('esf', .03, .03, .02, sx * .07, .03, .09, dark, head) }
+  part('esf', .03, .025, .02, 0, -.01, .11, M(0xe48a9a), head)
+  tail = part('esf', .1, .1, .1, 0, .2, -.22, clara)
+  for (let [lx, lz] of [[-.09, .12], [.09, .12], [-.1, -.1], [.1, -.1]]) legs.push(part('esf', .08, .07, .14, lx, .04, lz))
+ } else if (E === 'calopsita') {
+  let corpo = M(0xb8b8b8), am = M(0xf4d03f)
+  part('esf', .13, .2, .13, 0, .32, 0, corpo).rotation.x = .3
+  head = new T.Group(); head.position.set(0, .48, .04); g.add(head)
+  part('esf', .1, .1, .1, 0, 0, 0, am, head)
+  for (let sx of [-1, 1]) { part('esf', .03, .03, .015, sx * .045, -.01, .04, M(0xe67e22), head); part('esf', .015, .015, .01, sx * .03, .02, .045, dark, head) }
+  part('cone', .03, .05, .03, 0, -.02, .06, M(0x8a7d6b), head).rotation.x = Math.PI / 2
+  for (let i = 0; i < 3; i++) { let cr = part('cone', .02, .1, .02, 0, .07 + i * .01, -.02 - i * .01, am, head); cr.rotation.x = -.4 - i * .15 }
+  tail = part('cap', .04, .18, .02, 0, .2, -.12, corpo); tail.rotation.x = -.7
+  for (let sx of [-1, 1]) legs.push(part('cil', .012, .06, .012, sx * .035, .2, .01, M(0x8a7d6b)))
+ } else {   // tartaruga
+  let casco = part('meia', .46, .3, .56, 0, .06, 0, M(0x6b5b2e)); casco.userData.casco = 1
+  part('meia', .34, .2, .42, 0, .12, 0, M(0x8a7a3e))
+  head = new T.Group(); head.position.set(0, .1, .3); g.add(head)
+  part('esf', .1, .09, .13, 0, 0, 0, M(0x7f8f4a), head)
+  for (let sx of [-1, 1]) part('esf', .02, .02, .015, sx * .04, .02, .05, dark, head)
+  for (let [lx, lz] of [[-.16, .16], [.16, .16], [-.16, -.16], [.16, -.16]]) legs.push(part('esf', .09, .06, .09, lx, .04, lz, M(0x7f8f4a)))
+  tail = part('cone', .04, .08, .04, 0, .06, -.3, M(0x7f8f4a)); tail.rotation.x = -Math.PI / 2
+ }
+ g.userData = {legs, tail, head, esp: E}
+ return g
+}
+// gaiola da calopsita (dentro de casa)
+function petGaiola(m) {
+ let g = new T.Group(), wire = new T.MeshLambertMaterial({color: 0xd8d8d8})
+ for (let i = 0; i < 12; i++) { let a = i / 12 * Math.PI * 2, b = new T.Mesh(petGeo('cil'), wire); b.scale.set(.012, .7, .012); b.position.set(Math.cos(a) * .3, .55, Math.sin(a) * .3); g.add(b) }
+ let base = new T.Mesh(petGeo('cil'), new T.MeshLambertMaterial({color: 0x7a5a3a})); base.scale.set(.66, .06, .66); base.position.y = .2; g.add(base)
+ let pe = new T.Mesh(petGeo('cil'), wire); pe.scale.set(.03, .2, .03); pe.position.y = .1; g.add(pe)
+ let topo = new T.Mesh(petGeo('meia'), wire); topo.scale.set(.62, .25, .62); topo.position.y = .9; topo.material = wire; g.add(topo)
+ m.position.set(0, .03, 0); g.add(m)
+ g.userData = m.userData
  return g
 }
 function petPasseioIniciar(p) {
- if (p.esp !== 'cao') return toast('Gato não precisa de passeio: prefere brincar em casa.')
+ if (p.esp !== 'cao') return toast(p.nome + ' (' + (PET_ESP[p.esp] || PET_ESP.gato).n + ') não sai para passear: prefere brincar em casa.')
  if (!onFoot || (typeof RIDE !== 'undefined' && RIDE)) return toast('Saia do carro para passear com ' + p.nome + '.')
  if (PET.walk) return toast('Você já está passeando.')
  let [hx, hz] = homeDoor(); if (Math.hypot(hx - x, hz - t) > 80 && !VIDA.inOwn) return toast('Busque ' + p.nome + ' em casa para passear.')
@@ -14914,7 +15084,7 @@ function petFrame(dt) {
  petMeshW.rotation.y = Math.atan2(tx - W.px, -(tz - W.pz)) || petMeshW.rotation.y
  let u = petMeshW.userData, ph = elapsed * (6 + sp * 4)
  u.legs.forEach((l, i) => l.rotation.x = Math.sin(ph + (i % 2 ? Math.PI : 0)) * Math.min(.7, sp * .6))
- u.tail.rotation.y = Math.sin(elapsed * 9) * .5
+ if (u.tail) u.tail.rotation.y = Math.sin(elapsed * 9) * .5
  if (W.d >= 400 && !W.avisou) { W.avisou = 1; toast('🐕 Passeio completo! Volte para casa quando quiser.') }
 }
 let v6Draw23 = v6Draw
@@ -14924,7 +15094,7 @@ if (typeof casaBuild === 'function') {
  let cb = casaBuild
  casaBuild = function () {
   let r = cb.apply(this, arguments)
-  try { if (CASA.scene && CASA.fam && CASA.R) for (let p of PET.list) { let m = petMesh(p); m.scale.setScalar(1); m.position.set((hh(p.seed, 5) - .5) * CASA.R.W * .5, 0, (hh(p.seed, 6) - .5) * CASA.R.D * .5); CASA.scene.add(m); CASA.fam.push({m, tx: m.position.x, tz: m.position.z, t: 0}) } } catch (e) { console.error(e) }
+  try { if (CASA.scene && CASA.fam && CASA.R) for (let p of PET.list) { let m = petMesh(p), fixo = p.esp === 'calopsita'; if (fixo) m = petGaiola(m); m.position.set((hh(p.seed, 5) - .5) * CASA.R.W * (fixo ? .8 : .5), 0, (fixo ? -.42 : (hh(p.seed, 6) - .5)) * CASA.R.D * (fixo ? 1 : .5)); CASA.scene.add(m); CASA.fam.push({m, tx: m.position.x, tz: m.position.z, t: fixo ? 1e12 : 0}) } } catch (e) { console.error(e) }
   return r
  }
 }
@@ -14941,15 +15111,15 @@ PH_EXT.push((tab, h, {btn, acts, row}) => {
  h += '<p><small>' + (typeof sprImg === 'function' ? sprImg('pet_leash', 36, 'ic') + ' ' : '') + 'Ração: ' + PET.racao + ' porções · ' + (PET.ajuda >= CLK.day ? 'ajuda contratada até o dia ' + (PET.ajuda + 1) : 'sem ajuda contratada') + '</small></p>'
  const bar = v => '<b style="color:' + (v < 30 ? '#ff8b8b' : v < 60 ? '#ffc457' : '#8ff0a4') + '">' + Math.round(v) + '</b>'
  PET.list.forEach((p, j) => {
-  h += '<div class=card><b>' + (p.esp === 'cao' ? '🐕 ' : '🐈 ') + p.nome + '</b> · ' + (p.esp === 'cao' ? 'cachorro ' + p.porte : 'gato') + '<br><small>Comida ' + bar(p.fome) + ' · Carinho ' + bar(p.afeto) + ' · Cuidado ' + bar(p.cuidado) + ' · Energia ' + Math.round(p.energia) +
+  h += '<div class=card><b>' + petIc(p) + ' ' + p.nome + '</b> · ' + petNome(p) + '<br><small>Comida ' + bar(p.fome) + ' · Carinho ' + bar(p.afeto) + ' · Cuidado ' + bar(p.cuidado) + ' · Energia ' + Math.round(p.energia) +
    (p.esp === 'cao' ? ' · último passeio: ' + (CLK.day - p.passeio <= 0 ? 'hoje' : 'há ' + (CLK.day - p.passeio) + ' dia(s)') : '') + '</small><br>' +
-   btn('pC' + j, '🥣 Dar ração') + btn('pB' + j, '🧶 Brincar') + (p.esp === 'cao' ? btn('pP' + j, PET.walk ? '🏠 Encerrar passeio' : '🦮 Passear') : '') + btn('pV' + j, '🩺 Veterinário e banho (R$ 90)') + '</div>'
+   btn('pC' + j, '🥣 Dar comida') + btn('pB' + j, (PET_ESP[p.esp] || PET_ESP.cao).brincar) + (p.esp === 'cao' ? btn('pP' + j, PET.walk ? '🏠 Encerrar passeio' : '🦮 Passear') : '') + btn('pV' + j, '🩺 Veterinário e banho (R$ 90)') + '</div>'
   acts['pC' + j] = () => { petAcao(p, 'comer'); vidaTabs() }
   acts['pB' + j] = () => { vidaPhone(false); petAcao(p, 'brincar') }
   acts['pP' + j] = () => { if (PET.walk) { petPasseioFim(true); vidaTabs() } else petAcao(p, 'passear') }
   acts['pV' + j] = () => { vidaPhone(false); petAcao(p, 'vet') }
  })
- h += btn('petR', '🛒 Comprar ração (30 porções · R$ 65)') + btn('petA', '🤝 Contratar passeador/cuidador (7 dias · R$ 120)')
+ h += btn('petR', '🛒 Comprar comida dos bichos: ração, feno ou sementes (30 porções · R$ 65)') + btn('petA', '🤝 Contratar passeador/cuidador (7 dias · R$ 120)')
  acts.petR = () => { petRacao(); vidaTabs() }; acts.petA = () => { petAjuda(); vidaTabs() }
  return h
 })
@@ -15057,6 +15227,601 @@ PH_EXT.push((tab, h, {btn, acts}) => {
  if (tab !== 'hoje' || !VIDA.on) return h
  let l = pescaLugarOk()
  if (l) { h += '<div class=card><b>🎣 Dá para pescar aqui</b><br><small>' + l + (PESCA.tot ? ' · seu recorde: ' + PESCA.rec.toFixed(1).replace('.', ',') + ' kg' : '') + '</small><br>' + btn('pescar', '🎣 Pescar') + '</div>'; acts.pescar = () => { vidaPhone(false); pescaIniciar({}) } }
+ return h
+})
+
+// ===== módulo: life/familia-cidade.js =====
+// ===================== P3+ · filhos pela cidade e visitas dentro de casa =====================
+// Filhos crianças e adolescentes têm um plano de dia de verdade: vão a pé para a escola pública do
+// bairro (municipal até 14 anos, estadual depois), voltam às 12h30, o adolescente às vezes encontra
+// os amigos numa praça e a criança brinca na calçada no fim de semana. O caminho segue as ruas
+// (rota a pé da base) e a figura só existe perto do jogador (até 260 m), com o nome em cima.
+// Visitas marcadas acontecem ao vivo: o convidado aparece dentro da casa em 3D, anda pela sala, e
+// tocar nele abre conversa, servir comida ou ver TV juntos; vai embora no fim do horário.
+
+// ---------- caminhos a pé pelas ruas ----------
+const FC_ROTAS = new Map()
+function fcRota(A, B) {
+ let k = Math.round(A[0]) + ',' + Math.round(A[1]) + '>' + Math.round(B[0]) + ',' + Math.round(B[1])
+ if (FC_ROTAS.has(k)) return FC_ROTAS.get(k)
+ let pts = null
+ try {
+  let rt = walkRoute(A, B)
+  if (rt && rt.roads && rt.roads.length) {
+   pts = [A.slice()]
+   const P = (r, u) => { let L = (r.w || 3) + 1.1; return [r.x + r.sin * u + r.cos * L, r.z + r.cos * u - r.sin * L] }
+   let u = rt.ua
+   for (let i = 0; i < rt.roads.length; i++) {
+    let r = rt.roads[i], nx = rt.roads[i + 1]
+    pts.push(P(r, u))
+    let uEnd = nx ? ((r.na === nx.na || r.na === nx.nb) ? 0 : r.len) : rt.ub
+    pts.push(P(r, uEnd))
+    if (nx) u = (nx.na === r.na || nx.na === r.nb) ? 0 : nx.len
+   }
+   pts.push(B.slice())
+  }
+ } catch (e) {}
+ if (!pts) pts = [A.slice(), B.slice()]
+ let len = 0, acc = [0]
+ for (let i = 1; i < pts.length; i++) { len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); acc.push(len) }
+ let R = {pts, acc, len}
+ FC_ROTAS.set(k, R); if (FC_ROTAS.size > 60) FC_ROTAS.delete(FC_ROTAS.keys().next().value)
+ return R
+}
+function fcPonto(R, f) {
+ let s = Math.max(0, Math.min(1, f)) * R.len, i = 1
+ while (i < R.acc.length - 1 && R.acc[i] < s) i++
+ let a = R.pts[i - 1], b = R.pts[i], seg = (R.acc[i] - R.acc[i - 1]) || 1, k = (s - R.acc[i - 1]) / seg
+ return {X: a[0] + (b[0] - a[0]) * k, Z: a[1] + (b[1] - a[1]) * k, dx: b[0] - a[0], dz: b[1] - a[1]}
+}
+// ---------- plano do dia de cada filho ----------
+function fcEscola(M) {
+ let [hx, hz] = homeDoor(), P = POP, ty = M.idade <= 14 ? 0 : 1, best = null, bd = 1e9
+ for (let s of P.schools || []) { if (s.ty !== ty && s.ty !== 2) continue; let d = Math.hypot(P.PX[s.p] - hx, P.PZ[s.p] - hz); if (d < bd) { bd = d; best = s.p } }
+ if (best == null) return null
+ let i = P.PH[best]
+ return {p: best, n: placeName(best), at: i >= 0 ? doorOf(i) : [P.PX[best], P.PZ[best]]}
+}
+function fcPraca() {
+ let [hx, hz] = homeDoor()
+ try { let l = POP.nearPlaces(hx, hz, [8], 1600, 1); if (l.length) return {p: l[0], n: placeName(l[0]), at: [POP.PX[l[0]], POP.PZ[l[0]]]} } catch (e) {}
+ return null
+}
+const FC_PLANO = new Map()
+function fcPlano(M, day) {
+ if (M.r >= 0 || (M.fase !== 'criança' && M.fase !== 'adolescente')) return []
+ let ck = M.n + ':' + M.k.born + ':' + day + ':' + M.fase + ':' + (VIDA.home ? VIDA.home.i : -1)
+ if (FC_PLANO.has(ck)) return FC_PLANO.get(ck)
+ let r = fcPlano0(M, day); FC_PLANO.set(ck, r); if (FC_PLANO.size > 40) FC_PLANO.delete(FC_PLANO.keys().next().value)
+ return r
+}
+function fcPlano0(M, day) {
+ let casa = homeDoor(), wd = day % 7 < 5, out = []
+ const vai = (a, para, ate, txtIda, txtLa, txtVolta) => {
+  let R = fcRota(casa, para.at), d = Math.max(6, Math.min(40, Math.round(durOf(1, R.len / 1.3))))   // caminho de verdade; no máximo 40 min (passo apressado)
+  let sai = Math.round(hh(M.seed, day, 8) * 8)          // cada filho sai num minuto um pouco diferente
+  out.push({a: a - d - sai, b: a - sai, tipo: 'ida', R, txt: txtIda})
+  out.push({a: a - sai, b: ate, tipo: 'la', at: para.at, txt: txtLa, dentro: !!para.dentro})
+  out.push({a: ate, b: ate + d, tipo: 'volta', R, txt: txtVolta})
+ }
+ if (wd) {
+  let E = fcEscola(M)
+  if (E) vai(7 * 60, Object.assign({dentro: true}, E), 12 * 60 + 30, 'a caminho da escola', 'na escola até 12h30 (' + E.n + ')', 'voltando da escola')
+ }
+ if (M.fase === 'adolescente' && hh(M.seed, day, 1203) < .5) {
+  let Pq = fcPraca()
+  if (Pq) vai(16 * 60, Pq, 18 * 60, 'indo encontrar os amigos', 'com os amigos em ' + Pq.n, 'voltando da praça')
+ }
+ if (M.fase === 'criança' && !wd) {
+  let [X, Z] = casa
+  out.push({a: 16 * 60, b: 17 * 60 + 30, tipo: 'la', at: [X + 3 + hh(M.seed, 3) * 4, Z + 2], txt: 'brincando na calçada de casa', brinca: true})
+ }
+ return out
+}
+function fcAgora(M, min) {
+ let m = min ?? CLK.min
+ for (let s of fcPlano(M, CLK.day)) if (m >= s.a && m < s.b) {
+  if (s.tipo === 'la') return {txt: s.txt, X: s.at[0], Z: s.at[1], dentro: s.dentro, brinca: s.brinca, dx: 0, dz: 1}
+  let f = (m - s.a) / (s.b - s.a), q = fcPonto(s.R, s.tipo === 'ida' ? f : 1 - f)
+  // irmãos no mesmo caminho: cada um um pouco para o lado
+  let ql = Math.hypot(q.dx, q.dz) || 1, lat = (hh(M.seed, 9) - .5) * 1.6
+  q.X += q.dz / ql * lat; q.Z -= q.dx / ql * lat
+  return {txt: s.txt, X: q.X, Z: q.Z, dx: s.tipo === 'ida' ? q.dx : -q.dx, dz: s.tipo === 'ida' ? q.dz : -q.dz, anda: true}
+ }
+ return null
+}
+// a aba Família diz onde está de verdade (inclusive no caminho)
+let famOnde25 = famOnde
+famOnde = function (m) { try { let a = m && m.r < 0 && VIDA.on ? fcAgora(m) : null; if (a) return a.txt } catch (e) {} return famOnde25.apply(this, arguments) }
+
+// ---------- figuras na cidade ----------
+const FC_FIG = new Map()
+function fcEtiqueta(txt) {
+ let c = document.createElement('canvas'); c.width = 256; c.height = 64
+ let g = c.getContext('2d'); g.font = 'bold 34px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'
+ g.fillStyle = 'rgba(23,59,69,.82)'; let w = Math.min(250, g.measureText(txt).width + 30); g.beginPath(); g.roundRect ? g.roundRect(128 - w / 2, 8, w, 48, 22) : g.rect(128 - w / 2, 8, w, 48); g.fill()
+ g.fillStyle = '#F5EAD6'; g.fillText(txt, 128, 33)
+ let s = new T.Sprite(new T.SpriteMaterial({map: new T.CanvasTexture(c), depthWrite: false, transparent: true}))
+ s.scale.set(1.6, .4, 1); return s
+}
+function fcFigura(M) {
+ let k = M.n + ':' + M.k.born, F = FC_FIG.get(k)
+ if (F && F.idade === M.idade) return F
+ if (F) { scene.remove(F.m) }
+ let size = Math.min(1, .45 + M.idade * .05), m = personMesh(M.seed, size, !!M.k.fem), lb = fcEtiqueta((M.k.fem ? '👧 ' : '👦 ') + M.n)
+ lb.position.y = 1.75 * size + .35; m.add(lb); m.visible = false; scene.add(m)
+ F = {m, idade: M.idade, ph: 0, oi: ''}; FC_FIG.set(k, F)
+ return F
+}
+function fcFrame(dt) {
+ if (!VIDA.on || typeof famMembros !== 'function') return
+ let vivos = new Set()
+ for (let M of famMembros()) {
+  if (M.r >= 0 || (M.fase !== 'criança' && M.fase !== 'adolescente')) continue
+  let a = fcAgora(M), k = M.n + ':' + M.k.born
+  if (!a || a.dentro && !a.anda || Math.hypot(a.X - x, a.Z - t) > 260 || (typeof CASA !== 'undefined' && CASA.open)) { let F = FC_FIG.get(k); if (F) F.m.visible = false; continue }
+  let F = fcFigura(M); vivos.add(k)
+  F.ph += dt * (a.anda ? 7 : a.brinca ? 4 : 0)
+  let X = a.X, Z = a.Z
+  if (a.brinca) { X += Math.sin(F.ph * .35) * 1.6; Z += Math.cos(F.ph * .22) * 1.1 }
+  F.m.visible = true
+  F.m.position.set(X, H(X, Z) + (a.anda || a.brinca ? Math.abs(Math.sin(F.ph)) * .05 : 0), -Z)
+  let dx = a.brinca ? Math.cos(F.ph * .35) : a.dx, dz = a.brinca ? -Math.sin(F.ph * .22) : a.dz
+  if (dx || dz) F.m.rotation.y = Math.atan2(dx, -dz)
+  // encontrou o filho na rua
+  if (onFoot && Math.hypot(X - x, Z - t) < 3) {
+   let id = CLK.day + ':' + a.txt
+   if (F.oi !== id) {
+    F.oi = id
+    let fala = a.txt.startsWith('a caminho') ? 'Tô indo pra escola! Bença!' : a.txt.startsWith('voltando da escola') ? 'Hoje teve prova, acho que fui bem.' : a.txt.startsWith('indo encontrar') ? 'Vou ali com a galera, volto antes de escurecer.' : a.txt.startsWith('brincando') ? 'Olha, eu consigo pular corda sem parar!' : 'Oi! Tá fazendo o quê por aqui?'
+    toast('👋 ' + M.n + ': ' + fala)
+    if (!F.dia || F.dia !== CLK.day) { F.dia = CLK.day; vidaFam(1) }
+   }
+  }
+ }
+ for (let [k, F] of FC_FIG) if (!vivos.has(k)) F.m.visible = false
+}
+let v6Draw25 = v6Draw
+v6Draw = function (dt) { let r = v6Draw25.apply(this, arguments); try { fcFrame(dt) } catch (e) { console.error(e) } return r }
+subscribe('GAME_NEW', () => { for (let F of FC_FIG.values()) scene.remove(F.m); FC_FIG.clear(); FC_ROTAS.clear(); FC_PLANO.clear() })
+
+// celular → Família: onde cada um está na rua, com GPS
+PH_EXT.push((tab, h, {btn, acts}) => {
+ if (tab !== 'familia' || !VIDA.on) return h
+ let l = famMembros().map(M => [M, M.r < 0 ? fcAgora(M) : null]).filter(q => q[1] && !q[1].dentro)
+ if (!l.length) return h
+ h += '<h4>Na rua agora</h4>'
+ l.forEach(([M, a], j) => { h += '<div class=card><b>' + M.ic + ' ' + M.n + '</b> · ' + a.txt + ' · ' + Math.round(Math.hypot(a.X - x, a.Z - t)) + ' m<br>' + btn('fcG' + j, '📍 Ir até ' + (M.k.fem ? 'ela' : 'ele')) + '</div>'; acts['fcG' + j] = () => { gpsSet(a.X, a.Z, M.n); vidaPhone(false) } })
+ return h
+})
+
+// ---------- visita ao vivo dentro de casa ----------
+var VISITA = null          // {r, ate, id, feito:{}} · só na sessão; a visita é curta
+function visitaMesh() {
+ let V = VISITA; if (!V || !CASA.scene || !CASA.R) return
+ if (V.m && V.m.parent === CASA.scene) return
+ let nm = popName(V.r), m = personMesh(V.r * 31 + 5, 1, nm.fem)
+ let lb = fcEtiqueta('🏠 ' + nm.first); lb.scale.set(.8, .2, 1); lb.position.y = 1.85; m.add(lb)
+ m.position.set(CASA.R.W * .2, 0, CASA.R.D * .2); CASA.scene.add(m)
+ V.m = m; CASA.fam.push(V.f = {m, tx: m.position.x, tz: m.position.z, t: 0})
+}
+function visitaTira(txt) {
+ let V = VISITA; if (!V) return
+ VISITA = null
+ try { if (V.m && V.m.parent) V.m.parent.remove(V.m); if (CASA.fam) { let i = CASA.fam.indexOf(V.f); if (i >= 0) CASA.fam.splice(i, 1) } } catch (e) {}
+ if (txt) vidaNote(txt)
+ emit('VISIT_ENDED', {r: V.r})
+}
+function visitaComeca(a) {
+ let now = absNow()
+ a.st = 'feito'; a.done = now
+ VISITA = {r: a.r, id: a.id, ate: a.at + a.dur, feito: {}}
+ if (typeof CASA !== 'undefined' && !CASA.open && typeof casaOpen === 'function') { try { casaOpen() } catch (e) { console.error(e) } }
+ visitaMesh()
+ toast('🔔 ' + popName(a.r).first + ' chegou! Toque na visita para conversar.')
+ agDone(a)
+}
+let agAttend25 = agAttend
+agAttend = function (a) {
+ if (a && a.kind === 'visita' && a.st === 'marcado' && a.r >= 0) {
+  let now = absNow()
+  if (now < a.at - 20 || now > a.at + (a.grace || 60)) { toast('Ainda não é a hora: ' + whenTxt(a.at)); return false }
+  visitaComeca(a); return true
+ }
+ return agAttend25.apply(this, arguments)
+}
+// em casa na hora marcada: a campainha toca sozinha
+setInterval(() => {
+ try {
+  if (!VIDA.on || typeof CASA === 'undefined') return
+  let now = absNow()
+  if (VISITA) {
+   if (now >= VISITA.ate) visitaTira('🏠 ' + popName(VISITA.r).first + ' foi embora. Foi bom receber em casa.')
+   else if (!CASA.open) visitaTira('🏠 ' + popName(VISITA.r).first + ' foi embora quando você saiu.')
+   else visitaMesh()
+   return
+  }
+  if (!CASA.open) return
+  for (let a of AG.list) if (a.kind === 'visita' && a.st === 'marcado' && now >= a.at - 5 && now <= a.at + (a.grace || 60)) { visitaComeca(a); break }
+ } catch (e) { console.error(e) }
+}, 1000)
+// casa reconstruída (obra, mudança): a visita continua lá
+if (typeof casaBuild === 'function') { let cb = casaBuild; casaBuild = function () { let r = cb.apply(this, arguments); try { if (VISITA) { VISITA.m = null; visitaMesh() } } catch (e) {} return r } }
+// tocar na visita
+function visitaMenu() {
+ let V = VISITA; if (!V) return
+ let nm = popName(V.r).first, f = V.feito, tv = VIDA.items.some(it => ITEM[it.id] && ITEM[it.id].act === 'tv' && (typeof durOf !== 'function' || durOf(it) > 0))
+ vidaAsk('🏠 Visita de ' + nm, 'Fica até ' + clockTxt(V.ate % 1440) + '. ' + (CASA2 && CASA2.cozinhou ? '' : 'Cozinhar algo agora também agrada.'), [
+  {t: '💬 Conversar (20 min)', dis: f.c, fn: () => vidaSkip(20, 'Conversando com ' + nm + '…', () => { f.c = 1; vidaAff(V.r, 3, true); skGain('comunicacao', 1, 'visita'); VIDA.humor = Math.min(100, VIDA.humor + 3); try { memAdd(V.r, 'conversa', {}) } catch (e) {} })},
+  {t: '🍽️ Servir comida da despensa', dis: f.s || pantryN() <= 0, fn: () => { if (VIDA.pantry.s > 0) VIDA.pantry.s--; else VIDA.pantry.r--; f.s = 1; vidaAff(V.r, 5, true); trustAdd(V.r, 3, 'serviu comida'); toast('🍽️ ' + nm + ' gostou da comida') }},
+  {t: '📺 Ver TV juntos (40 min)', dis: f.t || !tv, fn: () => vidaSkip(40, 'Vendo TV com ' + nm + '…', () => { f.t = 1; vidaAff(V.r, 2, true); vidaRelax(10, 'TV com visita') })},
+  {t: '👋 Encerrar a visita', fn: () => visitaTira('🏠 Você se despediu de ' + nm + '.')},
+  {t: 'Voltar', fn: () => {}}])
+}
+{
+ let tapT = 0, down = null
+ const hitVisita = e => {
+  if (!VISITA || !VISITA.m || !CASA.cam) return false
+  let ray = new T.Raycaster(), p = new T.Vector2(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1)
+  ray.setFromCamera(p, CASA.cam); return ray.intersectObject(VISITA.m, true).length > 0
+ }
+ addEventListener('pointerdown', e => { if (e.target && e.target.id === 'casa') down = [e.clientX, e.clientY] }, true)
+ addEventListener('pointerup', e => {
+  if (!down || !e.target || e.target.id !== 'casa' || CASA.mode !== 'viver') { down = null; return }
+  let mv = Math.abs(e.clientX - down[0]) + Math.abs(e.clientY - down[1]); down = null
+  if (mv < 8 && hitVisita(e)) { tapT = performance.now(); setTimeout(visitaMenu, 0) }
+ }, true)
+ let cu = casaUse
+ casaUse = function () { if (performance.now() - tapT < 300) return; return cu.apply(this, arguments) }
+}
+
+// ===== módulo: ui/graficos.js =====
+// ===================== P4 · perfis gráficos =====================
+// Três perfis (Econômico, Equilibrado, Alto) que mexem na resolução máxima, no piso da resolução
+// adaptativa, nas sombras, no número de carros e pedestres visíveis, no alcance da visão (neblina,
+// câmera e quarteirões detalhados) e nas gotas de chuva. "Automático" escolhe pelo aparelho
+// (placa de vídeo, memória, núcleos, celular) e, se o jogo ficar pesado por um tempo, desce um
+// nível e avisa (nunca sobe sozinho, para não ficar trocando). Preferência fica no aparelho
+// (localStorage), não no save: o mesmo save roda leve no celular e bonito no computador.
+const GFX_PERFIS = {
+ economico: {n: 'Econômico', pr: 1, gqmin: .5, sombra: 0, cars: 20, peds: 24, fog: 1.5, far: 650, blk: 180, chuva: 'simples',
+  txt: 'Para celulares simples e computadores sem placa de vídeo: sem sombras, menos gente e carros, visão mais curta, chuva sem gotas.'},
+ equilibrado: {n: 'Equilibrado', pr: 1.5, gqmin: .6, sombra: 1024, cars: 32, peds: 40, fog: 1, far: 950, blk: 235, chuva: 'auto',
+  txt: 'O padrão: sombras, trânsito e movimento normais.'},
+ alto: {n: 'Alto', pr: 2, gqmin: .75, sombra: 2048, cars: 44, peds: 56, fog: .85, far: 1200, blk: 285, chuva: 'auto',
+  txt: 'Para computadores com placa de vídeo: imagem mais nítida, sombras finas, mais vida na rua e visão mais longe.'}
+}
+const GFX_ORDEM = ['economico', 'equilibrado', 'alto']
+var GFX = (() => { let d = {modo: 'auto', auto: null, info: ''}; try { Object.assign(d, JSON.parse(localStorage.getItem('vidaGfx') || '{}')) } catch (e) {} return d })()
+function gfxSalva() { try { localStorage.setItem('vidaGfx', JSON.stringify({modo: GFX.modo, auto: GFX.auto})) } catch (e) {} }
+function gfxDetecta() {
+ let gpu = ''
+ try { let gl = ren.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info'); gpu = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '' } catch (e) {}
+ let mem = navigator.deviceMemory || 4, cores = navigator.hardwareConcurrency || 4, px = screen.width * screen.height * (devicePixelRatio || 1) ** 2
+ GFX.info = (gpu || 'placa de vídeo desconhecida') + ' · ' + mem + ' GB · ' + cores + ' núcleos' + (mobile ? ' · celular/tablet' : '')
+ if (/swiftshader|llvmpipe|software|basic render|microsoft basic/i.test(gpu)) return 'economico'
+ if (mobile) return mem <= 3 || cores <= 4 ? 'economico' : 'equilibrado'
+ if (mem >= 8 && cores >= 8 && /nvidia|geforce|rtx|radeon rx|apple m\d|arc a/i.test(gpu) && px < 9e6) return 'alto'
+ if (mem <= 2 || cores <= 2) return 'economico'
+ return 'equilibrado'
+}
+function gfxAtual() { return GFX.modo === 'auto' ? (GFX.auto || (GFX.auto = gfxDetecta())) : GFX.modo }
+function gfxAplica() {
+ let k = gfxAtual(), P = GFX_PERFIS[k] || GFX_PERFIS.equilibrado
+ window.GFX_PR = P.pr; window.GFX_GQMIN = P.gqmin; window.GFX_CARS = P.cars; window.GFX_PEDS = P.peds; window.GFX_FOG = P.fog; window.GFX_BLK = P.blk; window.GFX_CHUVA = P.chuva
+ try {
+  sun.castShadow = P.sombra > 0
+  if (P.sombra && sun.shadow.mapSize.x !== P.sombra) { if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null } sun.shadow.mapSize.setScalar(mobile ? Math.min(P.sombra, 1024) : P.sombra) }
+  cam.far = P.far; cam.updateProjectionMatrix()
+  if (typeof gq !== 'undefined' && gq < P.gqmin) { gq = P.gqmin; window.gq = gq }
+  resize()
+  lastBlock = ''               // refaz os quarteirões detalhados com o novo raio
+ } catch (e) { console.error(e) }
+ document.body.dataset.gfx = k
+ emit('GFX_PROFILE', {perfil: k, modo: GFX.modo})
+}
+function gfxEscolhe(modo) { GFX.modo = modo; if (modo === 'auto') GFX.auto = gfxDetecta(); gfxSalva(); gfxAplica() }
+// vigia: no automático, se ficar abaixo de ~20 quadros/s por 12 s seguidos, desce um nível
+const GFX_VIGIA = {acc: 0, n: 0, ruim: 0, avisou: 0}
+function gfxVigia(dt) {
+ if (GFX.modo !== 'auto' || !running || !(dt > 0)) return
+ let V = GFX_VIGIA; V.acc += dt; V.n++
+ if (V.acc < 4) return
+ let fps = V.n / V.acc; V.acc = V.n = 0; GFX.fps = Math.round(fps * 10) / 10
+ if (fps < (GFX.auto === 'alto' ? 24 : 17)) V.ruim++; else V.ruim = 0
+ let i = GFX_ORDEM.indexOf(gfxAtual())
+ if (V.ruim >= 3 && i > 0) {
+  V.ruim = 0; GFX.auto = GFX_ORDEM[i - 1]; gfxSalva(); gfxAplica()
+  toast('⚙️ Gráficos no ' + GFX_PERFIS[GFX.auto].n + ' para o jogo ficar mais leve (dá para trocar em Jogo → Gráficos).')
+ }
+}
+let v6Draw40 = v6Draw
+v6Draw = function (dt) { let r = v6Draw40.apply(this, arguments); try { gfxVigia(dt) } catch (e) {} return r }
+gfxAplica()
+
+PH_EXT.push((tab, h, {btn, acts}) => {
+ if (tab !== 'jogo') return h
+ let k = gfxAtual()
+ h += '<h4>Gráficos</h4><p><small>Agora: <b>' + GFX_PERFIS[k].n + '</b>' + (GFX.modo === 'auto' ? ' (automático)' : '') + '. ' + GFX_PERFIS[k].txt + (GFX.fps ? ' Medido: ' + String(GFX.fps).replace('.', ',') + ' quadros/s.' : '') + '</small></p>'
+ for (let m of ['auto'].concat(GFX_ORDEM)) {
+  h += btn('gfx' + m, (GFX.modo === m ? '● ' : '○ ') + (m === 'auto' ? 'Automático' : GFX_PERFIS[m].n))
+  acts['gfx' + m] = () => { gfxEscolhe(m); vidaTabs() }
+ }
+ if (GFX.info) h += '<p><small>Aparelho: ' + GFX.info.replace(/[<>&]/g, '') + '</small></p>'
+ return h
+})
+
+// ===== módulo: ui/acessibilidade.js =====
+// ===================== P4 · acessibilidade =====================
+// Opções do aparelho (localStorage, não vão para o save), em ☰ → Jogo → Acessibilidade:
+// • texto maior (115% ou 130%) nos painéis, falas e avisos;
+// • alto contraste (fundo sólido, texto branco, botões com borda amarela, foco bem visível);
+// • reduzir movimento (sem animações e transições da interface, chuva sem gotas, câmera sem balanço);
+// • legendas de sons (efeitos, ambiente, chuva, música dos eventos) num quadro no canto;
+// • avisos ficam mais tempo na tela;
+// • teclas remapeáveis para as ações principais;
+// • leitor de tela: região "ao vivo" que repete avisos e notas, papéis de diálogo nos painéis,
+//   nomes nos botões só de ícone, e escolha das opções das perguntas pelos números 1 a 9.
+var A11Y = (() => { let d = {txt: 1, contraste: false, calma: false, legendas: false, avisos: false, teclas: {}}; try { Object.assign(d, JSON.parse(localStorage.getItem('vidaA11y') || '{}')) } catch (e) {} return d })()
+function a11ySalva() { try { localStorage.setItem('vidaA11y', JSON.stringify(A11Y)) } catch (e) {} }
+document.head.insertAdjacentHTML('beforeend', `<style id=a11yCss>
+body.a11y-t115 :is(#vPhone,#vAsk,#manP,#v6say,#v6toast,#v6obj,#vGps,#a11yLeg){zoom:1.15}
+body.a11y-t130 :is(#vPhone,#vAsk,#manP,#v6say,#v6toast,#v6obj,#vGps,#a11yLeg){zoom:1.3}
+body.a11y-alto :is(#vPhone,#vAsk,#manP,#v6say,#v6toast,#v6obj,#vGps,.card){background:#000!important;color:#fff!important;opacity:1!important;border-color:#ffd400!important}
+body.a11y-alto :is(#vPhone,#vAsk,#manP,#v6say,#v6toast,#v6obj) :is(small,i,span,p){color:#fff!important;opacity:1!important}
+body.a11y-alto button{outline:2px solid #ffd400!important;outline-offset:-2px}
+body.a11y-alto :focus-visible{outline:4px solid #00e5ff!important;outline-offset:2px}
+body.a11y-calma *,body.a11y-calma *::before,body.a11y-calma *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+#a11yLive{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#a11yLeg{position:fixed;left:12px;bottom:170px;z-index:60;max-width:min(320px,70vw);font:13px/1.35 system-ui,sans-serif;pointer-events:none}
+#a11yLeg div{background:rgba(0,0,0,.78);color:#fff;border-left:3px solid #E5B85B;border-radius:6px;padding:3px 8px;margin-top:4px}
+:focus-visible{outline:3px solid #E5B85B;outline-offset:2px}
+</style>`)
+document.body.insertAdjacentHTML('beforeend', '<div id=a11yLive aria-live=polite role=status></div><div id=a11yLeg aria-hidden=true></div>')
+function a11yAplica() {
+ let c = document.body.classList
+ c.toggle('a11y-t115', A11Y.txt === 1.15); c.toggle('a11y-t130', A11Y.txt === 1.3)
+ c.toggle('a11y-alto', !!A11Y.contraste); c.toggle('a11y-calma', !!A11Y.calma)
+ if (A11Y.calma) window.GFX_CHUVA = 'simples'
+ else if (typeof gfxAtual === 'function') window.GFX_CHUVA = GFX_PERFIS[gfxAtual()].chuva
+ a11yRotulos()
+}
+// ---------- leitor de tela ----------
+let a11yUlt = ''
+function a11yFala(txt) {
+ if (!txt || txt === a11yUlt) return
+ a11yUlt = txt
+ let el = document.getElementById('a11yLive'); if (!el) return
+ el.textContent = ''; setTimeout(() => { el.textContent = String(txt).replace(/<[^>]+>/g, '') }, 30)
+}
+function a11yRotulos() {
+ const rot = {vAsk: 'Pergunta do jogo', vPhone: 'Celular', manP: 'Tarefa manual', casa: 'Dentro de casa'}
+ for (let id in rot) { let el = document.getElementById(id); if (el && !el.getAttribute('role')) { el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', rot[id]) } }
+ for (let b of document.querySelectorAll('button:not([aria-label])')) {
+  let t = (b.textContent || '').trim()
+  if (!t || t.length <= 2) { let n = b.title || b.id || ''; if (n) b.setAttribute('aria-label', n) }
+ }
+}
+setInterval(() => { try { a11yRotulos() } catch (e) {} }, 4000)
+{
+ let t0 = toast
+ toast = function (txt, ms) { if (A11Y.avisos) ms = Math.max(ms || 2600, 6000); try { a11yFala(txt) } catch (e) {} return t0.call(this, txt, ms) }
+ let n0 = vidaNote
+ vidaNote = function (txt) { let r = n0.apply(this, arguments); try { a11yFala(txt) } catch (e) {} return r }
+ let b0 = big
+ big = function (a, b, ms) { if (A11Y.avisos) ms = Math.max(ms || 2600, 6000); try { a11yFala(a + (b ? '. ' + b : '')) } catch (e) {} return b0.call(this, a, b, ms) }
+}
+// perguntas: números 1 a 9 escolhem a opção (e o foco vai para a primeira)
+addEventListener('keydown', e => {
+ let box = document.getElementById('vAsk'); if (!box || box.hidden) return
+ let n = +e.key; if (!(n >= 1 && n <= 9)) return
+ let bs = [...document.querySelectorAll('#vAskO button')].filter(b => !b.disabled)
+ if (bs[n - 1]) { e.preventDefault(); e.stopPropagation(); bs[n - 1].click() }
+}, true)
+new MutationObserver(() => {
+ let box = document.getElementById('vAsk'); if (!box || box.hidden) return
+ let t = document.getElementById('vAskT'); if (t) a11yFala(t.textContent)
+ let b = box.querySelector('#vAskO button:not([disabled])'); if (b && document.activeElement !== b && !box.contains(document.activeElement)) b.focus({preventScroll: true})
+}).observe(document.body, {subtree: true, attributes: true, attributeFilter: ['hidden']})
+// ---------- legendas de sons ----------
+const A11Y_SONS = {coin: '💰 moedas', ok: '✔️ confirmação', door: '🚪 porta', horn: '📯 buzina', splat: '💥 pancada', bad: '⚠️ erro', throw: '💨 arremesso'}
+const a11yLegT = new Map()
+function a11yLegenda(txt, ms) {
+ if (!A11Y.legendas || !txt) return
+ let now = performance.now(); if (now - (a11yLegT.get(txt) || 0) < 2500) return
+ a11yLegT.set(txt, now)
+ let box = document.getElementById('a11yLeg'); if (!box) return
+ let d = document.createElement('div'); d.textContent = '[' + txt + ']'; box.appendChild(d)
+ while (box.children.length > 4) box.firstChild.remove()
+ setTimeout(() => d.remove(), ms || 3200)
+}
+{ let s0 = sfx; sfx = function (type) { try { if (A11Y_SONS[type]) a11yLegenda(A11Y_SONS[type]) } catch (e) {} return s0.apply(this, arguments) } }
+// ---------- teclas remapeáveis ----------
+// A11Y.teclas: tecla nova → tecla original. Traduz antes dos controles do jogo.
+const A11Y_ACOES = [['w', 'Acelerar / andar para a frente'], ['s', 'Frear / ré'], ['a', 'Virar à esquerda'], ['d', 'Virar à direita'], ['f', 'Ação / interagir'], ['v', 'Celular'], ['m', 'Mapa'], ['p', 'Pausa'], ['c', 'Câmera'], ['n', 'Som liga/desliga']]
+let a11yCaptura = null
+function a11yTeclaDe(orig) { for (let k in A11Y.teclas) if (A11Y.teclas[k] === orig) return k; return orig }
+for (let tipo of ['keydown', 'keyup']) addEventListener(tipo, e => {
+ if (e.__a11y) return
+ let k = (e.key || '').toLowerCase()
+ if (a11yCaptura && tipo === 'keydown') {
+  e.preventDefault(); e.stopImmediatePropagation()
+  let orig = a11yCaptura; a11yCaptura = null
+  if (k !== 'escape' && k.length >= 1) {
+   for (let q in A11Y.teclas) if (A11Y.teclas[q] === orig || q === k) delete A11Y.teclas[q]
+   if (k !== orig) A11Y.teclas[k] = orig
+   a11ySalva(); toast('Tecla de "' + A11Y_ACOES.find(q => q[0] === orig)[1] + '": ' + k.toUpperCase())
+  }
+  try { vidaTabs() } catch (er) {}
+  return
+ }
+ let orig = A11Y.teclas[k]
+ if (!orig) return
+ let tg = e.target; if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA')) return
+ e.preventDefault(); e.stopImmediatePropagation()
+ let ev = new KeyboardEvent(tipo, {key: orig, code: 'Key' + orig.toUpperCase(), bubbles: true, cancelable: true, repeat: e.repeat})
+ ev.__a11y = true; (tg || window).dispatchEvent(ev)
+}, true)
+a11yAplica()
+
+// ---------- celular: Jogo → Acessibilidade ----------
+PH_EXT.push((tab, h, {btn, acts}) => {
+ if (tab !== 'jogo') return h
+ const op = (id, on, txt, fn) => { h += btn(id, (on ? '☑ ' : '☐ ') + txt); acts[id] = () => { fn(); a11ySalva(); a11yAplica(); vidaTabs() } }
+ h += '<h4>Acessibilidade</h4><p><small>Valem só neste aparelho. Nas perguntas, as teclas 1 a 9 escolhem a opção.</small></p>'
+ for (let [v, n] of [[1, 'Texto normal'], [1.15, 'Texto maior (115%)'], [1.3, 'Texto bem maior (130%)']]) { h += btn('a11t' + v, (A11Y.txt === v ? '● ' : '○ ') + n); acts['a11t' + v] = () => { A11Y.txt = v; a11ySalva(); a11yAplica(); vidaTabs() } }
+ op('a11c', A11Y.contraste, 'Alto contraste', () => { A11Y.contraste = !A11Y.contraste })
+ op('a11m', A11Y.calma, 'Reduzir movimento (sem animações, chuva sem gotas)', () => { A11Y.calma = !A11Y.calma })
+ op('a11l', A11Y.legendas, 'Legendas de sons', () => { A11Y.legendas = !A11Y.legendas })
+ op('a11a', A11Y.avisos, 'Avisos ficam mais tempo na tela', () => { A11Y.avisos = !A11Y.avisos })
+ if (!mobile) {
+  h += '<p><small><b>Teclas</b> (toque no botão e aperte a tecla nova; Esc cancela):</small></p>'
+  for (let [o, n] of A11Y_ACOES) { h += btn('a11k' + o, (a11yCaptura === o ? '⌨️ aperte a tecla… · ' : '') + n + ': ' + a11yTeclaDe(o).toUpperCase()); acts['a11k' + o] = () => { a11yCaptura = o; vidaTabs() } }
+  if (Object.keys(A11Y.teclas).length) { h += btn('a11k0', '↺ Voltar às teclas originais'); acts.a11k0 = () => { A11Y.teclas = {}; a11ySalva(); vidaTabs() } }
+ }
+ return h
+})
+
+// ===== módulo: audio/ambiente.js =====
+// ===================== P4 · áudio ambiente =====================
+// Camadas geradas na hora (Web Audio, sem arquivos): mar perto da água (ondas que vêm e vão),
+// rumor da cidade (cresce com carros e gente por perto, cai de madrugada), pássaros de manhã e à
+// tarde, grilos à noite, e nos eventos do Calendário da Ilha: multidão e, nos festivos, batucada.
+// Volume próprio (Jogo → Som ambiente) e legendas quando a opção de acessibilidade está ligada.
+var AMB = {ok: false, vol: (() => { try { let v = localStorage.getItem('vidaAmb'); return v == null ? 60 : +v } catch (e) { return 60 } })(), t: 0, mar: 0, cid: 0, ev: null, prox: 0, bat: 0}
+function ambNoise(f, type, q) {
+ let s = ac.createBufferSource(); s.buffer = noiseBuffer; s.loop = true; s.playbackRate.value = .5 + Math.random() * .1
+ let b = ac.createBiquadFilter(); b.type = type; b.frequency.value = f; if (q) b.Q.value = q
+ let g = ac.createGain(); g.gain.value = 0
+ s.connect(b); b.connect(g); g.connect(AMB.bus); s.start()
+ return {s, b, g}
+}
+function ambSetup() {
+ if (AMB.ok || typeof ac === 'undefined' || !ac || !mix || !noiseBuffer) return
+ AMB.bus = ac.createGain(); AMB.bus.gain.value = AMB.vol / 100; AMB.bus.connect(mix)
+ AMB.L = {mar: ambNoise(420, 'lowpass', .5), cid: ambNoise(170, 'lowpass', .4), gente: ambNoise(700, 'bandpass', .8)}
+ AMB.ok = true
+}
+// água por perto: amostra o terreno em volta (abaixo do nível do mar = água)
+function ambPertoAgua(X, Z) {
+ let n = 0
+ for (let r of [35, 80, 140]) for (let k = 0; k < 8; k++) { let a = k / 8 * Math.PI * 2; if (base(X + Math.cos(a) * r, Z + Math.sin(a) * r) < -.25) n += r === 35 ? 1.5 : r === 80 ? 1 : .5 }
+ return Math.min(1, n / 10)
+}
+function ambDia() { let m = CLK.min; return {manha: m >= 330 && m < 600, tarde: m >= 900 && m < 1080, noite: m >= 1140 || m < 300, madrugada: m >= 60 && m < 300} }
+// um pássaro: 2 a 4 notas rápidas com deslize de frequência
+function ambPassaro(k) {
+ let now = ac.currentTime, f0 = 2200 + Math.random() * 2400, n = 2 + (Math.random() * 3 | 0)
+ for (let i = 0; i < n; i++) {
+  let o = ac.createOscillator(), g = ac.createGain(), t0 = now + i * (.09 + Math.random() * .05)
+  o.type = 'sine'; o.frequency.setValueAtTime(f0 * (1 + (Math.random() - .5) * .3), t0); o.frequency.exponentialRampToValueAtTime(f0 * (1.2 + Math.random() * .5), t0 + .07)
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.05 * k, t0 + .012); g.gain.exponentialRampToValueAtTime(.0005, t0 + .09)
+  o.connect(g); g.connect(AMB.bus); o.start(t0); o.stop(t0 + .12)
+ }
+}
+// grilo: rajadas curtas num tom agudo
+function ambGrilo(k) {
+ let now = ac.currentTime, f = 4200 + Math.random() * 500
+ for (let i = 0; i < 3; i++) {
+  let o = ac.createOscillator(), g = ac.createGain(), t0 = now + i * .045
+  o.type = 'triangle'; o.frequency.value = f
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.018 * k, t0 + .008); g.gain.linearRampToValueAtTime(0, t0 + .03)
+  o.connect(g); g.connect(AMB.bus); o.start(t0); o.stop(t0 + .04)
+ }
+}
+// batucada simples (surdo, caixa e tamborim) para eventos festivos
+function ambBatida(k, i) {
+ let now = ac.currentTime, pos = i % 8
+ const golpe = (f, dur, v, tipo, ruido) => {
+  let g = ac.createGain(); g.connect(AMB.bus)
+  g.gain.setValueAtTime(v * k, now); g.gain.exponentialRampToValueAtTime(.0004, now + dur)
+  if (ruido) { let s = ac.createBufferSource(), b = ac.createBiquadFilter(); s.buffer = noiseBuffer; b.type = 'highpass'; b.frequency.value = f; s.connect(b); b.connect(g); s.start(now, Math.random()); s.stop(now + dur) }
+  else { let o = ac.createOscillator(); o.type = tipo || 'sine'; o.frequency.setValueAtTime(f * 1.6, now); o.frequency.exponentialRampToValueAtTime(f, now + .05); o.connect(g); o.start(now); o.stop(now + dur) }
+ }
+ if (pos === 3 || pos === 7) golpe(62, .45, .22)                  // surdo de marcação
+ if (pos === 1 || pos === 5) golpe(110, .18, .07)
+ golpe(3200, .05, pos % 2 ? .035 : .055, null, true)              // ganzá/caixa
+ if (pos === 0 || pos === 2 || pos === 6) golpe(880, .07, .05, 'square') // tamborim
+}
+function ambFrame(dt) {
+ if (typeof ac === 'undefined' || !ac || ac.state !== 'running') return
+ if (!AMB.ok) ambSetup(); if (!AMB.ok) return
+ let now = ac.currentTime, on = running && !muted && AMB.vol > 0 && !(typeof CASA !== 'undefined' && CASA.open)
+ AMB.t += dt
+ // a cada ~0,7 s: recalcula onde está
+ if (AMB.t > .7) {
+  AMB.t = 0
+  AMB.mar = ambPertoAgua(x, t)
+  let nc = 0, nw = 0; try { for (let o of flow) if (!o.static && Math.hypot(o.x - x, o.z - t) < 120) nc++; for (let q of walkers) if (Math.hypot(q.X - x, q.Z - t) < 80) nw++ } catch (e) {}
+  let D = ambDia()
+  AMB.cid = Math.min(1, (nc * .05 + nw * .025)) * (D.madrugada ? .3 : 1)
+  AMB.ev = null; try { if (typeof calAtivoPerto === 'function') AMB.ev = calAtivoPerto(180) } catch (e) {}
+  AMB.D = D
+  if (on && typeof a11yLegenda === 'function') {
+   if (AMB.mar > .35) a11yLegenda('🌊 ondas do mar')
+   if (AMB.ev) a11yLegenda(['orla', 'quermesse', 'varzea'].includes(AMB.ev.def) ? '🥁 batucada e conversa' : '🗣️ conversa de muita gente')
+   if (D.noite && AMB.mar < .5) a11yLegenda('🦗 grilos')
+   try { if (typeof climaMix === 'function' && climaMix().rain > .3) a11yLegenda('🌧️ chuva') } catch (e) {}
+  }
+ }
+ let k = on ? 1 : 0, ond = .55 + .45 * Math.sin(now * Math.PI * 2 / 7.5) ** 2
+ AMB.L.mar.g.gain.setTargetAtTime(k * .22 * AMB.mar * ond, now, .3)
+ AMB.L.cid.g.gain.setTargetAtTime(k * .1 * AMB.cid, now, .8)
+ AMB.L.gente.g.gain.setTargetAtTime(k * (AMB.ev ? .07 : 0), now, .8)
+ if (!on) return
+ let D = AMB.D || ambDia(), devagar = onFoot || (typeof speed !== 'undefined' && Math.abs(speed) < 5)
+ if ((D.manha || D.tarde) && devagar && AMB.cid < .7) { AMB.prox -= dt; if (AMB.prox <= 0) { AMB.prox = (D.manha ? .5 : 1.4) + Math.random() * 2.2; ambPassaro(D.manha ? 1 : .6) } }
+ else if (D.noite && devagar) { AMB.prox -= dt; if (AMB.prox <= 0) { AMB.prox = .6 + Math.random() * .9; ambGrilo(1 - AMB.cid * .6) } }
+ if (AMB.ev && ['orla', 'quermesse', 'varzea'].includes(AMB.ev.def)) {
+  let d = Math.hypot(AMB.ev.X - x, AMB.ev.Z - t), kk = Math.max(0, 1 - d / 180)
+  AMB.bat -= dt; if (AMB.bat <= 0 && kk > 0) { AMB.bat += 60 / 104 / 2; AMB.passo = (AMB.passo || 0) + 1; ambBatida(kk, AMB.passo) }
+ }
+}
+let v6Draw41 = v6Draw
+v6Draw = function (dt) { let r = v6Draw41.apply(this, arguments); try { ambFrame(dt) } catch (e) { console.error(e) } return r }
+
+PH_EXT.push((tab, h, {btn, acts}) => {
+ if (tab !== 'jogo') return h
+ h += '<h4>Som ambiente</h4><p><small>Mar, cidade, pássaros, grilos e a festa dos eventos. Volume: <b>' + AMB.vol + '%</b></small></p>'
+ for (let v of [0, 30, 60, 100]) { h += btn('amb' + v, (AMB.vol === v ? '● ' : '○ ') + (v ? v + '%' : 'Desligado')); acts['amb' + v] = () => { AMB.vol = v; try { localStorage.setItem('vidaAmb', v) } catch (e) {} if (AMB.bus) AMB.bus.gain.value = v / 100; vidaTabs() } }
+ return h
+})
+
+// ===== módulo: pwa/pwa.js =====
+// ===== P4 · PWA: instalar o jogo e jogar offline =====
+// Só funciona servido por http(s) (GitHub Pages, servidor local). Em file:// ou no artefato não faz nada.
+// O manifest e o sw.js são gerados pelo tools/build.py ao lado do index.html.
+var PWA = {ok: false, prompt: null, instalado: false, estado: 'indisponível'}
+;(function () {
+ if (!/^https?:$/.test(location.protocol) || window.PWA_OFF) { PWA.estado = 'só funciona pela internet (http/https)'; return }
+ let liga = () => fetch('manifest.webmanifest', {method: 'HEAD', cache: 'no-store'}).then(r => {
+  if (!r.ok) { PWA.estado = 'manifest não encontrado'; return }
+  let add = (tag, at) => { let el = document.createElement(tag); for (let k in at) el.setAttribute(k, at[k]); document.head.appendChild(el) }
+  add('link', {rel: 'manifest', href: 'manifest.webmanifest'})
+  add('meta', {name: 'theme-color', content: '#0d2433'})
+  add('link', {rel: 'apple-touch-icon', href: 'icons/icone-192.png'})
+  if (!('serviceWorker' in navigator) || !window.isSecureContext) { PWA.estado = 'navegador sem modo offline'; return }
+  return navigator.serviceWorker.register('sw.js').then(reg => {
+   PWA.ok = true; PWA.reg = reg; PWA.estado = 'pronto para jogar offline'
+   if (typeof emit === 'function') emit('PWA_READY', {})
+  })
+ }).catch(e => { PWA.estado = 'erro: ' + String(e && e.message || e).slice(0, 60) })
+ if (document.readyState === 'complete') liga(); else addEventListener('load', liga)
+})()
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); PWA.prompt = e })
+addEventListener('appinstalled', () => { PWA.prompt = null; PWA.instalado = true; if (typeof toast === 'function') toast('Jogo instalado ✓') })
+if (window.matchMedia && matchMedia('(display-mode: standalone)').matches) PWA.instalado = true
+function pwaInstala() {
+ if (!PWA.prompt) return false
+ let p = PWA.prompt; PWA.prompt = null
+ p.prompt(); if (p.userChoice) p.userChoice.then(c => { if (c.outcome === 'accepted') PWA.instalado = true; if (typeof vidaTabs === 'function') vidaTabs() })
+ return true
+}
+PH_EXT.push((tab, h, {btn, acts}) => {
+ if (tab !== 'jogo') return h
+ h += '<h4>Instalar e offline</h4><p><small>' + (PWA.instalado ? 'Instalado neste aparelho. ' : '') + 'Situação: ' + PWA.estado + '.' + (PWA.ok ? ' O jogo fica guardado no aparelho e abre sem internet (a conversa por IA precisa de internet).' : '') + '</small></p>'
+ if (PWA.prompt) { h += btn('pwainst', '📲 Instalar o jogo'); acts.pwainst = () => { pwaInstala() } }
+ else if (PWA.ok && !PWA.instalado) h += '<p><small>Para instalar, use o menu do navegador: “Instalar app” ou “Adicionar à tela inicial”.</small></p>'
  return h
 })
 T.DefaultLoadingManager.onLoad=()=>{frame(performance.now());$('loading').remove();window.ready=true}

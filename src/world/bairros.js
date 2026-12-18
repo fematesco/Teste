@@ -105,3 +105,49 @@ PH_EXT.push((tab, h, {row}) => {
  }
  return h + '</div>'
 })
+
+// ---------- salários: vagas acompanham o bairro da empresa (meia elasticidade) ----------
+// Bairro mais caro paga um pouco mais; o salário de quem já trabalha só é reajustado para cima na
+// virada do mês (salário não é reduzido). Metade da variação do índice passa para o salário.
+const BAI_SAL_K = .5
+function baiDaEmpresa(e) {
+ try { if (empInit() && EMPM.bairro[e]) return EMPM.bairro[e] } catch (er) {}
+ try { let p = POP.empP[e]; return baiDe(POP.PX[p], POP.PZ[p]) } catch (er) { return null }
+}
+function baiSalK(b) { return 1 + (baiIdx(b) - 1) * BAI_SAL_K }
+let vidaVagas24 = vidaVagas
+vidaVagas = function () {
+ let novo = !(VIDA.vg && VIDA.vg.day === CLK.day)
+ let l = vidaVagas24.apply(this, arguments)
+ if (novo) try {
+  for (let v of l) { let b = baiDaEmpresa(v.e); if (!b) continue; v.bai = b; v.sal = Math.round(v.sal * baiSalK(b) / 10) * 10 }
+  l.sort((a, c) => a.sal - c.sal)
+ } catch (e) { console.error(e) }
+ return l
+}
+function baiReajusteSalario(old) {
+ let J = VIDA.job; if (!J || J.e == null) return null
+ let b = baiDaEmpresa(J.e); if (!b) return null
+ let k = 1 + (baiIdx(b) / (old[b] || 1) - 1) * BAI_SAL_K
+ if (k <= 1.0005) { vidaNote('💼 Salário mantido em ' + money(J.sal) + ': o índice de ' + b + ' não subiu este mês (salário não é reduzido).'); return 0 }
+ let novo = Math.round(J.sal * k / 10) * 10
+ if (novo > J.sal) { vidaNote('💼 Reajuste pelo custo de vida de ' + b + ': ' + money(J.sal) + ' → ' + money(novo) + ' por mês.'); J.sal = novo }
+ return novo
+}
+let baiVirouMes24 = baiVirouMes
+baiVirouMes = function (m0, m1, old) {
+ let r = baiVirouMes24.apply(this, arguments)
+ if (m1 > m0) try { baiReajusteSalario(old || {}) } catch (e) { console.error(e) }
+ return r
+}
+// a aba Trabalho mostra o bairro e o ajuste na vaga
+PH_EXT.push((tab, h) => {
+ if (tab !== 'trab' || !VIDA.on || !VIDA.vg) return h
+ for (let v of VIDA.vg.list) {
+  if (!v.bai) continue
+  let pct = Math.round((baiSalK(v.bai) - 1) * 1000) / 10
+  if (!pct) continue
+  let s = money(v.sal); if (h.includes(s) && !h.includes(s + ' <small>(')) h = h.replace(s, s + ' <small>(' + v.bai + ' ' + (pct > 0 ? '+' : '') + String(pct).replace('.', ',') + '%)</small>')
+ }
+ return h
+})

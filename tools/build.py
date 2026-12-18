@@ -71,6 +71,14 @@ STEPS = [
     ('js', 'life/casa.js'),
     ('js', 'life/pets.js'),
     ('js', 'life/pesca.js'),
+    # P3+ (v22): filhos pela cidade e visitas dentro de casa
+    ('js', 'life/familia-cidade.js'),
+    # P4 (v22): polimento — perfis gráficos, acessibilidade, som ambiente
+    ('patch', 'patches/p4.py'),
+    ('js', 'ui/graficos.js'),
+    ('js', 'ui/acessibilidade.js'),
+    ('js', 'audio/ambiente.js'),
+    ('js', 'pwa/pwa.js'),
 ]
 # duas saídas: index.html (com IA, versão principal) e vida-na-ilha-sem-ia.html (referência
 # sem API para compartilhar: mesmo jogo, tudo no modo local, sem código do provedor)
@@ -140,5 +148,73 @@ def build(out, flavor):
     print(out, len(s), 'bytes · sha1', hashlib.sha1(s.encode()).hexdigest()[:12])
 
 
+SHAS = []
 for out, flavor in BUILDS:
     build(out, flavor)
+    SHAS.append(hashlib.sha1(open(os.path.join(ROOT, out), 'rb').read()).hexdigest()[:10])
+
+# PWA: manifest e service worker ao lado do index.html (versão do cache = hash dos builds)
+VERSAO = hashlib.sha1(''.join(SHAS).encode()).hexdigest()[:10]
+open(os.path.join(ROOT, 'manifest.webmanifest'), 'w', encoding='utf-8').write(open(os.path.join(ROOT, 'src', 'pwa', 'manifest.webmanifest'), encoding='utf-8').read())
+open(os.path.join(ROOT, 'sw.js'), 'w', encoding='utf-8').write(open(os.path.join(ROOT, 'src', 'pwa', 'sw.js'), encoding='utf-8').read().replace('__VERSAO__', VERSAO))
+print('manifest.webmanifest + sw.js · cache', VERSAO)
+
+
+def pacote():
+    """dist/vida-na-ilha/ + dist/vida-na-ilha.zip: tudo para hospedar em qualquer servidor estático."""
+    import shutil, zipfile
+    D = os.path.join(ROOT, 'dist', 'vida-na-ilha')
+    shutil.rmtree(os.path.join(ROOT, 'dist'), ignore_errors=True)
+    os.makedirs(os.path.join(D, 'icons'))
+    for f in ('index.html', 'vida-na-ilha-sem-ia.html', 'manifest.webmanifest', 'sw.js', 'icons/icone-192.png', 'icons/icone-512.png'):
+        shutil.copy(os.path.join(ROOT, f), os.path.join(D, f))
+    shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(D, 'assets'))
+    for f in ('docs/MANUAL.md',):
+        if os.path.exists(os.path.join(ROOT, f)):
+            shutil.copy(os.path.join(ROOT, f), os.path.join(D, os.path.basename(f)))
+    open(os.path.join(D, 'LEIAME.txt'), 'w', encoding='utf-8').write(LEIAME % VERSAO)
+    # nenhuma chave no pacote: nem AIza, nem a chave do arquivo local, nem o próprio arquivo local
+    chave = None
+    local = os.path.join(ROOT, 'ai.config.local.js')
+    if os.path.exists(local):
+        m = re.search(r'apiKey\s*:\s*["\']([^"\']{12,})["\']', open(local, encoding='utf-8').read())
+        chave = m and m.group(1)
+    for raiz, _, arqs in os.walk(D):
+        for a in arqs:
+            if a.endswith('.local.js'):
+                raise SystemExit('pacote contém arquivo local: ' + a)
+            b = open(os.path.join(raiz, a), 'rb').read()
+            if b'AIza' in b or (chave and chave.encode() in b):
+                raise SystemExit('pacote contém chave de API: ' + a)
+    z = os.path.join(ROOT, 'dist', 'vida-na-ilha.zip')
+    with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
+        for raiz, _, arqs in os.walk(D):
+            for a in sorted(arqs):
+                f = os.path.join(raiz, a)
+                zf.write(f, os.path.relpath(f, os.path.join(ROOT, 'dist')))
+    print('dist/vida-na-ilha/ + dist/vida-na-ilha.zip ·', os.path.getsize(z) // 1024, 'KB · sem chaves ✓')
+
+
+LEIAME = """VIDA NA ILHA · pacote estático (versão %s)
+
+Como jogar
+- Abra index.html (com IA) ou vida-na-ilha-sem-ia.html (sem IA) no navegador.
+  Funciona com duplo clique (file://), mas instalar e jogar offline só funciona
+  servido por http(s): GitHub Pages, Netlify, ou "python3 -m http.server" nesta pasta
+  e abra http://localhost:8000/.
+- No celular, abra pelo endereço https e use "Adicionar à tela inicial".
+
+IA
+- Este pacote NÃO contém nenhuma chave. A conversa por IA usa o endpoint do Worker
+  (server/worker.js no repositório) configurado pelo dono do jogo. Sem ele o jogo usa
+  o motor de conversa offline.
+
+Arquivos
+- index.html, vida-na-ilha-sem-ia.html: o jogo inteiro (um arquivo cada)
+- manifest.webmanifest, sw.js, icons/: instalação e modo offline
+- assets/: sprites e atlas (opcional; o jogo já leva o essencial embutido)
+- MANUAL.md: manual do jogador
+"""
+
+if '--pacote' in sys.argv:
+    pacote()

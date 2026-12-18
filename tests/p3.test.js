@@ -38,6 +38,8 @@ const avancaDias = (p, dias) => p.evaluate(n => { let left = n * 1440; while (le
   let hemi = scene.children.find(o => o.isHemisphereLight)
   return {sun: +sun.intensity.toFixed(2), hemi: +(hemi ? hemi.intensity : 0).toFixed(2), fog: +scene.fog.density.toFixed(4), grip: +climaGrip().toFixed(2), wet: +CLIMA.wet.toFixed(2), chuva: clRain ? clRain.visible : null, ic: $('clIco') && $('clIco').textContent}
  }, [st, min])
+ // o perfil Econômico (escolhido sozinho em GPU por software) usa chuva simples, sem partículas
+ await p.evaluate(() => { if (typeof gfxEscolhe === 'function') gfxEscolhe('equilibrado') })
  let dia = await quadro('sol', 13 * 60), chuva = await quadro('chuva', 13 * 60), noite = await quadro('sol', 23 * 60)
  ok(chuva.sun < dia.sun * .55 && chuva.fog > dia.fog * 1.5 && chuva.chuva === true && dia.chuva === false, 'chuva forte: menos sol, mais neblina, partículas de chuva visíveis', {dia, chuva})
  ok(chuva.wet > .5 && chuva.grip < dia.grip && chuva.grip >= .85, 'asfalto molhado: aderência cai de forma moderada (≥ 85%)', {seco: dia.grip, molhado: chuva.grip})

@@ -44,13 +44,51 @@ const MEC_CARROS = ['Hatch popular', 'Sedã popular', 'Perua clássica', 'Picape
 function mecCarro(seed) {
  let f = MEC_F[Math.floor(srand('mecF', seed) * MEC_F.length)]
  let car = MEC_CARROS[Math.floor(srand('mecC', seed) * MEC_CARROS.length)]
- let dono = 'Cliente'; try { let r = Math.floor(srand('mecD', seed) * POP.N); dono = popName(r).first } catch (e) {}
- return {f, car, dono, seed, testes: [], min: 35}
+ let dono = 'Cliente', fem = false; try { let r = Math.floor(srand('mecD', seed) * POP.N), nm = popName(r); dono = nm.first; fem = !!nm.fem } catch (e) {}
+ return {f, car, dono, fem, seed, testes: [], min: 35}
 }
+// ---------- o carro do cliente na rua ----------
+// Fica estacionado no meio-fio em frente à oficina (no turno) ou onde você está (bico), com o
+// dono ao lado e um cone; consertado, sai andando pela rua. É um carro parado do próprio trânsito.
+var MEC3D = null
+function mecKind(nome) { let i = fleet.findIndex(f => f && f.desc && f.desc.startsWith(nome)); return i >= 0 ? i : 1 }
+function mecCarroMostra(C) {
+ mecCarroSome()
+ try {
+  let [X0, Z0] = MAN && MAN.modo === 'turno' && VIDA.job ? jobDoor() : [x, t]
+  let q = near(X0, Z0); if (!q.s) return
+  let s = q.s, side = (X0 - q.X) * s.cos - (Z0 - q.Z) * s.sin >= 0 ? 1 : -1, L = side * Math.max(1, s.w - 1.1)
+  let along = 4 * (srand('mecP', C.seed) < .5 ? 1 : -1)
+  let X = q.X + s.cos * L + s.sin * along, Z = q.Z - s.sin * L + s.cos * along, a = side > 0 ? Math.atan2(s.sin, s.cos) : Math.atan2(-s.sin, -s.cos)
+  let kind = mecKind(C.car), cor = vehicleColours[Math.floor(srand('mecCor', C.seed) * vehicleColours.length)]
+  let o = staticCar(kind, cor, X, Z, a, {keep: true, curb: 1, mec: 1})
+  let fem = !!C.fem, dono = personMesh(C.seed * 7 + 1, 1, fem), ox = X + Math.cos(a) * 1.9 * side, oz = Z - Math.sin(a) * 1.9 * side
+  dono.position.set(ox, H(ox, oz), -oz); dono.rotation.y = Math.atan2(X - ox, -(Z - oz)); scene.add(dono)
+  let cone = new T.Mesh(new T.ConeGeometry(.22, .6, 10), new T.MeshLambertMaterial({color: 0xff7a1a})), l = fleet[kind].l + 1.2
+  let cx = X - Math.sin(a) * l, cz = Z - Math.cos(a) * l; cone.position.set(cx, H(cx, cz) + .3, -cz); scene.add(cone)
+  MEC3D = {o, dono, cone, X, Z, a, v: 0, sai: 0}
+ } catch (e) { console.error(e) }
+}
+function mecCarroSome() {
+ let M = MEC3D; if (!M) return
+ MEC3D = null
+ try { let i = flow.indexOf(M.o); if (i >= 0) flow.splice(i, 1); scene.remove(M.dono); scene.remove(M.cone) } catch (e) {}
+}
+function mecCarroSai() { if (MEC3D && !MEC3D.sai) { MEC3D.sai = .01; MEC3D.v = 3; scene.remove(MEC3D.cone) } }
+function mecFrame(dt) {
+ let M = MEC3D; if (!M || !M.sai) return
+ dt = Math.min(dt, .1)
+ if (M.dono.parent) scene.remove(M.dono)          // o dono entrou no carro
+ M.v = Math.min(9, M.v + dt * 3); M.sai += dt
+ M.o.x += Math.sin(M.a) * M.v * dt; M.o.z += Math.cos(M.a) * M.v * dt
+ if (M.sai > 7 || Math.hypot(M.o.x - M.X, M.o.z - M.Z) > 70) mecCarroSome()
+}
+let v6Draw26 = v6Draw
+v6Draw = function (dt) { let r = v6Draw26.apply(this, arguments); try { mecFrame(dt) } catch (e) { console.error(e) } return r }
 function mecTela() {
  let S = MAN, C = S.cur, lv = typeof skLevel === 'function' ? skLevel('mecanica') : 0
  let pistas = C.testes.map(id => { let T = MEC_T.find(q => q[0] === id); return '• ' + T[1].slice(2) + ': <b>' + C.f.t[id] + '</b>' }).join('<br>')
- let h = '<small>' + manCab() + '</small><p><b>' + C.car + '</b> de ' + C.dono + '.<br>Reclamação: “' + C.f.s.join('” e “') + '”.</p>' + (pistas ? '<p>' + pistas + '</p>' : '') +
+ let h = '<small>' + manCab() + '</small><p><b>' + C.car + '</b> de ' + C.dono + (MEC3D ? ' <small>(estacionado na rua, com o cone)</small>' : '') + '.<br>Reclamação: “' + C.f.s.join('” e “') + '”.</p>' + (pistas ? '<p>' + pistas + '</p>' : '') +
   '<p><small>Cada teste gasta tempo. ' + (lv >= 25 ? 'Com Mecânica ' + lv + ', o primeiro teste é grátis. ' : '') + 'Depois, escolha o reparo.</small></p>'
  let b = MEC_T.filter(T => !C.testes.includes(T[0])).map(T => ({t: T[1] + ' (' + T[2] + ' min)', cls: 'alt', fn: () => { if (!(lv >= 25 && !C.testes.length)) C.min += T[2]; C.testes.push(T[0]); mecTela() }}))
  b.push({t: '🛠️ Escolher o reparo', cls: 'ok', fn: mecDiag})
@@ -66,6 +104,7 @@ function mecDiag() {
 }
 function mecFim(ok, f) {
  let S = MAN, C = S.cur
+ mecCarroSai()
  manResultado(ok, C.min + 30, ok ? '✓ Acertou: ' + C.f.n.toLowerCase() + '. ' + C.dono + ' saiu satisfeito.' : '✗ Não era isso (' + f.fix.toLowerCase() + '). O defeito era ' + C.f.n.toLowerCase() + '; o carro volta amanhã e a oficina refaz sem cobrar.')
 }
 // ---------- balcão / cozinha ----------
@@ -122,7 +161,7 @@ function manFimBtns() {
 }
 function manNovaTarefa() {
  let S = MAN, seed = CLK.day * 100 + S.n + (S.k === 'mec' ? 0 : 50) + OFI.tot[S.k] * 7
- if (S.k === 'mec') { S.cur = mecCarro(seed); mecTela() } else { S.cur = balRodada(seed); balTela() }
+ if (S.k === 'mec') { S.cur = mecCarro(seed); mecCarroMostra(S.cur); mecTela() } else { S.cur = balRodada(seed); balTela() }
 }
 // acertos: 0/1 (mecânico) ou 0..3 pedidos (balcão)
 function manResultado(ok, mins, txt, de) {
@@ -157,6 +196,7 @@ function manStart(k, modo) {
 function manEncerrar(simular) {
  let S = MAN; if (!S) return
  MAN = null; manClose()
+ if (MEC3D && !MEC3D.sai) mecCarroSome()
  let q = S.tot ? S.ok / S.tot : 0
  OFI.hist.unshift({day: CLK.day, k: S.k, modo: S.modo, ok: S.ok, tot: S.tot, ganho: S.ganho}); OFI.hist = OFI.hist.slice(0, 20)
  if (S.modo === 'bico') {

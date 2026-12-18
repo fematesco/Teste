@@ -1,0 +1,17 @@
+{
+ "name": "Vida na Ilha · Ilha do Governador",
+ "short_name": "Vida na Ilha",
+ "description": "Simulação de vida em mundo aberto na Ilha do Governador: trabalho, família, casa, bairros e cidade viva.",
+ "lang": "pt-BR",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#273133",
+ "theme_color": "#0d2433",
+ "categories": ["games", "simulation"],
+ "icons": [
+  {"src": "icons/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "icons/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+ ]
+}

@@ -106,13 +106,40 @@ v6car = function (o, goal, dt, d) {
    return goal
   }
   if (qs && ah.f < 13) {
+   // mão única: passa pelo lado com mais espaço (subindo um pouco na calçada se a rua for estreita)
+   if (r.one) {
+    let off = trOneWayOff(o, q)
+    if (off !== null) { o.dodge = {q, off, t: 0}; o.jam = 0; return Math.min(goal, 3) }
+   }
    let w = r.one ? r.w * .64 + .4 : r.w * .93 + .3
-   if (trOncomingClear(o, 26)) { o.dodge = {q, off: -w, t: 0}; o.jam = 0; return Math.min(goal, 3) }
+   if (!r.one && trOncomingClear(o, 26)) { o.dodge = {q, off: -w, t: 0}; o.jam = 0; return Math.min(goal, 3) }
    if ((o.honk2 || 0) < elapsed && d < 30) { o.honk2 = elapsed + 6; try { sfx('horn', Math.max(.12, 1 - d / 34)) } catch (e) {} }
   }
  } else if (o.jam > TR_STUCK + 2) { o.ghost = TR_GHOST; o.jam = 0 }   // nada à frente e parado: pedestre/curva → segue devagar
  if (o.jam > TR_GONE) { if (!v6seen(o.x, o.z)) o.exitOk = true; else { o.ghost = TR_GHOST * 1.5; o.jam = TR_STUCK } }
  return goal
+}
+// posição lateral (mesma medida do lane) de um ponto em relação ao eixo da via
+function trLat(e, X, Z) {
+ let [ax, az] = pointOn(e, 0, 0), [bx, bz] = pointOn(e, 0, 1)
+ return (X - ax) * (bx - ax) + (Z - az) * (bz - az)
+}
+// mão única: escolhe o desvio (curb) que passa longe do obstáculo e de outros carros parados ao lado
+function trOneWayOff(o, q) {
+ let e = o.e, r = e.r, qx = q === 'player' ? x : q.x, qz = q === 'player' ? t : q.z
+ let qL = trLat(e, qx, qz), base = lane({kind: o.kind, curb: 0}, e), lim = r.w + .9, gap = 2.5
+ let opts = [qL - gap, qL + gap].filter(L => L >= -lim && L <= lim).sort((a, b) => Math.abs(a - base) - Math.abs(b - base) || a - b)
+ const free = L => {
+  for (let c of flow) {
+   if (c === o || c === q || c.x === undefined) continue
+   let A = c.x - o.x, B = c.z - o.z, f = A * Math.sin(o.a) + B * Math.cos(o.a)
+   if (f < 0 || f > 22) continue
+   if (Math.abs(trLat(e, c.x, c.z) - L) < 2) return false
+  }
+  return true
+ }
+ for (let L of opts) if (free(L)) return L - base
+ return opts.length ? opts[0] - base : null
 }
 function trAheadIs(q, o) { let a = trAhead(q); return a && a.q === o }
 // enquanto passa (contorno ou impasse), não freia pelo obstáculo
@@ -157,4 +184,29 @@ traffic = function (dt) {
  sigInit()
  traffic19(dt)
  try { sigDraw() } catch (e) { console.error(e) }
+}
+
+// ---------- pedestres esperam o sinal ----------
+// Num cruzamento com semáforo, quem atravessa uma rua só vai quando os carros dessa rua estão no vermelho.
+// Enquanto espera o sinal, não desiste (a espera normal por carros desiste em 16 s).
+function sigPedOk(o, p) {
+ if (!SIG.nodes) return true
+ let M0 = (o.X + p.X) / 2, M1 = (o.Z + p.Z) / 2, q = near(M0, M1), rd = q && q.s
+ if (!rd) return true
+ for (let S of sigNear()) {
+  if (Math.abs(S.X - M0) > 26 || Math.abs(S.Z - M1) > 26 || Math.hypot(S.X - M0, S.Z - M1) > 26) continue
+  let es = S.ins.filter(e => e.r === rd || rd.name && e.r.name === rd.name)
+  if (es.length && es.some(e => sigState(S, e) !== 'r')) return false
+ }
+ return true
+}
+{
+ let lc = lifeClear
+ lifeClear = function (o, p) {
+  let ok = true
+  try { ok = sigPedOk(o, p) } catch (e) {}
+  if (!ok) { if (p.sw0 === undefined) p.sw0 = elapsed; if (elapsed - p.sw0 < 45) { o.sigWait = true; p.wait = 0; return false } }   // limite: 45 s esperando o sinal
+  o.sigWait = false
+  return lc.apply(this, arguments)
+ }
 }

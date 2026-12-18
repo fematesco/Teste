@@ -10,7 +10,7 @@ Uso (na raiz do repositório):  python3 tools/build.py
   inseridos, na ordem de STEPS, antes de T.DefaultLoadingManager.onLoad=.
 - O resultado é determinístico: o mesmo src/ gera sempre o mesmo index.html.
 """
-import os, sys, hashlib
+import os, re, sys, hashlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = os.path.join(ROOT, 'src', 'base', 'vida-v15.html')
@@ -58,6 +58,9 @@ STEPS = [
     ('js', 'fix/compra.js'),
     ('js', 'fix/rolagem.js'),
     ('js', 'economy/empresas.js'),
+    # P2 (v20): entregador com rota, negócios, fluxo de caixa
+    ('js', 'careers/entregas.js'),
+    ('js', 'economy/negocios.js'),
 ]
 # duas saídas: index.html (com IA, versão principal) e vida-na-ilha-sem-ia.html (referência
 # sem API para compartilhar: mesmo jogo, tudo no modo local, sem código do provedor)
@@ -117,6 +120,12 @@ def build(out, flavor):
     for bad in ('AIza', 'x-goog-api-key\":', 'GEMINI_API_KEY='):
         if bad in s and bad == 'AIza':
             raise SystemExit('build contém algo parecido com chave de API: ' + out)
+    # a chave real do arquivo local (qualquer formato) também não pode aparecer; nunca é impressa
+    local = os.path.join(ROOT, 'ai.config.local.js')
+    if os.path.exists(local):
+        m = re.search(r'apiKey\s*:\s*["\']([^"\']{12,})["\']', open(local, encoding='utf-8').read())
+        if m and m.group(1) in s:
+            raise SystemExit('build contém a chave do ai.config.local.js: ' + out)
     open(os.path.join(ROOT, out), 'w', encoding='utf-8').write(s)
     print(out, len(s), 'bytes · sha1', hashlib.sha1(s.encode()).hexdigest()[:12])
 

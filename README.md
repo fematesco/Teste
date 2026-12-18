@@ -16,10 +16,49 @@ Jogo de gerenciamento de vida em mundo aberto (Three.js) na Ilha do Governador, 
   - `node tests/ai-real.test.js`: 5 chamadas reais ao Gemini, incluindo as notícias das empresas (só roda com `ai.config.local.js`).
   - `node tests/conversa.test.js`: 60 conversas de 10 turnos no modo sem IA (sempre 3 respostas, sem repetição, encadeadas).
   - `node tests/transito.test.js`: carro contorna obstáculo, ninguém fica preso, semáforos abrem e fecham.
+  - `node tests/p2.test.js`: entregas com rota, carrinho de lanche, compra de empresa, semana do negócio, fluxo de caixa, save, pedestres no sinal e mão única.
   - `node tests/empresas.test.js`: aba Empresas (busca, filtros, ordenação), consequências diárias, notícias, save e celular.
   - Todos aceitam o arquivo como argumento, por exemplo `node tests/empresas.test.js $PWD/vida-na-ilha-sem-ia.html`.
   - `node tests/perf.test.js`: compara o desempenho com a v15.
 - **Documentos:** `docs/ETAPAS.md` traz o relatório de cada etapa do plano de evolução; `docs/AUDITORIA.md`, a auditoria do código; `assets/CREDITS.md`, os créditos da arte.
+
+## Versão 20 (etapa P2): ação e progressão
+
+- **🛵 Entregador de verdade** (celular → Bicos → "Entregas com rota"):
+  - você retira o pedido num comércio real perto de você e entrega em 3 a 5 casas reais, seguindo o GPS;
+  - um painel no alto mostra a parada, a distância e o prazo;
+  - dá para ir a pé, de bicicleta ou de carro (de carro, desconta o combustível).
+  - **Pagamento único** no fim, que entra no extrato:
+    - base por distância e paradas;
+    - **bônus de até 20%** pela pontualidade;
+    - gorjetas dos clientes.
+  - Se cancelar, recebe metade do que já entregou.
+  - **Carreira:** Novato → Entregador (8 rotas) → Experiente (25) → Mestre (50), com +5% a +15% por rota e rotas de até 5 paradas.
+  - Sobe Direção (e Comunicação quando todas as entregas saem no prazo). No máximo 4 rotas por dia, das 7h às 23h.
+- **💼 Negócios** (aba nova do celular):
+  - **Carrinho de lanche** (R$ 2.500), o primeiro negócio:
+    - você compra estoque e vende 4 h numa praça ou praia;
+    - vende mais no fim de semana e na praia, e com Culinária e Comunicação altas;
+    - sem estoque, não sai.
+  - **Comprar uma empresa da Ilha** (até 30 funcionários), pela aba Negócios ou pelo detalhe da empresa:
+    - o preço é 18 vezes o lucro mensal estimado; dá para financiar;
+    - a equipe são os moradores que já trabalham lá. Você contrata desempregados da vizinhança ou demite (com rescisão).
+  - **Decisões do dono:**
+    - estoque (sem estoque não vende, e os clientes somem);
+    - preço barato, normal ou caro;
+    - propaganda por 7 dias;
+    - "cuidar do negócio" (4 h, sobe Administração).
+  - **Todo dia:** vendas limitadas pela equipe e pelo estoque, mercadoria, salários com encargos, aluguel e contas, impostos. Isso dá uma margem perto de 12%.
+  - O **lucro ou prejuízo** cai na sua conta toda segunda. Administração 75 rende +10%; Negociação 50 dá 10% de desconto no estoque.
+  - As decisões mexem no faturamento da empresa na aba Empresas, e a simulação não demite nem contrata no seu negócio. Dá para vender o negócio.
+  - A oficina em sociedade com o mecânico aparece junto.
+- **📊 Fluxo de caixa** (Banco):
+  - entradas e saídas das últimas 4 semanas por categoria (salário, bicos, negócios, contas…), com saldo de cada semana;
+  - projeção até domingo: renda, ritmo dos negócios, contas e o que deve sobrar.
+- **Melhorias:**
+  - **pedestres esperam o sinal:** nos cruzamentos com semáforo, só atravessam a rua quando os carros dela estão no vermelho;
+  - **suas compras entram no faturamento** da loja onde você está: padaria, mercado, bar, oficina, a garagem de ônibus na passagem. A aba Empresas mostra "Você já gastou aqui", e o noticiário cita quando você foi um bom freguês;
+  - **mão única estreita:** o carro travado passa pelo lado com mais espaço, subindo um pouco na calçada se precisar, em vez de esperar até sumir.
 
 ## Versão 19: conversas de verdade, trânsito que anda e as empresas da Ilha
 

@@ -385,3 +385,152 @@ Os semáforos usam 2 malhas instanciadas (+2 draw calls). A virada de dia das em
 - Ligar as compras do jogador ao faturamento da loja.
 - Pedestres respeitando os semáforos.
 - Investir em empresas e abrir o próprio negócio (P2).
+
+---
+
+## P2 · Ação e progressão (versão 20)
+
+Esta etapa traz três novidades: uma profissão jogada de verdade (entregador), negócios próprios e o fluxo de caixa no Banco. Também entram as três melhorias que ficaram da v19.
+
+### O que funciona
+
+#### Entregas (profissão manual completa)
+
+- **Como começar:** no celular, aba **Bicos → Entregas**.
+- **A rota:**
+  - a retirada é num comércio real perto de você (padaria, lanchonete, farmácia…);
+  - depois vêm de 3 a 5 casas reais da Ilha, em ordem de vizinho mais próximo.
+- **Durante a rota:**
+  - o GPS guia parada por parada;
+  - um painel mostra o destino, a distância e o prazo, com botão **Cancelar**.
+- **Chegada:** a entrega conta ao chegar a menos de 16 m. A pé ou de bicicleta, basta chegar. De carro, é preciso estar parado ou devagar.
+- **Pontualidade:**
+  - dentro do prazo: 5 ★ e gorjeta de R$ 2 a R$ 8;
+  - atrasado: 4 ★ ou 3 ★.
+- **Pagamento:**
+  - um único lançamento no extrato (categoria **Bicos**);
+  - a base é por km e por entrega, multiplicada pela patente e pela competência de bicos;
+  - o bônus de pontualidade chega a no máximo **20%** da base;
+  - de carro, o combustível é descontado.
+- **Custo da rota:** gasta tempo de jogo (o relógio anda enquanto você dirige ou caminha), combustível de carro e energia a pé ou de bicicleta.
+- **Progressão:**
+  - sobe **Direção**, e **Comunicação** quando todas as entregas saem no prazo;
+  - patentes: *Entregador novato → Entregador → Entregador experiente → Mestre das entregas*, que aumentam o pagamento e o número de paradas.
+- **Limites:** das 7h às 23h, no máximo 4 rotas por dia, e não com sono baixo nem dentro do ônibus ou táxi.
+- **Cancelar:** paga metade da base do que já foi entregue e não conta como rota feita.
+- **Ritmo:** o ganho por hora fica perto do turno automático (no teste: R$ 41/h contra R$ 35/h). Jogar à mão compensa, mas não quebra a economia.
+
+#### Negócios
+
+Nova aba **💼 Negócios** no celular.
+
+- **Para começar:** um **carrinho de lanche** por R$ 2.500.
+  - Você compra estoque e vai vender das 8h às 19h numa praça ou praia (a praia vende mais, o fim de semana também).
+  - Cada saída leva 4 horas; o que entra vai para o extrato.
+  - Treina **Culinária**, **Comunicação** e **Negociação**.
+- **Comprar uma empresa da Ilha:**
+  - só as pequenas (até 30 vagas): padaria, lanchonete, bar, mercadinho, salão, academia, oficina…;
+  - o preço sai do faturamento estimado;
+  - a equipe de moradores continua trabalhando lá.
+  - Na aba Empresas há um filtro **"Só as que estão à venda"** e um botão **"Comprar este negócio"** no detalhe.
+- **O que o dono decide:**
+  - comprar estoque (10% de desconto com Negociação ≥ 50);
+  - preço barato, normal ou caro (mexe na demanda e na tendência);
+  - propaganda (R$ 250 por 7 dias);
+  - trabalhar no negócio por 4 horas (treina Administração e Negociação);
+  - contratar morador desempregado; demitir paga rescisão e a pessoa passa a confiar menos em você;
+  - vender o negócio (empresa por 90% do valor, carrinho por 60%).
+- **Conta diária:**
+  - vendas, limitadas pela equipe e pelo estoque;
+  - menos mercadoria, salários com encargos, aluguel e contas, e impostos;
+  - no teste, a margem ficou entre 10% e 13%;
+  - sem estoque, nada vende e a empresa perde clientes.
+- **Pagamento:** o resultado da semana (lucro ou prejuízo) cai na conta toda **segunda-feira**, com lançamento na categoria **Negócios**.
+- **Na simulação de Empresas:** o negócio do jogador não sofre demissões nem contratações automáticas.
+- **Oficina do mecânico:** a sociedade que já existia aparece na mesma aba.
+
+#### Fluxo de caixa
+
+- No **Banco → 📊 Fluxo de caixa**: tabela das últimas 4 semanas por categoria, com o que entrou, o que saiu e o saldo.
+- **Projeção da semana:** renda + negócios − contas = sobra prevista.
+
+#### Melhorias que ficaram da v19
+
+- **Pedestres esperam o sinal.**
+  - Perto de um semáforo, o pedestre só atravessa quando o sinal da rua que ele cruza está vermelho para os carros.
+  - Espera até 45 s. Depois, atravessa só se a rua estiver vazia.
+- **Seus gastos entram no faturamento da loja.**
+  - Cada compra vai para a empresa onde você está (num raio de 80 m e do tipo certo); transporte vai para a garagem de ônibus.
+  - No dia seguinte, isso dá um empurrão no crescimento dela (até +2%) e vira fato no jornal das empresas.
+  - O cartão da empresa mostra "Você já gastou aqui R$ X", e há a ordenação **"Onde você mais gasta"**.
+- **Mão única estreita:**
+  - o carro travado procura um lado com 2,5 m de folga do obstáculo, dentro da rua ou subindo na calçada, e passa;
+  - só se não houver espaço nenhum continua o desencalhe antigo.
+
+### Arquivos
+
+- **Novos:**
+  - `src/careers/entregas.js` (rotas, pagamento, patentes, painel);
+  - `src/economy/negocios.js` (carrinho, compra de empresa, conta diária, pagamento semanal, aba Negócios, fluxo de caixa);
+  - `tests/p2.test.js` (25 verificações).
+- **Alterados:**
+  - `src/transit/transito.js` (desvio lateral em mão única; pedestre no sinal);
+  - `src/economy/empresas.js` (gastos do jogador, negócio do jogador, ordenação e fatos);
+  - `tools/build.py`, `README.md`, este arquivo;
+  - `index.html` e `vida-na-ilha-sem-ia.html` (gerados).
+
+### Como rodar e testar
+
+```
+python3 tools/build.py
+node tests/p2.test.js                          # versão com IA
+node tests/p2.test.js vida-na-ilha-sem-ia.html # versão sem IA
+```
+
+Para jogar: abra o HTML.
+
+- **Entregas:** ☰ → Bicos → Entregas.
+- **Carrinho ou empresa:** ☰ → Negócios.
+- **Fluxo de caixa:** ☰ → Banco.
+
+### Testes executados nesta etapa
+
+- **`p2.test.js`:** 25 de 25 ok nos dois builds (com e sem IA).
+- **Suíte completa, versão com IA:** `ai`, `ride`, `p0`, `p1`, `regressao`, `perf`, `conversa`, `transito` e `empresas`, todos ok.
+- **Suíte completa, versão sem IA:** `conversa`, `p2` e `empresas`, todos ok.
+- **Conferência visual** (Pixel 7):
+  - painel da entrega abaixo do aviso do GPS (antes ficava por cima);
+  - aba Negócios;
+  - Banco com fluxo de caixa.
+- **Chave:** a chave do `ai.config.local.js` não aparece em nenhum arquivo do repositório, no histórico do Git nem nos dois HTML. O build agora também aborta se essa chave (em qualquer formato, não só `AIza…`) for parar num HTML.
+
+### Medições (`tests/perf.test.js`, Chromium sem GPU)
+
+| | v19 | v20 |
+|---|---|---|
+| Inicialização | 6,3 s | 6,7 s |
+| Quadros/s parado / andando | 3,0 / 3,2 | 3,0 / 3,2 |
+| Memória JS | 133 MB | 150 MB |
+| Draw calls | 146 | 146 |
+
+O painel de entregas atualiza a cada 350 ms. A conta dos negócios roda uma vez por dia de jogo.
+
+### Limitações
+
+- **Entregas:**
+  - no painel, a distância é em linha reta; o aviso do GPS mostra a distância pela rua;
+  - não há moto própria: a entrega é feita a pé, de bicicleta ou de carro.
+- **Negócios:**
+  - só empresas pequenas podem ser compradas;
+  - não há reforma, filial nem fornecedores diferentes;
+  - o carrinho vende em qualquer praça ou praia, sem ponto fixo nem disputa de clientes.
+- **Pedestres:** param pelo sinal, mas ainda não há faixa de pedestre desenhada nem semáforo de pedestre.
+- **Mão única:** se a rua estiver tomada de lado a lado (calçada incluída), continua valendo o desencalhe antigo.
+
+### Próximos passos (P3 · Profundidade)
+
+- Segundo e terceiro trabalhos manuais.
+- Economia de bairros.
+- Família e idade.
+- Casa viva.
+- Clima, calendário e notícias do dia.

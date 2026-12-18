@@ -7,7 +7,7 @@
 // Notícias das empresas: feitas só a partir do que aconteceu de verdade no dia; na versão com IA
 // o Gemini redige (com validação de números e ids); sem IA, um redator local.
 // Nomes são fictícios / de lugares; nenhuma marca real.
-var EMP = {on: false, day: -1, lv: null, m: null, h: null, add: null, prev: null, fx: {}, ed: {}, log: [], raw: null, busy: null}
+var EMP = {on: false, day: -1, lv: null, m: null, h: null, add: null, prev: null, fx: {}, ed: {}, log: [], raw: null, busy: null, cli: {}, dc: {}}
 const EMP_H = 10            // dias de histórico guardados por empresa
 // faturamento mensal por funcionário (R$), fictício, por tipo de empregador
 const EMP_PROD = {padaria: 14000, mercadinho: 16000, farmacia: 30000, lanchonete: 12000, loja: 20000, acougue: 22000, salao: 9000, oficina: 15000, bar: 11000, restaurante: 13000, academia: 10000, clinica: 25000, hortifruti: 15000, supermercado: 28000, escola: 7000, shopping: 30000, barcas: 30000, aeroporto: 7000, clube: 9000, igreja: 4000, praca: 6000, praia: 6000, hospital: 18000, naval: 25000, base: 15000, escritorio: 20000, industria: 30000, universidade: 12000, prefeitura: 10000, garagem: 25000, estadio: 20000}
@@ -72,14 +72,17 @@ function empRev(e) {
 function empHist(e, k) { return EMP.h[e * EMP_H + ((k % EMP_H) + EMP_H) % EMP_H] }   // k: índice circular por dia
 function empNoise(...k) { let a = srand(...k), b = srand(...k, 77); return (a + b - 1) * 1.7 }   // ~[-1.7, 1.7], mais no meio
 function empStep(day, real) {
- let n = POP.En, secS = {}, baiS = {}
+ let n = POP.En, secS = {}, baiS = {}, boost = {}
+ // o que o jogador gastou ontem na empresa entra no faturamento dela (movimento extra)
+ if (real) { for (let k in EMP.dc) { let e = +k, d = EMPM.base[e] * EMP.lv[e] / 30; boost[e] = Math.min(.02, EMP.dc[k] / Math.max(1, d) * .25) } EMP.yc = EMP.dc; EMP.dc = {} }
  for (let s in EMP_SET) secS[s] = empNoise('empSec', s, day) * .006 + empNoise('empSecW', s, Math.floor(day / 7)) * .004
  for (let e = 0; e < n; e++) {
   let s = EMPM.sec[e], b = EMPM.bairro[e]
   if (baiS[b] === undefined) baiS[b] = empNoise('empBai', b, day) * .003
   let pub = EMP_PUB.has(EMPM.et[e]) || EMPM.et[e] === 'escola' && hh(e, 9102) < .7
   let shock = pub ? empNoise('empE', e, day) * .002 : secS[s] + baiS[b] + empNoise('empE', e, day) * .012
-  let m = EMP.m[e] * .82 + shock + (1 - EMP.lv[e]) * .015
+  let m = EMP.m[e] * .82 + shock + (1 - EMP.lv[e]) * .015 + (boost[e] || 0)
+  if (typeof negMod === 'function') m += negMod(e)          // negócio do jogador: preço, estoque, propaganda
   // dono que quebra de vez: vira tendência forte de queda por um tempo (e se recupera depois)
   if (!pub && srand('empCr', e, day) < .0015) m -= .03
   if (!pub && srand('empBoom', e, day) < .0015) m += .03
@@ -146,6 +149,7 @@ function empConseq(day) {
  let P = POP, n = P.En, facts = [], pool = null, cut = [], grow = []
  for (let e = 0; e < n; e++) {
   let et = EMPM.et[e]; if (EMP_PUB.has(et) || et === 'praca' || et === 'praia') continue
+  if (typeof negOwns === 'function' && negOwns(e)) continue   // no negócio do jogador quem contrata e demite é ele
   let c = empChg(e, 7)
   // crise: caiu mais de 9% na semana e segue caindo → corta gente (no máximo a cada 3 dias)
   if (c < -9 && EMP.m[e] < -.004 && P.empUsed[e] > 1 && srand('empCut', e, day) < .34) cut.push([e, c])
@@ -210,6 +214,9 @@ function empFacts(day, ev, fired, hired) {
  G.sort((a, b) => Math.abs(empChg(b, 7)) - Math.abs(empChg(a, 7)))
  for (let e of G.slice(0, 1)) if (!used.has(e)) { let c = empChg(e, 7); F({k: c >= 0 ? 'grande_alta' : 'grande_queda', e, pct: c, txt: EMPM.name[e] + ', com ' + P.empUsed[e].toLocaleString('pt-BR') + ' funcionários, teve variação de ' + empPct(c) + ' no faturamento em 7 dias.'}) }
  let d = P.empUsed.reduce((a, b) => a + b, 0) - (EMP.prev ? EMP.prev.reduce((a, b) => a + b, 0) : 0)
+ // o jogador como cliente (só o que ele gastou de verdade)
+ let yc = Object.entries(EMP.yc || {}).filter(([e, v]) => v >= 30).sort((a, b) => b[1] - a[1])[0]
+ if (yc) { let e = +yc[0]; F({k: 'cliente', e, n: Math.round(yc[1]), txt: 'Você gastou ' + money(yc[1]) + ' ontem em ' + EMPM.name[e] + ' (' + EMPM.bairro[e] + '); o movimento extra entrou no faturamento.'}) }
  F({k: 'emprego', n: d, fired, hired, txt: 'Saldo de empregos nas empresas da Ilha ontem: ' + (d >= 0 ? '+' : '−') + Math.abs(d).toLocaleString('pt-BR') + ' vagas ocupadas (' + hired + ' contratações e ' + fired + ' demissões por causa do faturamento).'})
  return out
 }
@@ -222,6 +229,7 @@ const EMP_HEAD = {
  setor: ['Termômetro dos setores: {s}', 'Como foi a semana para {s}', 'Setor em foco: {s}'],
  grande_alta: ['Gigante da Ilha em alta: {n}', '{n} acelera'],
  grande_queda: ['Gigante da Ilha desacelera: {n}', '{n} perde ritmo'],
+ cliente: ['Freguês fiel: você em {n}', 'Suas compras movimentam {n}'],
  emprego: ['Balanço do emprego nas empresas', 'Quem contratou e quem demitiu ontem', 'Placar do emprego na Ilha']
 }
 const EMP_TAIL = {
@@ -299,7 +307,7 @@ function empSave() {
  // histórico guardado compacto: faturamento ÷ base em 16 bits (cabe folgado no localStorage)
  let h16 = new Uint16Array(EMP.h.length); for (let i = 0; i < h16.length; i++) h16[i] = Math.min(65535, Math.round(EMP.h[i] / EMPM.base[Math.floor(i / EMP_H)] * 16000))
  let m16 = new Int16Array(EMP.m.length); for (let i = 0; i < m16.length; i++) m16[i] = Math.round(EMP.m[i] * 1e5)
- return {v: 2, n: POP.En, day: EMP.day, lv: empB64(EMP.lv), m: empB64(m16), h: empB64(h16), add, fx: EMP.fx, ed: EMP.ed, log: EMP.log.slice(0, 120)}
+ return {v: 2, n: POP.En, day: EMP.day, lv: empB64(EMP.lv), m: empB64(m16), h: empB64(h16), add, fx: EMP.fx, ed: EMP.ed, log: EMP.log.slice(0, 120), cli: EMP.cli, dc: EMP.dc}
 }
 function empApply(d) {
  if (!d || d.v !== 2 || d.n !== POP.En || !empMeta()) return false
@@ -311,13 +319,13 @@ function empApply(d) {
   EMP.h = new Float32Array(h16.length); for (let i = 0; i < h16.length; i++) EMP.h[i] = h16[i] / 16000 * EMPM.base[Math.floor(i / EMP_H)]
  } catch (e) { console.error(e); return false }
  for (let [e, k] of d.add || []) { POP.empCap[e] += k; EMP.add[e] = k }
- EMP.day = d.day; EMP.fx = d.fx || {}; EMP.ed = d.ed || {}; EMP.log = d.log || []
+ EMP.day = d.day; EMP.fx = d.fx || {}; EMP.ed = d.ed || {}; EMP.log = d.log || []; EMP.cli = d.cli || {}; EMP.dc = d.dc || {}
  EMP.prev = Int32Array.from(POP.empUsed)
  return true
 }
 function empReset() {
  if (EMP.on && POP) for (let e = 0; e < EMP.add.length; e++) if (EMP.add[e]) POP.empCap[e] -= EMP.add[e]
- EMP = {on: false, day: -1, lv: null, m: null, h: null, add: null, prev: null, fx: {}, ed: {}, log: [], raw: null, busy: null}
+ EMP = {on: false, day: -1, lv: null, m: null, h: null, add: null, prev: null, fx: {}, ed: {}, log: [], raw: null, busy: null, cli: {}, dc: {}}
 }
 savePart('empresas', () => empSave(), d => { if (EMP.on && POP) { if (!empApply(d)) { empReset(); empInit() } } else EMP.raw = d || null }, () => empReset())
 try { if (typeof JN_HEAD !== 'undefined') JN_HEAD.empresa = f => /demitiu/.test(f.txt) ? 'Empresa da Ilha corta vagas' : 'Empresa da Ilha contrata' } catch (e) {}
@@ -343,7 +351,7 @@ function empRows() {
   if (q && !(EMPM.name[e].toLowerCase().includes(q) || (EMP_TIPO[EMPM.et[e]] || '').toLowerCase().includes(q) || EMPM.bairro[e].toLowerCase().includes(q))) continue
   L.push(e)
  }
- const key = {fat: e => -empRev(e), cres: e => -empChg(e, 7), queda: e => empChg(e, 7), func: e => -P.empUsed[e], val: e => -(empValChg(e) ?? -1e9), nome: null}[EMPUI.s]
+ const key = {fat: e => -empRev(e), cres: e => -empChg(e, 7), queda: e => empChg(e, 7), func: e => -P.empUsed[e], val: e => -(empValChg(e) ?? -1e9), cli: e => -(EMP.cli[e] || 0), nome: null}[EMPUI.s]
  if (key) { let K = new Map(L.map(e => [e, key(e)])); L.sort((a, b) => K.get(a) - K.get(b)) }
  else L.sort((a, b) => EMPM.name[a].localeCompare(EMPM.name[b], 'pt-BR'))
  return L
@@ -353,7 +361,8 @@ function empCard(e) {
  let h = '<div class="card empC" onclick="empOpen(' + e + ')"><div class=empT><b>' + aiEsc(EMPM.name[e]) + '</b>' + empArrow(c) + '</div>' +
   '<small>' + aiEsc(((EMP_TIPO[et] || et) !== EMPM.sec[e] ? (EMP_TIPO[et] || et) + ' · ' : '') + EMPM.sec[e] + ' · ' + EMPM.bairro[e]) + '</small>' +
   '<div class=empR><span>' + (pub ? 'Orçamento' : 'Faturamento') + '<br><b>' + money(rev) + '/mês</b></span><span>Funcionários<br><b>' + P.empUsed[e].toLocaleString('pt-BR') + '</b>' + (vag ? ' <i class=empV>' + vag + ' vaga' + (vag > 1 ? 's' : '') + '</i>' : '') + '</span>' +
-  '<span>Valorização 7d<br><b>' + (vc === null ? '—' : empPct(vc)) + '</b></span>' + empSpark(e) + '</div>'
+  '<span>Valorização 7d<br><b>' + (vc === null ? '—' : empPct(vc)) + '</b></span>' + empSpark(e) + '</div>' +
+  (EMP.cli[e] ? '<small class=empCli>🛍️ Você já gastou aqui ' + money(EMP.cli[e]) + '</small>' : '') + (typeof negOwns === 'function' && negOwns(e) ? '<small class=empCli>⭐ Negócio seu</small>' : '')
  if (EMPUI.open === e) {
   let lg = EMP.log.filter(l => l.e === e).slice(0, 4), val = empVal(e, rev)
   h += '<div class=empD>' +
@@ -394,7 +403,7 @@ PH_EXT.push((tab, h) => {
  let secs = Object.keys(EMP_SET), bs = [...new Set(EMPM.bairro)].sort((a, b) => a.localeCompare(b, 'pt-BR'))
  const opt = (v, t, cur) => '<option value="' + aiEsc(v) + '"' + (v === cur ? ' selected' : '') + '>' + aiEsc(t) + '</option>'
  h += '<div class=empF><input id=empQ type=search placeholder="🔎 Buscar empresa, tipo ou bairro" value="' + aiEsc(EMPUI.q) + '" oninput="empSet(\'q\',this.value)" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()">' +
-  '<select id=empS onchange="empSet(\'s\',this.value)">' + [['fat', 'Maior faturamento'], ['cres', 'Mais cresceu'], ['queda', 'Mais caiu'], ['func', 'Mais funcionários'], ['val', 'Mais valorizou'], ['nome', 'Nome (A-Z)']].map(([v, t]) => opt(v, t, EMPUI.s)).join('') + '</select>' +
+  '<select id=empS onchange="empSet(\'s\',this.value)">' + [['fat', 'Maior faturamento'], ['cres', 'Mais cresceu'], ['queda', 'Mais caiu'], ['func', 'Mais funcionários'], ['val', 'Mais valorizou'], ['cli', 'Onde você mais gasta'], ['nome', 'Nome (A-Z)']].map(([v, t]) => opt(v, t, EMPUI.s)).join('') + '</select>' +
   '<select id=empSe onchange="empSet(\'f\',this.value)">' + opt('', 'Todos os setores', EMPUI.f) + secs.map(s => opt(s, s, EMPUI.f)).join('') + '</select>' +
   '<select id=empB onchange="empSet(\'b\',this.value)">' + opt('', 'Todos os bairros', EMPUI.b) + bs.map(s => opt(s, s, EMPUI.b)).join('') + '</select></div>'
  h += '<div id=empL></div>'
@@ -406,8 +415,35 @@ PH_EXT.push((tab, h) => {
  st.textContent = '.empF{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.empF input{grid-column:1/-1}.empF input,.empF select{background:#0c1c2a;color:#e8f2ff;border:1px solid #2c4a66;border-radius:8px;padding:8px;font-size:13px;min-width:0;touch-action:auto}' +
   '.empT{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.empUp{color:#5fe08a;white-space:nowrap}.empDn{color:#ff7a6b;white-space:nowrap}.empEq{color:#aac;white-space:nowrap}' +
   '.empR{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:5px;font-size:12px}.empR span{color:#aac}.empR b{color:#e8f2ff}.empV{color:#ffd56b;font-style:normal;font-size:11px}.empSp{margin-left:auto}' +
-  '.empD{margin-top:7px;padding-top:6px;border-top:1px solid #2c4a66;font-size:12px;display:grid;gap:4px}.empC{cursor:pointer}.empCnt{color:#aac;display:block;margin:4px 0}' +
+  '.empD{margin-top:7px;padding-top:6px;border-top:1px solid #2c4a66;font-size:12px;display:grid;gap:4px}.empC{cursor:pointer}.empCnt{color:#aac;display:block;margin:4px 0}.empCli{display:block;color:#ffd56b;margin-top:3px}' +
   '.empNw{background:#101f2e;border-radius:10px;padding:7px 10px;margin:8px 0}.empNw summary{cursor:pointer;font-weight:bold}.empNi{border-top:1px solid #23394f;padding:6px 0}.empNi h4{margin:2px 0;font-size:13px}.empNi p{margin:2px 0;font-size:12px;color:#cfe0f0}' +
   '@media (max-width:700px){.empF{grid-template-columns:1fr}.empSp{margin-left:0}}'
  document.head.appendChild(st)
 })()
+
+// ---------- o jogador como cliente: cada compra entra no faturamento da loja onde foi feita ----------
+// Categoria do extrato → tipos de empresa que vendem aquilo; vale a empresa mais perto (até 80 m).
+const EMP_CLI_ET = {
+ alimentacao: ['padaria', 'mercadinho', 'lanchonete', 'bar', 'restaurante', 'supermercado', 'hortifruti', 'acougue', 'shopping'],
+ casa: ['loja', 'shopping', 'supermercado'], social: ['loja', 'shopping', 'farmacia', 'padaria'], lazer: ['bar', 'restaurante', 'academia', 'clube', 'shopping', 'estadio', 'praia', 'praca'],
+ oficina: ['oficina'], estudo: ['escola', 'universidade'], saude: ['farmacia', 'clinica', 'hospital']
+}
+function empCliente(valor, cat) {
+ if (!(valor > 0) || !empInit()) return -1
+ let e = -1
+ if (cat === 'transporte') e = POP.En && EMPM.et.indexOf('garagem')       // passagem de ônibus → garagem de ônibus da Ilha
+ else {
+  let ok = EMP_CLI_ET[cat]; if (!ok) return -1
+  let bd = 80, P = POP
+  for (let k = 0; k < P.En; k++) {
+   if (!ok.includes(EMPM.et[k])) continue
+   let p = P.empP[k], d = Math.abs(P.PX[p] - x) + Math.abs(P.PZ[p] - t); if (d > bd * 1.5) continue
+   d = Math.hypot(P.PX[p] - x, P.PZ[p] - t); if (d < bd) { bd = d; e = k }
+  }
+ }
+ if (e < 0) return -1
+ EMP.cli[e] = Math.round(((EMP.cli[e] || 0) + valor) * 100) / 100
+ EMP.dc[e] = Math.round(((EMP.dc[e] || 0) + valor) * 100) / 100
+ return e
+}
+subscribe('TX', ev => { try { if (ev.c < 0 && typeof VIDA !== 'undefined' && VIDA.on) empCliente(-ev.c / 100, ev.cat) } catch (e) {} })

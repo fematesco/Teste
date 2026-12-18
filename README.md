@@ -2,6 +2,16 @@
 
 Jogo de gerenciamento de vida em mundo aberto (Three.js) na Ilha do Governador, Rio de Janeiro, com ruas e prédios do OpenStreetMap. Abra `index.html` no navegador.
 
+## Versão 15: ônibus, estresse e diversão
+
+- **Rede de ônibus:** 14 linhas (901 a 914) cobrem a Ilha inteira: Bica, Cocotá, Cacuia, Ribeira, Zumbi, Pitangueiras, Bandeira, Jardim Guanabara, Portuguesa, Ilha Plaza, Dendê, Tauá, Moneró, Bancários, Freguesia e o Galeão. São mais de 120 pontos com abrigo, placa e banco, e os ônibus que você vê na rua rodam as mesmas linhas e horários.
+- **Como ir:** ao marcar um destino a mais de 450 m, o jogo pergunta como ir: a pé ou de bicicleta, de carro (se você tiver) ou de ônibus. Cada opção de ônibus mostra quanto andar até o ponto, qual linha pegar e a que horas ela passa, quantos pontos andar, onde descer, se precisa de baldeação e a que horas você chega. No celular, aba GPS, cada destino tem um botão 🚌 Ônibus.
+- **A viagem:** o GPS leva você ao ponto; lá, aperte F (EMBARCAR). A viagem passa no relógio e você desce no ponto certo, com o GPS já apontando o próximo trecho. A passagem custa R$ 4,70 e, com o bilhete único, a segunda condução em até 2h30 sai de graça. Em qualquer ponto dá para ver as linhas que passam ali e escolher onde descer (F → PONTO). No mapa, os pontos aparecem como quadradinhos azuis e o trecho de ônibus da viagem fica laranja.
+- **Botão de correr:** o botão 🏃 CORRER, abaixo do celular e da bicicleta, deixa você correndo (ou pedalando forte) sem segurar Shift. Correr gasta mais calorias e alivia o estresse.
+- **Estresse:** a barra 😣 sobe ao longo da semana com o trabalho, o trânsito, o ônibus cheio, a fome e o sono ruim. Acima de 70, o humor cai e a chance de promoção diminui; em 100 vem a estafa, com um dia inteiro de atestado. Ela baixa com lazer, esporte, conversas, família e descanso. Você acompanha a barra no topo da tela, em CELULAR → Hoje e em Saúde.
+- **Diversão na Ilha:** 20 lugares com placa na rua: pelada na quadra do Jardim Guanabara, skate e futevôlei na Bica, academia ao ar livre, pesca no píer da Ribeira (às vezes rende peixe para a despensa), caiaque e stand up na Bandeira, karaokê, escola de dança e shows no Cocotá, roda de samba na Freguesia (sábado e domingo), forró no Tauá, dominó na Praça do Avião, mirante e cinema na praça do Moneró, clube com piscina, biblioteca, feira de artesanato, boliche e fliperama no Ilha Plaza, igreja e pipa no Bancários. Cada lugar tem horário, preço e atividades; várias dá para fazer com a família, e as sociais aproximam os amigos. Chegue na placa e aperte F (CURTIR), ou veja a lista em CELULAR → GPS → Diversão e esporte.
+- **Lata-velha de R$ 1.000:** o Ferro-velho do Seu Lourival, na Praça do Avião, vende carros bem velhos: um Besouro 1979 por R$ 1.000, além de outros de R$ 1.200 a R$ 1.900, à vista ou no crediário. Andam, mas não passam de 63 km/h, já vêm um pouco gastos e se desgastam mais rápido: leve ao mecânico de vez em quando.
+
 ## Versão 14: o destino não some
 
 - Ao chegar perto do destino, o feixe de luz e o círculo no chão continuam no lugar. Um círculo pulsante marca o ponto exato e o GPS mostra "Você chegou ✓".

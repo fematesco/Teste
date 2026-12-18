@@ -179,7 +179,7 @@ function negVender(id) {
 // ---------- o dia do negócio (empresas compradas) ----------
 function negDia(b, day) {
  let e = b.e, P = POP, R = empRev(e) / 30, pr = NEG_PRECO[b.preco]
- let dem = R * pr.dem * (b.mkt > day ? 1.08 : 1) * (b.work === day ? 1.05 : 1)
+ let dem = R * pr.dem * (b.mkt > day ? 1.08 : 1) * (b.work === day ? 1.05 : 1) * (typeof calDem === 'function' ? calDem(e, day) : 1)
  // equipe: cada pessoa atende até ~1/22 do faturamento base por dia útil; sem gente, não vende
  let cap = EMPM.base[e] / 30 * Math.min(1.3, (P.empUsed[e] + .3) / Math.max(1, EMPM.cap0[e])) * 1.15
  dem = Math.min(dem, cap)

@@ -83,6 +83,7 @@ function empStep(day, real) {
   let shock = pub ? empNoise('empE', e, day) * .002 : secS[s] + baiS[b] + empNoise('empE', e, day) * .012
   let m = EMP.m[e] * .82 + shock + (1 - EMP.lv[e]) * .015 + (boost[e] || 0)
   if (typeof negMod === 'function') m += negMod(e)          // negócio do jogador: preço, estoque, propaganda
+  if (typeof calMod === 'function' && real) m += calMod(e, day - 1)   // evento perto ontem: dia mais movimentado
   // dono que quebra de vez: vira tendência forte de queda por um tempo (e se recupera depois)
   if (!pub && srand('empCr', e, day) < .0015) m -= .03
   if (!pub && srand('empBoom', e, day) < .0015) m += .03

@@ -4754,7 +4754,7 @@ function walkRoute(A,Bp){
  return {roads,ua,ub,len:best}
 }
 function routeFor(key,mode,A,Bp){
- let P=POP,c=P.routes.get(key);if(c!==undefined)return c
+ let P=POP,c=P.routes.get(key);if(c!==undefined&&(!c||(mode===2?c.edges:c.roads)))return c
  c=mode===2?carRoute(A,Bp):walkRoute(A,Bp)
  P.routes.set(key,c);if(P.routes.size>900)P.routes.delete(P.routes.keys().next().value)
  return c
@@ -6009,7 +6009,7 @@ function vidaTabs10(){
   h+='<p><b>Casa:</b> '+H.kind+' '+H.area+' m² · '+hi.addr+', '+hi.bairro+' · '+(H.own?'própria':'aluguel '+money(H.rent)+'/mês')+'<br>Comida em casa: '+VIDA.food+' refeições</p>'
   h+='<p><b>Trabalho:</b> '+(J?J.title+' · '+clockTxt(J.sh[0])+'–'+clockTxt(J.sh[1])+' · seg a sex':'desempregado')+'</p>'
   h+='<p><b>Carro:</b> '+(VIDA.car?carTxt(VIDA.car)+' · vale '+money(carValue(VIDA.car)):'nenhum (ônibus R$ 4,70)')+'</p>'
-  if(VIDA.spouse>=0||VIDA.kids.length||VIDA.preg)h+='<p><b>Família:</b> '+(VIDA.spouse>=0?'casado com '+popName(VIDA.spouse).full:'')+(VIDA.kids.length?' · filhos: '+VIDA.kids.map(k=>k.name+' ('+floor((CLK.day-k.born)/12)+' anos)').join(', '):'')+(VIDA.preg?' · bebê chega '+(VIDA.preg.due-CLK.day<=1?'amanhã':'em '+(VIDA.preg.due-CLK.day)+' dias'):'')+'</p>'
+  if(VIDA.spouse>=0||VIDA.kids.length||VIDA.preg)h+='<p><b>Família:</b> '+(VIDA.spouse>=0?'casado com '+popName(VIDA.spouse).full:'')+(VIDA.kids.length?' · filhos: '+VIDA.kids.map(k=>k.name+' ('+kidAge(k)+' anos)').join(', '):'')+(VIDA.preg?' · bebê chega '+(VIDA.preg.due-CLK.day<=1?'amanhã':'em '+(VIDA.preg.due-CLK.day)+' dias'):'')+'</p>'
   if(VIDA.bills)h+='<p><b>Contas de ontem:</b> '+VIDA.bills.list.map(b=>b[0]+' '+money(b[1])).join(' · ')+' = <b>'+money(VIDA.bills.tot)+'</b></p>'
   if(VIDA.loans.length)h+='<p><b>Parcelas:</b> '+VIDA.loans.map(L=>L.what+': falta '+money(L.left)).join(' · ')+'</p>'
   h+=btn('mkHome','Marcar casa no mapa')+(J?btn('mkJob','Marcar trabalho no mapa'):'')+(VIDA.target?btn('noTgt','Tirar marcador verde'):'')
@@ -6177,7 +6177,7 @@ function casaBuild(){
  for(let it of VIDA.items)casaAdd(it)
  // família
  let fam=[];if(VIDA.spouse>=0)fam.push({seed:VIDA.spouse,size:1,fem:popName(VIDA.spouse).fem})
- for(let k of VIDA.kids){let age=floor((CLK.day-k.born)/12);fam.push({seed:k.born*7+3,size:min(1,.45+age*.05),fem:k.fem})}
+ for(let k of VIDA.kids){let age=kidAge(k);fam.push({seed:k.born*7+3,size:min(1,.45+age*.05),fem:k.fem})}
  for(let f of fam){let m=personMesh(f.seed,f.size,f.fem);m.position.set((hh(f.seed,5)-.5)*W*.6,0,(hh(f.seed,6)-.5)*D*.6);S.add(m);CASA.fam.push({m,tx:m.position.x,tz:m.position.z,t:0})}
  let me=personMesh(4242,1,false);me.position.set(-W/2+.75,0,D/2-.6);S.add(me);CASA.me=me
  CASA.cam=new T.PerspectiveCamera(50,innerWidth/innerHeight,.1,100)
@@ -7105,7 +7105,7 @@ function vidaTabs11(){
   h+='<p><b>Casa:</b> '+H.kind+' '+H.area+' m² · '+hi.addr+', '+hi.bairro+' · '+(H.own?'própria':'aluguel '+money(H.rent)+'/mês')+'<br>Despensa: '+V.pantry.r+' refeições rápidas, '+V.pantry.s+' saudáveis</p>'
   h+='<p><b>Trabalho:</b> '+(J?J.title+' · '+clockTxt(J.sh[0])+'–'+clockTxt(J.sh[1])+' · escala 5x1 · próxima folga '+diaTxt(nextFolga(J)):'desempregado')+'</p>'
   h+='<p><b>Carro:</b> '+(V.car?carTxt(V.car)+((V.car.dmg||0)>.02?' · <span style="color:#ff8b8b">avaria '+Math.round(V.car.dmg*100)+'%</span>':''):'nenhum (ônibus R$ 4,70)')+' · '+(V.cnh.has?'carteira: '+V.cnh.pts+' pontos'+(V.cnh.susp>=CLK.day?' (SUSPENSA)':''):'sem carteira')+'</p>'
-  if(V.spouse>=0||V.kids.length||V.preg)h+='<p><b>Família:</b> '+(V.spouse>=0?'casado com '+popName(V.spouse).full:'')+(V.kids.length?' · filhos: '+V.kids.map(k=>k.name+' ('+floor((CLK.day-k.born)/12)+' anos)').join(', '):'')+(V.preg?' · bebê chega '+(V.preg.due-CLK.day<=1?'amanhã':'em '+(V.preg.due-CLK.day)+' dias'):'')+'</p>'
+  if(V.spouse>=0||V.kids.length||V.preg)h+='<p><b>Família:</b> '+(V.spouse>=0?'casado com '+popName(V.spouse).full:'')+(V.kids.length?' · filhos: '+V.kids.map(k=>k.name+' ('+kidAge(k)+' anos)').join(', '):'')+(V.preg?' · bebê chega '+(V.preg.due-CLK.day<=1?'amanhã':'em '+(V.preg.due-CLK.day)+' dias'):'')+'</p>'
   h+=btn('gHome','GPS: casa')+(J?btn('gJob','GPS: trabalho'):'')+(V.target?btn('noTgt','Tirar destino'):'')+btn('w30','Esperar 30 min')+btn('w60','Esperar 1 hora')
   acts.gHome=()=>{let [X,Z]=homeDoor();gpsSet(X,Z,'Casa')};acts.gJob=()=>{let [X,Z]=jobDoor();gpsSet(X,Z,'Trabalho')}
   acts.noTgt=()=>{V.target=null;vidaTabs()}
@@ -12696,6 +12696,7 @@ function empStep(day, real) {
   let shock = pub ? empNoise('empE', e, day) * .002 : secS[s] + baiS[b] + empNoise('empE', e, day) * .012
   let m = EMP.m[e] * .82 + shock + (1 - EMP.lv[e]) * .015 + (boost[e] || 0)
   if (typeof negMod === 'function') m += negMod(e)          // negócio do jogador: preço, estoque, propaganda
+  if (typeof calMod === 'function' && real) m += calMod(e, day - 1)   // evento perto ontem: dia mais movimentado
   // dono que quebra de vez: vira tendência forte de queda por um tempo (e se recupera depois)
   if (!pub && srand('empCr', e, day) < .0015) m -= .03
   if (!pub && srand('empBoom', e, day) < .0015) m += .03
@@ -13436,7 +13437,7 @@ function negVender(id) {
 // ---------- o dia do negócio (empresas compradas) ----------
 function negDia(b, day) {
  let e = b.e, P = POP, R = empRev(e) / 30, pr = NEG_PRECO[b.preco]
- let dem = R * pr.dem * (b.mkt > day ? 1.08 : 1) * (b.work === day ? 1.05 : 1)
+ let dem = R * pr.dem * (b.mkt > day ? 1.08 : 1) * (b.work === day ? 1.05 : 1) * (typeof calDem === 'function' ? calDem(e, day) : 1)
  // equipe: cada pessoa atende até ~1/22 do faturamento base por dia útil; sem gente, não vende
  let cap = EMPM.base[e] / 30 * Math.min(1.3, (P.empUsed[e] + .3) / Math.max(1, EMPM.cap0[e])) * 1.15
  dem = Math.min(dem, cap)
@@ -13565,6 +13566,1499 @@ PH_EXT.push((tab, h, {row}) => {
   '.fluxo{overflow-x:auto;touch-action:pan-x pan-y}.fluxo table{border-collapse:collapse;font-size:12px;min-width:100%}.fluxo th,.fluxo td{padding:3px 6px;text-align:right;white-space:nowrap;border-bottom:1px solid #23394f}.fluxo td:first-child,.fluxo th:first-child{text-align:left}.fluxo tr.tot td{font-weight:bold}'
  document.head.appendChild(st)
 })()
+
+// ===== módulo: world/clima.js =====
+// ===================== P3 · clima e noite =====================
+// Máquina de estados (ensolarado → nublado → garoa → chuva forte) com troca a cada 3 horas de jogo,
+// sorteada pela semente da partida: a previsão do celular é a mesma coisa que vai acontecer.
+// A troca é gradual (30 min de jogo). Efeitos: céu e luz (também o ciclo dia/noite, que o jogo
+// não tinha), névoa, gotas instanciadas num único objeto (1 draw call), som de chuva, asfalto
+// molhado mais escuro, aderência um pouco menor e GPS com previsão de chegada um pouco maior.
+// Nada disso impede chegar ao destino: a noite é azulada e legível, a chuva é moderada.
+const CL_ST = {
+ sol: {n: 'Ensolarado', ic: '☀️', cloud: 0, rain: 0, temp: 0},
+ nublado: {n: 'Nublado', ic: '⛅', cloud: .65, rain: 0, temp: -2},
+ garoa: {n: 'Chuva leve', ic: '🌦️', cloud: .82, rain: .38, temp: -3},
+ chuva: {n: 'Chuva forte', ic: '🌧️', cloud: 1, rain: 1, temp: -5}
+}
+const CL_MARKOV = {
+ sol: [['sol', .7], ['nublado', .27], ['garoa', .03]],
+ nublado: [['sol', .36], ['nublado', .4], ['garoa', .17], ['chuva', .07]],
+ garoa: [['nublado', .45], ['garoa', .28], ['chuva', .2], ['sol', .07]],
+ chuva: [['garoa', .45], ['chuva', .33], ['nublado', .22]]
+}
+const CL_SLOT = 180            // minutos de jogo por "período" de clima
+const CL_FADE = 30             // minutos de jogo para a transição
+var CLIMA = {wet: 0, hist: [], last: -1}
+var CLIMA_FX = (() => { try { return localStorage.getItem('vidaClimaFx') || 'auto' } catch (e) { return 'auto' } })()
+savePart('clima', () => ({wet: CLIMA.wet, hist: CLIMA.hist.slice(-14), last: CLIMA.last}),
+ d => { CLIMA = Object.assign({wet: 0, hist: [], last: -1}, d || {}) }, () => { CLIMA = {wet: 0, hist: [], last: -1} })
+
+// estado de um período (determinístico): começa em "sol" num ponto fixo e caminha pela cadeia
+const CL_CACHE = new Map()
+function climaSlotSt(slot) {
+ if (slot < 0) return 'sol'
+ if (CL_CACHE.has(slot)) return CL_CACHE.get(slot)
+ // ancora a cada 64 períodos para não recalcular desde o início da partida
+ let a = Math.floor(slot / 64) * 64, st = a === 0 ? 'sol' : climaAnchor(a)
+ for (let s = a + 1; s <= slot; s++) { st = climaNext(st, s); if (!CL_CACHE.has(s)) CL_CACHE.set(s, st) }
+ if (CL_CACHE.size > 4000) CL_CACHE.clear()
+ CL_CACHE.set(slot, st)
+ return st
+}
+function climaAnchor(a) { let r = srand('clAnc', a); return r < .55 ? 'sol' : r < .85 ? 'nublado' : r < .95 ? 'garoa' : 'chuva' }
+function climaNext(st, s) {
+ let r = srand('clima', s), acc = 0
+ for (let [k, p] of CL_MARKOV[st]) { acc += p; if (r < acc) return k }
+ return CL_MARKOV[st][0][0]
+}
+function climaAbs() { return typeof absNow === 'function' ? absNow() : CLK.day * 1440 + CLK.min }
+function climaAt(abs) { return climaSlotSt(Math.floor(abs / CL_SLOT)) }
+var CLIMA_FORCE = null       // só para testes e demonstração (não vai para o save)
+function climaNow() { return CLIMA_FORCE || climaAt(climaAbs()) }
+// mistura gradual entre o período anterior e o atual
+function climaMix(abs) {
+ if (CLIMA_FORCE && abs == null) { let F = CL_ST[CLIMA_FORCE]; return {cloud: F.cloud, rain: F.rain, temp: F.temp, st: CLIMA_FORCE, k: 1} }
+ abs = abs ?? climaAbs()
+ let s = Math.floor(abs / CL_SLOT), into = abs - s * CL_SLOT, A = CL_ST[climaSlotSt(s - 1)], B = CL_ST[climaSlotSt(s)]
+ let k = Math.min(1, into / CL_FADE); k = k * k * (3 - 2 * k)
+ const L = q => A[q] + (B[q] - A[q]) * k
+ return {cloud: L('cloud'), rain: L('rain'), temp: L('temp'), st: climaSlotSt(s), k}
+}
+// luz do dia 0..1 (nascer ~5h30–6h40, pôr ~17h45–18h50)
+function climaDay(min) {
+ min = min ?? CLK.min
+ const ss = (a, b, v) => { let q = Math.max(0, Math.min(1, (v - a) / (b - a))); return q * q * (3 - 2 * q) }
+ return ss(330, 400, min) * (1 - ss(1065, 1130, min))
+}
+function climaTemp(abs) {
+ abs = abs ?? climaAbs()
+ let m = ((abs % 1440) + 1440) % 1440, day = Math.floor(abs / 1440), x = climaMix(abs)
+ let curve = Math.cos((m - 900) / 1440 * 2 * Math.PI)   // mais quente às 15h
+ return Math.round(26 + 4.5 * curve + x.temp + (srand('clT', day) - .5) * 4)
+}
+function climaPrev(n) {
+ let out = [], s0 = Math.floor(climaAbs() / CL_SLOT)
+ for (let i = 1; i <= n; i++) { let s = s0 + i, a = s * CL_SLOT; out.push({abs: a, st: climaSlotSt(s), temp: climaTemp(a + 60)}) }
+ return out
+}
+function climaIc(st, min) { return st === 'sol' && climaDay(min) < .3 ? '🌙' : CL_ST[st].ic }
+function climaNome(st, min) { return st === 'sol' && climaDay(min) < .3 ? 'Céu limpo' : CL_ST[st].n }
+function climaTxt() { let st = climaNow(); return climaIc(st) + ' ' + climaNome(st) + ' · ' + climaTemp() + '°C' }
+// efeitos de jogo
+function climaGrip() { return 1 - .15 * Math.min(1, CLIMA.wet) }
+function climaEta(onFootNow) { let r = climaMix().rain; return 1 + (onFootNow ? .08 : .12) * r }
+function climaChovendo() { return climaMix().rain > .25 }
+
+// ---------- visual ----------
+const CLU = {tint: {value: new T.Color(1, 1, 1)}, gray: {value: 0}, hl: {value: 1}, wet: {value: 0}, time: {value: 0}, amt: {value: 0}, cpos: {value: new T.Vector3()}}
+let clHemi = null, clRain = null, clSnd = null, clReady = false, clFogBase = .0032, clFogLast = -1
+const CL_FOG = new T.Color(0xc0d2da), CL_FOG_RAIN = new T.Color(0x8d989f), CL_FOG_NIGHT = new T.Color(0x1a2333)
+const CL_SUN = new T.Color(0xffdfaa), CL_SUN_DUSK = new T.Color(0xff9a5a), CL_MOON = new T.Color(0x9fb4ff)
+const CL_NIGHT_TINT = new T.Color(.16, .2, .36), CL_DUSK_TINT = new T.Color(1.08, .78, .6)
+function climaSetup() {
+ if (clReady) return; clReady = true
+ try {
+  // céu: tom (noite/entardecer), cinza das nuvens e brilho do sol
+  let M = sky.material
+  M.uniforms.tint = CLU.tint; M.uniforms.gray = CLU.gray; M.uniforms.hl = CLU.hl
+  M.fragmentShader = M.fragmentShader.replace('uniform sampler2D sky;', 'uniform sampler2D sky;uniform vec3 tint;uniform float gray,hl;')
+   .replace('gl_FragColor=vec4(col+halo*vec3(.67,.39,.16),1.);', 'col=mix(col,vec3(dot(col,vec3(.3,.59,.11)))*vec3(.8,.85,.9),gray);col*=tint;gl_FragColor=vec4(col+halo*vec3(.67,.39,.16)*hl,1.);')
+  M.needsUpdate = true
+ } catch (e) { console.error(e) }
+ try {
+  // asfalto molhado: mais escuro (a rua mais que a calçada)
+  let ob = surfaceMat.onBeforeCompile
+  surfaceMat.onBeforeCompile = q => {
+   ob(q); q.uniforms.wet = CLU.wet
+   q.fragmentShader = 'uniform float wet;\n' + q.fragmentShader.replace('diffuseColor.rgb=ground;', 'ground*=1.-wet*(.12+.3*smoothstep(.18,.28,a));diffuseColor.rgb=ground;')
+  }
+  surfaceMat.needsUpdate = true
+ } catch (e) { console.error(e) }
+ clHemi = scene.children.find(o => o.isHemisphereLight) || null
+ // gotas: um único LineSegments, posição calculada na GPU em volta da câmera
+ let N = mobile ? 700 : 1600, off = new Float32Array(N * 6), kk = new Float32Array(N * 2)
+ for (let i = 0; i < N; i++) { let a = Math.random(), b = Math.random(), c = Math.random(); off.set([a, b, c, a, b, c], i * 6); kk[i * 2] = 0; kk[i * 2 + 1] = 1 }
+ let g = new T.BufferGeometry()
+ g.setAttribute('position', new T.BufferAttribute(new Float32Array(N * 6), 3))
+ g.setAttribute('off', new T.BufferAttribute(off, 3)); g.setAttribute('k', new T.BufferAttribute(kk, 1))
+ let m = new T.ShaderMaterial({transparent: true, depthWrite: false, fog: false, uniforms: {time: CLU.time, amt: CLU.amt, cpos: CLU.cpos},
+  vertexShader: 'uniform vec3 cpos;uniform float time,amt;attribute vec3 off;attribute float k;varying float vis;void main(){float box=46.,hgt=24.;vec3 p;p.xz=cpos.xz+(fract(off.xz-cpos.xz/box)-.5)*box;p.y=cpos.y-hgt*.45+fract(off.y-time*.42)*hgt;p.y-=k*.62;p.x+=k*.09;vis=step(off.z,amt);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}',
+  fragmentShader: 'varying float vis;void main(){if(vis<.5)discard;gl_FragColor=vec4(.78,.84,.92,.34);}'})
+ clRain = new T.LineSegments(g, m); clRain.frustumCulled = false; clRain.renderOrder = 5; clRain.visible = false; scene.add(clRain)
+}
+function climaSound(r) {
+ try {
+  if (typeof ac === 'undefined' || !ac || !noiseBuffer || typeof mix === 'undefined' || !mix) return
+  if (!clSnd) {
+   let s = ac.createBufferSource(); s.buffer = noiseBuffer; s.loop = true
+   let f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1400; f.Q.value = .5
+   let g = ac.createGain(); g.gain.value = 0; s.connect(f); f.connect(g); g.connect(mix); s.start(); clSnd = g
+  }
+  clSnd.gain.value += ((r * (typeof VIDA !== 'undefined' && VIDA.inOwn ? .03 : .1)) - clSnd.gain.value) * .05
+ } catch (e) {}
+}
+const clTmp = new T.Color()
+function climaFrame(dt) {
+ if (!clReady) climaSetup()
+ let fx = CLIMA_FX, off = fx === 'off'
+ let x0 = off ? {cloud: 0, rain: 0} : climaMix(), d = off ? 1 : climaDay(), cloud = x0.cloud, rain = x0.rain
+ // asfalto seca devagar depois da chuva (minutos de jogo)
+ let gm = dt * (typeof clkRate === 'function' ? clkRate() : 1) / 60
+ CLIMA.wet += ((rain > .05 ? Math.max(CLIMA.wet, rain) : 0) - CLIMA.wet) * Math.min(1, gm * (rain > .05 ? .2 : .012))
+ CLU.wet.value = off ? 0 : Math.min(1, CLIMA.wet)
+ let dusk = 4 * d * (1 - d)
+ clTmp.copy(CL_NIGHT_TINT).lerp(new T.Color(1, 1, 1), d); if (dusk > 0) clTmp.lerp(CL_DUSK_TINT, dusk * .45 * (1 - cloud))
+ clTmp.multiplyScalar(1 - .22 * cloud * d)
+ CLU.tint.value.copy(clTmp); CLU.gray.value = cloud * .8; CLU.hl.value = d * (1 - cloud * .9)
+ try {
+  sun.intensity = 3.64 * d * (1 - .72 * cloud) + .32 * (1 - d)
+  sun.color.copy(CL_MOON).lerp(CL_SUN, d); if (dusk > 0) sun.color.lerp(CL_SUN_DUSK, dusk * .5)
+  if (clHemi) clHemi.intensity = 1.5 * (.27 + .73 * d) * (1 - .25 * cloud)
+  scene.fog.color.copy(CL_FOG).lerp(CL_FOG_RAIN, Math.max(cloud * .6, rain)).lerp(CL_FOG_NIGHT, 1 - d)
+  // a base repõe a densidade a cada quadro; se não repôs (chamada repetida), parte do último valor-base
+  if (scene.fog.density !== clFogLast) clFogBase = scene.fog.density
+  scene.fog.density = clFogLast = clFogBase * (1 + .9 * rain + .25 * cloud)
+ } catch (e) {}
+ let show = !off && fx !== 'simples' && rain > .02 && !(typeof VIDA !== 'undefined' && VIDA.inOwn)
+ if (clRain) { clRain.visible = show; if (show) { CLU.amt.value = rain; CLU.time.value = elapsed; CLU.cpos.value.copy(cam.position) } }
+ climaSound(off ? 0 : rain)
+ climaHud()
+}
+function climaHud() {
+ let st = CLIMA_FX === 'off' ? 'sol' : climaNow(), el = document.getElementById('clIco')
+ if (!el) { let c = document.getElementById('clk'); if (!c) return; c.insertAdjacentHTML('afterend', '<span id=clIco></span>'); el = document.getElementById('clIco') }
+ let ic = climaIc(st); if (el.dataset.s !== ic) { el.dataset.s = ic; el.textContent = ' ' + ic; el.title = climaNome(st) }
+}
+let v6Draw20 = v6Draw
+v6Draw = function (dt) { let r = v6Draw20.apply(this, arguments); try { climaFrame(dt) } catch (e) { console.error(e) } return r }
+// aderência: menor com o asfalto molhado (só durante o passo da física)
+let step20 = step
+step = function (dt) { let g = spec.grip; spec.grip = g * climaGrip(); try { return step20.apply(this, arguments) } finally { spec.grip = g } }
+// GPS: a chuva deixa a previsão de chegada um pouco maior
+if (typeof gpsEtaMin === 'function') { let ge = gpsEtaMin; gpsEtaMin = function () { return ge.apply(this, arguments) * climaEta(onFoot) } }
+if (typeof entEta === 'function') { let ee = entEta; entEta = function (d) { return Math.round(ee.apply(this, arguments) * climaEta(entMode() !== 'carro')) } }
+// histórico do dia (vira notícia e fato)
+subscribe('DAY_STARTED', () => {
+ try {
+  let y = CLK.day - 1, sts = []
+  for (let s = 0; s < 8; s++) sts.push(climaSlotSt(Math.floor(y * 1440 / CL_SLOT) + s))
+  let chuva = sts.filter(s => s === 'chuva').length, garoa = sts.filter(s => s === 'garoa').length
+  CLIMA.hist.push({day: y, chuva, garoa, sol: sts.filter(s => s === 'sol').length}); CLIMA.hist = CLIMA.hist.slice(-14); CLIMA.last = y
+ } catch (e) { console.error(e) }
+})
+// pedestre na chuva forte: humor cai um pouco (sem guarda-chuva no jogo)
+setInterval(() => {
+ try { if (typeof VIDA !== 'undefined' && VIDA.on && onFoot && !VIDA.inOwn && running && CLIMA_FX !== 'off' && climaMix().rain > .8) VIDA.humor = Math.max(0, VIDA.humor - .15) } catch (e) {}
+}, 5000)
+
+// ---------- celular: Hoje (clima e previsão) e Jogo (efeitos) ----------
+PH_EXT.push((tab, h, {btn, acts}) => {
+ if (tab === 'hoje' && VIDA.on) {
+  let p = climaPrev(5), x = climaMix()
+  h += '<div class=card><b>' + climaTxt() + '</b><br><small>' + (climaDay() < .3 ? 'Noite. ' : '') + (x.rain > .25 ? 'Pista molhada: o carro derrapa um pouco mais e as viagens demoram um pouco mais. ' : CLIMA.wet > .2 ? 'O asfalto ainda está molhado. ' : '') +
+   'Previsão: ' + p.map(q => clockTxt(((q.abs % 1440) + 1440) % 1440) + ' ' + climaIc(q.st, ((q.abs % 1440) + 1440) % 1440 + 60) + ' ' + q.temp + '°').join(' · ') + '</small></div>'
+ }
+ if (tab === 'jogo') {
+  h += '<h4>Clima e noite</h4><p><small>Completo: céu, luz do dia e da noite, chuva com gotas e som. Simples: sem gotas (mais leve no celular). Desligado: sempre dia claro e sem chuva.</small></p>'
+  for (let [k, n] of [['auto', 'Completo'], ['simples', 'Simples'], ['off', 'Desligado']]) {
+   h += btn('clFx' + k, (CLIMA_FX === k ? '● ' : '○ ') + n)
+   acts['clFx' + k] = () => { CLIMA_FX = k; try { localStorage.setItem('vidaClimaFx', k) } catch (e) {} vidaTabs() }
+  }
+ }
+ return h
+})
+
+// ===== módulo: world/calendario.js =====
+// ===================== P3 · calendário de eventos da Ilha =====================
+// Eventos com dia, hora, duração e lugar de verdade no mapa (as praças, praias, o estádio e a igreja
+// que já existem). Na janela do evento, moradores do entorno que estão livres mudam a rotina e vão
+// até lá (mesma simulação de rotinas do jogo); quando acaba, todo mundo volta à rotina normal.
+// Eventos mexem no movimento das empresas próximas, no carrinho de lanche do jogador e no trânsito
+// em volta (os carros passam devagar). Chuva forte adia os eventos ao ar livre. Tudo vira notícia.
+const CAL_DEFS = {
+ feira: {n: 'Feira livre do Cocotá', ic: '🧺', p: 'paranapua', dow: [5], h0: 7 * 60, h1: 13 * 60, gente: 70, coberto: true, et: ['hortifruti', 'mercadinho', 'padaria', 'lanchonete', 'acougue'],
+  txt: 'Barracas de frutas, verduras, peixe e pastel na praça da Paranapuã. Ingredientes mais baratos para cozinhar em casa.'},
+ varzea: {n: 'Torneio de várzea no Luso-Brasileiro', ic: '⚽', p: 'luso', dow: [6], h0: 9 * 60, h1: 12 * 60 + 30, gente: 65, et: ['bar', 'lanchonete'],
+  txt: 'Times dos bairros se enfrentam no Estádio Luso-Brasileiro. Quem chega cedo entra num time.'},
+ orla: {n: 'Som na orla da Bica', ic: '🎶', p: 'bica', dow: [4], h0: 19 * 60, h1: 22 * 60 + 30, gente: 60, et: ['bar', 'restaurante', 'lanchonete', 'sorveteria'],
+  txt: 'Música ao vivo na Praia da Bica no fim de tarde de sexta.'},
+ carros: {n: 'Encontro de carros na Praça do Avião', ic: '🚗', p: 'aviao', dow: [4], h0: 19 * 60 + 30, h1: 23 * 60, gente: 50, carros: true, et: ['bar', 'lanchonete', 'oficina'],
+  txt: 'Carros antigos e de passeio expostos na praça, no Galeão. Quem tem carro pode mostrar o seu.'},
+ pesca: {n: 'Torneio de pesca da Ribeira', ic: '🎣', p: 'ribeira', dow: [6], h0: 6 * 60, h1: 10 * 60 + 30, gente: 35, et: ['restaurante', 'bar'],
+  txt: 'Pescadores na Praia da Ribeira desde cedo. Dá para pescar junto, concorrer ao prêmio e levar o peixe para casa.'},
+ corrida: {n: 'Corrida da orla', ic: '🏃', p: 'bica', dow: [6], h0: 7 * 60, h1: 9 * 60, gente: 70, et: ['lanchonete', 'padaria', 'academia'],
+  txt: 'Corrida aberta de 5 km pela orla do Jardim Guanabara, saindo da Praia da Bica.'},
+ adocao: {n: 'Feira de adoção de animais', ic: '🐾', p: 'cacuia', each: 14, off: 5, h0: 9 * 60, h1: 14 * 60, gente: 45, coberto: true, et: ['clinica'],
+  txt: 'Cães e gatos vacinados esperando um lar, na praça da Cacuia. Adoção responsável: com conversa e termo.'},
+ quermesse: {n: 'Quermesse da Ajuda', ic: '🎪', p: 'ajuda', each: 14, off: 13, h0: 17 * 60, h1: 21 * 60 + 30, gente: 75, coberto: true, et: ['lanchonete', 'padaria', 'bar'],
+  txt: 'Barraquinhas de comida, bingo e quadrilha na igreja de N. Sra. da Ajuda, na Freguesia.'},
+ mutirao: {n: 'Mutirão na Praia do Zumbi', ic: '🧤', p: 'zumbi', each: 14, off: 12, h0: 8 * 60, h1: 11 * 60, gente: 40, et: ['lanchonete'],
+  txt: 'Moradores se juntam para limpar a areia e pintar os bancos da orla do Zumbi.'}
+}
+var CAL = {done: {}, ann: {}, res: {}}
+savePart('calendario', () => CAL, d => { CAL = Object.assign({done: {}, ann: {}, res: {}}, d || {}) }, () => { CAL = {done: {}, ann: {}, res: {}} })
+const CAL_RT = {on: {}}          // em memória: quem foi recrutado para cada evento ativo
+MEM_T.evento = {imp: 2, txt: m => 'Vocês se encontraram ' + (m.d && m.d.ev ? 'n' + (/^(Feira|Corrida|Quermesse|Som)/.test(m.d.ev) ? 'a ' : 'o ') + m.d.ev : 'num evento')}
+AG_KIND.evento = {ic: '🎉', txt: a => 'No evento: ' + a.label + '…'}
+
+function calPoi(D) { let p = POP.poiIdx[D.p]; return p >= 0 ? p : -1 }
+function calInst(id, day) {
+ let D = CAL_DEFS[id], p = calPoi(D); if (p < 0) return null
+ let I = {id: id + ':' + day, def: id, day, a0: day * 1440 + D.h0, a1: day * 1440 + D.h1, p, X: POP.PX[p], Z: POP.PZ[p], n: D.n, ic: D.ic}
+ I.bairro = districts[areaID(I.X, I.Z)]?.[0] || 'Ilha'
+ // chuva forte na hora de começar adia o que é ao ar livre (a previsão é a mesma do celular)
+ let w = typeof climaAt === 'function' ? climaAt(I.a0) : 'sol'
+ I.adiado = !D.coberto && w === 'chuva'
+ I.k = w === 'chuva' ? .55 : w === 'garoa' ? .75 : 1
+ return I
+}
+function calDay(day) {
+ let out = []
+ for (let id in CAL_DEFS) {
+  let D = CAL_DEFS[id]
+  let ok = D.each ? day % D.each === D.off : D.dow.includes(day % 7)
+  if (ok) { let I = calInst(id, day); if (I) out.push(I) }
+ }
+ return out.sort((a, b) => a.a0 - b.a0)
+}
+function calRange(d0, d1) { let l = []; for (let d = d0; d <= d1; d++) l.push(...calDay(d)); return l }
+function calSt(I, now) {
+ now = now ?? absNow()
+ if (I.adiado) return now > I.a1 ? 'adiado' : now >= I.a0 ? 'adiado' : 'anunciado'
+ return now < I.a0 ? 'anunciado' : now <= I.a1 ? 'ativo' : 'fim'
+}
+function calAtivos() { return calDay(CLK.day).filter(I => calSt(I) === 'ativo') }
+function calAtivoPerto(R, X0, Z0) {
+ X0 = X0 ?? x; Z0 = Z0 ?? t
+ return calAtivos().find(I => Math.hypot(I.X - X0, I.Z - Z0) < R) || null
+}
+function calQuando(I) { return whenTxt(I.a0) + ' · ' + clockTxt(I.a0 % 1440) + '–' + clockTxt(I.a1 % 1440) }
+
+// ---------- moradores vão ao evento (e voltam à rotina depois) ----------
+function calOuting(o, P, m0, m1) {
+ if (P.oPlace[o] < 0 || !today(o)) return false
+ let g = P.oGo[o], b = P.oBack[o]
+ if (b < g) b += 1440
+ return !(b < m0 - 30 || g > m1 + 30)
+}
+// o cache de rotas da população é por vaga de saída (vaga*2+perna; +.5 no ônibus): ao trocar o destino
+// ou o meio de transporte de uma vaga, a rota antiga não pode ser reaproveitada
+function calRotaLimpa(o) { let R = POP.routes; for (let k of [o * 2, o * 2 + 1, o * 2 + .5, o * 2 + 1.5]) R.delete(k) }
+function calRecruit(I) {
+ let P = POP, D = CAL_DEFS[I.def], want = Math.round(D.gente * I.k), got = [], now = CLK.min
+ let m0 = I.a0 % 1440, m1 = I.a1 % 1440, bit = 1 << (I.day % 7), N = P.N, OUT = P.OUT
+ let start = Math.floor(srand('calR', I.day, I.p) * N), step = 7919
+ for (let k = 0; k < N && got.length < want; k++) {
+  let r = (start + k * step) % N
+  if (P.rAge[r] < 8 || (VIDA.rel && VIDA.rel[r] && VIDA.rel[r].st === 4)) continue
+  let h = city.homes[homeOf(r)], d = Math.hypot(h[0] - I.X, h[1] - I.Z)
+  if (d > 2200) continue
+  if (D.carros && !(P.rCar[r] >= 0) && srand('calC', r) < .7) continue
+  let free = -1, busy = false
+  for (let j = 0; j < OUT; j++) { let o = r * OUT + j; if (P.oPlace[o] < 0) { if (free < 0) free = o } else if (calOuting(o, P, m0, m1)) busy = true }
+  if (busy || free < 0) continue
+  let car = P.rCar[r] >= 0 && !P.carGone.has(r)
+  let mode = D.carros && car ? 2 : d < 900 ? 1 : car && d > 380 ? 2 : 3
+  // recrutado depois do início (o jogador pulou o tempo): parte já está lá, como numa rotina normal
+  let arr0 = m0 - 10 + srand('calA', r) * (m1 - m0) * .35, late = now > m0
+  let arr = late ? arr0 : Math.max(now + 4, arr0), back = Math.max(arr + 40, m1 - srand('calB', r) * 35)
+  if (arr >= m1 || back <= now) continue
+  let dep = late ? Math.max(0, arr - durOf(mode, d)) : Math.max(now + 1, arr - durOf(mode, d))
+  calRotaLimpa(free); P.oPlace[free] = I.p; P.oGo[free] = Math.round(dep) % 1440; P.oBack[free] = Math.round(back) % 1440; P.oMode[free] = mode; P.oOut[free] = 1; P.oWk[free] = bit
+  P.extra[Math.floor(P.oGo[free] / 10)].push(free * 2); P.extra[Math.floor(P.oBack[free] / 10)].push(free * 2 + 1)
+  if (!P.atPlace.has(I.p)) P.atPlace.set(I.p, []); P.atPlace.get(I.p).push(free)
+  got.push(r)
+ }
+ return got
+}
+function calStart(I) {
+ if (CAL_RT.on[I.id]) return
+ let rs = []; try { rs = calRecruit(I) } catch (e) { console.error(e) }
+ CAL_RT.on[I.id] = {I, rs}
+ if (!CAL.res[I.id]) CAL.res[I.id] = {gente: rs.length}
+ emit('CAL_STARTED', {id: I.id, def: I.def, gente: rs.length})
+}
+function calEnd(id) {
+ let S = CAL_RT.on[id]; if (!S) return
+ delete CAL_RT.on[id]
+ for (let r of S.rs) { try { replan(r); for (let j = 0; j < POP.OUT; j++) calRotaLimpa(r * POP.OUT + j) } catch (e) {} }
+ let P = POP, l = P.atPlace.get(S.I.p); if (l) P.atPlace.set(S.I.p, l.filter(o => P.oPlace[o] === S.I.p))
+ emit('CAL_ENDED', {id, def: S.I.def})
+}
+// movimento numa praça/praia agora: gente cuja rotina está lá neste horário
+function calMovimento(p, min) {
+ let P = POP, l = P.atPlace.get(p) || [], m = min ?? CLK.min, n = 0, seen = new Set()
+ for (let o of l) {
+  if (seen.has(o)) continue; seen.add(o)
+  if (P.oPlace[o] !== p || !today(o)) continue
+  let g = P.oGo[o], b = P.oBack[o]
+  if (b >= g ? m >= g && m <= b : m >= g || m <= b) n++
+ }
+ return n
+}
+function calTick() {
+ if (typeof VIDA === 'undefined' || !VIDA.on || !POP) return
+ let now = absNow(), cand = calRange(CLK.day - 1, CLK.day)
+ // os moradores saem de casa até 1 hora antes, para chegar no começo
+ for (let I of cand) if (!I.adiado && now >= I.a0 - 60 && now <= I.a1 && !CAL_RT.on[I.id]) calStart(I)
+ for (let id in CAL_RT.on) { let I = CAL_RT.on[id].I; if (now > I.a1 || I.adiado) calEnd(id) }
+}
+setInterval(() => { try { calTick() } catch (e) { console.error(e) } }, 1500)
+subscribe('TIME_SKIPPED', () => { try { calTick() } catch (e) {} })
+subscribe('DAY_STARTED', () => { try { calTick(); calNoticias() } catch (e) { console.error(e) } })
+
+// ---------- efeitos na economia e no trânsito ----------
+// empresas perto de um evento que aconteceu ontem têm um dia mais movimentado
+function calMod(e, day) {
+ let l = calDay(day).filter(I => !I.adiado); if (!l.length) return 0
+ let X = POP.PX[POP.empP[e]], Z = POP.PZ[POP.empP[e]], et = EMPM.et[e], m = 0
+ for (let I of l) if (CAL_DEFS[I.def].et.includes(et) && Math.hypot(X - I.X, Z - I.Z) < 700) m += .006
+ return m
+}
+// fator de demanda do dia (negócio do jogador): evento perto + chuva
+function calDem(e, day) {
+ let k = 1 + calMod(e, day) * 40
+ let H = typeof CLIMA !== 'undefined' && CLIMA.hist.find(h => h.day === day)
+ if (H) k *= 1 - .05 * H.chuva - .02 * H.garoa
+ return Math.max(.6, k)
+}
+// carrinho de lanche: evento ativo por perto vende muito mais; chuva espanta o freguês
+if (typeof negLugarCarrinho === 'function') {
+ let nl = negLugarCarrinho
+ negLugarCarrinho = function () {
+  let b = nl.apply(this, arguments), ev = calAtivoPerto(160)
+  if (ev) { b = b || {d: 0, f: 1, n: ev.n}; b = Object.assign({}, b, {f: b.f * 1.7, n: b.n + ' · ' + ev.n}) }
+  if (b && typeof climaMix === 'function') b = Object.assign({}, b, {f: b.f * (1 - .55 * climaMix().rain)})
+  return b
+ }
+}
+// trânsito: perto de um evento ativo os carros passam devagar
+let calZones = [], calZt = 0
+let v6car21 = v6car
+v6car = function (o, goal, dt, d) {
+ goal = v6car21.apply(this, arguments)
+ if (elapsed - calZt > 1) { calZt = elapsed; try { calZones = calAtivos().map(I => ({X: I.X, Z: I.Z, R: CAL_DEFS[I.def].carros ? 260 : 150, v: CAL_DEFS[I.def].carros ? 4.5 : 6})) } catch (e) { calZones = [] } }
+ for (let z of calZones) if (Math.abs(o.x - z.X) < z.R && Math.abs(o.z - z.Z) < z.R && Math.hypot(o.x - z.X, o.z - z.Z) < z.R) { goal = Math.min(goal, z.v); break }
+ return goal
+}
+
+// ---------- participar ----------
+function calPode(I) {
+ if (calSt(I) !== 'ativo') return I.adiado ? 'Adiado por causa da chuva.' : absNow() < I.a0 ? 'Ainda não começou: ' + calQuando(I) + '.' : 'Já acabou.'
+ if (CAL.done[I.id]) return 'Você já participou deste.'
+ if (Math.hypot(I.X - x, I.Z - t) > 170) return 'Vá até lá: ' + placeName(I.p) + ' (use o GPS).'
+ if (VIDA.sono < 10) return 'Você está cansado demais.'
+ return null
+}
+function calConhecer(I, n) {
+ let S = CAL_RT.on[I.id]; if (!S || !S.rs.length) return []
+ let l = S.rs.filter(r => !(VIDA.rel[r] && VIDA.rel[r].st >= 1)), out = []
+ for (let i = 0; i < n && l.length; i++) {
+  let r = l.splice(Math.floor(srand('calK', I.day, i, CLK.min | 0) * l.length), 1)[0]
+  vidaRel(r); vidaAff(r, 6, true); memAdd(r, 'evento', {ev: I.n}); out.push(popName(r).first)
+ }
+ return out
+}
+function calParticipar(I) {
+ let e = calPode(I); if (e) return toast(e)
+ let D = CAL_DEFS[I.def], V = VIDA
+ const fim = (mins, txt, fx) => { vidaSkip(mins, txt, () => { CAL.done[I.id] = 1; try { fx() } catch (q) { console.error(q) } emit('CAL_ATTENDED', {id: I.id, def: I.def}) }) }
+ if (I.def === 'feira') {
+  vidaAsk(D.ic + ' ' + D.n, 'Barracas cheias. Na feira os ingredientes saem uns 20% mais baratos que no mercado.', [
+   {t: 'Comprar ingredientes da semana (R$ 60)', fn: () => { if (DI.money < 60) return toast('Dinheiro insuficiente.'); transact({id: 'cal:' + I.id + ':ing', amountCents: -6000, category: 'alimentacao', source: 'feira', note: 'Feira livre do Cocotá'})
+     if (typeof ingAdd === 'function') ingAdd({arroz: 2, feijao: 2, legumes: 4, frutas: 4, ovos: 2, peixe: 1}); fim(60, 'Fazendo a feira…', () => { V.humor = Math.min(100, V.humor + 5); vidaRelax(6, 'feira'); let k = calConhecer(I, 1); vidaNote('🧺 Feira do Cocotá: sacolas cheias de ingredientes.' + (k.length ? ' Conheceu ' + k[0] + ' na barraca do lado.' : '')) }) }},
+   {t: 'Só passear e comer um pastel (R$ 12)', fn: () => { if (DI.money < 12) return toast('Dinheiro insuficiente.'); transact({id: 'cal:' + I.id + ':pastel', amountCents: -1200, category: 'lazer', source: 'feira', note: 'Pastel na feira'}); fim(45, 'Passeando na feira…', () => { vidaEatK(600); V.fome = Math.min(100, V.fome + 20); V.humor = Math.min(100, V.humor + 6); vidaRelax(8, 'feira') }) }},
+   {t: 'Voltar', fn: () => {}}])
+  return
+ }
+ if (I.def === 'adocao') { if (typeof petAdocaoUI === 'function') return petAdocaoUI(I); return toast('Adoção indisponível.') }
+ if (I.def === 'pesca') { if (typeof pescaIniciar === 'function') return pescaIniciar({torneio: I}); return }
+ if (I.def === 'carros') {
+  let temCarro = !onFoot && !(typeof RIDE !== 'undefined' && RIDE)
+  vidaAsk(D.ic + ' ' + D.n, temCarro ? 'Você chegou de carro: dá para estacionar entre os expostos.' : 'Venha de carro para expor o seu. A pé, dá para ver os carros.', [
+   temCarro ? {t: 'Expor meu carro (2h)', fn: () => fim(120, 'Expondo o carro…', () => {
+    let classico = /Clássico|clássic|Perua|300/.test((spec && (spec.desc || '') + ' ' + (spec.name || '')) || ''), k = calConhecer(I, 2)
+    V.humor = Math.min(100, V.humor + 10); vidaRelax(14, 'encontro de carros'); skGain('mecanica', 1, 'encontro de carros')
+    if (classico && srand('calPr', I.day) < .5) { transact({id: 'cal:' + I.id + ':premio', amountCents: 15000, category: 'outros', source: 'evento', note: 'Prêmio de carro mais bonito'}); toast('🏆 Seu carro ganhou o prêmio do público! +R$ 150') }
+    vidaNote('🚗 Encontro de carros: muita conversa sobre motor.' + (k.length ? ' Conheceu ' + k.join(' e ') + '.' : ''))
+   })} : null,
+   {t: 'Ver os carros (1h)', fn: () => fim(60, 'Vendo os carros…', () => { V.humor = Math.min(100, V.humor + 6); vidaRelax(8, 'encontro de carros') })},
+   {t: 'Voltar', fn: () => {}}].filter(Boolean))
+  return
+ }
+ const FX = {
+  varzea: [120, 'Jogando no torneio de várzea…', () => { vidaBurn(800); V.humor = Math.min(100, V.humor + 12); vidaRelax(22, 'futebol'); let k = calConhecer(I, 2); vidaNote('⚽ Torneio de várzea: ' + (srand('calV', I.day) < .4 ? 'seu time ganhou!' : 'seu time caiu nas quartas, mas valeu.') + (k.length ? ' Fez amizade com ' + k.join(' e ') + '.' : '')) }],
+  orla: [120, 'Curtindo o som na orla…', () => { V.humor = Math.min(100, V.humor + 12); vidaRelax(18, 'música'); let k = calConhecer(I, 1); vidaNote('🎶 Som na orla da Bica.' + (k.length ? ' Conheceu ' + k[0] + '.' : '')) }],
+  corrida: [70, 'Correndo 5 km pela orla…', () => { vidaBurn(500); V.humor = Math.min(100, V.humor + 10); vidaRelax(16, 'corrida'); V.sono = Math.max(0, V.sono - 6); vidaNote('🏃 Corrida da orla: completou os 5 km e ganhou a medalha de participação.') }],
+  quermesse: [120, 'Na quermesse…', () => { if (DI.money >= 25) transact({id: 'cal:' + I.id + ':q', amountCents: -2500, category: 'lazer', source: 'evento', note: 'Quermesse da Ajuda'}); vidaEatK(700); V.fome = Math.min(100, V.fome + 25); V.humor = Math.min(100, V.humor + 12); vidaRelax(16, 'quermesse'); let k = calConhecer(I, 2); vidaNote('🎪 Quermesse da Ajuda: quentão, bingo e quadrilha.' + (k.length ? ' Conheceu ' + k.join(' e ') + '.' : '')) }],
+  mutirao: [180, 'Ajudando no mutirão…', () => { vidaBurn(600); V.humor = Math.min(100, V.humor + 8); vidaRelax(10, 'mutirão'); repAdd(I.bairro, null, 6); skGain('comunicacao', 1, 'mutirão'); let k = calConhecer(I, 2); vidaNote('🧤 Mutirão no Zumbi: a orla ficou limpa. O bairro reparou em você.' + (k.length ? ' Trabalhou ao lado de ' + k.join(' e ') + '.' : '')) }]
+ }
+ let f = FX[I.def]; if (f) fim(f[0], f[1], f[2])
+}
+// marcado na agenda: ir até lá e confirmar pela Agenda também conta como participar
+subscribe('APPT_ATTENDED', e => {
+ let a = AG.list.find(q => q.id === e.id); if (!a || !a.ref || !String(a.ref).startsWith('cal:')) return
+ let id = a.ref.slice(4), [def, day] = id.split(':'), I = calInst(def, +day); if (!I || CAL.done[I.id]) return
+ CAL.done[I.id] = 1; let k = calConhecer(I, 1); VIDA.humor = Math.min(100, VIDA.humor + 6)
+ if (k.length) vidaNote(I.ic + ' ' + I.n + ': conheceu ' + k[0] + '.')
+ emit('CAL_ATTENDED', {id: I.id, def: I.def})
+})
+
+// ---------- notícias: anúncio, resultado e clima ----------
+function calNews(it) {
+ POP.news = [Object.assign({day: CLK.day}, it)].concat(POP.news || []).slice(0, 60)
+}
+function calNoticias() {
+ if (!POP) return
+ let y = CLK.day - 1
+ // resultado de ontem
+ for (let I of calDay(y)) {
+  if (CAL.ann['r:' + I.id]) continue; CAL.ann['r:' + I.id] = 1
+  if (I.adiado) calNews({txt: '☔ ' + I.n + ' foi adiado por causa da chuva forte.', b: I.bairro, cal: I.id})
+  else { let g = CAL.res[I.id] ? CAL.res[I.id].gente : Math.round(CAL_DEFS[I.def].gente * I.k); calNews({txt: I.ic + ' ' + I.n + ' reuniu cerca de ' + Math.max(20, g * 4) + ' pessoas' + (CAL.done[I.id] ? ', inclusive você' : '') + '.', b: I.bairro, X: I.X, Z: I.Z, gl: I.n, cal: I.id}) }
+ }
+ // clima de ontem
+ let H = typeof CLIMA !== 'undefined' && CLIMA.hist.find(h => h.day === y)
+ if (H && H.chuva >= 2 && !CAL.ann['cl:' + y]) { CAL.ann['cl:' + y] = 1; calNews({txt: '🌧️ Chuva forte ontem deixou poças nas ruas mais baixas da Ilha; o trânsito andou mais devagar.', b: 'Ilha'}) }
+ // anúncios dos próximos 3 dias
+ for (let I of calRange(CLK.day, CLK.day + 3)) {
+  if (CAL.ann[I.id]) continue; CAL.ann[I.id] = 1
+  calNews({txt: '📅 ' + I.n + ' ' + calQuando(I) + '. ' + CAL_DEFS[I.def].txt, b: I.bairro, X: I.X, Z: I.Z, gl: I.n, cal: I.id})
+ }
+ // previsão do dia
+ if (typeof climaPrev === 'function' && !CAL.ann['pv:' + CLK.day]) {
+  CAL.ann['pv:' + CLK.day] = 1
+  let p = climaPrev(5), ch = p.filter(q => q.st === 'chuva' || q.st === 'garoa').length
+  calNews({txt: '🌤️ Previsão de hoje: ' + (ch >= 3 ? 'dia chuvoso.' : ch ? 'pancadas de chuva em alguns horários.' : 'tempo firme.') + ' Máxima de ' + Math.max(...p.map(q => q.temp)) + '°C.', b: 'Ilha'})
+ }
+ // poda as marcas antigas
+ for (let k in CAL.ann) { let d = +String(k).split(':').pop(); if (d < CLK.day - 20) delete CAL.ann[k] }
+ for (let k in CAL.done) { let d = +k.split(':')[1]; if (d < CLK.day - 20) delete CAL.done[k] }
+ for (let k in CAL.res) { let d = +k.split(':')[1]; if (d < CLK.day - 20) delete CAL.res[k] }
+}
+
+// ---------- celular: aba Notícias ganha o Calendário e GPS nas manchetes ----------
+PH_EXT.push((tab, h, {btn, acts}) => {
+ if (tab !== 'news' || !VIDA.on) return h
+ // manchetes com lugar ganham bairro e botão de GPS
+ let k = 0
+ for (let q of (POP.news || []).slice(0, 25)) {
+  if (!q.b) continue
+  let old = '<div class=card><small>Dia ' + (q.day + 1) + '</small><br>' + q.txt + '</div>'
+  if (!h.includes(old)) continue
+  let id = 'nwG' + (k++)
+  h = h.replace(old, '<div class=card><small>Dia ' + (q.day + 1) + ' · ' + q.b + '</small><br>' + q.txt + (q.X !== undefined ? '<br>' + btn(id, '🧭 Ir com GPS') : '') + '</div>')
+  if (q.X !== undefined) acts[id] = () => { gpsSet(q.X, q.Z, q.gl || q.b); vidaPhone(false) }
+ }
+ let l = calRange(CLK.day, CLK.day + 6)
+ h += '<h4>Calendário da Ilha</h4><p><small>Eventos com dia, hora e lugar. Na hora, vá até lá e toque em Participar (ou marque na Agenda). Durante o evento, moradores do bairro aparecem, o comércio vende mais e o trânsito em volta fica lento. Chuva forte adia o que é ao ar livre.</small></p>'
+ l.forEach((I, j) => {
+  let st = calSt(I), D = CAL_DEFS[I.def], why = calPode(I), marc = AG.list.some(a => a.ref === 'cal:' + I.id && a.st === 'marcado')
+  h += '<div class=card><b>' + I.ic + ' ' + I.n + '</b><br><small>' + calQuando(I) + ' · ' + placeName(I.p) + ' (' + I.bairro + ')' +
+   (st === 'ativo' ? ' · <b style="color:#8ff0a4">acontecendo agora · ' + calMovimento(I.p) + ' pessoas</b>' : I.adiado ? ' · <b style="color:#ff8b8b">adiado (chuva)</b>' : I.k < 1 ? ' · previsão de chuva' : '') +
+   (CAL.done[I.id] ? ' · ✓ você foi' : '') + '<br>' + D.txt + '</small><br>' + btn('cG' + j, '🧭 GPS') +
+   (st === 'ativo' && !CAL.done[I.id] ? btn('cP' + j, '🎉 Participar', why ? 'dim' : '') : '') +
+   (st === 'anunciado' && !I.adiado && !marc ? btn('cM' + j, '📌 Marcar na Agenda') : '') + (marc ? ' <small>📌 na agenda</small>' : '') + '</div>'
+  acts['cG' + j] = () => { gpsSet(I.X, I.Z, I.n); vidaPhone(false) }
+  acts['cP' + j] = () => { vidaPhone(false); calParticipar(I) }
+  acts['cM' + j] = () => { agAdd({kind: 'evento', label: I.n, lugar: placeName(I.p), X: I.X, Z: I.Z, at: I.a0, dur: Math.min(120, I.a1 - I.a0), grace: I.a1 - I.a0 - 20, ref: 'cal:' + I.id, noNpc: true}); vidaTabs() }
+ })
+ return h
+})
+// aba Hoje: o que tem hoje na Ilha
+PH_EXT.push((tab, h, {btn, acts}) => {
+ if (tab !== 'hoje' || !VIDA.on) return h
+ let l = calDay(CLK.day).filter(I => calSt(I) !== 'fim')
+ if (l.length) h += '<div class=card><b>🎉 Hoje na Ilha</b><br><small>' + l.map(I => I.ic + ' ' + I.n + ' · ' + clockTxt(I.a0 % 1440) + (calSt(I) === 'ativo' ? ' (agora)' : I.adiado ? ' (adiado)' : '')).join('<br>') + '</small><br><small>Detalhes e GPS na aba Notícias → Calendário da Ilha.</small></div>'
+ return h
+})
+
+// ===== módulo: world/bairros.js =====
+// ===================== P3 · economia de bairros =====================
+// Cada bairro tem um índice de preços (1,00 = preço de referência do jogo). Ele anda devagar, um
+// pouco por dia, puxado pelo movimento das empresas do bairro, pelos eventos que acontecem lá e por
+// um ruído pequeno; e nunca passa de ±3% em relação ao começo do mês (limite configurável).
+// O índice mexe no preço e no aluguel dos imóveis, no preço do mercado e da feira, e reajusta o
+// aluguel do jogador e dos imóveis que ele aluga para outros (com vacância e manutenção).
+const BAI_CFG = {lim: .03, mes: 30}
+var BAI = {v: {}, m0: {}, mes: 0, h: {}, day: -1}
+savePart('bairros', () => BAI, d => { BAI = Object.assign({v: {}, m0: {}, mes: 0, h: {}, day: -1}, d || {}) }, () => { BAI = {v: {}, m0: {}, mes: 0, h: {}, day: -1} })
+function baiNomes() { return districts.map(d => d[0]) }
+function baiIdx(b) { return BAI.v[b] || 1 }
+function baiDe(X, Z) { return districts[areaID(X, Z)]?.[0] || null }
+function baiAqui() { let b = baiDe(x, t); return b ? baiIdx(b) : 1 }
+function baiMes(day) { return Math.floor((day ?? CLK.day) / BAI_CFG.mes) }
+function baiPct(b) { let m = BAI.m0[b] || 1; return (baiIdx(b) / m - 1) * 100 }
+function baiPassoDia(day) {
+ let mom = {}, n = {}
+ try { if (empInit()) for (let e = 0; e < POP.En; e++) { let b = EMPM.bairro[e]; if (!b) continue; mom[b] = (mom[b] || 0) + EMP.m[e]; n[b] = (n[b] || 0) + 1 } } catch (e) {}
+ let ev = {}
+ try { for (let I of calDay(day - 1)) if (!I.adiado) ev[I.bairro] = (ev[I.bairro] || 0) + 1 } catch (e) {}
+ let mes = baiMes(day)
+ if (mes !== BAI.mes) { let old = Object.assign({}, BAI.m0); for (let b of baiNomes()) BAI.m0[b] = baiIdx(b); baiVirouMes(BAI.mes, mes, old); BAI.mes = mes }
+ for (let b of baiNomes()) {
+  if (BAI.m0[b] === undefined) BAI.m0[b] = baiIdx(b)
+  let m = n[b] ? mom[b] / n[b] : 0
+  let rep = typeof REP !== 'undefined' && REP.b[b] ? REP.b[b] / 100 : 0
+  let d = m * .12 + (ev[b] || 0) * .0012 + rep * .0005 + (srand('bai', b, day) - .5) * .003
+  let lo = BAI.m0[b] * (1 - BAI_CFG.lim), hi = BAI.m0[b] * (1 + BAI_CFG.lim)
+  BAI.v[b] = Math.round(Math.max(lo, Math.min(hi, baiIdx(b) * (1 + d))) * 10000) / 10000
+  let H = BAI.h[b] = BAI.h[b] || []; H.push(BAI.v[b]); if (H.length > 60) H.shift()
+ }
+ BAI.day = day
+}
+// virada do mês: reajuste do aluguel do jogador e dos imóveis dele, e notícia dos bairros
+function baiVirouMes(m0, m1, old) {
+ old = old || {}
+ const pct = b => (baiIdx(b) / (old[b] || 1) - 1) * 100
+ if (!(m1 > m0)) return
+ let V = VIDA
+ try {
+  let H = V.home, b = H && homeInfo(H.i).bairro
+  if (H && !H.own && H.rent > 0 && b) {
+   let k = baiIdx(b) / (old[b] || 1), novo = Math.round(H.rent * k / 5) * 5
+   if (novo !== H.rent) { vidaNote('🏠 Aluguel reajustado pelo índice de ' + b + ': ' + money(H.rent) + ' → ' + money(novo) + ' por mês.'); H.rent = novo }
+  }
+  for (let p of V.props || []) { if (p.tenant) continue; let hi = homeInfo(p.i); p.rent = hi.rent }
+ } catch (e) { console.error(e) }
+ try {
+  let l = baiNomes().map(b => [b, pct(b)]).sort((a, c) => c[1] - a[1]), up = l[0], dn = l[l.length - 1]
+  if (up && dn && POP) POP.news = [{day: CLK.day, txt: '🏘️ Balanço do mês: ' + up[0] + ' foi o bairro que mais valorizou (' + (up[1] >= 0 ? '+' : '') + up[1].toFixed(1).replace('.', ',') + '%); ' + dn[0] + ' teve ' + (dn[1] < 0 ? 'queda' : 'a menor alta') + ' (' + dn[1].toFixed(1).replace('.', ',') + '%).', b: 'Ilha'}].concat(POP.news || []).slice(0, 60)
+ } catch (e) {}
+}
+subscribe('DAY_STARTED', () => { try { if (BAI.day !== CLK.day) baiPassoDia(CLK.day) } catch (e) { console.error(e) } })
+
+// ---------- imóveis: preço e aluguel seguem o índice do bairro ----------
+let homeInfo21 = homeInfo
+homeInfo = function (i) {
+ let h = homeInfo21.apply(this, arguments)
+ try { let k = baiIdx(h.bairro); if (k !== 1 && h.price) { h.price = Math.round(h.price * k / 1000) * 1000; h.rent = Math.round(h.rent * k / 10) * 10 } } catch (e) {}
+ return h
+}
+// imóvel do jogador alugado para outros: vacância depende do aluguel pedido versus o do mercado
+let vidaPropDay21 = vidaPropDay
+vidaPropDay = function () {
+ let V = VIDA, before = (V.props || []).map(p => p.tenant)
+ let r = vidaPropDay21.apply(this, arguments)
+ try {
+  ;(V.props || []).forEach((p, j) => {
+   if (before[j] || !p.tenant) return
+   // acabou de alugar: se o aluguel está acima do mercado, o interessado desiste (mais vacância)
+   let mk = homeInfo(p.i).rent, k = mk / Math.max(1, p.rent)
+   if (k < 1 && srand('baiVac', p.i, CLK.day) > k * k) { p.tenant = false; vidaNote('Um interessado achou caro o aluguel do seu ' + p.kind + ' (' + money(p.rent) + ' contra ' + money(mk) + ' do mercado) e desistiu.') }
+  })
+ } catch (e) { console.error(e) }
+ return r
+}
+// manutenção de quem aluga imóvel para outros
+let vidaWeekBills21 = vidaWeekBills
+vidaWeekBills = function () {
+ let b = vidaWeekBills21.apply(this, arguments)
+ try { for (let p of VIDA.props || []) b.push(['Manutenção: ' + p.kind + (p.bairro ? ' (' + p.bairro + ')' : ''), Math.round(p.price * .00006 + 8)]) } catch (e) {}
+ return b
+}
+// ---------- mercado: preço segue o índice do bairro onde você está ----------
+let vidaCompra21 = vidaCompra
+vidaCompra = function (kind, n, price) { return vidaCompra21.call(this, kind, n, Math.round(price * baiAqui())) }
+let vidaMercado21 = vidaMercado
+vidaMercado = function () {
+ let k = baiAqui(), ask = vidaAsk
+ if (Math.abs(k - 1) < .002) return vidaMercado21.apply(this, arguments)
+ vidaAsk = function (title, txt, opts) {
+  opts = (opts || []).map(o => o && o.t ? Object.assign({}, o, {t: o.t.replace(/R\$ ([\d.]+)/, (m, v) => money(Math.round(+v.replace(/\./g, '') * k)))}) : o)
+  return ask.call(this, title, txt + ' Preços de ' + baiDe(x, t) + ' (índice ' + k.toFixed(3).replace('.', ',') + ').', opts)
+ }
+ try { return vidaMercado21.apply(this, arguments) } finally { vidaAsk = ask }
+}
+
+// ---------- celular: Imóveis → Preços por bairro ----------
+PH_EXT.push((tab, h, {row}) => {
+ if (tab !== 'imov' || !VIDA.on) return h
+ h += '<h4>Preços por bairro</h4><p><small>Índice de preços de cada bairro (1,00 = referência). Anda um pouco por dia, puxado pelo movimento das empresas, pelos eventos e pela fama do bairro, e não passa de ±' + Math.round(BAI_CFG.lim * 100) + '% no mês. Mexe no preço e no aluguel dos imóveis e no mercado. O aluguel é reajustado na virada do mês (a cada ' + BAI_CFG.mes + ' dias).</small></p><div class=kv>'
+ for (let b of baiNomes().slice().sort((a, c) => baiIdx(c) - baiIdx(a))) {
+  let p = baiPct(b), m2 = (PM2[b] || 4500) * baiIdx(b)
+  h += row(b, money(Math.round(m2 / 10) * 10) + '/m² · ' + baiIdx(b).toFixed(3).replace('.', ',') + ' · <b style="color:' + (p > .05 ? '#8ff0a4' : p < -.05 ? '#ff8b8b' : '#ddd') + '">' + (p > .05 ? '▲ +' : p < -.05 ? '▼ ' : '● ') + p.toFixed(1).replace('.', ',') + '% no mês</b>')
+ }
+ return h + '</div>'
+})
+
+// ===== módulo: life/familia.js =====
+// ===================== P3 · família, idade, aposentadoria e sucessão =====================
+// Calendário biológico configurável (padrão: 28 dias de jogo = 1 ano de idade). Idade do jogador
+// (editável nos 3 primeiros dias), fases dos filhos (bebê, criança, adolescente, adulto) com
+// compromissos, gastos e conversas próprios. Agenda e gostos de cada pessoa da família, tarefas
+// planejadas juntos na Agenda (remarcar com antecedência quase não pesa). Aposentadoria opcional e
+// sucessão: jogar como um filho adulto, mantendo mundo, laços, histórico e patrimônio (com backup).
+var FAM = {dpa: 28, idade0: 25, apos: null, aposIdade: 65, gen: 1, hist: [], migr: 1, aniv: -1, irmaos: [], ult: {}}
+savePart('familia', () => FAM,
+ d => { FAM = Object.assign({dpa: 28, idade0: 25, apos: null, aposIdade: 65, gen: 1, hist: [], migr: 0, aniv: -1, irmaos: [], ult: {}}, d || {}) },
+ () => { FAM = {dpa: 28, idade0: 25, apos: null, aposIdade: 65, gen: 1, hist: [], migr: 1, aniv: -1, irmaos: [], ult: {}} })
+const FAM_FASE = [[0, 'bebê', '👶'], [3, 'criança', '🧒'], [12, 'adolescente', '🧑'], [18, 'adulto', '🧑‍🦱']]
+const FAM_COMIDA = ['feijoada', 'peixe frito', 'macarrão ao molho', 'moqueca', 'frango assado', 'arroz com legumes', 'omelete']
+// saves antigos: filhos nasceram no calendário velho (12 dias = 1 ano). Preserva a idade atual.
+function famEnsure() {
+ if (FAM.migr || typeof VIDA === 'undefined' || !VIDA.on) return
+ for (let k of VIDA.kids || []) { let age = (CLK.day - k.born) / 12; k.born = Math.round(CLK.day - age * FAM.dpa) }
+ FAM.migr = 1
+}
+function idadeExata(day) { return FAM.idade0 + (day ?? CLK.day) / FAM.dpa }
+function idadeJog() { return Math.floor(idadeExata()) }
+function kidAgeX(k) { famEnsure(); return (CLK.day - k.born) / FAM.dpa }
+function kidAge(k) { return Math.max(0, Math.floor(kidAgeX(k))) }
+function kidFase(k) { let a = kidAgeX(k), f = FAM_FASE[0]; for (let q of FAM_FASE) if (a >= q[0]) f = q; return f }
+function famDiasAte(k, anos) { return Math.max(0, Math.ceil(k.born + anos * FAM.dpa - CLK.day)) }
+// muda a escala mantendo a idade de todo mundo
+function famSetDpa(n) {
+ famEnsure()
+ let me = idadeExata()
+ for (let k of VIDA.kids) { let a = kidAgeX(k); k.born = Math.round(CLK.day - a * n) }
+ FAM.dpa = n; FAM.idade0 = me - CLK.day / n
+}
+// gostos (fixos por pessoa): lugar favorito e comida favorita
+function famGosto(seed, fase) {
+ let ok = fase === 'criança' ? ['pipa', 'cinepraca', 'clube', 'boliche', 'skate'] : fase === 'adolescente' ? ['skate', 'boliche', 'futevolei', 'palco', 'karaoke', 'clube'] : fase === 'bebê' ? ['mirante', 'clube'] : null
+ let l = funList().filter(F => !ok || ok.includes(F.id)), F = l[Math.floor(hh(seed, 1201) * l.length)]
+ return {F, comida: FAM_COMIDA[Math.floor(hh(seed, 1202) * FAM_COMIDA.length)]}
+}
+// onde está agora e a rotina do dia
+function famOnde(m) {
+ let h = CLK.min, wd = CLK.day % 7 < 5
+ if (m.r >= 0) return npcBusy(m.r, CLK.day, h) || (h >= 22 * 60 || h < 6 * 60 ? 'dormindo em casa' : 'livre')
+ let f = m.fase
+ if (h >= 22 * 60 || h < 6 * 60 + 30) return 'dormindo'
+ if (f === 'bebê') return h >= 13 * 60 && h < 15 * 60 ? 'tirando a soneca' : 'em casa'
+ if ((f === 'criança' || f === 'adolescente') && wd && h >= 7 * 60 && h < 12 * 60 + 30) return 'na escola até 12h30'
+ if (f === 'adulto' && wd && h >= 8 * 60 && h < 17 * 60) return 'trabalhando ou estudando até 17h'
+ if (f === 'adolescente' && h >= 16 * 60 && h < 18 * 60 && hh(m.seed, CLK.day, 1203) < .5) return 'com os amigos na praça'
+ return 'em casa'
+}
+function famMembros() {
+ famEnsure()
+ let V = VIDA, out = []
+ if (V.spouse >= 0) { let nm = popName(V.spouse); out.push({r: V.spouse, n: nm.first, quem: nm.fem ? 'esposa' : 'marido', fase: 'adulto', ic: '💑', seed: V.spouse * 13 + 7, idade: POP.rAge[V.spouse]}) }
+ for (let k of V.kids) { let f = kidFase(k); out.push({r: -1, k, n: k.name, quem: k.fem ? 'filha' : 'filho', fase: f[1], ic: f[2], seed: k.born * 7 + 3 + k.name.length, idade: kidAge(k)}) }
+ return out
+}
+// ---------- gastos com os filhos por fase ----------
+const FAM_CUSTO = {'bebê': 170, 'criança': 130, 'adolescente': 160, 'adulto': 0}
+let vidaWeekBills22 = vidaWeekBills
+vidaWeekBills = function () {
+ let b = vidaWeekBills22.apply(this, arguments)
+ try {
+  let i = b.findIndex(q => /^(Filhos: escola|Pensão dos filhos)/.test(q[0]))
+  if (i >= 0) {
+   let k = VIDA.kids.map(kidFase), v = VIDA.pensao ? k.filter(f => f[1] !== 'adulto').length * 190 : k.reduce((a, f) => a + FAM_CUSTO[f[1]], 0)
+   let txt = VIDA.pensao ? 'Pensão dos filhos menores' : 'Filhos: ' + [...new Set(k.filter(f => f[1] !== 'adulto').map(f => f[1] === 'bebê' ? 'fraldas e leite' : f[1] === 'criança' ? 'escola e roupa' : 'escola, lanche e passagem'))].join(', ')
+   if (v > 0) b[i] = [txt, v]; else b.splice(i, 1)
+  }
+  if (FAM.apos && VIDA.job == null) { /* aposentadoria entra como renda, não como conta */ }
+ } catch (e) { console.error(e) }
+ return b
+}
+// ---------- viradas: aniversários, fases, aposentadoria ----------
+function famNews(txt) { try { let b = homeInfo(VIDA.home.i).bairro; POP.news = [{day: CLK.day, txt, b}].concat(POP.news || []).slice(0, 60) } catch (e) {} }
+function famDia() {
+ if (!VIDA.on) return
+ famEnsure()
+ let me = idadeJog()
+ if (FAM.ult.me !== undefined && me > FAM.ult.me) { VIDA.humor = Math.min(100, VIDA.humor + 10); vidaNote('🎂 Hoje você faz ' + me + ' anos!'); toast('🎂 Feliz aniversário! ' + me + ' anos') }
+ FAM.ult.me = me
+ for (let k of VIDA.kids) {
+  let key = k.name + ':' + k.born, a = kidAge(k), f = kidFase(k)[1], u = FAM.ult[key]
+  if (u && a > u.a) { vidaNote('🎂 ' + k.name + ' fez ' + a + ' anos.'); if (temFamilia()) vidaFam(3) }
+  if (u && f !== u.f) {
+   const T = {'criança': ' já anda, fala tudo e vai começar na escola.', 'adolescente': ' virou adolescente: quer mais liberdade, mesada e sair com os amigos.', 'adulto': ' fez 18 anos: agora é adulto e pode trabalhar, estudar e até assumir a família (sucessão).'}
+   vidaNote(kidFase(k)[2] + ' ' + k.name + T[f]); toast(kidFase(k)[2] + ' ' + k.name + ' agora é ' + f)
+   famNews('👨‍👩‍👧 ' + k.name + ', ' + (k.fem ? 'filha' : 'filho') + ' de ' + (VIDA.name === 'Você' ? 'um morador' : VIDA.name) + ', agora é ' + f + '.')
+   emit('KID_PHASE', {name: k.name, fase: f})
+  }
+  if (!u) famNews('👶 Nasceu ' + k.name + ', a família de ' + (VIDA.name === 'Você' ? 'um morador' : VIDA.name) + ' cresceu.')
+  FAM.ult[key] = {a, f}
+ }
+ // aposentadoria: entra toda segunda
+ if (FAM.apos && CLK.day % 7 === 0 && FAM.apos.pago !== CLK.day) {
+  FAM.apos.pago = CLK.day
+  transact({id: 'apos:' + CLK.day, amountCents: Math.round(FAM.apos.sem * 100), category: 'salario', source: 'aposentadoria', note: 'Aposentadoria'})
+ }
+}
+subscribe('DAY_STARTED', () => { try { famDia() } catch (e) { console.error(e) } })
+setTimeout(() => { try { if (VIDA.on) { famEnsure(); for (let k of VIDA.kids) { let key = k.name + ':' + k.born; if (!FAM.ult[key]) FAM.ult[key] = {a: kidAge(k), f: kidFase(k)[1]} } if (FAM.ult.me === undefined) FAM.ult.me = idadeJog() } } catch (e) {} }, 4000)
+function famAposentar() {
+ let J = VIDA.job, sal = J ? J.sal : 1500
+ let sem = Math.round(Math.min(2500, Math.max(1412, sal * .7)) * 7 / 30)
+ if (J) vidaQuit()
+ FAM.apos = {day: CLK.day, sem, pago: -1}
+ vidaNote('🏖️ Aposentou-se aos ' + idadeJog() + ' anos. Aposentadoria de ' + money(sem) + ' por semana, toda segunda.')
+ famNews('🏖️ ' + (VIDA.name === 'Você' ? 'Um morador' : VIDA.name) + ' se aposentou aos ' + idadeJog() + ' anos.')
+ emit('RETIRED', {sem})
+}
+// ---------- sucessão ----------
+function famSucessaoResumo(k) {
+ let pat = DI.money + (VIDA.props || []).reduce((a, p) => a + p.price, 0) + (VIDA.home && VIDA.home.own ? VIDA.home.price : 0)
+ return 'Você passa a jogar como ' + k.name + ' (' + kidAge(k) + ' anos).\n' +
+  '• Continua: o mundo, a casa, ' + (VIDA.car ? 'o carro, ' : '') + (typeof NEG !== 'undefined' && NEG.list.length ? 'os negócios, ' : '') + 'o dinheiro e os imóveis (herança: ' + money(pat) + '), os contatos e o diário.\n' +
+  '• Muda: nome e idade; ' + k.name + ' começa sem emprego' + (VIDA.spouse >= 0 ? '; ' + popName(VIDA.spouse).first + ' vira ' + (popName(VIDA.spouse).fem ? 'mãe' : 'pai') + ' (e mora com você)' : '') + '; as competências ficam pela metade (aprendeu em casa); os irmãos seguem na família.\n' +
+  '• Antes de trocar, o jogo salva um backup (dá para voltar na aba Jogo).'
+}
+function famSucessao(k) {
+ let V = VIDA
+ try { gameSave(true); saveBackup('antes da sucessão') } catch (e) {}
+ FAM.hist.push({gen: FAM.gen, nome: V.name, idade: idadeJog(), day: CLK.day, dinheiro: Math.round(DI.money), job: V.job ? V.job.title : null, filho: k.name})
+ let idade = kidAgeX(k)
+ if (V.job) vidaQuit()
+ if (V.spouse >= 0) { let R = vidaRel(V.spouse); R.st = 2; R.par = popName(V.spouse).fem ? 'mãe' : 'pai'; V.spouse = -1 }
+ FAM.irmaos = FAM.irmaos.concat(V.kids.filter(q => q !== k).map(q => ({name: q.name, fem: q.fem, born: q.born})))
+ V.kids = []; V.preg = null
+ V.name = k.name
+ FAM.idade0 = idade - CLK.day / FAM.dpa; FAM.gen++; FAM.apos = null; FAM.ult = {me: Math.floor(idade)}
+ try { if (typeof SK !== 'undefined') for (let id in SK.v) SK.v[id] = Math.floor(SK.v[id] / 2) } catch (e) {}
+ vidaNote('🌱 Nova geração: agora você é ' + k.name + ', ' + Math.floor(idade) + ' anos. A história da família continua.')
+ famNews('🌱 ' + k.name + ' assumiu a casa da família.')
+ emit('SUCCESSION', {gen: FAM.gen, name: k.name})
+ try { big('NOVA GERAÇÃO', 'Agora você é ' + k.name) } catch (e) { toast('Agora você é ' + k.name) }
+}
+// ---------- tarefas em família (na Agenda) ----------
+AG_KIND.familia = {ic: '👨‍👩‍👧', txt: a => a.label + '…'}
+function famLivre(at, dur) {
+ // todos livres? (cônjuge pela rotina real; crianças em horário de escola não)
+ let d = dayOf(at), m = minOf(at), wd = d % 7 < 5
+ for (let M of famMembros()) {
+  if (M.r >= 0 && npcBusySpan(M.r, at, dur)) return false
+  if ((M.fase === 'criança' || M.fase === 'adolescente') && wd && m < 12 * 60 + 30 && m + dur > 7 * 60) return false
+ }
+ return !playerBusy(at, dur)
+}
+function famProxHorario(dur, horas, dias) {
+ for (let dd = 0; dd <= (dias || 3); dd++) for (let h of horas) {
+  let at = absAt(CLK.day + dd, h * 60); if (at < absNow() + 60) continue
+  if (famLivre(at, dur)) return at
+ }
+ return null
+}
+function famPlanejar(tipo, M) {
+ let [hx, hz] = homeDoor(), at, o
+ if (tipo === 'jantar') { at = famProxHorario(90, [19.5, 20.5]); o = {kind: 'jantar', label: 'Jantar em família', lugar: 'a casa', X: hx, Z: hz, dur: 90, noNpc: true, r: VIDA.spouse >= 0 ? VIDA.spouse : -1} }
+ if (tipo === 'filme') { at = famProxHorario(120, [20, 21]); o = {kind: 'familia', label: 'Noite de filme em casa', lugar: 'a casa', X: hx, Z: hz, dur: 120, noNpc: true, fx: 'filme'} }
+ if (tipo === 'dever') { at = famProxHorario(60, [15, 18.5, 19.5]); o = {kind: 'familia', label: 'Ajudar ' + M.n + ' no dever de casa', lugar: 'a casa', X: hx, Z: hz, dur: 60, noNpc: true, fx: 'dever', kid: M.n} }
+ if (tipo === 'cuidar') { at = famProxHorario(60, [9, 15, 18]); o = {kind: 'familia', label: 'Cuidar de ' + M.n + ' (banho, papinha e colo)', lugar: 'a casa', X: hx, Z: hz, dur: 60, noNpc: true, fx: 'cuidar', kid: M.n} }
+ if (tipo === 'passeio') {
+  let G = famGosto(M.seed, M.fase), F = G.F; if (!F) return toast('Sem lugar para passear.')
+  at = null
+  for (let dd = 0; dd <= 6 && at == null; dd++) for (let h of [9, 10, 15, 16, 18, 19]) { let a = absAt(CLK.day + dd, h * 60); if (a < absNow() + 60 || !funOpenAt(F, CLK.day + dd, h * 60) || !funOpenAt(F, CLK.day + dd, h * 60 + 100)) continue; if (famLivre(a, 120)) { at = a; break } }
+  let n = famMembros().length + 1, cost = (F.a[0][2] || 0) * n
+  o = {kind: 'familia', label: F.n + ' em família (lugar favorito de ' + M.n + ')', lugar: F.n, X: F.X, Z: F.Z, dur: 120, noNpc: true, fx: 'passeio', cost: cost || 0}
+ }
+ if (at == null) return toast('Não achei um horário em que todos estejam livres nos próximos dias.')
+ agAdd(Object.assign(o, {at, ref: 'fam:' + tipo + ':' + at}))
+ vidaTabs()
+}
+subscribe('APPT_ATTENDED', e => {
+ let a = AG.list.find(q => q.id === e.id); if (!a || a.kind !== 'familia') return
+ let V = VIDA
+ if (a.fx === 'filme') { vidaFam(8); vidaRelax(10, 'filme em família') }
+ if (a.fx === 'dever') { vidaFam(6); skGain('comunicacao', 1, 'ensinar'); vidaNote('📚 Ajudou ' + a.kid + ' no dever. A nota vai melhorar.') }
+ if (a.fx === 'cuidar') { vidaFam(7); V.sono = Math.max(0, V.sono - 5); vidaNote('👶 Cuidou de ' + a.kid + '. Cansa, mas vale.') }
+ if (a.fx === 'passeio') { vidaFam(12); V.humor = Math.min(100, V.humor + 6); vidaNote('🌳 Passeio em família: ' + a.lugar + '.') }
+})
+// remarcar com antecedência quase não pesa; faltar sem avisar pesa mais
+subscribe('APPT_CANCELLED', e => { let a = AG.list.find(q => q.id === e.id); if (a && (a.kind === 'familia' || a.kind === 'jantar') && temFamilia()) vidaFam(a.at - absNow() < 180 ? -3 : -1) })
+subscribe('APPT_MISSED', e => { let a = AG.list.find(q => q.id === e.id); if (a && a.kind === 'familia' && temFamilia()) { vidaFam(-6); vidaNote('A família esperou por você: ' + a.label + '.') } })
+
+// ---------- conversas por fase (cara a cara em casa) ----------
+const FAM_FALA = {
+ 'bebê': ['(balbucia e ri quando você faz careta)', '(estica os bracinhos pedindo colo)', '(dorme no seu ombro)'],
+ 'criança': ['Hoje na escola a professora leu uma história de pirata!', 'Posso soltar pipa no fim de semana?', 'Por que o céu fica laranja de tarde?', 'Desenhei você e a nossa casa!'],
+ 'adolescente': ['Posso ir na praça com o pessoal mais tarde?', 'Tô pensando no que fazer depois da escola… talvez um curso.', 'Me empresta uns trocados? Prometo que devolvo.', 'Hoje foi tranquilo. Valeu por perguntar.'],
+ 'adulto': ['Tô juntando dinheiro pra ter meu canto.', 'Arrumei umas entrevistas essa semana.', 'Se precisar de ajuda com alguma coisa, é só falar.']
+}
+function famConversar(M) {
+ let l = FAM_FALA[M.fase] || FAM_FALA.adulto, f = l[Math.floor(srand('famF', CLK.day, M.n.length, CLK.min | 0) * l.length)]
+ let o = [{t: 'Dar atenção e conversar mais', fn: () => vidaSkip(30, 'Conversando com ' + M.n + '…', () => { vidaFam(4); VIDA.humor = Math.min(100, VIDA.humor + 3) })}]
+ if (M.fase === 'adolescente') o.push({t: 'Dar mesada (R$ 30)', fn: () => { if (DI.money < 30) return toast('Dinheiro insuficiente.'); transact({amountCents: -3000, category: 'outros', source: 'familia', note: 'Mesada de ' + M.n}); vidaFam(5); toast(M.n + ' agradeceu.') }})
+ o.push({t: 'Depois a gente conversa', fn: () => {}})
+ vidaAsk(M.ic + ' ' + M.n + ' (' + M.idade + ' anos)', '"' + f + '"', o)
+}
+
+// ---------- celular: aba Família ----------
+PH_TABS.push(['familia', 'Família'])
+PH_ICON.familia = '👨‍👩‍👧'
+PH_EXT.push((tab, h, {btn, acts, row}) => {
+ if (tab !== 'familia' || !VIDA.on) return h
+ famEnsure()
+ let V = VIDA, ms = famMembros(), me = idadeJog()
+ h += '<h3>Família</h3><div class=kv>' + row('Você', (V.name !== 'Você' ? V.name + ' · ' : '') + me + ' anos' + (FAM.gen > 1 ? ' · ' + FAM.gen + 'ª geração' : '')) +
+  row('Calendário', FAM.dpa + ' dias de jogo = 1 ano de idade') + (temFamilia() ? row('Convivência', Math.round(V.fam) + '/100') : '') +
+  (FAM.apos ? row('Aposentadoria', money(FAM.apos.sem) + '/semana') : '') + '</div>'
+ if (!ms.length) h += '<p>Ainda é só você. Namoro, casamento e filhos vêm dos contatos (aba Contatos).</p>'
+ ms.forEach((M, j) => {
+  let G = famGosto(M.seed, M.fase)
+  h += '<div class=card>' + (M.r >= 0 ? npcPortrait(M.r, 56) : '') + '<b>' + M.ic + ' ' + M.n + '</b> · ' + M.quem + ', ' + M.idade + ' anos · ' + M.fase + '<br><small>Agora: ' + famOnde(M) +
+   (G.F ? '<br>Gosta de: ' + G.F.ic + ' ' + G.F.n + ' · comida favorita: ' + G.comida : '') +
+   (M.k && M.fase !== 'adulto' ? '<br>' + (M.fase === 'bebê' ? 'Vira criança' : M.fase === 'criança' ? 'Vira adolescente' : 'Vira adulto') + ' em ' + famDiasAte(M.k, M.fase === 'bebê' ? 3 : M.fase === 'criança' ? 12 : 18) + ' dias de jogo' : '') + '</small><br>' +
+   btn('fmC' + j, '💬 Conversar') + btn('fmP' + j, '🌳 Passeio') + (M.fase === 'criança' || M.fase === 'adolescente' ? btn('fmD' + j, '📚 Dever de casa') : '') + (M.fase === 'bebê' ? btn('fmB' + j, '🍼 Cuidar') : '') +
+   (M.k && M.fase === 'adulto' ? btn('fmS' + j, '🌱 Passar a vida para ' + M.n) : '') + '</div>'
+  acts['fmC' + j] = () => { let [hx, hz] = homeDoor(); if (Math.hypot(hx - x, hz - t) > 60 && !V.inOwn) return toast('Converse em casa (ou ligue pelo contato).'); vidaPhone(false); famConversar(M) }
+  acts['fmP' + j] = () => famPlanejar('passeio', M)
+  acts['fmD' + j] = () => famPlanejar('dever', M)
+  acts['fmB' + j] = () => famPlanejar('cuidar', M)
+  acts['fmS' + j] = () => vidaAsk('Sucessão: jogar como ' + M.n + '?', famSucessaoResumo(M.k), [{t: 'Confirmar e passar a vida para ' + M.n, fn: () => { famSucessao(M.k); vidaPhone(true) }}, {t: 'Cancelar', fn: () => vidaPhone(true)}])
+ })
+ if (ms.length) {
+  h += '<h4>Planejar juntos</h4><p><small>O jogo procura um horário em que todo mundo esteja livre (trabalho e escola de verdade) e marca na Agenda. Remarcar com antecedência quase não pesa; faltar sem avisar pesa.</small></p>' +
+   btn('fmJ', '🍽️ Jantar em família') + btn('fmF', '🎬 Noite de filme em casa')
+  acts.fmJ = () => famPlanejar('jantar'); acts.fmF = () => famPlanejar('filme')
+  let ag = AG.list.filter(a => a.st === 'marcado' && (a.kind === 'familia' || a.kind === 'jantar'))
+  if (ag.length) h += '<div class=kv>' + ag.map(a => row((AG_KIND[a.kind] || {ic: '📌'}).ic + ' ' + a.label, whenTxt(a.at) + ' ' + clockTxt(minOf(a.at)))).join('') + '</div>'
+ }
+ h += '<h4>Idade e gerações</h4>'
+ if (CLK.day < 3) {
+  h += '<p><small>Nos 3 primeiros dias dá para ajustar a sua idade inicial.</small></p>' + btn('fmA-', '− 1 ano') + btn('fmA+', '+ 1 ano')
+  acts['fmA-'] = () => { if (me > 18) { FAM.idade0--; FAM.ult.me = idadeJog(); vidaTabs() } }
+  acts['fmA+'] = () => { if (me < 60) { FAM.idade0++; FAM.ult.me = idadeJog(); vidaTabs() } }
+ }
+ h += '<p><small>Velocidade da idade (todos mantêm a idade atual ao trocar):</small></p>'
+ for (let n of [14, 28, 56]) { h += btn('fmY' + n, (FAM.dpa === n ? '● ' : '○ ') + n + ' dias = 1 ano'); acts['fmY' + n] = () => { famSetDpa(n); vidaTabs() } }
+ if (!FAM.apos && me >= FAM.aposIdade) { h += '<p>Você já pode se aposentar (' + FAM.aposIdade + ' anos). É opcional: dá para continuar trabalhando.</p>' + btn('fmApo', '🏖️ Aposentar-se'); acts.fmApo = () => vidaAsk('Aposentar-se?', 'Você deixa o emprego atual e passa a receber a aposentadoria toda segunda (70% do salário, com piso e teto do jogo). Negócios e imóveis continuam seus.', [{t: 'Aposentar', fn: () => { famAposentar(); vidaPhone(true) }}, {t: 'Ainda não', fn: () => vidaPhone(true)}]) }
+ else if (!FAM.apos) h += '<p><small>Aposentadoria opcional a partir dos ' + FAM.aposIdade + ' anos (faltam ' + Math.max(0, Math.ceil((FAM.aposIdade - idadeExata()) * FAM.dpa)) + ' dias de jogo).</small></p>'
+ if (FAM.irmaos.length) h += '<p><small>Irmãos: ' + FAM.irmaos.map(q => q.name + ' (' + Math.floor((CLK.day - q.born) / FAM.dpa) + ' anos)').join(', ') + '</small></p>'
+ if (FAM.hist.length) h += '<div class=kv>' + FAM.hist.map(g => row(g.gen + 'ª geração', g.nome + ' · até os ' + g.idade + ' anos (dia ' + (g.day + 1) + ')' + (g.job ? ' · ' + g.job : ''))).join('') + '</div>'
+ return h
+})
+
+// ===== módulo: careers/oficio.js =====
+// ===================== P3 · segundo e terceiro trabalhos manuais =====================
+// Mecânico: o carro chega com sintomas; você escolhe testes (cada um gasta tempo e revela uma pista),
+// dá o diagnóstico e escolhe o reparo. Balcão/cozinha: pedidos chegam em rodadas; você monta a
+// bandeja com o que tem no estoque e avisa o cliente quando falta algo. Exatidão vale bônus.
+// Funciona no turno de quem trabalha numa oficina ou num comércio de comida (manual com bônus de
+// até 20% ou automático com salário normal) e como bico manual no celular (aba Bicos).
+var OFI = {day: -1, bico: {}, tot: {mec: 0, bal: 0}, ok: {mec: 0, bal: 0}, hist: []}
+savePart('oficio', () => OFI, d => { OFI = Object.assign({day: -1, bico: {}, tot: {mec: 0, bal: 0}, ok: {mec: 0, bal: 0}, hist: []}, d || {}) },
+ () => { OFI = {day: -1, bico: {}, tot: {mec: 0, bal: 0}, ok: {mec: 0, bal: 0}, hist: []} })
+var MAN = null       // sessão em andamento (memória)
+const MAN_BAL_ET = ['lanchonete', 'restaurante', 'padaria', 'bar', 'mercadinho', 'supermercado', 'hortifruti', 'acougue', 'sorveteria', 'loja', 'farmacia', 'shopping']
+function manKind(J) {
+ if (!J || J.e === undefined || J.e < 0) return null
+ let et = ''; try { et = empInit() ? EMPM.et[J.e] : '' } catch (e) {}
+ if (et === 'oficina' || /mecânic|funileir|borrach/i.test(J.title || '')) return 'mec'
+ if (MAN_BAL_ET.includes(et) || /atendente|balconista|cozinh|garçom|garçonete|caixa|chapeiro|padeiro|repositor/i.test(J.title || '')) return 'bal'
+ return null
+}
+// ---------- painel ----------
+function manPanel(title, html, btns) {
+ let el = document.getElementById('manP')
+ if (!el) { document.body.insertAdjacentHTML('beforeend', '<div id=manP class=rolar hidden><b class=mt></b><div class=mb></div><div class=mbt></div></div>'); el = document.getElementById('manP') }
+ el.hidden = false; el.querySelector('.mt').textContent = title; el.querySelector('.mb').innerHTML = html
+ let bt = el.querySelector('.mbt'); bt.innerHTML = ''
+ for (let b of btns || []) { if (!b) continue; let x = document.createElement('button'); x.textContent = b.t; if (b.cls) x.className = b.cls; if (b.dis) x.disabled = true; x.onclick = e => { e.stopPropagation(); b.fn() }; bt.appendChild(x) }
+ return el
+}
+function manClose() { let el = document.getElementById('manP'); if (el) el.hidden = true }
+document.head.insertAdjacentHTML('beforeend', '<style>#manP{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:86vh;overflow:auto;background:#173B45;color:#F5EAD6;border:2px solid #E5B85B;border-radius:14px;padding:14px 16px;z-index:70;font:14px/1.4 system-ui,sans-serif;box-shadow:0 10px 40px #000a}#manP .mt{display:block;font-size:17px;margin-bottom:6px;color:#E5B85B}#manP .mb small{opacity:.85}#manP .mbt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#manP button{background:#F5EAD6;color:#173B45;border:0;border-radius:9px;padding:9px 11px;font-weight:600;cursor:pointer}#manP button.alt{background:#2c5966;color:#F5EAD6}#manP button.ok{background:#E5B85B}#manP button:disabled{opacity:.4}#manP .tray{background:#0e2a32;border-radius:9px;padding:7px 9px;margin:6px 0}#manP .stk{display:flex;flex-wrap:wrap;gap:5px}#manP .stk button{padding:7px 8px;font-size:13px}#manP .ped{border-left:3px solid #E5B85B;padding-left:8px;margin:6px 0}</style>')
+
+// ---------- mecânico ----------
+const MEC_F = [
+ {id: 'bateria', n: 'Bateria fraca', fix: 'Trocar a bateria', s: ['Não pega de manhã', 'Luzes do painel fracas na partida'], t: {multi: 'Bateria com 11,4 V parada: fraca.', olhar: 'Polos da bateria com zinabre.', drive: 'Rodando, tudo normal.', scanner: 'Sem códigos de falha.'}},
+ {id: 'alternador', n: 'Alternador sem carga', fix: 'Recondicionar o alternador', s: ['Bateria descarrega com o carro rodando', 'Luz da bateria acesa no painel'], t: {multi: 'Ligado, só 12,1 V: o alternador não carrega.', olhar: 'Correia boa e esticada.', drive: 'Faróis oscilam quando acelera.', scanner: 'Código de tensão baixa no sistema.'}},
+ {id: 'velas', n: 'Velas e cabos gastos', fix: 'Trocar velas e cabos', s: ['Motor falhando em marcha lenta', 'Consumo alto de combustível'], t: {multi: 'Tensão normal (12,6 V / 14,1 V).', olhar: 'Vela com a ponta preta e gasta.', drive: 'Tranco ao acelerar forte.', scanner: 'Falha de ignição no cilindro 2.'}},
+ {id: 'freio', n: 'Pastilha de freio gasta', fix: 'Trocar as pastilhas e retificar o disco', s: ['Chiado metálico ao frear', 'Carro puxa para um lado ao frear'], t: {multi: 'Tensão normal (12,6 V / 14,1 V).', olhar: 'Pastilha dianteira no metal, disco riscado.', drive: 'Pedal vibra e chia na freada.', scanner: 'Sem códigos de falha.'}},
+ {id: 'embreagem', n: 'Embreagem patinando', fix: 'Trocar o kit de embreagem', s: ['Giro sobe e o carro não sai do lugar', 'Cheiro de queimado na subida'], t: {multi: 'Tensão normal (12,6 V / 14,1 V).', olhar: 'Pó escuro na capa da embreagem.', drive: 'Em terceira marcha, acelera e não ganha velocidade.', scanner: 'Sem códigos de falha.'}},
+ {id: 'arref', n: 'Vazamento no arrefecimento', fix: 'Trocar a mangueira e completar o aditivo', s: ['Ponteiro de temperatura subindo', 'Cheiro adocicado no capô'], t: {multi: 'Tensão normal (12,6 V / 14,1 V).', olhar: 'Mangueira rachada e pingando líquido verde.', drive: 'Ventoinha liga o tempo todo.', scanner: 'Sensor de temperatura marcando 108 °C.'}},
+ {id: 'amort', n: 'Amortecedor gasto', fix: 'Trocar o par de amortecedores', s: ['Barulho seco nos buracos', 'Carro balança demais na lombada'], t: {multi: 'Tensão normal (12,6 V / 14,1 V).', olhar: 'Amortecedor com óleo escorrendo.', drive: 'Depois da lombada, o carro quica três vezes.', scanner: 'Sem códigos de falha.'}},
+ {id: 'oleo', n: 'Óleo baixo e vencido', fix: 'Trocar óleo e filtro', s: ['Luz do óleo piscando nas curvas', 'Motor mais barulhento que o normal'], t: {multi: 'Tensão normal (12,6 V / 14,1 V).', olhar: 'Vareta quase seca e óleo preto.', drive: 'Tuchos batendo com o motor frio.', scanner: 'Alerta de pressão do óleo.'}}
+]
+const MEC_T = [['multi', '🔋 Multímetro na bateria e no alternador', 5], ['olhar', '🔦 Olhar embaixo e no cofre do motor', 8], ['drive', '🚗 Test drive no quarteirão', 12], ['scanner', '💻 Ligar o scanner', 6]]
+const MEC_CARROS = ['Hatch popular', 'Sedã popular', 'Perua clássica', 'Picape média', 'Clássico popular', 'Van de passageiros']
+function mecCarro(seed) {
+ let f = MEC_F[Math.floor(srand('mecF', seed) * MEC_F.length)]
+ let car = MEC_CARROS[Math.floor(srand('mecC', seed) * MEC_CARROS.length)]
+ let dono = 'Cliente'; try { let r = Math.floor(srand('mecD', seed) * POP.N); dono = popName(r).first } catch (e) {}
+ return {f, car, dono, seed, testes: [], min: 35}
+}
+function mecTela() {
+ let S = MAN, C = S.cur, lv = typeof skLevel === 'function' ? skLevel('mecanica') : 0
+ let pistas = C.testes.map(id => { let T = MEC_T.find(q => q[0] === id); return '• ' + T[1].slice(2) + ': <b>' + C.f.t[id] + '</b>' }).join('<br>')
+ let h = '<small>' + manCab() + '</small><p><b>' + C.car + '</b> de ' + C.dono + '.<br>Reclamação: “' + C.f.s.join('” e “') + '”.</p>' + (pistas ? '<p>' + pistas + '</p>' : '') +
+  '<p><small>Cada teste gasta tempo. ' + (lv >= 25 ? 'Com Mecânica ' + lv + ', o primeiro teste é grátis. ' : '') + 'Depois, escolha o reparo.</small></p>'
+ let b = MEC_T.filter(T => !C.testes.includes(T[0])).map(T => ({t: T[1] + ' (' + T[2] + ' min)', cls: 'alt', fn: () => { if (!(lv >= 25 && !C.testes.length)) C.min += T[2]; C.testes.push(T[0]); mecTela() }}))
+ b.push({t: '🛠️ Escolher o reparo', cls: 'ok', fn: mecDiag})
+ manPanel('🔧 Oficina · carro ' + (S.n + 1) + (S.max ? ' de ' + S.max : ''), h, b.concat(manFimBtns()))
+}
+function mecDiag() {
+ let S = MAN, C = S.cur, lv = typeof skLevel === 'function' ? skLevel('mecanica') : 0
+ let wrong = MEC_F.filter(f => f !== C.f), op = [C.f]
+ while (op.length < (lv >= 50 ? 3 : 4)) { let w = wrong.splice(Math.floor(srand('mecW', C.seed, op.length) * wrong.length), 1)[0]; op.push(w) }
+ op.sort((a, b) => srand('mecO', C.seed, a.id.length) - srand('mecO', C.seed, b.id.length) || a.id.localeCompare(b.id))
+ manPanel('🔧 Qual o reparo?', '<p>' + C.car + ' de ' + C.dono + ': “' + C.f.s.join('” e “') + '”.</p>' + (C.testes.length ? '<p><small>' + C.testes.map(id => C.f.t[id]).join(' · ') + '</small></p>' : ''),
+  op.map(f => ({t: f.fix, fn: () => mecFim(f === C.f, f)})).concat([{t: '↩ Voltar aos testes', cls: 'alt', fn: mecTela}]))
+}
+function mecFim(ok, f) {
+ let S = MAN, C = S.cur
+ manResultado(ok, C.min + 30, ok ? '✓ Acertou: ' + C.f.n.toLowerCase() + '. ' + C.dono + ' saiu satisfeito.' : '✗ Não era isso (' + f.fix.toLowerCase() + '). O defeito era ' + C.f.n.toLowerCase() + '; o carro volta amanhã e a oficina refaz sem cobrar.')
+}
+// ---------- balcão / cozinha ----------
+const BAL_IT = {xsal: ['🍔', 'X-salada'], pastel: ['🥟', 'Pastel de queijo'], pf: ['🍛', 'Prato feito'], pao: ['🍞', 'Pão na chapa'], suco: ['🧃', 'Suco de laranja'], refri: ['🥤', 'Refrigerante'], cafe: ['☕', 'Café com leite'], caldo: ['🥛', 'Caldo de cana']}
+const BAL_QUEM = ['Mesa 1', 'Mesa 2', 'Mesa 4', 'Balcão', 'Para viagem', 'Entrega']
+function balRodada(seed) {
+ let ks = Object.keys(BAL_IT), stock = {}
+ for (let k of ks) stock[k] = 2 + Math.floor(srand('balS', seed, k) * 4)
+ let peds = []
+ for (let i = 0; i < 3; i++) {
+  let it = {}, n = 1 + Math.floor(srand('balN', seed, i) * 2)
+  for (let j = 0; j < n + 1; j++) { let k = ks[Math.floor(srand('balK', seed, i, j) * ks.length)]; it[k] = (it[k] || 0) + (srand('balQ', seed, i, j) < .25 ? 2 : 1) }
+  peds.push({quem: BAL_QUEM[Math.floor(srand('balW', seed, i) * BAL_QUEM.length)], it, avisou: {}})
+ }
+ // um item pedido está em falta (é preciso avisar o cliente)
+ let p0 = peds[Math.floor(srand('balF', seed) * 3)], fk = Object.keys(p0.it)[0]; stock[fk] = 0
+ for (let p of peds) for (let k in p.it) if (k !== fk) stock[k] = Math.max(stock[k], 0) + p.it[k]
+ return {peds, stock, i: 0, tray: {}, ok: 0, seed, min: 30}
+}
+function balTela() {
+ let S = MAN, R = S.cur, P = R.peds[R.i]
+ let falta = Object.keys(P.it).filter(k => R.stock[k] + (R.tray[k] || 0) < P.it[k])
+ let h = '<small>' + manCab() + '</small><div class=ped><b>Pedido ' + (R.i + 1) + ' de 3 · ' + P.quem + '</b><br>' + Object.entries(P.it).map(([k, q]) => q + '× ' + BAL_IT[k][0] + ' ' + BAL_IT[k][1] + (P.avisou[k] ? ' <small>(avisado: sem estoque)</small>' : '')).join('<br>') + '</div>' +
+  '<div class=tray>Bandeja: ' + (Object.keys(R.tray).length ? Object.entries(R.tray).map(([k, q]) => q + '× ' + BAL_IT[k][0]).join(' · ') : '<small>vazia</small>') + '</div><small>Estoque — toque para pôr na bandeja:</small><div class=stk id=balStk></div>'
+ let b = []
+ for (let k of falta) if (!P.avisou[k]) b.push({t: '📣 Avisar: acabou ' + BAL_IT[k][1].toLowerCase(), cls: 'alt', fn: () => { P.avisou[k] = 1; balTela() }})
+ b.push({t: '↩ Esvaziar bandeja', cls: 'alt', fn: () => { for (let k in R.tray) R.stock[k] += R.tray[k]; R.tray = {}; balTela() }})
+ b.push({t: '✅ Entregar para ' + P.quem, cls: 'ok', fn: balEntregar})
+ let el = manPanel('🍔 Balcão · rodada ' + (S.n + 1) + (S.max ? ' de ' + S.max : ''), h, b.concat(manFimBtns()))
+ let stk = el.querySelector('#balStk')
+ for (let k in BAL_IT) { let x = document.createElement('button'); x.textContent = BAL_IT[k][0] + ' ' + BAL_IT[k][1] + ' (' + R.stock[k] + ')'; x.disabled = R.stock[k] <= 0; x.onclick = e => { e.stopPropagation(); if (R.stock[k] > 0) { R.stock[k]--; R.tray[k] = (R.tray[k] || 0) + 1; balTela() } }; stk.appendChild(x) }
+}
+function balEntregar() {
+ let S = MAN, R = S.cur, P = R.peds[R.i], certo = true
+ for (let k of new Set([...Object.keys(P.it), ...Object.keys(R.tray)])) {
+  let want = P.avisou[k] ? 0 : (P.it[k] || 0)
+  if ((R.tray[k] || 0) !== want) certo = false
+ }
+ // entregou incompleto sem avisar também é erro (já coberto acima: want ≠ bandeja)
+ if (certo) R.ok++
+ R.res = (R.res || []).concat(certo)
+ R.tray = {}; R.i++
+ if (R.i < 3) { toast(certo ? '✓ Pedido certo' : '✗ Pedido errado: o cliente reclamou'); return balTela() }
+ manResultado(R.ok, R.min, (R.ok === 3 ? '✓ Rodada perfeita: 3 de 3 pedidos certos.' : R.ok + ' de 3 pedidos certos nesta rodada.'), 3)
+}
+// ---------- sessão (bico ou turno) ----------
+function manCab() {
+ let S = MAN
+ return (S.modo === 'turno' ? 'Turno manual até ' + clockTxt(VIDA.job.sh[1]) + ' · ' : 'Bico manual · ') + 'acertos: ' + S.ok + '/' + S.tot + (S.modo === 'bico' ? ' · ganho: ' + money(S.ganho) : '')
+}
+function manFimBtns() {
+ let S = MAN
+ return [{t: S.modo === 'turno' ? '⏩ Simular o resto do turno' : '✋ Parar o bico', cls: 'alt', fn: () => manEncerrar(true)}]
+}
+function manNovaTarefa() {
+ let S = MAN, seed = CLK.day * 100 + S.n + (S.k === 'mec' ? 0 : 50) + OFI.tot[S.k] * 7
+ if (S.k === 'mec') { S.cur = mecCarro(seed); mecTela() } else { S.cur = balRodada(seed); balTela() }
+}
+// acertos: 0/1 (mecânico) ou 0..3 pedidos (balcão)
+function manResultado(ok, mins, txt, de) {
+ let S = MAN; de = de || 1
+ let pts = typeof ok === 'boolean' ? (ok ? 1 : 0) : ok
+ S.ok += pts; S.tot += de; S.n++; S.min += mins; OFI.tot[S.k] += de; OFI.ok[S.k] += pts
+ if (S.k === 'mec') { if (pts) skGain('mecanica', 2, 'diagnóstico certo'); else skGain('mecanica', 1, 'aprendeu com o erro') }
+ else { if (pts) skGain('culinaria', 1, 'pedidos'); if (pts >= 2) skGain('comunicacao', 1, 'atendimento') }
+ if (S.modo === 'bico') {
+  let v = S.k === 'mec' ? pts * 34 : pts * 13
+  v = Math.round(v * (typeof skBicoMult === 'function' ? skBicoMult(S.k === 'mec' ? 'cons' : 'garc') : 1))
+  if (v > 0) transact({id: 'ofi:' + CLK.day + ':' + S.k + ':' + OFI.tot[S.k], amountCents: v * 100, category: 'bico', source: S.k === 'mec' ? 'oficina' : 'balcao', note: S.k === 'mec' ? 'Bico manual na oficina' : 'Bico manual no balcão'})
+  S.ganho += v
+ }
+ manPanel(S.k === 'mec' ? '🔧 Resultado' : '🍔 Resultado', '<p>' + txt + '</p><small>' + (S.modo === 'bico' && pts ? '+ ' + money(S.k === 'mec' ? pts * 34 : pts * 13) + ' · ' : '') + 'Tempo: ' + mins + ' min de jogo.</small>', [{t: 'Continuar', cls: 'ok', fn: () => {
+  manClose()
+  vidaSkip(mins, S.k === 'mec' ? 'Consertando o carro…' : 'Atendendo no balcão…', () => {
+   if (!MAN) return
+   if (S.modo === 'turno' && CLK.min >= VIDA.job.sh[1] - 5) return manEncerrar(false)
+   if (S.modo === 'bico' && S.n >= S.max) return manEncerrar(false)
+   manNovaTarefa()
+  })
+ }}])
+}
+function manStart(k, modo) {
+ if (MAN) return toast('Você já está numa tarefa.')
+ MAN = {k, modo, n: 0, ok: 0, tot: 0, min: 0, ganho: 0, max: modo === 'bico' ? 4 : 0, t0: CLK.min}
+ if (modo === 'turno') { let J = VIDA.job; MAN.len = Math.max(60, J.sh[1] - Math.max(VIDA.today.in || J.sh[0], J.sh[0])) }
+ emit('MANUAL_STARTED', {k, modo})
+ manNovaTarefa()
+}
+function manEncerrar(simular) {
+ let S = MAN; if (!S) return
+ MAN = null; manClose()
+ let q = S.tot ? S.ok / S.tot : 0
+ OFI.hist.unshift({day: CLK.day, k: S.k, modo: S.modo, ok: S.ok, tot: S.tot, ganho: S.ganho}); OFI.hist = OFI.hist.slice(0, 20)
+ if (S.modo === 'bico') {
+  OFI.bico[S.k] = CLK.day
+  vidaNote((S.k === 'mec' ? '🔧 Bico na oficina' : '🍔 Bico no balcão') + ': ' + S.ok + '/' + S.tot + ' certos, ' + money(S.ganho) + '.')
+  emit('GIG_DONE', {id: 'man-' + S.k, pay: S.ganho, ok: S.ok, tot: S.tot})
+  return
+ }
+ // turno: o salário do dia é o normal; o bônus (até 20%) é pela parte jogada e pela exatidão
+ let J = VIDA.job, cover = Math.min(1, S.min / Math.max(60, S.len || 480))
+ const fecha = () => {
+  vidaClockOut(false)
+  let bonus = Math.round(J.sal / 22 * .2 * q * cover)
+  if (bonus > 0) transact({id: 'man:' + CLK.day + ':' + J.e, amountCents: bonus * 100, category: 'salario', source: 'turno manual', note: 'Bônus do turno manual (' + S.ok + '/' + S.tot + ' certos)'})
+  vidaNote((S.k === 'mec' ? '🔧' : '🍔') + ' Turno manual: ' + S.ok + '/' + S.tot + ' certos' + (bonus ? ', bônus de ' + money(bonus) : '') + '.')
+  if (q >= .8 && S.tot >= 3) { J.streak = (J.streak || 0) + 1; toast('Chefia elogiou seu turno: conta a favor da promoção.') }
+  emit('MANUAL_SHIFT_DONE', {k: S.k, ok: S.ok, tot: S.tot, bonus, cover})
+ }
+ let rest = J.sh[1] - CLK.min
+ if (simular && rest > 5) vidaSkip(rest, 'Trabalhando até as ' + clockTxt(J.sh[1]) + '…', fecha)
+ else fecha()
+}
+// ---------- turno: escolher manual ou automático ----------
+let vidaWorkSkip22 = vidaWorkSkip
+vidaWorkSkip = function () {
+ let k = manKind(VIDA.job)
+ if (!k || MAN) return vidaWorkSkip22.apply(this, arguments)
+ vidaAsk('Como trabalhar hoje?', 'No automático o turno passa e o salário é o normal. No manual você ' + (k === 'mec' ? 'diagnostica e conserta os carros' : 'monta os pedidos no balcão') + ': ganha prática e um bônus de até 20% do dia pela exatidão. Dá para simular o resto a qualquer momento.', [
+  {t: '⏩ Automático (salário normal)', fn: () => vidaWorkSkip22()},
+  {t: (k === 'mec' ? '🔧' : '🍔') + ' Turno manual (bônus de até 20%)', fn: () => manStart(k, 'turno')}])
+}
+// ---------- bicos manuais (aba Bicos) ----------
+function manBicoPode(k) {
+ let h = Math.floor(CLK.min / 60)
+ if (!VIDA.on) return 'Só no modo Vida na Ilha.'
+ if (MAN || (typeof ENT !== 'undefined' && ENT.route)) return 'Termine o que está fazendo antes.'
+ if (OFI.bico[k] === CLK.day) return 'Esse bico você já fez hoje.'
+ if (h < 8 || h >= 19) return 'Esse bico é das 8h às 19h.'
+ if (VIDA.sono < 15) return 'Você está cansado demais. Durma antes.'
+ let J = VIDA.job, td = VIDA.today
+ if (J && td && td.in && !td.out) return 'Você está no turno do seu emprego.'
+ return null
+}
+PH_EXT.push((tab, h, {btn, acts}) => {
+ if (tab !== 'bicos' || !VIDA.on) return h
+ const card = (k, ic, n, txt) => {
+  let why = manBicoPode(k), lv = skLevel(k === 'mec' ? 'mecanica' : 'culinaria')
+  h += '<div class=card><b>' + ic + ' ' + n + ' (manual)</b><br><small>' + txt + ' Acertos no total: ' + OFI.ok[k] + '/' + OFI.tot[k] + ' · ' + (k === 'mec' ? 'Mecânica ' : 'Culinária ') + lv + (why ? '<br>' + why : '') + '</small><br>' + btn('ofi' + k, '▶ Começar', why ? 'dim' : '') + '</div>'
+  acts['ofi' + k] = () => { let w = manBicoPode(k); if (w) return toast(w); vidaPhone(false); manStart(k, 'bico') }
+ }
+ card('mec', '🔧', 'Ajudante de oficina', '4 carros com defeito: faça os testes, descubra o problema e escolha o reparo. R$ 34 por carro consertado certo.')
+ card('bal', '🍔', 'Balcão da lanchonete', '4 rodadas de 3 pedidos: monte a bandeja com o que tem no estoque e avise quando faltar algo. R$ 13 por pedido certo.')
+ return h
+})
+
+// ===== módulo: life/casa.js =====
+// ===================== P3 · casa viva =====================
+// Despensa de ingredientes (mercado e feira) e receitas simples no fogão: cozinhar gasta os
+// ingredientes uma vez só, você come uma porção na hora e o resto vira refeições caseiras na
+// despensa. Comida favorita de alguém da família vale mais convivência. Móveis se desgastam com o
+// uso (opcional) e têm conserto claro: chamar um técnico ou consertar você mesmo (Mecânica ≥ 25).
+// Receber visitas em casa pela Agenda. O estado do móvel aparece na casa (gasto/quebrado).
+var CASA2 = {ing: {}, dur: {}, gasto: true, cozinhou: 0, rec: {}}
+savePart('casa2', () => CASA2, d => { CASA2 = Object.assign({ing: {}, dur: {}, gasto: true, cozinhou: 0, rec: {}}, d || {}) }, () => { CASA2 = {ing: {}, dur: {}, gasto: true, cozinhou: 0, rec: {}} })
+const ING = {arroz: ['🍚', 'arroz'], feijao: ['🫘', 'feijão'], legumes: ['🥕', 'legumes'], frutas: ['🍊', 'frutas'], ovos: ['🥚', 'ovos'], peixe: ['🐟', 'peixe'], carne: ['🥩', 'carne'], farinha: ['🌾', 'farinha'], leite: ['🥛', 'leite']}
+const RECEITAS = [
+ {id: 'pf', n: 'Arroz, feijão e ovo', ing: {arroz: 1, feijao: 1, ovos: 1}, p: 2, min: 35, hu: 4, st: 4, kc: 750},
+ {id: 'omelete', n: 'Omelete com legumes', ing: {ovos: 2, legumes: 1}, p: 1, min: 15, hu: 3, st: 2, kc: 450},
+ {id: 'salada', n: 'Salada de frutas', ing: {frutas: 2}, p: 2, min: 10, hu: 4, st: 3, kc: 300},
+ {id: 'peixefrito', n: 'Peixe frito com arroz', ing: {peixe: 1, arroz: 1, legumes: 1}, p: 2, min: 40, hu: 8, st: 6, kc: 800, nome: 'peixe frito'},
+ {id: 'bolo', n: 'Bolo caseiro', ing: {farinha: 1, ovos: 2, leite: 1}, p: 6, min: 60, hu: 10, st: 8, kc: 400, lv: 15},
+ {id: 'moqueca', n: 'Moqueca de peixe', ing: {peixe: 2, legumes: 2, arroz: 1}, p: 4, min: 60, hu: 12, st: 10, kc: 750, lv: 25, nome: 'moqueca'},
+ {id: 'frango', n: 'Frango assado com legumes', ing: {carne: 2, legumes: 2}, p: 4, min: 75, hu: 10, st: 8, kc: 800, lv: 20, nome: 'frango assado'},
+ {id: 'feijoada', n: 'Feijoada caseira', ing: {feijao: 2, carne: 2, arroz: 1, legumes: 1}, p: 6, min: 120, hu: 15, st: 12, kc: 1000, lv: 40, nome: 'feijoada'},
+ {id: 'macarrao', n: 'Macarrão ao molho', ing: {farinha: 1, legumes: 1, ovos: 1}, p: 3, min: 40, hu: 7, st: 5, kc: 700, lv: 10, nome: 'macarrão ao molho'}
+]
+function ingAdd(o) { for (let k in o) CASA2.ing[k] = (CASA2.ing[k] || 0) + o[k] }
+function ingTem(r) { for (let k in r.ing) if ((CASA2.ing[k] || 0) < r.ing[k]) return false; return true }
+function ingTxt(o) { return Object.entries(o).filter(e => e[1] > 0).map(([k, q]) => q + ' ' + ING[k][0] + ' ' + ING[k][1]).join(', ') || 'nada' }
+const ING_PACOTES = [
+ {n: 'Básico (arroz, feijão, ovos e legumes)', o: {arroz: 3, feijao: 3, ovos: 4, legumes: 3}, v: 48},
+ {n: 'Hortifrúti (legumes e frutas)', o: {legumes: 4, frutas: 4}, v: 32},
+ {n: 'Açougue e peixaria (carne e peixe)', o: {carne: 3, peixe: 2}, v: 75},
+ {n: 'Padaria (farinha, ovos e leite)', o: {farinha: 2, ovos: 4, leite: 2}, v: 30}
+]
+// mercado: compra de ingredientes para cozinhar (preço do bairro)
+let vidaMercado23 = vidaMercado
+vidaMercado = function (nm, small) {
+ let ask = vidaAsk
+ vidaAsk = function (title, txt, opts) {
+  let k = typeof baiAqui === 'function' ? baiAqui() : 1
+  let extra = ING_PACOTES.map(P => ({t: '🧺 Ingredientes · ' + P.n + ' · ' + money(Math.round(P.v * k)), fn: () => {
+   let v = Math.round(P.v * k); if (DI.money < v) return toast('Sem dinheiro: ' + money(v) + '.')
+   transact({amountCents: -v * 100, category: 'alimentacao', source: 'mercado', note: 'Ingredientes: ' + P.n}); ingAdd(P.o); toast('Na despensa: ' + ingTxt(P.o)); sfx('coin')
+  }}))
+  return ask.call(this, title, txt + ' Ingredientes em casa: ' + ingTxt(CASA2.ing) + '.', (opts || []).concat(extra))
+ }
+ try { return vidaMercado23.apply(this, arguments) } finally { vidaAsk = ask }
+}
+// ---------- cozinhar ----------
+function cozinhar(r) {
+ let V = VIDA, lv = skLevel('culinaria')
+ if (r.lv && lv < r.lv) return toast('Precisa de Culinária ' + r.lv + ' (você tem ' + lv + ').')
+ if (!ingTem(r)) return toast('Faltam ingredientes: ' + ingTxt(Object.fromEntries(Object.entries(r.ing).map(([k, q]) => [k, Math.max(0, q - (CASA2.ing[k] || 0))]))) + '.')
+ // gasta os ingredientes agora (uma vez só) e marca a receita como em preparo
+ for (let k in r.ing) CASA2.ing[k] -= r.ing[k]
+ let id = 'coz' + (++CASA2.cozinhou)
+ CASA2.rec[id] = {r: r.id, day: CLK.day}
+ let fam = temFamilia() && !V.pensao, fav = []
+ if (fam && r.nome) for (let M of famMembros()) if (famGosto(M.seed, M.fase).comida === r.nome) fav.push(M.n)
+ vidaSkip(Math.max(10, Math.round(r.min * (1 - Math.min(.3, lv / 250)))), 'Cozinhando: ' + r.n + '…', () => {
+  if (!CASA2.rec[id]) return           // já servido (não duplica)
+  delete CASA2.rec[id]
+  let comem = 1 + (fam ? famMembros().length : 0), sobra = Math.max(0, r.p - comem)
+  V.fome = Math.min(100, V.fome + 40); vidaEatK(r.kc); V.humor = Math.min(100, V.humor + r.hu); vidaRelax(r.st, 'comida caseira')
+  let cap = pantryCap(), cabe = Math.max(0, Math.min(sobra, cap - pantryN())); V.pantry.s += cabe
+  skGain('culinaria', r.lv >= 25 ? 2 : 1, 'cozinhou ' + r.n)
+  if (fam) vidaFam(4 + fav.length * 5)
+  vidaNote('🍳 Cozinhou ' + r.n + (comem > 1 ? ' para ' + comem : '') + '.' + (fav.length ? ' Era a comida favorita de ' + fav.join(' e ') + '!' : '') + (cabe ? ' Sobrou ' + cabe + ' porç' + (cabe > 1 ? 'ões' : 'ão') + ' na despensa.' : ''))
+  toast('🍳 ' + r.n + ' · humor +' + r.hu + (fav.length ? ' · família adorou' : ''))
+  emit('RECIPE_COOKED', {r: r.id, sobra: cabe, fam: comem})
+ })
+}
+function receitasOpts() {
+ let lv = skLevel('culinaria')
+ return RECEITAS.map(r => ({t: '🍳 ' + r.n + ' · ' + r.p + ' porções · ' + r.min + ' min' + (r.lv && lv < r.lv ? ' · Culinária ' + r.lv : ingTem(r) ? '' : ' · falta ingrediente'), dis: (r.lv && lv < r.lv) || !ingTem(r), fn: () => cozinhar(r)}))
+}
+// ---------- desgaste e conserto dos móveis ----------
+function durKey(it) { return it.id + ':' + Math.round((it.x || 0) * 10) + ':' + Math.round((it.z || 0) * 10) }
+function durOf(it) { let v = CASA2.dur[durKey(it)]; return v === undefined ? 100 : v }
+function durUsar(it) {
+ if (!CASA2.gasto) return
+ let I = ITEM[it.id], k = durKey(it), w = I && I.price > 2500 ? 1.2 : I && I.price > 900 ? 2 : 3
+ CASA2.dur[k] = Math.max(0, durOf(it) - w)
+ if (CASA2.dur[k] === 0) toast('⚠️ ' + (I ? I.name : 'O móvel') + ' quebrou. Dá para consertar.')
+}
+function durConserto(it) {
+ let I = ITEM[it.id], p = I && I.price || 300, tecnico = Math.max(40, Math.round(p * .15 * (1 - durOf(it) / 100) / 5) * 5), lv = skLevel('mecanica')
+ let o = [{t: '🧰 Chamar um técnico · ' + money(tecnico) + ' · 1h', fn: () => { if (DI.money < tecnico) return toast('Sem dinheiro.'); transact({amountCents: -tecnico * 100, category: 'casa', source: 'conserto', note: 'Conserto: ' + (I ? I.name : 'móvel')}); vidaSkip(60, 'O técnico está consertando…', () => { CASA2.dur[durKey(it)] = 100; toast('✓ Consertado como novo'); try { casaMarcar() } catch (e) {} }) }}]
+ if (lv >= 25) o.push({t: '🔧 Consertar você mesmo · peças ' + money(Math.round(tecnico * .35)) + ' · 2h (Mecânica ' + lv + ')', fn: () => { let v = Math.round(tecnico * .35); if (DI.money < v) return toast('Sem dinheiro.'); transact({amountCents: -v * 100, category: 'casa', source: 'conserto', note: 'Peças: ' + (I ? I.name : 'móvel')}); vidaSkip(120, 'Consertando…', () => { CASA2.dur[durKey(it)] = 90; skGain('mecanica', 1, 'conserto em casa'); toast('✓ Consertado (90%)'); try { casaMarcar() } catch (e) {} }) }})
+ else o.push({t: 'Consertar você mesmo (precisa de Mecânica 25)', dis: true})
+ o.push({t: 'Agora não', fn: () => {}})
+ vidaAsk('Conserto: ' + (I ? I.name : 'móvel'), 'Estado: ' + Math.round(durOf(it)) + '%. ' + (durOf(it) <= 0 ? 'Quebrado: não dá para usar até consertar.' : 'Gasto, mas funciona.'), o)
+}
+// casa 3D: móvel gasto fica mais apagado; quebrado fica escuro e inclinado
+function casaMarcar() {
+ if (typeof CASA === 'undefined' || !CASA || !CASA.scene) return
+ CASA.scene.traverse(m => {
+  let it = m.userData && m.userData.it; if (!it || m.userData.durOk) return
+  let d = durOf(it); if (d >= 60) return
+  m.traverse(q => { if (q.material && q.material.color && !q.userData.dur0) { q.material = q.material.clone(); q.userData.dur0 = 1; q.material.color.multiplyScalar(d <= 0 ? .45 : .75) } })
+  if (d <= 0) m.rotation.z = .06
+  m.userData.durOk = 1
+ })
+}
+if (typeof casaBuild === 'function') { let cb = casaBuild; casaBuild = function () { let r = cb.apply(this, arguments); try { casaMarcar() } catch (e) {} return r } }
+// usar um móvel: mostra o estado, gasta um pouco, quebrado só conserta; fogão ganha as receitas
+let casaUse23 = casaUse
+casaUse = function (it) {
+ let I = ITEM[it.id], d = durOf(it)
+ if (CASA2.gasto && d <= 0 && I && I.act) return durConserto(it)
+ let ask = vidaAsk
+ vidaAsk = function (title, txt, opts) {
+  opts = (opts || []).map(o => o && o.fn && !o.dis ? Object.assign({}, o, {fn: function () { durUsar(it); return o.fn.apply(this, arguments) }}) : o)
+  if (I && I.act === 'cook') { opts = receitasOpts().map(o => Object.assign({}, o, {fn: function () { durUsar(it); return o.fn.apply(this, arguments) }})).concat(opts); txt = 'Ingredientes: ' + ingTxt(CASA2.ing) + '. ' + txt }
+  if (I && I.act === 'rest' || I && I.act === 'tv') opts.push({t: '🏠 Receber visita em casa', fn: () => casaVisitaMenu()})
+  if (CASA2.gasto && I && I.act) { opts.push({t: '🔧 Estado: ' + Math.round(d) + '% · consertar', fn: () => durConserto(it)}); title = title + ' · ' + Math.round(d) + '%' }
+  return ask.call(this, title, txt, opts)
+ }
+ try { return casaUse23.apply(this, arguments) } finally { vidaAsk = ask }
+}
+// ---------- visitas ----------
+AG_KIND.visita = {ic: '🏠', txt: a => 'Recebendo ' + agName(a) + ' em casa…'}
+function casaVisitaMenu() {
+ let l = Object.keys(VIDA.rel).map(Number).filter(r => VIDA.rel[r].st >= 1 && VIDA.rel[r].st !== 3 && r !== VIDA.spouse).sort((a, b) => VIDA.rel[b].a - VIDA.rel[a].a).slice(0, 6)
+ if (!l.length) return toast('Você ainda não tem contatos para convidar (converse com as pessoas na rua).')
+ vidaAsk('Convidar quem para vir em casa?', 'O jogo procura um horário em que a pessoa esteja livre e marca na Agenda. Se você cozinhar no dia, a visita gosta mais.', l.map(r => ({t: popName(r).first + ' (' + Math.round(VIDA.rel[r].a) + ')', fn: () => {
+  let [hx, hz] = homeDoor(), at = agFirstFree(r, 120, 3, null, [12, 15, 18, 19, 20], 'first')
+  if (at == null) return toast(popName(r).first + ' não tem horário livre nos próximos dias.')
+  agAdd({kind: 'visita', r, label: 'Visita de ' + popName(r).first, lugar: 'a sua casa', X: hx, Z: hz, at, dur: 120})
+ }})).concat([{t: 'Cancelar', fn: () => {}}]))
+}
+subscribe('APPT_ATTENDED', e => {
+ let a = AG.list.find(q => q.id === e.id); if (!a || a.kind !== 'visita') return
+ let cozinhou = (AG.list.length, CASA2.cozinhou), r = a.r
+ // cozinhou nas últimas horas? a visita gosta mais
+ let boa = typeof BUS !== 'undefined' && BUS.log && BUS.log.slice(-40).some(q => q.type === 'RECIPE_COOKED')
+ if (r >= 0) { vidaAff(r, boa ? 6 : 2, true); trustAdd(r, boa ? 5 : 2, 'visita'); if (boa) memAdd(r, 'presente', {}) }
+ VIDA.humor = Math.min(100, VIDA.humor + 5)
+ vidaNote('🏠 ' + (r >= 0 ? popName(r).first : 'A visita') + ' veio em casa.' + (boa ? ' Elogiou a comida!' : ''))
+})
+// ---------- celular: aba Casa ganha despensa, receitas e estado dos móveis ----------
+PH_EXT.push((tab, h, {btn, acts, row}) => {
+ if (tab !== 'casa' || !VIDA.on) return h
+ h += '<h4>Despensa e receitas</h4><p><small>Ingredientes: ' + ingTxt(CASA2.ing) + '. Compre no mercado ou na Feira livre do Cocotá (sábado). Para cozinhar, use o fogão ou o fogareiro dentro de casa. Culinária: ' + skLevel('culinaria') + '.</small></p><div class=kv>'
+ for (let r of RECEITAS) h += row(r.n, (r.lv ? 'Culinária ' + r.lv + ' · ' : '') + r.p + ' porções · ' + ingTxt(r.ing) + (ingTem(r) ? ' ✓' : ''))
+ h += '</div>'
+ let its = VIDA.items.filter(it => ITEM[it.id] && ITEM[it.id].act)
+ if (its.length) {
+  h += '<h4>Estado dos móveis</h4><p><small>Os móveis gastam com o uso. Quebrado não funciona até consertar. ' + (CASA2.gasto ? '' : 'Desgaste desligado.') + '</small></p>'
+  its.forEach((it, j) => { let d = durOf(it); h += '<div class=card><b>' + ITEM[it.id].name + '</b> · ' + (d <= 0 ? '<b style="color:#ff8b8b">quebrado</b>' : d < 60 ? '<b style="color:#ffc457">' + Math.round(d) + '% (gasto)</b>' : Math.round(d) + '%') + (d < 100 ? '<br>' + btn('dur' + j, '🔧 Consertar') : '') + '</div>'; acts['dur' + j] = () => durConserto(it) })
+  h += btn('durOnOff', CASA2.gasto ? 'Desligar desgaste dos móveis' : 'Ligar desgaste dos móveis')
+  acts.durOnOff = () => { CASA2.gasto = !CASA2.gasto; vidaTabs() }
+ }
+ h += '<h4>Visitas</h4>' + btn('visita', '🏠 Convidar alguém para vir em casa'); acts.visita = () => casaVisitaMenu()
+ return h
+})
+
+// ===== módulo: life/pets.js =====
+// ===================== P3 · animais de estimação =====================
+// Adoção responsável na Feira de adoção (calendário): cão ou gato com nome, energia, alimentação,
+// afeto e cuidado. Passear com o cachorro é de verdade: ele aparece ao seu lado na rua (modelo
+// leve, feito de caixas) e o passeio conta pela distância andada. Em casa, ele anda pela sala.
+// Sem sofrimento explícito: se faltar cuidado, o bicho fica carente e o jogo sugere ajuda
+// (passeador ou vizinho) ou reorganizar a rotina.
+if (typeof TX_CAT !== 'undefined' && !TX_CAT.saude) TX_CAT.saude = 'Saúde e animais'
+var PET = {list: [], racao: 0, ajuda: -1, seq: 0, walk: null}
+savePart('pets', () => Object.assign({}, PET, {walk: null}), d => { PET = Object.assign({list: [], racao: 0, ajuda: -1, seq: 0, walk: null}, d || {}); PET.walk = null }, () => { PET = {list: [], racao: 0, ajuda: -1, seq: 0, walk: null} })
+const PET_NOMES = {cao: ['Pipoca', 'Thor', 'Mel', 'Bolinha', 'Paçoca', 'Fred', 'Luna', 'Caramelo'], gato: ['Mingau', 'Frajola', 'Nina', 'Tom', 'Amora', 'Salem', 'Jujuba']}
+const PET_COR = [0xc8914f, 0x3b2d24, 0xe9dcc6, 0x8a6a4a, 0x2a2a2a, 0xd9a35f, 0x9b9b9b]
+function petOpcoes(day) {
+ let out = []
+ for (let i = 0; i < 3; i++) {
+  let esp = srand('petE', day, i) < .62 ? 'cao' : 'gato', l = PET_NOMES[esp], nome = l[Math.floor(srand('petN', day, i) * l.length)]
+  out.push({esp, nome, seed: Math.floor(srand('petS', day, i) * 1e6), porte: esp === 'cao' ? (srand('petP', day, i) < .4 ? 'grande' : srand('petP', day, i) < .75 ? 'médio' : 'pequeno') : 'pequeno',
+   jeito: ['brincalhão', 'calmo', 'curioso', 'carinhoso', 'agitado'][Math.floor(srand('petJ', day, i) * 5)], idade: 1 + Math.floor(srand('petI', day, i) * 6)})
+ }
+ return out
+}
+function petAdocaoUI(I) {
+ if (PET.list.length >= 2) return toast('Dois bichos já é bastante para cuidar bem.')
+ let area = VIDA.home ? VIDA.home.area : 15
+ let ops = petOpcoes(I ? I.day : CLK.day)
+ vidaAsk('🐾 Feira de adoção', 'Os voluntários contam a história de cada um. Adoção responsável: comida, passeio (cães), carinho e veterinário. Não tem taxa; a ONG aceita doação.', ops.map(o => {
+  let grande = o.esp === 'cao' && o.porte !== 'pequeno' && area < 25
+  return {t: (o.esp === 'cao' ? '🐕 ' : '🐈 ') + o.nome + ' · ' + (o.esp === 'cao' ? 'cachorro ' + o.porte : 'gato') + ', ' + o.idade + ' ano' + (o.idade > 1 ? 's' : '') + ', ' + o.jeito + (grande ? ' (sua casa é pequena para ele)' : ''), dis: grande,
+   fn: () => vidaAsk('Termo de adoção: ' + o.nome, 'Você se compromete a alimentar, ' + (o.esp === 'cao' ? 'passear pelo menos a cada 2 dias, ' : '') + 'dar carinho e levar ao veterinário. Se a rotina apertar, dá para contratar ajuda.', [
+    {t: 'Assinar e levar ' + o.nome + ' para casa', fn: () => petAdotar(o, 0)},
+    {t: 'Assinar e doar R$ 50 para a ONG', fn: () => { if (DI.money < 50) return toast('Sem dinheiro para a doação.'); transact({amountCents: -5000, category: 'outros', source: 'ong', note: 'Doação para a ONG de adoção'}); petAdotar(o, 50) }},
+    {t: 'Pensar melhor', fn: () => {}}])}
+ }).concat([{t: 'Só conhecer os bichos hoje', fn: () => { VIDA.humor = Math.min(100, VIDA.humor + 4); if (I) CAL.done[I.id] = 1 }}]))
+}
+function petAdotar(o, doou) {
+ let p = {id: 'p' + (++PET.seq), nome: o.nome, esp: o.esp, porte: o.porte, seed: o.seed, cor: PET_COR[o.seed % PET_COR.length], adot: CLK.day, fome: 80, energia: 50, afeto: 60, cuidado: 70, passeio: CLK.day, idade0: o.idade}
+ PET.list.push(p); PET.racao += 10
+ try { let I = calDay(CLK.day).find(q => q.def === 'adocao'); if (I) CAL.done[I.id] = 1 } catch (e) {}
+ VIDA.humor = Math.min(100, VIDA.humor + 12); if (temFamilia()) vidaFam(8)
+ vidaNote((o.esp === 'cao' ? '🐕' : '🐈') + ' Adotou ' + o.nome + '! A ONG deu uma coleira e 10 porções de ração.' + (doou ? ' Você doou ' + money(doou) + '.' : ''))
+ toast('🐾 ' + o.nome + ' agora é da família')
+ try { POP.news = [{day: CLK.day, txt: '🐾 Feira de adoção: ' + o.nome + ' ganhou um lar.', b: 'Cocotá'}].concat(POP.news || []).slice(0, 60) } catch (e) {}
+ emit('PET_ADOPTED', {nome: o.nome, esp: o.esp})
+}
+// ---------- rotina diária ----------
+function petDia() {
+ if (!PET.list.length) return
+ let ajuda = PET.ajuda >= CLK.day
+ for (let p of PET.list) {
+  if (PET.racao > 0) { PET.racao--; p.fome = 100 } else p.fome = Math.max(0, p.fome - 40)
+  p.afeto = Math.max(0, p.afeto - 6); p.cuidado = Math.max(0, p.cuidado - 3)
+  if (p.esp === 'cao') {
+   if (ajuda) { p.energia = Math.max(10, p.energia - 30); p.passeio = CLK.day - 1 }
+   else if (CLK.day - p.passeio >= 2) p.energia = Math.min(100, p.energia + 25)
+  } else p.energia = Math.min(100, Math.max(20, p.energia + (srand('petG', CLK.day, p.seed) - .5) * 20))
+  if (!PET.racao && p.fome < 30) vidaNote('🥣 A ração acabou: ' + p.nome + ' está com fome. Compre ração (Família → Animais).')
+  if (p.esp === 'cao' && p.energia >= 90) { vidaNote('🐕 ' + p.nome + ' está agitado de tanta energia (roeu um chinelo). Um passeio resolve.'); VIDA.humor = Math.max(0, VIDA.humor - 3) }
+  if (p.afeto < 25 && !ajuda) vidaNote('💛 ' + p.nome + ' anda carente. Brincar um pouco ou contratar ajuda faz diferença.')
+ }
+}
+subscribe('DAY_STARTED', () => { try { petDia() } catch (e) { console.error(e) } })
+function petAcao(p, k) {
+ let V = VIDA
+ if (k === 'comer') { if (!PET.racao) return toast('Sem ração. Compre primeiro.'); PET.racao--; p.fome = 100; toast('🥣 ' + p.nome + ' comeu.') }
+ if (k === 'brincar') vidaSkip(20, 'Brincando com ' + p.nome + '…', () => { p.afeto = Math.min(100, p.afeto + 12); p.energia = Math.max(0, p.energia - 12); V.humor = Math.min(100, V.humor + 5); vidaRelax(5, p.nome) })
+ if (k === 'vet') { if (DI.money < 90) return toast('Sem dinheiro (R$ 90).'); transact({amountCents: -9000, category: 'saude', source: 'veterinario', note: 'Veterinário e banho: ' + p.nome}); vidaSkip(60, 'No veterinário com ' + p.nome + '…', () => { p.cuidado = 100; toast('✓ Vacinas em dia, banho tomado') }) }
+ if (k === 'passear') petPasseioIniciar(p)
+}
+function petRacao() { if (DI.money < 65) return toast('Sem dinheiro (R$ 65).'); transact({amountCents: -6500, category: 'alimentacao', source: 'petshop', note: 'Ração (30 porções)'}); PET.racao += 30; toast('🥣 +30 porções de ração (entrega em casa)') }
+function petAjuda() { if (DI.money < 120) return toast('Sem dinheiro (R$ 120).'); transact({amountCents: -12000, category: 'outros', source: 'passeador', note: 'Passeador e cuidador (7 dias)'}); PET.ajuda = CLK.day + 7; toast('🤝 Ajuda contratada por 7 dias: passeios e comida em dia (se tiver ração).') }
+
+// ---------- passeio de verdade ----------
+let petMeshW = null
+function petMesh(p) {
+ let g = new T.Group(), c = p.cor, dog = p.esp === 'cao', s = dog ? (p.porte === 'grande' ? 1.25 : p.porte === 'médio' ? 1 : .8) : .7
+ let mat = new T.MeshLambertMaterial({color: c}), dark = new T.MeshLambertMaterial({color: 0x1d1510})
+ const box = (w, h, d, x, y, z, m) => { let b = new T.Mesh(new T.BoxGeometry(w, h, d), m || mat); b.position.set(x, y, z); g.add(b); return b }
+ box(.26 * s, .22 * s, .58 * s, 0, .36 * s, 0)
+ let head = box(.22 * s, .2 * s, .22 * s, 0, .52 * s, .36 * s)
+ box(.1 * s, .08 * s, .1 * s, 0, .48 * s, .5 * s, dark)
+ box(.06 * s, (dog ? .1 : .09) * s, .04 * s, -.07 * s, .66 * s, .34 * s); box(.06 * s, (dog ? .1 : .09) * s, .04 * s, .07 * s, .66 * s, .34 * s)
+ let legs = []; for (let [lx, lz] of [[-.09, .2], [.09, .2], [-.09, -.2], [.09, -.2]]) legs.push(box(.07 * s, .26 * s, .07 * s, lx * s, .13 * s, lz * s))
+ let tail = box(.05 * s, .05 * s, (dog ? .22 : .3) * s, 0, .48 * s, -.38 * s); tail.rotation.x = dog ? -.6 : -1
+ g.userData = {legs, tail, head}
+ return g
+}
+function petPasseioIniciar(p) {
+ if (p.esp !== 'cao') return toast('Gato não precisa de passeio: prefere brincar em casa.')
+ if (!onFoot || (typeof RIDE !== 'undefined' && RIDE)) return toast('Saia do carro para passear com ' + p.nome + '.')
+ if (PET.walk) return toast('Você já está passeando.')
+ let [hx, hz] = homeDoor(); if (Math.hypot(hx - x, hz - t) > 80 && !VIDA.inOwn) return toast('Busque ' + p.nome + ' em casa para passear.')
+ PET.walk = {id: p.id, d: 0, lx: x, lz: t, px: x, pz: t, t0: absNow()}
+ if (petMeshW) scene.remove(petMeshW)
+ petMeshW = petMesh(p); scene.add(petMeshW)
+ vidaPhone(false); toast('🐕 Passeio com ' + p.nome + ': ande uns 400 m pela rua (a pé ou de bike).')
+}
+function petPasseioFim(ok) {
+ let W = PET.walk; if (!W) return
+ let p = PET.list.find(q => q.id === W.id); PET.walk = null
+ if (petMeshW) { scene.remove(petMeshW); petMeshW = null }
+ if (!p) return
+ let k = Math.min(1, W.d / 400)
+ p.energia = Math.max(0, p.energia - Math.round(45 * k)); p.afeto = Math.min(100, p.afeto + Math.round(14 * k)); if (k >= .5) p.passeio = CLK.day
+ VIDA.humor = Math.min(100, VIDA.humor + Math.round(7 * k)); vidaRelax(Math.round(9 * k), 'passeio'); if (k > .3) vidaBurn(Math.round(250 * k))
+ vidaNote('🐕 Passeio com ' + p.nome + ': ' + Math.round(W.d) + ' m.' + (k >= 1 ? ' Voltou cansado e feliz.' : ''))
+ emit('PET_WALK', {nome: p.nome, m: Math.round(W.d)})
+}
+function petFrame(dt) {
+ let W = PET.walk; if (!W || !petMeshW) return
+ if (!onFoot || VIDA.inOwn) { if (VIDA.inOwn) petPasseioFim(true); else { petMeshW.visible = false } return }
+ petMeshW.visible = true
+ let step = Math.hypot(x - W.lx, t - W.lz); if (step < 30) W.d += step; W.lx = x; W.lz = t
+ // segue atrás de você, com um pouco de atraso
+ let tx = x - Math.sin(yaw) * 1.3 + Math.cos(yaw) * .6, tz = t - Math.cos(yaw) * 1.3 - Math.sin(yaw) * .6
+ let k = 1 - Math.exp(-dt * 4); W.px += (tx - W.px) * k; W.pz += (tz - W.pz) * k
+ let sp = Math.hypot(tx - W.px, tz - W.pz)
+ petMeshW.position.set(W.px, H(W.px, W.pz), -W.pz)
+ petMeshW.rotation.y = Math.atan2(tx - W.px, -(tz - W.pz)) || petMeshW.rotation.y
+ let u = petMeshW.userData, ph = elapsed * (6 + sp * 4)
+ u.legs.forEach((l, i) => l.rotation.x = Math.sin(ph + (i % 2 ? Math.PI : 0)) * Math.min(.7, sp * .6))
+ u.tail.rotation.y = Math.sin(elapsed * 9) * .5
+ if (W.d >= 400 && !W.avisou) { W.avisou = 1; toast('🐕 Passeio completo! Volte para casa quando quiser.') }
+}
+let v6Draw23 = v6Draw
+v6Draw = function (dt) { let r = v6Draw23.apply(this, arguments); try { petFrame(dt) } catch (e) { console.error(e) } return r }
+// em casa: os bichos andam pela sala junto com a família
+if (typeof casaBuild === 'function') {
+ let cb = casaBuild
+ casaBuild = function () {
+  let r = cb.apply(this, arguments)
+  try { if (CASA.scene && CASA.fam && CASA.R) for (let p of PET.list) { let m = petMesh(p); m.scale.setScalar(1); m.position.set((hh(p.seed, 5) - .5) * CASA.R.W * .5, 0, (hh(p.seed, 6) - .5) * CASA.R.D * .5); CASA.scene.add(m); CASA.fam.push({m, tx: m.position.x, tz: m.position.z, t: 0}) } } catch (e) { console.error(e) }
+  return r
+ }
+}
+// ---------- celular: Família → Animais ----------
+PH_EXT.push((tab, h, {btn, acts, row}) => {
+ if (tab !== 'familia' || !VIDA.on) return h
+ h += '<h4>Animais</h4>'
+ if (!PET.list.length) {
+  let prox = null; try { prox = calRange(CLK.day, CLK.day + 14).find(I => I.def === 'adocao') } catch (e) {}
+  h += '<p>Nenhum bicho ainda. Adoção responsável na Feira de adoção' + (prox ? ': ' + calQuando(prox) + ', ' + placeName(prox.p) + '.' : '.') + '</p>'
+  if (prox) { h += btn('petG', '🧭 GPS da feira de adoção'); acts.petG = () => { gpsSet(prox.X, prox.Z, prox.n); vidaPhone(false) } }
+  return h
+ }
+ h += '<p><small>' + (typeof sprImg === 'function' ? sprImg('pet_leash', 36, 'ic') + ' ' : '') + 'Ração: ' + PET.racao + ' porções · ' + (PET.ajuda >= CLK.day ? 'ajuda contratada até o dia ' + (PET.ajuda + 1) : 'sem ajuda contratada') + '</small></p>'
+ const bar = v => '<b style="color:' + (v < 30 ? '#ff8b8b' : v < 60 ? '#ffc457' : '#8ff0a4') + '">' + Math.round(v) + '</b>'
+ PET.list.forEach((p, j) => {
+  h += '<div class=card><b>' + (p.esp === 'cao' ? '🐕 ' : '🐈 ') + p.nome + '</b> · ' + (p.esp === 'cao' ? 'cachorro ' + p.porte : 'gato') + '<br><small>Comida ' + bar(p.fome) + ' · Carinho ' + bar(p.afeto) + ' · Cuidado ' + bar(p.cuidado) + ' · Energia ' + Math.round(p.energia) +
+   (p.esp === 'cao' ? ' · último passeio: ' + (CLK.day - p.passeio <= 0 ? 'hoje' : 'há ' + (CLK.day - p.passeio) + ' dia(s)') : '') + '</small><br>' +
+   btn('pC' + j, '🥣 Dar ração') + btn('pB' + j, '🧶 Brincar') + (p.esp === 'cao' ? btn('pP' + j, PET.walk ? '🏠 Encerrar passeio' : '🦮 Passear') : '') + btn('pV' + j, '🩺 Veterinário e banho (R$ 90)') + '</div>'
+  acts['pC' + j] = () => { petAcao(p, 'comer'); vidaTabs() }
+  acts['pB' + j] = () => { vidaPhone(false); petAcao(p, 'brincar') }
+  acts['pP' + j] = () => { if (PET.walk) { petPasseioFim(true); vidaTabs() } else petAcao(p, 'passear') }
+  acts['pV' + j] = () => { vidaPhone(false); petAcao(p, 'vet') }
+ })
+ h += btn('petR', '🛒 Comprar ração (30 porções · R$ 65)') + btn('petA', '🤝 Contratar passeador/cuidador (7 dias · R$ 120)')
+ acts.petR = () => { petRacao(); vidaTabs() }; acts.petA = () => { petAjuda(); vidaTabs() }
+ return h
+})
+
+// ===== módulo: life/pesca.js =====
+// ===================== P3 · pesca (lazer com renda) =====================
+// Escolher o lugar, lançar, esperar a boia afundar e puxar no momento certo (janela curta).
+// 5 lançamentos por saída (20 min de jogo cada). O peixe vai para a despensa (receitas) ou é
+// vendido para os restaurantes da Ribeira. No Torneio de pesca da Ribeira, o maior peixe ganha.
+var PESCA = {rec: 0, tot: 0, kg: 0}
+savePart('pesca', () => PESCA, d => { PESCA = Object.assign({rec: 0, tot: 0, kg: 0}, d || {}) }, () => { PESCA = {rec: 0, tot: 0, kg: 0} })
+const PESCA_LUG = {
+ pier: {n: 'Píer', ic: '🪵', p: .58, kg: [.3, 1.4], sp: ['tainha', 'corvina', 'pescadinha', 'bagre']},
+ pedra: {n: 'Pedras do costão', ic: '🪨', p: .42, kg: [.6, 3.2], sp: ['robalo', 'corvina', 'tainha', 'bagre']},
+ areia: {n: 'Beira da areia', ic: '🏖️', p: .64, kg: [.15, .8], sp: ['sardinha', 'pescadinha', 'tainha']}
+}
+const PESCA_PRECO = {tainha: 18, corvina: 24, pescadinha: 20, bagre: 12, robalo: 42, sardinha: 14}
+var PS = null            // saída em andamento (memória)
+var PESCA_FORCE = 0      // gancho de teste: 1 = sempre morde e as esperas ficam curtas
+function pescaLugarOk() {
+ if (typeof POP === 'undefined' || !POP) return null
+ for (let id of ['ribeira', 'bica', 'zumbi', 'bandeira', 'pitang']) { let p = POP.poiIdx[id]; if (p >= 0 && Math.hypot(POP.PX[p] - x, POP.PZ[p] - t) < 220) return placeName(p) }
+ try { let F = funList().find(f => f.id === 'pier'); if (F && Math.hypot(F.X - x, F.Z - t) < 120) return F.n } catch (e) {}
+ return null
+}
+function pescaIniciar(o) {
+ o = o || {}
+ if (PS) return
+ let lugar = pescaLugarOk(); if (!lugar) return toast('Vá até uma praia ou o píer da Ribeira para pescar.')
+ if (typeof MAN !== 'undefined' && MAN) return toast('Termine o que está fazendo antes.')
+ vidaAsk('🎣 Pescar · ' + lugar, 'Escolha o lugar. Píer: peixe médio e frequente. Pedras: mais difícil, peixe maior (até robalo). Areia: peixe pequeno, morde muito.' + (o.torneio ? ' Torneio valendo: o maior peixe leva R$ 200.' : ''),
+  Object.entries(PESCA_LUG).map(([k, L]) => ({t: L.ic + ' ' + L.n, fn: () => { PS = {k, L, lanc: 0, peixes: [], tor: o.torneio || null, lugar, force: !!PESCA_FORCE}; pescaLancar() }})).concat([{t: 'Voltar', fn: () => {}}]))
+}
+function pescaLancar() {
+ if (!PS) return
+ if (PS.lanc >= 5) return pescaFim()
+ PS.lanc++; PS.st = 'espera'; PS.bite = null
+ let seed = CLK.day * 31 + PS.lanc + PESCA.tot * 7, morde = srand('psM', seed) < PS.L.p * (typeof climaMix === 'function' && climaMix().cloud > .5 ? 1.12 : 1)
+ PS.morde = morde || PS.force; PS.seed = seed
+ manPanel('🎣 Lançamento ' + PS.lanc + ' de 5 · ' + PS.L.n, '<p style="font-size:28px;text-align:center;margin:14px 0" id=psBoia>〰️〰️🟠〰️〰️</p><p id=psTxt style="text-align:center">Esperando o peixe… puxe só quando a boia afundar.</p><small>Na sacola: ' + (PS.peixes.length ? PS.peixes.map(f => f.sp + ' ' + f.kg.toFixed(1).replace('.', ',') + ' kg').join(', ') : 'nada ainda') + '</small>',
+  [{t: '🎣 Puxar!', cls: 'ok', fn: pescaPuxar}, {t: 'Parar de pescar', cls: 'alt', fn: pescaFim}])
+ let wait = PS.force ? 50 : 1800 + srand('psW', seed) * 4200
+ clearTimeout(PS.tm)
+ PS.tm = setTimeout(() => {
+  if (!PS || PS.st !== 'espera') return
+  if (!PS.morde) { PS.st = 'nada'; let el = document.getElementById('psTxt'); if (el) el.textContent = 'Nada mordeu dessa vez. Lance de novo.'; PS.tm = setTimeout(() => { if (PS && PS.st === 'nada') pescaProx('Nada mordeu.') }, PS.force ? 10 : 1300); return }
+  PS.st = 'morde'; PS.bite = performance.now()
+  let b = document.getElementById('psBoia'); if (b) b.textContent = '〰️💦🔴💦〰️'
+  let tx = document.getElementById('psTxt'); if (tx) tx.textContent = 'AFUNDOU! PUXA!'
+  PS.tm = setTimeout(() => { if (PS && PS.st === 'morde') { PS.st = 'fugiu'; pescaProx('Demorou para puxar: o peixe soltou a isca.') } }, PS.force ? 1500 : 1300)
+ }, wait)
+}
+function pescaPuxar() {
+ if (!PS) return
+ if (PS.st === 'espera') { clearTimeout(PS.tm); PS.st = 'cedo'; return pescaProx('Puxou cedo demais: o peixe se assustou.') }
+ if (PS.st !== 'morde') return
+ clearTimeout(PS.tm); PS.st = 'pegou'
+ let [a, b] = PS.L.kg, r = srand('psK', PS.seed), kg = Math.round((a + (b - a) * r * r) * 10) / 10
+ let sp = PS.L.sp[Math.floor(srand('psS', PS.seed) * PS.L.sp.length)]
+ if (sp === 'robalo') kg = Math.max(kg, 1.6)
+ PS.peixes.push({sp, kg})
+ pescaProx('🐟 Pegou ' + (sp === 'corvina' || sp === 'tainha' || sp === 'pescadinha' || sp === 'sardinha' ? 'uma ' : 'um ') + sp + ' de ' + kg.toFixed(1).replace('.', ',') + ' kg!')
+}
+function pescaProx(txt) {
+ if (!PS) return
+ manPanel('🎣 ' + PS.L.n, '<p>' + txt + '</p><small>Na sacola: ' + (PS.peixes.length ? PS.peixes.map(f => f.sp + ' ' + f.kg.toFixed(1).replace('.', ',') + ' kg').join(', ') : 'nada ainda') + ' · lançamentos: ' + PS.lanc + '/5</small>',
+  [PS.lanc < 5 ? {t: '🎣 Lançar de novo', cls: 'ok', fn: pescaLancar} : null, {t: PS.lanc < 5 ? 'Parar de pescar' : 'Terminar', cls: PS.lanc < 5 ? 'alt' : 'ok', fn: pescaFim}])
+}
+function pescaFim() {
+ let S = PS; if (!S) return
+ clearTimeout(S.tm); PS = null; manClose()
+ let kg = S.peixes.reduce((a, f) => a + f.kg, 0), maior = S.peixes.reduce((m, f) => f.kg > m.kg ? f : m, {kg: 0, sp: ''})
+ let mins = Math.max(20, S.lanc * 20)
+ vidaSkip(mins, 'Pescando em ' + S.lugar + '…', () => {
+  PESCA.tot += S.peixes.length; PESCA.kg = Math.round((PESCA.kg + kg) * 10) / 10; if (maior.kg > PESCA.rec) PESCA.rec = maior.kg
+  VIDA.humor = Math.min(100, VIDA.humor + 4 + S.peixes.length * 2); vidaRelax(8 + S.peixes.length * 2, 'pesca')
+  let tor = S.tor, premio = 0
+  if (tor) {
+   let rival = Math.round((1.6 + srand('psR', tor.day) * 1.4) * 10) / 10
+   if (maior.kg > rival) { premio = 200; transact({id: 'pesca:tor:' + tor.id, amountCents: 20000, category: 'evento', source: 'torneio', note: 'Prêmio do torneio de pesca (' + maior.sp + ' de ' + maior.kg.toFixed(1).replace('.', ',') + ' kg)'}); toast('🏆 Seu ' + maior.sp + ' foi o maior do torneio! +R$ 200') }
+   CAL.done[tor.id] = 1
+   try { POP.news = [{day: CLK.day, txt: '🎣 Torneio de pesca da Ribeira: ' + (premio ? 'o maior peixe foi ' + (VIDA.name === 'Você' ? 'de um morador' : 'de ' + VIDA.name) + ', ' + maior.sp + ' de ' + maior.kg.toFixed(1).replace('.', ',') + ' kg.' : 'o vencedor tirou um peixe de ' + rival.toFixed(1).replace('.', ',') + ' kg.'), b: 'Ribeira'}].concat(POP.news || []).slice(0, 60) } catch (e) {}
+   emit('CAL_ATTENDED', {id: tor.id, def: 'pesca'})
+  }
+  if (!S.peixes.length) { vidaNote('🎣 Pescaria em ' + S.lugar + ': hoje o peixe não quis nada, mas a cabeça descansou.'); return }
+  let valor = Math.round(S.peixes.reduce((a, f) => a + f.kg * PESCA_PRECO[f.sp], 0))
+  vidaAsk('🎣 ' + S.peixes.length + ' peixe(s) · ' + kg.toFixed(1).replace('.', ',') + ' kg', 'O que fazer com o peixe?', [
+   {t: '🧊 Levar para casa (vira ingrediente: ' + Math.max(1, Math.round(kg)) + ' 🐟)', fn: () => { if (typeof ingAdd === 'function') ingAdd({peixe: Math.max(1, Math.round(kg))}); vidaNote('🎣 Pescou ' + kg.toFixed(1).replace('.', ',') + ' kg e levou para casa.') }},
+   {t: '💵 Vender para um restaurante da Ribeira (' + money(valor) + ')', fn: () => { transact({amountCents: valor * 100, category: 'bico', source: 'pesca', note: 'Venda de peixe (' + kg.toFixed(1).replace('.', ',') + ' kg)'}); vidaNote('🎣 Vendeu ' + kg.toFixed(1).replace('.', ',') + ' kg de peixe por ' + money(valor) + '.') }}])
+  emit('FISHING_DONE', {n: S.peixes.length, kg})
+ })
+}
+// píer da Ribeira (Diversão): acrescenta a pesca de verdade
+if (typeof funMenu === 'function') {
+ let fm = funMenu
+ funMenu = function (F) {
+  if (!F || F.id !== 'pier') return fm.apply(this, arguments)
+  let ask = vidaAsk
+  vidaAsk = function (title, txt, opts) { return ask.call(this, title, txt, [{t: '🎣 Pescar de verdade (minijogo, 5 lançamentos)', fn: () => pescaIniciar({})}].concat(opts || [])) }
+  try { return fm.apply(this, arguments) } finally { vidaAsk = ask }
+ }
+}
+// aba Hoje: perto da água aparece o atalho
+PH_EXT.push((tab, h, {btn, acts}) => {
+ if (tab !== 'hoje' || !VIDA.on) return h
+ let l = pescaLugarOk()
+ if (l) { h += '<div class=card><b>🎣 Dá para pescar aqui</b><br><small>' + l + (PESCA.tot ? ' · seu recorde: ' + PESCA.rec.toFixed(1).replace('.', ',') + ' kg' : '') + '</small><br>' + btn('pescar', '🎣 Pescar') + '</div>'; acts.pescar = () => { vidaPhone(false); pescaIniciar({}) } }
+ return h
+})
 T.DefaultLoadingManager.onLoad=()=>{frame(performance.now());$('loading').remove();window.ready=true}
 
 $('dataLink').onclick=()=>{let {names,roads,homes,coast,real}=city;$('dataLink').href=URL.createObjectURL(new Blob([JSON.stringify({credit:'OpenStreetMap contributors, ODbL 1.0 via BBBike, adapted for Ilha GT',projection:'Local metres: x=(longitude+43.2)*102620, z=(latitude+22.81)*110740',names,roads,homes,coast,real})],{type:'application/json'}))}

@@ -534,3 +534,204 @@ O painel de entregas atualiza a cada 350 ms. A conta dos negócios roda uma vez 
 - Família e idade.
 - Casa viva.
 - Clima, calendário e notícias do dia.
+
+## P3 · Profundidade (versão 21)
+
+Pedido: segundo e terceiro trabalhos manuais, economia por bairro, família e idade, casa viva, clima, calendário de eventos e notícias (plano mestre, seções 7 e 8).
+
+### O que funciona
+
+- **Clima e noite** (`world/clima.js`):
+  - **Estados:**
+    - sol, nublado, chuva leve e chuva forte, numa cadeia de 3 em 3 horas;
+    - a sequência é determinística: o mesmo dia tem o mesmo tempo em qualquer aparelho;
+    - transição gradual de 30 min.
+  - **Visual:**
+    - o céu ganha tom e cinza;
+    - sol e luz ambiente seguem o dia (nascer 5h30–6h40, pôr 17h45–18h50);
+    - neblina e cor mudam com a chuva e a noite;
+    - chuva com partículas na GPU (1.600 no computador, 700 no celular), que vira modo simples sem gotas ou desligado;
+    - asfalto escurece quando molhado e seca devagar.
+  - **Som:** chuva com ruído filtrado.
+  - **Jogo:**
+    - aderência × (1 − 0,15 · molhado);
+    - ETA do GPS e das entregas +8% a pé ou +12% de carro na chuva forte;
+    - humor cai devagar a pé na chuva forte.
+  - **Telas e histórico:** previsão das próximas horas na aba Hoje e ícone ao lado do relógio; histórico diário guardado no save.
+- **Calendário da Ilha** (`world/calendario.js`):
+  - **Eventos:**
+    - 9 eventos em lugares reais;
+    - semanais: feira, várzea, orla, encontro de carros, pesca, corrida;
+    - quinzenais: adoção, quermesse, mutirão.
+  - **Movimento:**
+    - uma hora antes, moradores a até 2,2 km que têm uma saída livre e não estão ocupados ganham uma ida ao evento, com chegada e volta espalhadas;
+    - se o jogador pula o tempo para o meio do evento, parte deles já está lá;
+    - no fim, todos voltam ao plano normal (`replan`).
+  - **Economia e trânsito:**
+    - empresas do tipo certo a até 700 m ganham clientes;
+    - o carrinho de lanche vende ×1,7 perto do evento;
+    - os carros andam mais devagar em volta.
+  - **Chuva:** chuva forte adia o que é ao ar livre.
+  - **Participação:** cada evento tem uma atividade (comprar na feira, jogar a várzea, mostrar o carro, torneio de pesca, adotar…) e pode ser marcado na Agenda.
+  - **Notícias:**
+    - anúncio 3 dias antes, resultado no dia seguinte, previsão do dia e chuva forte;
+    - a aba Notícias mostra data, bairro e "Ir com GPS".
+- **Bairros** (`world/bairros.js`):
+  - **Índice diário:** média do momento das empresas do bairro, mais eventos, mais reputação, mais um ruído pequeno; limitado a ±3% da base do mês.
+  - **O que ele afeta:**
+    - preço e aluguel dos imóveis (`homeInfo`) e o preço do mercado;
+    - aluguel do jogador reajustado na virada do mês, com nota e notícia;
+    - imóvel vago passa a pedir o aluguel de mercado;
+    - acima do mercado, mais vacância;
+    - manutenção semanal nas contas.
+- **Família e idade** (`life/familia.js`, `patches/p3.py`):
+  - **Calendário:**
+    - `FAM.dpa` dias de jogo por ano (padrão 28);
+    - os 3 trechos que calculavam a idade com 12 fixo agora usam `kidAge`;
+    - saves antigos são migrados mantendo a idade atual.
+  - **Fases:**
+    - bebê, criança, adolescente e adulto;
+    - cada uma tem gasto semanal próprio, conversas, onde está agora (creche, escola, faculdade) e tarefas;
+    - aniversário e troca de fase geram nota e notícia.
+  - **Planejar juntos:**
+    - jantar, filme, dever, cuidar ou passeio ao lugar favorito, no primeiro horário livre de todos (Agenda);
+    - cancelar com antecedência custa 1 ponto de convivência; perto da hora, 3; faltar, 6.
+  - **Aposentadoria:** opcional, 70% do salário (de R$ 1.412 a R$ 2.500 por mês), paga toda segunda.
+  - **Sucessão:**
+    - mostra um resumo antes e salva um backup;
+    - registra a geração anterior no histórico;
+    - o cônjuge vira pai ou mãe, e os irmãos seguem na família;
+    - competências caem pela metade;
+    - nada do mundo é apagado.
+- **Casa viva** (`life/casa.js`):
+  - **Receitas:**
+    - 9 ingredientes e 9 receitas por nível de Culinária;
+    - os ingredientes são gastos uma vez, na hora de começar, e a receita fica marcada até ser servida, então não dá para duplicar;
+    - quem come na casa conta, a sobra vai para a despensa até o limite;
+    - comida favorita de alguém dá bônus de convivência.
+  - **Durabilidade:**
+    - o uso gasta mais os móveis baratos;
+    - móvel quebrado não pode ser usado, fica escuro e torto na casa 3D;
+    - técnico (15% do preço, 1 h) ou conserto próprio com Mecânica 25;
+    - pode ser desligada.
+  - **Visitas:** convite pela Agenda; rende mais com comida feita na hora.
+- **Animais** (`life/pets.js`):
+  - **Adoção:**
+    - opções do dia na feira de adoção;
+    - termo de adoção responsável; cão médio ou grande só com casa de 25 m² ou mais.
+  - **Cuidado diário:** comida, carinho, cuidado e energia; avisos gentis.
+  - **Ações:** veterinário R$ 90 (categoria Saúde e animais), ração R$ 65 por 30 porções, passeador R$ 120 por 7 dias.
+  - **Visual e passeio:**
+    - modelo procedural leve de cão ou gato;
+    - aparece na casa;
+    - no passeio segue o jogador com patas e rabo animados, e 400 m completam o passeio.
+- **Trabalhos manuais** (`careers/oficio.js`):
+  - **Mecânico:**
+    - 8 defeitos com sintomas;
+    - 4 testes com tempo e pista; o primeiro é grátis com Mecânica 25;
+    - a escolha do reparo tem 4 opções, ou 3 com Mecânica 50.
+  - **Balcão:** 8 itens; 3 pedidos por rodada; estoque com um item em falta que precisa ser avisado.
+  - **Como bico:** até 4 tarefas, pago por acerto.
+  - **Como turno** (empregos de oficina ou comida):
+    - paga o dia normal mais um bônus de até 20%, proporcional à exatidão e à parte jogada;
+    - simular o resto a qualquer momento.
+- **Pesca** (`life/pesca.js`):
+  - 3 lugares com chance e tamanho diferentes;
+  - boia que afunda e janela de 1,3 s para puxar;
+  - 5 lançamentos de 20 min de jogo;
+  - o peixe vira ingrediente ou é vendido;
+  - no torneio da Ribeira, o maior peixe ganha R$ 200 e sai notícia.
+- **Correção na base:** o cache de rotas da população era por vaga de saída sem conferir se a rota era de carro ou a pé. Quando o modo da vaga mudava, uma rota de carro podia voltar para uma caminhada e dar erro em `spawnWalkLeg`. Agora o tipo é conferido, e o calendário limpa o cache das vagas que altera.
+
+### Arquivos
+
+- **Novos:**
+  - `src/world/clima.js`, `src/world/calendario.js`, `src/world/bairros.js`;
+  - `src/life/familia.js`, `src/life/casa.js`, `src/life/pets.js`, `src/life/pesca.js`;
+  - `src/careers/oficio.js`;
+  - `src/patches/p3.py` (idade pelo calendário configurável; cache de rotas);
+  - `tests/p3.test.js` (29 verificações).
+- **Alterados:**
+  - `src/economy/empresas.js` (efeito dos eventos nas empresas);
+  - `src/economy/negocios.js` (demanda do evento e da chuva);
+  - `tools/build.py` (módulos da P3 e checagem extra da chave);
+  - `README.md`, este arquivo;
+  - `index.html` e `vida-na-ilha-sem-ia.html` (gerados).
+
+### Como rodar e testar
+
+```
+python3 tools/build.py
+node tests/p3.test.js                          # versão com IA
+node tests/p3.test.js vida-na-ilha-sem-ia.html # versão sem IA
+```
+
+Para jogar: abra o HTML.
+
+- **Família:** ☰ → Família.
+- **Receitas, móveis e visitas:** ☰ → Casa.
+- **Eventos:** ☰ → Notícias → Calendário da Ilha.
+- **Bicos manuais:** ☰ → Bicos.
+- **Pesca:** vá até uma praia ou o píer da Ribeira; o atalho aparece na aba Hoje.
+- **Clima:** ☰ → Jogo → Clima e noite.
+
+### Testes executados nesta etapa
+
+- **`p3.test.js`:** 29 de 29 ok nos dois builds (com e sem IA). Cobre os critérios de aceite do plano:
+  - uma criança muda de fase depois do tempo configurado, e a aba Família e as notícias ficam coerentes;
+  - receita caseira gasta os ingredientes uma vez só, recupera a fome e não duplica comida;
+  - evento aparece no calendário, o movimento no lugar sobe durante a janela e volta ao normal depois;
+  - chuva e noite são distinguíveis (luz, neblina, partículas, ícone) e o GPS continua calculando a rota.
+  - Também verifica:
+    - limite do índice dos bairros e reajuste do aluguel;
+    - migração de saves antigos e troca do calendário biológico;
+    - sucessão com backup;
+    - conserto de móvel;
+    - adoção e passeio;
+    - balcão, mecânico e turno manual (bônus ≤ 20%);
+    - pesca;
+    - save e carregamento;
+    - nenhum erro na página.
+- **Suíte completa, versão com IA:** `p0` (24), `p1` (28), `p2` (24), `regressao` (18), `transito` (7), `empresas` (17), `conversa` (11), `ai` (34), `ride` (21) e `perf`, todos ok.
+- **Suíte completa, versão sem IA:** `p0`, `p1`, `p2`, `regressao`, `conversa` e `empresas`, todos ok.
+- **Conferência visual** (Pixel 7 e 1100×650):
+  - aba Família;
+  - painel do balcão, com o item em falta e o aviso;
+  - oficina;
+  - pesca (boia afundando);
+  - rua com chuva à noite.
+- **Chave:** a chave do `ai.config.local.js` não aparece em nenhum arquivo do repositório, no histórico do Git nem nos dois HTML; 0 ocorrências de `AIza`.
+
+### Medições (`tests/perf.test.js`, Chromium sem GPU)
+
+| | v20 | v21 |
+|---|---|---|
+| Inicialização | 6,7 s | 6,6 s |
+| Quadros/s parado / andando | 3,0 / 3,2 | 2,8 / 3,0 |
+| Memória JS | 150 MB | 141 MB |
+| Draw calls | 146 | 145 |
+
+- **Chuva:** é um único objeto desenhado pela GPU, então custa uma chamada de desenho.
+- **Calendário:** verifica os eventos a cada 1,5 s.
+- **Bairros e família:** a conta roda uma vez por dia de jogo.
+- **Medição:** o Chromium sem GPU varia ±0,2 quadros/s entre execuções.
+
+### Limitações
+
+- **Clima:** não há relâmpago, vento nem poças desenhadas; a chuva não molha os carros.
+- **Calendário:** os eventos são fixos (9 tipos); a IA ainda não cria eventos novos.
+- **Visitas:** ainda não entram na casa 3D como figuras.
+- **Família:** os filhos não saem pela cidade como moradores visíveis.
+- **Sucessão:** só para filho adulto; não há herança dividida entre irmãos.
+- **Animais:** só cão e gato, com um modelo simples de blocos; o gato não sai de casa.
+- **Mecânico:** o carro do cliente não aparece na rua; o diagnóstico é por painel.
+- **Bairros:** o índice não muda o salário das vagas.
+
+### Próximos passos (P4 · Polimento)
+
+- Acessibilidade.
+- Perfis gráficos.
+- Áudio ambiente.
+- Otimização.
+- PWA e pacote estático.
+- Documentação final.

@@ -61,6 +61,16 @@ STEPS = [
     # P2 (v20): entregador com rota, negócios, fluxo de caixa
     ('js', 'careers/entregas.js'),
     ('js', 'economy/negocios.js'),
+    # P3 (v21): clima, calendário da Ilha, bairros, família, casa viva, animais, novos trabalhos
+    ('js', 'world/clima.js'),
+    ('js', 'world/calendario.js'),
+    ('js', 'world/bairros.js'),
+    ('patch', 'patches/p3.py'),
+    ('js', 'life/familia.js'),
+    ('js', 'careers/oficio.js'),
+    ('js', 'life/casa.js'),
+    ('js', 'life/pets.js'),
+    ('js', 'life/pesca.js'),
 ]
 # duas saídas: index.html (com IA, versão principal) e vida-na-ilha-sem-ia.html (referência
 # sem API para compartilhar: mesmo jogo, tudo no modo local, sem código do provedor)

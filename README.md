@@ -17,10 +17,53 @@ Jogo de gerenciamento de vida em mundo aberto (Three.js) na Ilha do Governador, 
   - `node tests/conversa.test.js`: 60 conversas de 10 turnos no modo sem IA (sempre 3 respostas, sem repetição, encadeadas).
   - `node tests/transito.test.js`: carro contorna obstáculo, ninguém fica preso, semáforos abrem e fecham.
   - `node tests/p2.test.js`: entregas com rota, carrinho de lanche, compra de empresa, semana do negócio, fluxo de caixa, save, pedestres no sinal e mão única.
+  - `node tests/p3.test.js`: clima e noite, calendário de eventos (movimento sobe e volta), notícias com GPS, índice dos bairros, fases dos filhos, sucessão, receitas, conserto, animais, mecânico, balcão, pesca e save.
   - `node tests/empresas.test.js`: aba Empresas (busca, filtros, ordenação), consequências diárias, notícias, save e celular.
   - Todos aceitam o arquivo como argumento, por exemplo `node tests/empresas.test.js $PWD/vida-na-ilha-sem-ia.html`.
   - `node tests/perf.test.js`: compara o desempenho com a v15.
 - **Documentos:** `docs/ETAPAS.md` traz o relatório de cada etapa do plano de evolução; `docs/AUDITORIA.md`, a auditoria do código; `assets/CREDITS.md`, os créditos da arte.
+
+## Versão 21 (etapa P3): profundidade
+
+- **🌦️ Clima e noite:**
+  - quatro estados (sol, nublado, chuva leve, chuva forte) que mudam aos poucos, previstos de 3 em 3 horas;
+  - o céu escurece, o sol some à noite, a neblina engrossa, cai chuva de verdade (partículas) e o asfalto fica escuro e molhado;
+  - **com chuva o carro derrapa um pouco mais** (até 15% menos aderência) e as viagens demoram até 12% a mais. O GPS continua funcionando;
+  - previsão no cartão do clima da aba Hoje; ícone ao lado do relógio (🌙 à noite);
+  - em ☰ → Jogo → "Clima e noite" dá para escolher chuva simples ou desligada em aparelhos fracos.
+- **🎉 Calendário da Ilha** (☰ → Notícias → Calendário da Ilha):
+  - feira do Cocotá aos sábados, torneio de várzea no Luso-Brasileiro, noite na orla da Bica, encontro de carros na Praça do Avião, torneio de pesca na Ribeira, corrida da orla, feira de adoção na Cacuia, quermesse na Freguesia e mutirão na Praia do Zumbi;
+  - cada evento tem lugar real, horário e botão de GPS. Na hora, **moradores do bairro vão até lá** e voltam para a rotina depois;
+  - durante o evento o comércio em volta vende mais, o carrinho de lanche fatura mais por perto e o trânsito fica lento;
+  - chuva forte adia o que é ao ar livre;
+  - dá para participar (cada evento tem a sua atividade) ou marcar na Agenda.
+- **📰 Notícias** com data, bairro e "Ir com GPS": anúncios dos eventos, resultados, chuva forte, aniversários e fases da família, adoções, o balanço do mês dos bairros.
+- **🏘️ Economia de bairros:**
+  - cada bairro tem um índice que anda devagar, conforme as empresas, os eventos e a sua reputação, com limite de 3% por mês;
+  - o índice mexe no preço e no aluguel dos imóveis e no preço do mercado;
+  - na virada do mês o seu aluguel é reajustado e sai a notícia do bairro que mais valorizou;
+  - imóvel seu para alugar: com aluguel acima do mercado demora mais para achar inquilino, e há custo de manutenção semanal;
+  - tabela "Preços por bairro" na aba Imóveis.
+- **👨‍👩‍👧 Família e idade** (aba nova ☰ → Família):
+  - **calendário biológico configurável:** 28 dias de jogo = 1 ano (dá para trocar por 14 ou 56 sem mudar a idade de ninguém). A sua idade inicial pode ser editada nos 3 primeiros dias;
+  - **fases dos filhos:** bebê → criança (3) → adolescente (12) → adulto (18), com aviso e notícia. Cada fase tem gastos, compromissos (escola, cuidados) e conversas próprios. Filhos de saves antigos mantêm a idade;
+  - cada pessoa da família tem agenda e gostos (lugar e comida favoritos). Planeje juntos jantar, filme, dever de casa, cuidar do bebê ou um passeio: vai para a Agenda num horário livre de todos. Remarcar com antecedência quase não pesa;
+  - **aposentadoria** opcional (70% do salário, toda segunda);
+  - **sucessão:** passe a jogar como um filho adulto. Mundo, casa, dinheiro, imóveis e contatos continuam; as competências ficam pela metade; o jogo salva um backup antes e guarda o histórico das gerações.
+- **🏠 Casa viva** (aba Casa):
+  - **despensa de ingredientes** (no mercado e na feira) e **9 receitas** de arroz com feijão a feijoada. Cozinhar gasta os ingredientes uma vez só, mata a fome e o que sobra vai para a despensa. Família ganha mais quando é a comida favorita de alguém;
+  - **durabilidade dos móveis** (pode desligar): o uso gasta, o móvel quebrado fica escuro e torto na casa; chame um técnico ou conserte você mesmo (com Mecânica 25);
+  - **visitas:** convide um contato para vir em casa; com comida feita na hora rende mais;
+  - TV, videogame, estudo e trabalho no computador continuam.
+- **🐾 Animais** (aba Família → Animais):
+  - adoção responsável na feira de adoção, com conversa, termo e doação opcional; cão grande só em casa com espaço;
+  - comida, carinho, veterinário (R$ 90) e passeio. O cachorro aparece na casa e **sai de coleira com você** pela rua. Sem tempo? Contrate um passeador por 7 dias;
+  - descuido gera avisos, nunca sofrimento explícito.
+- **🔧 Trabalhos manuais novos:**
+  - **mecânico:** o cliente descreve os sintomas, você faz testes (multímetro, olhar o motor, test drive, scanner), cada um gasta tempo e dá uma pista, e escolhe o reparo;
+  - **balcão / cozinha:** três pedidos por rodada, separe do estoque para a bandeja e avise o cliente quando um item acabou;
+  - como bico (☰ → Bicos, R$ 34 por carro certo ou R$ 13 por pedido certo) ou no próprio turno, se o emprego é de oficina ou de comida: o turno manual paga o dia normal e mais um bônus de até 20% pela exatidão.
+- **🎣 Pesca:** no píer, nas pedras ou na areia, espere a boia afundar e puxe na hora certa. São 5 lançamentos; o peixe vai para a despensa ou é vendido. No torneio da Ribeira, o maior peixe ganha R$ 200.
 
 ## Versão 20 (etapa P2): ação e progressão
 

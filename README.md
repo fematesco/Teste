@@ -9,8 +9,34 @@ Jogo de gerenciamento de vida em mundo aberto (Three.js) na Ilha do Governador, 
 - **Testar** (Node.js com Playwright e Chromium):
   - `node tests/regressao.test.js`: nova partida, andar, dirigir, trabalhar, comprar comida, celular, dormir, salvar e carregar, no computador e no celular (390 px).
   - `node tests/p0.test.js`: relógio, extrato, salvamentos, eventos e sprites.
+  - `node tests/p1.test.js`: moradores, memórias, agenda, acontecimentos e a fatia de 7 dias (duas escolhas).
   - `node tests/perf.test.js`: compara o desempenho com a v15.
 - **Documentos:** `docs/ETAPAS.md` traz o relatório de cada etapa do plano de evolução; `docs/AUDITORIA.md`, a auditoria do código; `assets/CREDITS.md`, os créditos da arte.
+
+## Versão 17 (etapa P1): a Ilha viva
+
+As pessoas da Ilha agora lembram do que você fez, têm horário para tudo e te chamam para coisas.
+
+- **Agenda no celular (📌, logo depois de Hoje):**
+  - convites e propostas chegam às 8h, 13h e 18h e nada abre sozinho na tela: aparece um aviso e um número vermelho no botão do celular;
+  - cada convite tem prazo; se você não responder, ele expira;
+  - compromissos marcados aparecem no mapa. Na hora, vá até o lugar e aperte F;
+  - faltar sem avisar machuca a confiança da pessoa; desmarcar com antecedência custa pouco.
+- **Ficha de cada contato** (Contatos → 👤 Ficha e convites):
+  - retrato, onde a pessoa está, rotina (trabalho, folga, sono), afinidade, confiança, respeito e vínculo;
+  - o que você já descobriu e as lembranças que ela tem de você;
+  - dali você pode telefonar, convidar para sair, marcar encontro ou oferecer ajuda;
+  - o jogo mostra quais horários servem para os dois: ninguém aceita sair no meio do expediente.
+- **As pessoas lembram:** quem você ajudou agradece quando te encontra; quem ficou esperando reclama. Até 30 lembranças por pessoa, guardadas no save.
+- **Acontecimentos com escolha:**
+  - proposta de promoção com turno novo: aceitar, recusar ou negociar, e a família reage ao horário;
+  - defeito no carro: oficina, você mesmo (com mecânica) ou ônibus;
+  - amigo pedindo dinheiro emprestado, que pode devolver ou dar calote;
+  - mutirão da feira do Jardim Guanabara;
+  - hora extra ou jantar em família;
+  - amigos te chamando para sair.
+- **História do mecânico do Cocotá:** um mecânico do bairro sonha com a própria oficina. Ajude a arrumar o galpão e ele te chama para sócio (você recebe parte do lucro toda segunda). Falte, e ele abre com outra pessoa.
+- **Competências** (Trabalho → Competências): comunicação, informática, direção, mecânica, administração, culinária e negociação, de 0 a 100. Sobem trabalhando, fazendo bicos, estudando, conversando e dirigindo, e em 25, 50 e 75 liberam vantagens.
 
 ## Versão 16 (etapa P0): fundação
 

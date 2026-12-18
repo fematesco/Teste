@@ -27,6 +27,13 @@ STEPS = [
     ('js', 'events/hooks.js'),
     ('js', 'ui/sprites.js'),
     ('js', 'ui/sistema.js'),
+    # P1 · Ilha viva
+    ('patch', 'patches/p1.py'),
+    ('js', 'careers/skills.js'),
+    ('js', 'population/npc.js'),
+    ('js', 'events/engine.js'),
+    ('js', 'events/catalog.js'),
+    ('js', 'ui/agenda.js'),
 ]
 
 s = open(BASE, encoding='utf-8').read()

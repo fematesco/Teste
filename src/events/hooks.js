@@ -21,4 +21,10 @@
   if (R1 && (R1.a !== a0 || R1.st !== st0)) emit('RELATION_CHANGED', {r, d: R1.a - a0, st: R1.st, st0})
   return out
  }
+ // fim de um "pular tempo" (bico, aula, lazer, sono…)
+ let sk = vidaSkip
+ vidaSkip = function (mins, txt, done, sleeping) {
+  let d2 = function () { let r = done ? done.apply(this, arguments) : undefined; emit('TIME_SKIPPED', {mins, txt: txt || '', sleeping: !!sleeping}); return r }
+  return sk.call(this, mins, txt, d2, sleeping)
+ }
 }

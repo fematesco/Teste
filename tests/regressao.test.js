@@ -31,8 +31,10 @@ async function run(b, label, ctxOpts) {
  await p.evaluate(() => { VIDA.cnh = VIDA.cnh || {}; VIDA.cnh.has = true; v6action() }); await p.waitForTimeout(800)
  let inCar = await p.evaluate(() => !onFoot)
  a = await p.evaluate(() => [x, t])
- await p.evaluate(() => { keys.w = true }); await p.waitForTimeout(6000)
- let sp = await p.evaluate(() => Math.hypot(vx, vt)); await p.evaluate(() => { keys.w = false })
+ // a 2–3 quadros/s (Chromium sem GPU) o carro precisa de quadros, não de segundos: espera até 15 s
+ await p.evaluate(() => { keys.w = true }); let sp = 0
+ for (let i = 0; i < 15 && sp <= 1.5; i++) { await p.waitForTimeout(1000); sp = await p.evaluate(() => Math.hypot(vx, vt)) }
+ await p.evaluate(() => { keys.w = false })
  d = await p.evaluate(a => Math.hypot(x - a[0], t - a[1]), a)
  ok(car && inCar && sp > 1 && d > .3, label + ': dirige o próprio carro', {car, inCar, v: +sp.toFixed(1), d: +d.toFixed(1)})
  await p.evaluate(() => { if (!onFoot) { vx = vt = 0; exitCar(); vidaFoot(x, t) } })

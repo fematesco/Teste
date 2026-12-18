@@ -6929,7 +6929,7 @@ function vidaApply(v){
  toast('Entrevista marcada: vá até '+placeName(p)+' hoje ou amanhã, das 8h às 18h · o GPS mostra o caminho');vidaPhone(false)
 }
 function vidaInterview(){
- let v=VIDA.applied,ok=hh(v.e,CLK.day,503)<.45+VIDA.xp*.01+(VIDA.humor-50)/300+vidaFriendsAt(v.e)*.08+(imc()>32?-.06:0)
+ let v=VIDA.applied,ok=hh(v.e,CLK.day,503)<.45+VIDA.xp*.01+skJobBonus(v.title)+(skLevel('comunicacao')>=50?.05:0)+(VIDA.humor-50)/300+vidaFriendsAt(v.e)*.08+(imc()>32?-.06:0)
  VIDA.applied=null;VIDA.target=null
  if(!ok){say([['Recrutadora','Obrigada por vir! Infelizmente escolhemos outro candidato. Continue tentando.']]);vidaNote('Fez entrevista para '+v.title+', mas não passou.');return}
  say([['Recrutadora','Parabéns, a vaga é sua! Começa amanhã: '+v.title+', das '+clockTxt(SHIFT[v.shift][0])+' às '+clockTxt(SHIFT[v.shift][1])+', escala 5x1, '+money(v.sal)+' por mês, pago por dia.']],()=>vidaContrata(v))
@@ -7003,6 +7003,7 @@ function vidaTalkMenu(w){
  if(R.st===2&&single(r)&&!(VIDA.spouse>=0)&&!Object.values(VIDA.rel).some(q=>q.st===3))o.push({t:'Chamar para sair (encontro)',fn:()=>{if(R.a>=60&&hh(r,CLK.day,412)<.75-(imc()>32?.15:0)){R.st=3;R.since=CLK.day;vidaNote('Começou a namorar '+R.n+'.');say([[nm.first,'Achei que você nunca ia chamar! Vamos sim.']],()=>big('NAMORANDO',R.n))}else reply(-4,'Ah… gosto de você como amig'+(ela?'a':'o')+'.')}})
  if(R.st===3)o.push({t:'Pedir em casamento',fn:()=>{if(R.a>=85&&CLK.day-R.since>=4){R.st=4;VIDA.spouse=r;VIDA.fam=70;P.homeOv.set(r,VIDA.home.i);replan(r);vidaNote('Casou com '+R.n+'! Agora vocês moram juntos.');say([[nm.first,'SIM! Mil vezes sim!']],()=>big('CASAMENTO!',R.n+' vai morar com você · cuide da família'))}else reply(-6,'Calma, ainda é cedo pra isso…')}})
  if(R.st===4&&!VIDA.preg)o.push({t:'Conversar sobre ter um filho',fn:()=>{if(R.a>=70&&VIDA.home.area>=30&&VIDA.fam>=50){VIDA.preg={due:CLK.day+7};vidaNote('Vocês vão ter um bebê!');say([[nm.first,'Vamos! Vai ser lindo. Em uma semana a família cresce.']],()=>big('BEBÊ A CAMINHO','Nasce em 7 dias'))}else reply(-2,VIDA.home.area<30?'Num barraco desse tamanho? Primeiro uma casa maior.':VIDA.fam<50?'Você mal para em casa… primeiro a gente precisa de mais tempo juntos.':'Ainda não, vamos esperar mais um pouco.')}})
+ for(let f of TALK_EXT){try{f(w,o)}catch(e){console.error(e)}}
  o.push({t:'Provocar',fn:()=>{reply(-22,['Qual é a tua, hein?','Vai procurar o que fazer!','Tá me tirando?'][floor(Math.random()*3)]);w.scared=3}})
  o.push({t:'Tchau',fn:()=>{}})
  let info=REL_TXT[R.st]+' · afinidade '+Math.round(R.a)+(single(r)?' · solteir'+(nm.fem?'a':'o'):'')+' · '+jobInfo(r).txt
@@ -7087,7 +7088,7 @@ function vidaBar(){
 }
 // ---------- o celular ----------
 function vidaTabs11(){
- let V=VIDA,tabs=[['hoje','Hoje'],['ir','GPS'],['trab','Trabalho'],['bicos','Bicos'],['estudo','Estudo'],['banco','Banco'],['saude','Saúde'],['cont','Contatos'],['carros','Carros'],['imov','Imóveis'],['casa','Casa'],['news','Notícias']].concat(PH_TABS)
+ let V=VIDA,tabs=[['hoje','Hoje'],['agenda','Agenda'],['ir','GPS'],['trab','Trabalho'],['bicos','Bicos'],['estudo','Estudo'],['banco','Banco'],['saude','Saúde'],['cont','Contatos'],['carros','Carros'],['imov','Imóveis'],['casa','Casa'],['news','Notícias']].concat(PH_TABS)
  $('vTabs').innerHTML=tabs.map(([k,n])=>'<button data-t='+k+(k===vTab?' class=on':'')+'>'+n+'</button>').join('')
  $('vTabs').querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();vTab=b.dataset.t;vidaTabs()})
  let B=$('vBody'),h='',P=POP,J=V.job
@@ -7160,10 +7161,10 @@ function vidaTabs11(){
  if(vTab==='cont'){
   let l=Object.entries(V.rel).sort((a,b)=>b[1].a-a[1].a)
   h+='<h3>Contatos e conhecidos</h3>'+(l.length?'':'<p>Converse com as pessoas na rua (F) para conhecer gente. Com afinidade, peça o telefone, dê presentes, vire amigo, namore, case. Amigos indicam vagas.</p>')
-  for(let [r,R] of l){r=+r;let wn=ondeEsta(r),sb=sabeTxt(r);h+='<div class=card>'+npcPortrait(r,56)+'<b>'+R.n+'</b> · '+REL_TXT[R.st]+' '+bar((R.a+100)/2)+'<br><small>'+P.rAge[r]+' anos · '+jobInfo(r).txt+'</small><small class=where>📍 Agora: '+wn.txt+' · '+kmTxt(hypot(wn.X-x,wn.Z-t))+'</small>'+(sb?'<small class=know>Você sabe: '+sb+'</small>':'<small class=know>Converse mais para conhecer melhor</small>')+btn('now'+r,'📍 Ir até '+(popName(r).fem?'ela':'ele')+' agora')+btn('map'+r,'🗺 Ver no mapa')+(R.st>=1?btn('call'+r,'Ligar'):'')+btn('find'+r,'GPS: onde mora')+'</div>'
+  for(let [r,R] of l){r=+r;let wn=ondeEsta(r),sb=sabeTxt(r);h+='<div class=card>'+npcPortrait(r,56)+'<b>'+R.n+'</b> · '+REL_TXT[R.st]+' '+bar((R.a+100)/2)+'<br><small>'+P.rAge[r]+' anos · '+jobInfo(r).txt+'</small><small class=where>📍 Agora: '+wn.txt+' · '+kmTxt(hypot(wn.X-x,wn.Z-t))+'</small>'+(sb?'<small class=know>Você sabe: '+sb+'</small>':'<small class=know>Converse mais para conhecer melhor</small>')+btn('now'+r,'📍 Ir até '+(popName(r).fem?'ela':'ele')+' agora')+btn('map'+r,'🗺 Ver no mapa')+(R.st>=1?btn('call'+r,'Ligar'):'')+btn('ficha'+r,'👤 Ficha e convites')+btn('find'+r,'GPS: onde mora')+'</div>'
    acts['now'+r]=()=>vidaSeguir(r,false);acts['map'+r]=()=>vidaSeguir(r,true)
    acts['call'+r]=()=>{if(R.called===CLK.day)return toast('Vocês já se falaram hoje.');R.called=CLK.day;vidaAff(r,3);V.humor=min(100,V.humor+2);toast('Você ligou para '+R.n+' · afinidade +3');vidaTabs()}
-   acts['find'+r]=()=>{let [X,Z]=doorOf(homeOf(r));gpsSet(X,Z,'Casa de '+R.n)}}
+   acts['find'+r]=()=>{let [X,Z]=doorOf(homeOf(r));gpsSet(X,Z,'Casa de '+R.n)};acts['ficha'+r]=()=>{CONT_SEL=r;vidaTabs()}}
  }
  if(vTab==='carros'){
   h+='<h3>Carros</h3><p>'+(V.car?'Seu carro: '+carTxt(V.car)+' · vale '+money(carValue(V.car))+' (na troca '+money(vidaTradeVal())+')'+((V.car.dmg||0)>.02?'<br><span style="color:#ff8b8b">Avaria: '+Math.round(V.car.dmg*100)+'% · conserto '+money(consertoPreco())+'</span>':''):'Você ainda não tem carro.')+'<br>'+(V.cnh.has?'Carteira: '+V.cnh.pts+'/20 pontos':'Sem carteira: faça a autoescola (aba ESTUDO)')+'</p>'
@@ -8465,6 +8466,12 @@ var SAVE_READY = true
   if (R1 && (R1.a !== a0 || R1.st !== st0)) emit('RELATION_CHANGED', {r, d: R1.a - a0, st: R1.st, st0})
   return out
  }
+ // fim de um "pular tempo" (bico, aula, lazer, sono…)
+ let sk = vidaSkip
+ vidaSkip = function (mins, txt, done, sleeping) {
+  let d2 = function () { let r = done ? done.apply(this, arguments) : undefined; emit('TIME_SKIPPED', {mins, txt: txt || '', sleeping: !!sleeping}); return r }
+  return sk.call(this, mins, txt, d2, sleeping)
+ }
 }
 
 // ===== módulo: ui/sprites.js =====
@@ -8680,6 +8687,1007 @@ const SAY_FACE = {}
 .face{padding-left:86px!important;min-height:76px}
 .face>.spr.pt{position:absolute;left:10px;top:50%;transform:translateY(-50%)}
 `; document.head.appendChild(st)
+}
+
+// ===== módulo: careers/skills.js =====
+// ===================== P1/P2 · competências 0–100 =====================
+// Ganho por tarefa significativa (1–3 pontos), limite diário por competência, ganho menor
+// acima de 60 e marcos em 25, 50 e 75 que liberam ações.
+const SK_LIST = [
+ ['comunicacao', 'Comunicação', '🗣️'], ['informatica', 'Informática', '💻'], ['direcao', 'Direção', '🚗'],
+ ['mecanica', 'Mecânica', '🔧'], ['administracao', 'Administração', '📊'], ['culinaria', 'Culinária', '🍳'], ['negociacao', 'Negociação', '🤝']
+]
+const SK_NAME = Object.fromEntries(SK_LIST.map(s => [s[0], s[1]]))
+const SK_CAP = 4                            // pontos por competência por dia
+const SK_UNLOCK = {
+ comunicacao: {25: 'conversas rendem mais amizade', 50: 'chance maior em entrevistas', 75: 'convites raramente são recusados'},
+ informatica: {25: 'freela no computador paga +10%', 50: 'vagas de escritório valorizam você', 75: 'freela paga +25%'},
+ direcao: {25: 'entregas e aplicativo pagam +10%', 50: 'menos desgaste no carro em bicos', 75: 'entregas pagam +20%'},
+ mecanica: {25: 'diagnosticar defeitos você mesmo', 50: 'conserto 25% mais barato', 75: 'consertar carros de vizinhos paga +30%'},
+ administracao: {25: 'aviso no sábado se o saldo não cobre as contas', 50: 'promoção mais provável', 75: 'sociedades rendem 10% a mais'},
+ culinaria: {25: 'comida caseira sacia mais e alegra', 50: 'bico: vender quentinhas no Cocotá', 75: 'bico: cozinhar para festas'},
+ negociacao: {25: 'pode negociar promoções', 50: 'descontos em compras grandes', 75: 'sociedades em condições melhores'}
+}
+var SK = {v: {}, day: -1, g: {}}
+savePart('skills', () => SK, d => { SK = d && d.v ? d : {v: {}, day: -1, g: {}} }, () => { SK = {v: {}, day: -1, g: {}} })
+function skLevel(id) { return SK.v[id] || 0 }
+// devolve os pontos realmente ganhos
+function skGain(id, pts, why) {
+ if (typeof VIDA === 'undefined' || !VIDA.on || !SK_NAME[id]) return 0
+ if (SK.day !== CLK.day) { SK.day = CLK.day; SK.g = {} }
+ let cur = SK.v[id] || 0, used = SK.g[id] || 0
+ let p = Math.min(pts, SK_CAP - used); if (p <= 0) return 0
+ if (cur >= 60) p *= .5
+ let nv = Math.min(100, Math.round((cur + p) * 10) / 10); p = nv - cur; if (p <= 0) return 0
+ SK.v[id] = nv; SK.g[id] = used + Math.min(pts, SK_CAP - used)
+ for (let m of [25, 50, 75]) if (cur < m && nv >= m) {
+  vidaNote('Competência: ' + SK_NAME[id] + ' chegou a ' + m + ' · ' + SK_UNLOCK[id][m] + '.')
+  setTimeout(() => toast('⭐ ' + SK_NAME[id] + ' ' + m + ': ' + SK_UNLOCK[id][m]), 400)
+  emit('SKILL_MILESTONE', {id, m})
+ }
+ if (pts >= 1) emit('SKILL_GAINED', {id, p, why: why || ''})
+ return p
+}
+// competências que contam para cada tipo de cargo
+const SK_JOB = [
+ [/mec[âa]n|borrach|funilei|eletricista de auto/i, ['mecanica', 'mecanica', 'negociacao']],
+ [/motorista|entregador|motoboy|cobrador|taxista|piloto|manobrista/i, ['direcao', 'comunicacao']],
+ [/cozinh|chef|padeir|confeit|salgad|lanch|pizza|churrasq|merend/i, ['culinaria', 'comunicacao']],
+ [/vended|caixa|atendent|recepcion|corretor|garç|balconist|operador de telemarketing/i, ['comunicacao', 'negociacao']],
+ [/gerente|administr|supervis|coordenad|diretor|contad|auxiliar administrativo|secret|analista/i, ['administracao', 'informatica', 'comunicacao']],
+ [/program|desenvolv|técnico de informática|suporte|TI\b|sistemas/i, ['informatica', 'administracao']],
+ [/professor|pedagog|advogad|enfermei|médic|engenhei/i, ['comunicacao', 'administracao']]
+]
+function skForJob(title) { for (let [re, l] of SK_JOB) if (re.test(title || '')) return l; return ['comunicacao', 'administracao'] }
+function skJobBonus(title) { let l = skForJob(title); return (skLevel(l[0]) + (skLevel(l[1]) || 0) * .5) / 1000 }  // até ~+0,15
+function skTxt(id) { let v = skLevel(id); return v < 25 ? 'iniciante' : v < 50 ? 'básico' : v < 75 ? 'bom' : 'especialista' }
+
+// ---------- ganhos ----------
+subscribe('WORK_COMPLETED', e => {
+ let J = VIDA.job; if (!J) return
+ let l = skForJob(J.title); skGain(l[0], e.early ? 1 : 2, 'trabalho'); if (l[1] && !e.early) skGain(l[1], 1, 'trabalho')
+})
+const SK_BICO = {quent: ['culinaria', 2], buffet: ['culinaria', 3], panf: ['comunicacao', 1], lava: ['mecanica', 1], mud: ['direcao', 1], garc: ['comunicacao', 2], entr: ['direcao', 2], feira: ['negociacao', 2],
+ aula: ['comunicacao', 2], app: ['direcao', 3], free: ['informatica', 3], cons: ['mecanica', 3], plant: ['administracao', 1]}
+const SK_CURSO = {medio: ['comunicacao', 1], cnh: ['direcao', 2], info: ['informatica', 3], mec: ['mecanica', 3], tecenf: ['administracao', 1], adm: ['administracao', 3],
+ ped: ['comunicacao', 2], prog: ['informatica', 3], dir: ['negociacao', 2], enf: ['comunicacao', 1], eng: ['administracao', 2], med: ['comunicacao', 1], piloto: ['direcao', 2]}
+// bônus dos bicos pela competência (aplicado no pagamento, dentro do extrato do próprio bico)
+function skBicoMult(id) {
+ let d = skLevel('direcao'), i = skLevel('informatica'), m = skLevel('mecanica')
+ if (id === 'entr' || id === 'app') return d >= 75 ? 1.2 : d >= 25 ? 1.1 : 1
+ if (id === 'free') return i >= 75 ? 1.25 : i >= 25 ? 1.1 : 1
+ if (id === 'cons') return m >= 75 ? 1.3 : 1
+ return 1
+}
+{
+ let vb = vidaBico
+ vidaBico = function (b) {
+  let k = b && SK_BICO[b.id], before = VIDA.bicos[b.id], mult = skBicoMult(b.id)
+  let b2 = mult > 1 ? Object.assign({}, b, {pay: Math.round(b.pay * mult)}) : b
+  let r = vb.call(this, b2)
+  if (VIDA.bicos[b.id] === CLK.day && before !== CLK.day) {
+   // o bico começou: a competência sobe quando ele termina
+   let day = CLK.day, off = subscribe('TIME_SKIPPED', e => { if (e.txt && e.txt.indexOf(b.n) >= 0) { off(); if (b.car && VIDA.car && skLevel('direcao') >= 50) VIDA.car.dmg = Math.max(0, (VIDA.car.dmg || 0) - .005); if (k) skGain(k[0], k[1], 'bico'); emit('GIG_DONE', {id: b.id, day}) } })
+  }
+  return r
+ }
+ let va = vidaAula
+ vidaAula = function (c, ead) {
+  let before = c.done, r = va.apply(this, arguments), k = SK_CURSO[c.id]
+  if (k) { let off = subscribe('TIME_SKIPPED', e => { off(); if (c.done > before || VIDA.edu.includes(c.id)) skGain(k[0], k[1], 'aula') }) }
+  return r
+ }
+ // diagnóstico e desconto do mecânico
+ let cp = consertoPreco
+ consertoPreco = function () { let p = cp.apply(this, arguments); return skLevel('mecanica') >= 50 ? Math.round(p * .75 / 10) * 10 : p }
+ let pc = vidaPromoChance
+ vidaPromoChance = function (J) { let p = pc.apply(this, arguments); return p * (1 + skJobBonus(J.title) * 3) * (skLevel('administracao') >= 50 ? 1.15 : 1) }
+}
+// culinária: cozinhar comida caseira em casa
+const SK_EXTRA_BICOS = [
+ {id: 'quent', n: 'Vender quentinhas no Cocotá', h: 3, pay: 190, kc: 380, from: 9, to: 12, sk: 50},
+ {id: 'buffet', n: 'Cozinhar para uma festa (buffet)', h: 5, pay: 420, kc: 600, from: 12, to: 17, sk: 75}
+]
+{
+ let bh = bicosHoje
+ bicosHoje = function () { let l = bh.apply(this, arguments); for (let b of SK_EXTRA_BICOS) if (skLevel('culinaria') >= b.sk) l = l.concat([b]); return l }
+ let cc = vidaComerCasa
+ vidaComerCasa = function (kind, fam) {
+  let n0 = VIDA.pantry[kind], r = cc.apply(this, arguments)
+  if (kind === 's' && VIDA.pantry.s < n0) { let off = subscribe('TIME_SKIPPED', () => { off(); skGain('culinaria', fam ? 2 : 1, 'cozinhar'); if (skLevel('culinaria') >= 25) { VIDA.fome = Math.min(100, VIDA.fome + 8); VIDA.humor = Math.min(100, VIDA.humor + 2) } }) }
+  return r
+ }
+}
+// administração 25: aviso no sábado quando o saldo não cobre as contas de domingo
+subscribe('DAY_STARTED', () => {
+ if (!VIDA.on || CLK.day % 7 !== 5 || skLevel('administracao') < 25) return
+ let tot = vidaWeekBills().reduce((a, b) => a + b[1], 0)
+ if (DI.money < tot) { vidaNote('Planejamento: faltam ' + money(tot - DI.money) + ' para as contas de domingo (' + money(tot) + ').'); setTimeout(() => toast('📊 Faltam ' + money(tot - DI.money) + ' para as contas de amanhã'), 800) }
+})
+// direção: cada 15 km rodados no seu carro conta como prática
+var SK_KM = null
+subscribe('DAY_STARTED', () => {
+ if (!VIDA.on || !VIDA.car) { SK_KM = null; return }
+ let km = VIDA.car.km || 0
+ if (SK_KM !== null && km - SK_KM >= 15) skGain('direcao', Math.min(3, Math.floor((km - SK_KM) / 15)), 'direção')
+ SK_KM = km
+})
+
+// ---------- aba Trabalho: competências ----------
+PH_EXT.push((tab, h, {row}) => {
+ if (tab !== 'trab' || !VIDA.on) return h
+ h += '<h4>Competências</h4><p><small>Sobem com tarefas de verdade: trabalho, bicos, aulas, conversas e direção. No máximo ' + SK_CAP + ' pontos por dia em cada uma; acima de 60 o ganho cai pela metade. Em 25, 50 e 75 você libera coisas novas.</small></p>'
+ h += '<div class=kv>' + SK_LIST.map(([id, n, ic]) => {
+  let v = skLevel(id), nx = [25, 50, 75].find(m => v < m)
+  return row(ic + ' ' + n, Math.floor(v) + ' · ' + skTxt(id) + ' ' + bar(v) + (nx ? '<br><small>' + nx + ': ' + SK_UNLOCK[id][nx] + '</small>' : ''))
+ }).join('') + '</div>'
+ return h
+})
+
+// ===== módulo: population/npc.js =====
+// ===================== P1 · moradores com vida própria =====================
+// Traços, agenda (expediente, folga e sono), confiança, respeito, vínculo, memórias e
+// reputação. Só os moradores que você conhece ganham estado extra (npcDeltas); o resto
+// continua na simulação leve do POP.
+var NPCX = {}                          // r → {tr, rs, mem[], tn, td, goal, ...}
+var REP = {b: {}, p: {}}               // reputação por bairro e por profissão
+var MEMSEQ = 0
+var TALKING = null                     // morador da conversa em andamento
+function npcX(r) { return NPCX[r] || (NPCX[r] = {tr: 10, rs: 0, mem: [], tn: 0, td: -1}) }
+savePart('npcDeltas', () => ({x: NPCX, rep: REP, seq: MEMSEQ}),
+ d => { NPCX = d && d.x && typeof d.x === 'object' ? d.x : {}; REP = d && d.rep ? d.rep : {b: {}, p: {}}; MEMSEQ = d && d.seq | 0 || 0 },
+ () => { NPCX = {}; REP = {b: {}, p: {}}; MEMSEQ = 0 })
+
+// ---------- traços (fixos, derivados da identidade do morador) ----------
+function npcTraits(r) {
+ return {soc: Math.round(hh(r, 901) * 100), amb: Math.round(hh(r, 902) * 100), org: Math.round(hh(r, 903) * 100), pru: Math.round(hh(r, 904) * 100)}
+}
+function traitTxt(r) {
+ let t = npcTraits(r), o = []
+ o.push(t.soc > 65 ? 'sociável' : t.soc < 35 ? 'reservad' + (popName(r).fem ? 'a' : 'o') : 'tranquil' + (popName(r).fem ? 'a' : 'o'))
+ if (t.amb > 65) o.push('ambicios' + (popName(r).fem ? 'a' : 'o'))
+ if (t.org > 65) o.push('organizad' + (popName(r).fem ? 'a' : 'o'))
+ if (t.pru > 65) o.push('prudente'); else if (t.pru < 30) o.push('impulsiv' + (popName(r).fem ? 'a' : 'o'))
+ return o.join(', ')
+}
+function npcBairro(r) { try { let h = city.homes[homeOf(r)]; return districts[h[6]]?.[0] || 'Ilha' } catch (e) { return 'Ilha' } }
+
+// ---------- agenda: quando a pessoa está livre ----------
+function npcShift(r) { let ji = jobInfo(r); return ji.shift ? {a: ji.shift[0], b: ji.shift[1], kid: !!ji.kid, place: ji.place} : null }
+function npcWorksOn(r, day) { let ji = jobInfo(r); if (!ji.shift) return false; return ji.kid ? (day % 7) < 5 : trabalha(r, day) }
+// devolve null se a pessoa está livre nesse dia/minuto, senão o motivo
+function npcBusy(r, day, min) {
+ min = ((min % 1440) + 1440) % 1440
+ let s = npcShift(r)
+ if (s) {
+  let a = s.a - 40, b = s.b + 40, ov = s.b < s.a
+  if (!ov && npcWorksOn(r, day) && min >= a && min <= b) return (s.kid ? 'na escola' : 'trabalhando') + ' até ' + clockTxt(s.b)
+  if (ov && npcWorksOn(r, day) && min >= a) return 'no plantão da noite'
+  if (ov && npcWorksOn(r, day - 1) && min <= b) return 'no plantão da noite'
+  if ((ov || s.a >= 20 * 60) && min >= 8 * 60 && min < 15 * 60) return 'dormindo (trabalha à noite)'
+ }
+ if (!(s && (s.b < s.a || s.a >= 20 * 60)) && (min >= 23 * 60 + 30 || min < 6 * 60 + 30)) return 'dormindo'
+ return null
+}
+function npcFolga(r) { let s = npcShift(r); if (!s || s.kid) return null; for (let d = CLK.day; d < CLK.day + 7; d++) if (!trabalha(r, d)) return DOW_TXT[d % 7].toLowerCase(); return null }
+function npcRoutineTxt(r) {
+ let ji = jobInfo(r), s = npcShift(r), o = []
+ if (s) o.push((s.kid ? 'Aula' : 'Trabalha') + ' das ' + clockTxt(s.a) + ' às ' + clockTxt(s.b) + (ji.where ? ' n' + ji.where : '') + (npcFolga(r) ? ' · folga: ' + npcFolga(r) : ''))
+ else o.push(ji.txt)
+ o.push(s && (s.b < s.a || s.a >= 20 * 60) ? 'dorme de manhã' : 'dorme por volta das 23h30')
+ return o.join(' · ')
+}
+
+// ---------- vínculo ----------
+function npcBond(r) {
+ let R = VIDA.rel[r]; if (!R) return 'desconhecido'
+ if (VIDA.spouse === r || R.st >= 3) return 'parceiro'
+ if (R.st === -1) return 'desafeto'
+ if (VIDA.job && POP.rJob[r] === VIDA.job.e) return R.st >= 2 ? 'amizade e colega' : 'colega de trabalho'
+ return R.st >= 2 ? 'amizade' : R.st === 1 ? 'contato' : 'conhecido'
+}
+function npcTrust(r) { return npcX(r).tr }
+function trustAdd(r, d, why) { let X = npcX(r), b = X.tr; X.tr = cl(X.tr + d, -100, 100); if (X.tr !== b) emit('TRUST_CHANGED', {r, d: X.tr - b, why: why || ''}) }
+function respAdd(r, d) { let X = npcX(r); X.rs = cl(X.rs + d, -100, 100) }
+function repAdd(bairro, prof, d) {
+ if (bairro) REP.b[bairro] = cl((REP.b[bairro] || 0) + d, -100, 100)
+ if (prof) REP.p[prof] = cl((REP.p[prof] || 0) + d, -100, 100)
+}
+function repTxt() {
+ let b = Object.entries(REP.b).filter(e => Math.abs(e[1]) >= 1).sort((a, c) => c[1] - a[1]).slice(0, 4)
+ return b.length ? b.map(([k, v]) => k + ' ' + (v > 0 ? '+' : '') + Math.round(v)).join(' · ') : 'ainda ninguém fala de você'
+}
+
+// ---------- memórias (até 30 por pessoa) ----------
+const MEM_T = {
+ conheceu: {imp: 1, txt: m => 'Vocês se conheceram'},
+ compareceu: {imp: 3, txt: m => 'Saíram juntos' + (m.d && m.d.lugar ? ': ' + m.d.lugar : '')},
+ ajudou: {imp: 4, txt: m => 'Você ajudou' + (m.d && m.d.com ? ' ' + m.d.com : '')},
+ faltou: {imp: -4, txt: m => 'Você não apareceu' + (m.d && m.d.lugar ? ' (' + m.d.lugar + ')' : '') + ' e não avisou'},
+ desmarcou: {imp: -1, txt: m => 'Você desmarcou com antecedência'},
+ recusou: {imp: -1, txt: m => 'Você recusou o convite' + (m.d && m.d.o ? ' para ' + m.d.o : '')},
+ emprestou: {imp: 3, txt: m => 'Você emprestou ' + money((m.d && m.d.v || 0) / 100)},
+ pagou: {imp: 3, txt: m => 'Pagou de volta o que devia'},
+ calote: {imp: -3, txt: m => 'Não pagou o empréstimo no prazo'},
+ perdoou: {imp: 3, txt: m => 'Você perdoou a dívida'},
+ presente: {imp: 2, txt: m => 'Ganhou um presente seu'},
+ sociedade: {imp: 5, txt: m => 'Vocês viraram sócios' + (m.d && m.d.o ? ' n' + m.d.o : '')},
+ sem_socio: {imp: -2, txt: m => 'Você não quis entrar na sociedade'},
+ emprego: {imp: 2, txt: m => m.d && m.d.t ? m.d.t : 'Mudou de emprego'},
+ conquista: {imp: 4, txt: m => m.d && m.d.t ? m.d.t : 'Realizou um sonho'}
+}
+function memAdd(r, type, data, impact) {
+ let X = npcX(r), T = MEM_T[type] || {imp: 1}
+ let m = {id: 'm' + (++MEMSEQ), type, day: CLK.day, actor: data && data.actor || 'voce', target: r, impact: impact ?? T.imp, textKey: type}
+ if (data) m.d = data
+ X.mem.unshift(m)
+ if (X.mem.length > 30) {
+  // esquece primeiro o que é antigo e pequeno; o que marcou fica mais tempo
+  let sc = q => Math.abs(q.impact) * (Math.abs(q.impact) >= 4 ? 3 : 1) - (CLK.day - q.day) * .15
+  let worst = X.mem.reduce((w, q, i) => sc(q) < sc(X.mem[w]) ? i : w, 0); X.mem.splice(worst, 1)
+ }
+ emit('MEMORY_ADDED', {r, type, id: m.id})
+ return m
+}
+function memText(m) { let T = MEM_T[m.type]; return (T ? T.txt(m) : m.type) }
+// fala baseada numa lembrança real e recente (sem inventar fatos)
+function npcRemember(r) {
+ let X = NPCX[r]; if (!X || !X.mem.length) return null
+ if (X.said === CLK.day) return null
+ let m = X.mem.find(q => CLK.day - q.day <= 10 && q.type !== 'conheceu' && !q.told)
+ if (!m) return null
+ let L = m.d && m.d.lugar, line = null
+ switch (m.type) {
+  case 'compareceu': line = 'Aquele dia' + (L ? ' n' + L.replace(/^(o|a) /, '') : '') + ' foi bom demais! Bora repetir.'; break
+  case 'ajudou': line = 'Valeu de novo pela força' + (m.d && m.d.com ? ' ' + m.d.com : '') + '. Não esqueço, viu?'; break
+  case 'faltou': line = 'Fiquei te esperando' + (L ? ' n' + L.replace(/^(o|a) /, '') : '') + ' e você nem avisou… Tô meio chateado.'; break
+  case 'emprestou': line = 'Não esqueci do dinheiro que te devo, tá?'; break
+  case 'pagou': line = 'Agora estamos quites, né? Obrigado pela confiança.'; break
+  case 'perdoou': line = 'Você foi muito parceiro com aquela dívida. Te devo uma.'; break
+  case 'sociedade': line = 'E aí, sócio! A oficina é nossa.'; break
+  case 'emprego': line = (m.d && m.d.fala) || null; break
+  case 'recusou': line = null; break
+ }
+ if (!line) return null
+ m.told = true; X.said = CLK.day
+ return line
+}
+
+// ---------- conversa: retorno decrescente no mesmo dia; comunicação ajuda ----------
+{
+ let af = vidaAff
+ vidaAff = function (r, d, quiet) {
+  if (TALKING === r && d > 0 && typeof VIDA !== 'undefined' && VIDA.on) {
+   let X = npcX(r); if (X.td !== CLK.day) { X.td = CLK.day; X.tn = 0 }
+   d = d * [1, .6, .35, .2][Math.min(X.tn, 3)] * (1 + skLevel('comunicacao') / 150); X.tn++
+   d = Math.round(d * 10) / 10
+  }
+  return af.call(this, r, d, quiet)
+ }
+ let tm = vidaTalkMenu
+ vidaTalkMenu = function (w) { TALKING = w && w.res; return tm.apply(this, arguments) }
+ let tk = vidaTalk
+ vidaTalk = function (w, L, now) {
+  let r = w && w.res
+  if (r >= 0) {
+   TALKING = r
+   let first = !VIDA.rel[r]
+   if (first) { setTimeout(() => { if (VIDA.rel[r]) { memAdd(r, 'conheceu', {lugar: ''}); emit('NPC_MET', {r}) } }, 0) }
+   else { let rm = npcRemember(r); if (rm) now = rm }
+   skGain('comunicacao', .3, 'conversa')
+  }
+  return tk.call(this, w, L, now)
+ }
+}
+// as pessoas lembram quando a vida delas muda (emprego, promoção, demissão)
+subscribe('NPC_JOB_CHANGED', e => {
+ let r = e.r; if (typeof VIDA === 'undefined' || !VIDA.on || !VIDA.rel[r]) return
+ let ji = jobInfo(r), fem = popName(r).fem
+ let t = ji.none ? 'Ficou desempregad' + (fem ? 'a' : 'o') : 'Agora é ' + ji.txt
+ memAdd(r, 'emprego', {t, fala: ji.none ? 'Perdi o emprego… Se souber de alguma vaga, me avisa.' : 'Novidade: agora sou ' + ji.txt.charAt(0).toLowerCase() + ji.txt.slice(1) + '!', actor: 'npc'})
+ vidaNote(VIDA.rel[r].n + ': ' + t.charAt(0).toLowerCase() + t.slice(1) + '.')
+})
+
+// ---------- o compromisso marcado manda na localização da pessoa ----------
+{
+ let oe = ondeEsta
+ ondeEsta = function (r) {
+  let a = typeof agActiveFor === 'function' ? agActiveFor(r) : null
+  if (a) return {X: a.X, Z: a.Z, txt: 'te esperando n' + a.label.replace(/^(o|a) /, '') + ' (encontro marcado)'}
+  return oe.apply(this, arguments)
+ }
+}
+
+// ===== módulo: events/engine.js =====
+// ===================== P1 · motor de acontecimentos e agenda =====================
+// Acontecimentos são dados (EV_DEFS): pré-condições, peso, janela, recarga, atores, opções
+// e consequências. Estados: available → accepted/declined → resolved, ou expired. Cada um
+// é resolvido uma única vez (o id do dinheiro é ev:<id>:<opção>). No máximo 2 importantes
+// por dia, e nada abre sozinho na tela: chegam como aviso e ficam na aba Agenda.
+// Compromissos (AG) têm lugar e hora: comparecer, faltar ou desmarcar tem consequência.
+var EVQ = {list: [], seq: 0, cd: {}, imp: {}, story: {}, next: 0, debts: []}
+var AG = {list: [], seq: 0}
+const EV_DEFS = {}
+const EV_SLOTS = [8 * 60, 13 * 60, 18 * 60]
+const EV_MAX_IMP = 2
+function evReset() { EVQ = {list: [], seq: 0, cd: {}, imp: {}, story: {}, next: 0, debts: []}; AG = {list: [], seq: 0} }
+savePart('events', () => ({q: EVQ, ag: AG}), d => {
+ evReset()
+ if (d && d.q && Array.isArray(d.q.list)) EVQ = Object.assign(EVQ, d.q)
+ if (d && d.ag && Array.isArray(d.ag.list)) AG = d.ag
+ evNextSlot(true)
+}, evReset)
+function evDef(id, def) { def.id = id; EV_DEFS[id] = def }
+const absAt = (day, min) => day * 1440 + min
+const dayOf = a => Math.floor(a / 1440), minOf = a => ((a % 1440) + 1440) % 1440
+function whenTxt(a) { let d = dayOf(a) - CLK.day; return (d === 0 ? 'hoje' : d === 1 ? 'amanhã' : DOW_TXT[dayOf(a) % 7].toLowerCase()) + ' às ' + clockTxt(minOf(a)) }
+
+// ---------- ofertas ----------
+function evImpToday() { return EVQ.imp[CLK.day] || 0 }
+function evOffer(defId, data, o) {
+ let D = EV_DEFS[defId]; if (!D) return null
+ o = o || {}
+ if (D.imp && !o.force && evImpToday() >= EV_MAX_IMP) return null
+ let ev = {id: 'e' + (++EVQ.seq), def: defId, st: 'available', day: CLK.day, at: absNow(), exp: absNow() + (o.exp || D.exp || 24 * 60), r: data && data.r !== undefined ? data.r : -1, data: data || {}, log: [['available', absNow()]]}
+ EVQ.list.unshift(ev)
+ if (D.imp) EVQ.imp[CLK.day] = evImpToday() + 1
+ EVQ.cd[defId] = CLK.day
+ // guarda pouco histórico: os resolvidos mais antigos saem
+ let old = EVQ.list.filter(e => e.st !== 'available'); if (old.length > 40) { let cut = new Set(old.slice(40)); EVQ.list = EVQ.list.filter(e => !cut.has(e)) }
+ for (let k of Object.keys(EVQ.imp)) if (+k < CLK.day - 7) delete EVQ.imp[k]
+ emit('EVENT_OFFERED', {id: ev.id, def: defId, r: ev.r})
+ if (!o.quiet) setTimeout(() => { try { toast('📌 ' + evTitle(ev) + ' · veja na aba Agenda do celular') } catch (e) {} }, 300)
+ evBadge()
+ return ev
+}
+function evTitle(ev) { let D = EV_DEFS[ev.def]; try { return typeof D.title === 'function' ? D.title(ev) : D.title } catch (e) { return ev.def } }
+function evText(ev) { let D = EV_DEFS[ev.def]; try { return typeof D.txt === 'function' ? D.txt(ev) : D.txt } catch (e) { return '' } }
+function evOpts(ev) { let D = EV_DEFS[ev.def]; try { return (D.opts(ev) || []).filter(Boolean) } catch (e) { console.error(e); return [] } }
+function evGet(id) { return EVQ.list.find(e => e.id === id) }
+// resolve uma vez só; devolve o texto do resultado ou null se já estava resolvido
+function evResolve(id, optId) {
+ let ev = evGet(id); if (!ev || ev.st !== 'available') return null
+ let op = evOpts(ev).find(o => o.id === optId); if (!op || op.off) return null
+ let out = op.fn(ev, optId)
+ if (out && out.keep) { if (out.txt) ev.note = out.txt; evBadge(); return out.txt || '' }   // continua disponível (ex.: negociação recusada)
+ ev.st = op.decline ? 'declined' : 'accepted'; ev.log.push([ev.st, absNow()])
+ ev.st = 'resolved'; ev.choice = optId; ev.res = (out && out.txt) || out || op.t; ev.log.push(['resolved', absNow()])
+ emit('EVENT_RESOLVED', {id, def: ev.def, opt: optId, r: ev.r})
+ evBadge()
+ return ev.res
+}
+function evExpire(ev) {
+ if (ev.st !== 'available') return
+ ev.st = 'expired'; ev.log.push(['expired', absNow()])
+ let D = EV_DEFS[ev.def]; let txt = null
+ try { txt = D.onExpire ? D.onExpire(ev) : null } catch (e) { console.error(e) }
+ ev.res = txt || 'Passou do prazo'
+ emit('EVENT_EXPIRED', {id: ev.id, def: ev.def, r: ev.r})
+ evBadge()
+}
+function evPending() { return EVQ.list.filter(e => e.st === 'available') }
+
+// ---------- geração nos horários de virada (8h, 13h, 18h) ----------
+function evNextSlot(fromNow) {
+ let now = absNow(), d = CLK.day
+ for (let k = 0; k < 8; k++) for (let s of EV_SLOTS) { let a = absAt(d + k, s); if (a > now || (!fromNow && a === now)) { EVQ.next = a; return } }
+}
+function evCtx() { return {day: CLK.day, dow: CLK.day % 7, min: CLK.min, V: VIDA, J: VIDA.job} }
+function evGenerate(slotAbs) {
+ if (!VIDA.on) return
+ let ctx = evCtx(), slot = minOf(slotAbs)
+ ctx.slot = slot
+ // histórias com prioridade (a do mecânico) não contam no sorteio
+ for (let D of Object.values(EV_DEFS)) if (D.story && D.gen) { try { if (D.pre(ctx)) { let data = D.gen(ctx); if (data) evOffer(D.id, data) } } catch (e) { console.error('[ev]', D.id, e) } }
+ if (srand('evgen', CLK.day, slot) > .6) return
+ let el = Object.values(EV_DEFS).filter(D => !D.story && D.gen && D.w && (!D.win || (slot >= D.win[0] && slot <= D.win[1])) &&
+  (EVQ.cd[D.id] === undefined || CLK.day - EVQ.cd[D.id] >= (D.cd || 3)) && (!D.imp || evImpToday() < EV_MAX_IMP) &&
+  !EVQ.list.some(e => e.def === D.id && e.st === 'available'))
+ el = el.filter(D => { try { return D.pre(ctx) } catch (e) { return false } })
+ if (!el.length) return
+ let tot = el.reduce((a, D) => a + (typeof D.w === 'function' ? D.w(ctx) : D.w), 0), u = srand('evpick', CLK.day, slot) * tot
+ for (let D of el) { u -= typeof D.w === 'function' ? D.w(ctx) : D.w; if (u <= 0) { let data = D.gen(ctx); if (data) evOffer(D.id, data); break } }
+}
+function evTick() {
+ if (typeof VIDA === 'undefined' || !VIDA.on) return
+ let now = absNow(), n = 0
+ if (!EVQ.next || EVQ.next < now - 3 * 1440) evNextSlot(false)
+ while (EVQ.next && now >= EVQ.next && n++ < 12) { let s = EVQ.next; evNextSlot(true); if (EVQ.next <= s) EVQ.next = s + 300; evGenerate(s) }
+ for (let ev of EVQ.list) if (ev.st === 'available' && now > ev.exp) evExpire(ev)
+ for (let a of AG.list) if (a.st === 'marcado' && now > a.at + (a.grace || 60)) agMiss(a)
+}
+{
+ let at = advanceTime
+ advanceTime = function () { let r = at.apply(this, arguments); try { evTick() } catch (e) { console.error('[ev]', e) } return r }
+}
+
+// ---------- agenda do jogador ----------
+function playerBusy(a, dur) {
+ let J = VIDA.job, d = dayOf(a), m = minOf(a)
+ for (let k of [d - 1, d]) {
+  if (J && trabalhaDia(J, k)) { let s = absAt(k, J.sh[0]) - 60, e = absAt(k, J.sh[1] < J.sh[0] ? J.sh[1] + 1440 : J.sh[1]) + 30; if (a < e && a + dur > s) return 'você trabalha (' + clockTxt(J.sh[0]) + '–' + clockTxt(J.sh[1]) + ')' }
+ }
+ if (m >= 23 * 60 + 30 || m < 6 * 60 + 30 || m + dur > 24 * 60) return 'hora de dormir'
+ let o = AG.list.find(q => q.st === 'marcado' && a < q.at + q.dur + 30 && a + dur + 30 > q.at)
+ if (o) return 'já tem ' + o.label + ' ' + whenTxt(o.at)
+ return null
+}
+function npcBusySpan(r, a, dur) { return npcBusy(r, dayOf(a), minOf(a)) || npcBusy(r, dayOf(a + dur), minOf(a + dur)) }
+function funOpenAt(F, day, min) {
+ let h = min / 60, dw = day % 7, okd = !F.d || F.d.includes(dw) || (F.h[1] > 24 && h < F.h[1] - 24 && F.d.includes((dw + 6) % 7))
+ return okd && ((h >= F.h[0] && h < Math.min(24, F.h[1])) || (F.h[1] > 24 && h < F.h[1] - 24))
+}
+// horários candidatos nos próximos dias (mínimo 2h de antecedência)
+function agSlots(r, dur, days, F, hours) {
+ let out = [], now = absNow()
+ for (let k = 0; k <= (days || 2); k++) for (let hr of (hours || [9, 10, 12, 15, 17, 18, 19, 20])) {
+  let a = absAt(CLK.day + k, hr * 60); if (a < now + 120) continue
+  let pb = playerBusy(a, dur), nb = r >= 0 ? npcBusySpan(r, a, dur) : null, cl = F && !funOpenAt(F, dayOf(a), minOf(a)) ? 'fechado nesse horário' : null
+  out.push({a, pb, nb, cl, ok: !pb && !nb && !cl})
+ }
+ return out
+}
+function agFirstFree(r, dur, days, F, hours, salt) {
+ let l = agSlots(r, dur, days, F, hours).filter(s => s.ok)
+ if (!l.length) return null
+ if (salt === 'first') return l[0].a
+ return l[Math.floor(srand('slot', r, CLK.day, salt || 0) * Math.min(3, l.length))].a
+}
+function agAdd(o) {
+ let a = Object.assign({id: 'a' + (++AG.seq), st: 'marcado', made: absNow(), dur: 60, r: -1}, o)
+ AG.list.unshift(a)
+ let old = AG.list.filter(q => q.st !== 'marcado'); if (old.length > 30) { let cut = new Set(old.slice(30)); AG.list = AG.list.filter(q => !cut.has(q)) }
+ vidaNote('Marcou: ' + a.label + ' · ' + whenTxt(a.at) + '.')
+ emit('APPT_SCHEDULED', {id: a.id, r: a.r, kind: a.kind})
+ evBadge()
+ return a
+}
+function agActiveFor(r) { let now = absNow(); return AG.list.find(a => a.r === r && a.st === 'marcado' && now >= a.at - 30 && now <= a.at + (a.grace || 60)) || null }
+function agNext() { return AG.list.filter(a => a.st === 'marcado').sort((a, b) => a.at - b.at)[0] || null }
+function agName(a) { return a.r >= 0 ? popName(a.r).first : '' }
+const AG_KIND = {
+ encontro: {ic: '☕', txt: a => 'Saindo com ' + agName(a) + ' n' + a.lugar.replace(/^(o|a) /, '') + '…'},
+ ajuda: {ic: '🤝', txt: a => 'Ajudando ' + agName(a) + (a.com ? ' ' + a.com : '') + '…'},
+ feira: {ic: '🧺', txt: a => 'Ajudando a montar a feira…'},
+ horaextra: {ic: '⏱️', txt: a => 'Hora extra no trabalho…'},
+ jantar: {ic: '🍽️', txt: a => 'Jantar em família…'}
+}
+// comparecer: a consequência acontece uma vez só
+function agAttend(a) {
+ if (!a || a.st !== 'marcado') return false
+ let now = absNow(); if (now < a.at - 20 || now > a.at + (a.grace || 60)) { toast('Ainda não é a hora: ' + whenTxt(a.at)); return false }
+ a.st = 'feito'; a.done = now
+ let K = AG_KIND[a.kind] || {txt: () => a.label + '…'}
+ if (a.cost) transact({id: 'ag:' + a.id, amountCents: -Math.round(a.cost * 100), category: a.kind === 'encontro' ? 'lazer' : 'outros', source: 'agenda', note: a.label})
+ vidaSkip.noSt = true
+ vidaSkip(Math.max(10, a.dur - Math.max(0, now - a.at)), K.txt(a), () => agDone(a))
+ return true
+}
+function agDone(a) {
+ let r = a.r, V = VIDA
+ if (r >= 0) {
+  trustAdd(r, a.kind === 'ajuda' ? 10 : 6, 'compareceu'); vidaAff(r, a.kind === 'ajuda' ? 8 : 10, true)
+  if (a.kind === 'ajuda') respAdd(r, 6)
+  memAdd(r, a.kind === 'ajuda' ? 'ajudou' : 'compareceu', {lugar: a.lugar || '', com: a.com || ''})
+  repAdd(npcBairro(r), null, a.kind === 'ajuda' ? 3 : 1)
+  skGain('comunicacao', 1, 'encontro')
+ }
+ if (a.kind !== 'horaextra') vidaRelax(a.kind === 'ajuda' ? 8 : 18, a.label)
+ V.humor = Math.min(100, V.humor + (a.kind === 'horaextra' ? -2 : 8))
+ vidaNote((AG_KIND[a.kind] || {ic: '📌'}).ic + ' ' + a.label + ': você foi.' + (r >= 0 ? ' ' + popName(r).first + ' gostou.' : ''))
+ emit('APPT_ATTENDED', {id: a.id, r, kind: a.kind, ref: a.ref || null})
+ toast('✓ ' + a.label + (r >= 0 ? ' · confiança de ' + popName(r).first + ' subiu' : ''))
+}
+function agMiss(a) {
+ if (a.st !== 'marcado') return
+ a.st = 'faltou'
+ let r = a.r
+ if (r >= 0) {
+  trustAdd(r, -12, 'faltou'); vidaAff(r, -8, true); respAdd(r, -4)
+  memAdd(r, 'faltou', {lugar: a.lugar || a.label})
+  repAdd(npcBairro(r), null, -2)
+  vidaNote('Faltou: ' + a.label + '. ' + popName(r).first + ' ficou esperando e você não avisou.')
+ } else vidaNote('Faltou: ' + a.label + '.')
+ emit('APPT_MISSED', {id: a.id, r, kind: a.kind, ref: a.ref || null})
+ evBadge()
+}
+// desmarcar com antecedência custa pouco; em cima da hora, mais
+function agCancel(a, quiet) {
+ if (a.st !== 'marcado') return
+ let lead = a.at - absNow(); a.st = 'desmarcado'
+ if (a.r >= 0) { let late = lead < 180; trustAdd(a.r, late ? -6 : -2, 'desmarcou'); memAdd(a.r, 'desmarcou', {lugar: a.lugar || ''}, late ? -2 : -1) }
+ vidaNote('Desmarcou: ' + a.label + (lead < 180 ? ' (em cima da hora)' : '') + '.')
+ emit('APPT_CANCELLED', {id: a.id, r: a.r, kind: a.kind, ref: a.ref || null})
+ evBadge()
+}
+// a vida da pessoa mudou (emprego novo, turno novo): compromisso em conflito vira pedido para remarcar
+function agCheckConflicts() {
+ for (let a of AG.list) if (a.st === 'marcado' && a.r >= 0 && !a.noNpc) {
+  let why = npcBusySpan(a.r, a.at, a.dur)
+  if (why) { a.st = 'conflito'; a.why = why; evOffer('remarcar', {r: a.r, ag: a.id, why}, {force: true}) }
+ }
+}
+subscribe('NPC_JOB_CHANGED', () => { try { agCheckConflicts() } catch (e) { console.error(e) } })
+subscribe('DAY_STARTED', () => { try { agCheckConflicts() } catch (e) { console.error(e) } })
+subscribe('GAME_NEW', () => { evReset(); evNextSlot(true) })
+
+// ---------- chegar ao lugar marcado: ação F ----------
+{
+ let vc = vidaContext
+ vidaContext = function (pv) {
+  if (VIDA.on && onFoot) {
+   let now = absNow()
+   for (let a of AG.list) if (a.st === 'marcado' && now >= a.at - 20 && now <= a.at + (a.grace || 60) && Math.hypot(a.X - x, a.Z - t) < 25)
+    return {k: 'F', txt: (AG_KIND[a.kind] || {ic: '📌'}).ic + ' ' + a.label, fn: () => agAttend(a)}
+  }
+  return vc.apply(this, arguments)
+ }
+ // marcadores no mapa grande
+ let ax = atlasExtras
+ atlasExtras = function (b, sx, sy, k) {
+  let r = ax.apply(this, arguments)
+  try {
+   if (typeof VIDA !== 'undefined' && VIDA.on) {
+    for (let a of AG.list) if (a.st === 'marcado') pin(b, sx(a.X), sy(a.Z), k, (AG_KIND[a.kind] || {ic: '📌'}).ic, a.label + ' · ' + whenTxt(a.at), '#E5B85B')
+    for (let s of (EVQ.story.places || [])) pin(b, sx(s.X), sy(s.Z), k, s.ic, s.n, '#319879')
+   }
+  } catch (e) {}
+  return r
+ }
+ function pin(b, X, Z, k, ic, txt, col) {
+  let s = Math.max(1, Math.min(3, k))
+  b.save(); b.setTransform(1, 0, 0, 1, 0, 0)
+  b.beginPath(); b.arc(X, Z, 13 * s, 0, Math.PI * 2); b.fillStyle = col; b.fill(); b.lineWidth = 2 * s; b.strokeStyle = '#173B45'; b.stroke()
+  b.font = 14 * s + 'px sans-serif'; b.textAlign = 'center'; b.textBaseline = 'middle'; b.fillText(ic, X, Z + 1)
+  b.font = 'bold ' + 12 * s + 'px Arial'; b.lineWidth = 3 * s; b.strokeStyle = '#173B45'; b.fillStyle = '#F5EAD6'; b.strokeText(txt, X, Z - 20 * s); b.fillText(txt, X, Z - 20 * s)
+  b.restore()
+ }
+}
+// ---------- aviso no botão do celular ----------
+function evBadge() {
+ try {
+  let b = $('vTel'); if (!b) return
+  let n = evPending().length, nx = agNext(), soon = nx && nx.at - absNow() <= 120 ? 1 : 0
+  let v = n + soon ? String(n + soon) : ''
+  if (b.dataset.n !== v) { if (v) b.dataset.n = v; else delete b.dataset.n }
+ } catch (e) {}
+}
+{
+ let st = document.createElement('style')
+ st.textContent = '#vTel[data-n]::after{content:attr(data-n);position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#C95C56;color:#fff;font:bold 12px/20px Arial;text-align:center;padding:0 4px;box-sizing:border-box}'
+ document.head.appendChild(st)
+}
+
+// ===== módulo: events/catalog.js =====
+// ===================== P1 · catálogo de acontecimentos =====================
+// Cada definição: imp (importante, conta no limite de 2 por dia), w (peso), win (janela em
+// minutos do dia), cd (recarga em dias), pre(ctx), gen(ctx) → dados, title/txt, opts(ev),
+// exp (prazo em minutos) e onExpire(ev).
+const evNm = r => popName(r).first
+const lc1 = s => s ? s.charAt(0).toLowerCase() + s.slice(1) : ''
+const evEle = r => popName(r).fem ? 'ela' : 'ele'
+function evFriends(min) { return Object.keys(VIDA.rel).map(Number).filter(r => VIDA.rel[r].st >= 1 && VIDA.rel[r].st !== 3 && VIDA.rel[r].st !== 4 && VIDA.rel[r].a >= (min || 30) && r !== VIDA.spouse) }
+function evPickFriend(min, salt) { let l = evFriends(min); return l.length ? l[Math.floor(srand('fr', CLK.day, salt || 0) * l.length)] : -1 }
+
+// ---------- promoção: aceitar, recusar ou negociar (com o turno novo) ----------
+function promoNext(J) {
+ let T = TT[J.ti]
+ return ET[T.et].t.filter(a => a[1] > J.sal && temQual(reqOf(a[0]))).sort((a, b) => a[1] - b[1])[0] || null
+}
+var PROMO_DIRECT = false
+{
+ let vp = vidaPromote
+ vidaPromote = function () {
+  let J = VIDA.job; if (!J) return
+  let l = promoNext(J)
+  if (PROMO_DIRECT || !l || l[1] >= J.sal * 1.9) return vp.apply(this, arguments)          // só aumento: como antes
+  if (EVQ.list.some(e => e.def === 'promocao' && e.st === 'available')) return
+  let s = SHIFT[l[2][0]], sh = s[1] > s[0] ? [s[0], s[1]] : J.sh.slice()
+  let ev = evOffer('promocao', {e: J.e, ti: l.id, title: l[0], sal: Math.max(l[1], Math.round(J.sal * 1.08)), sh, from: J.title, sh0: J.sh.slice()}, {exp: 2 * 1440})
+  if (!ev) EVQ.promoLater = true                                                          // limite do dia: a proposta vem amanhã cedo
+ }
+}
+subscribe('DAY_STARTED', () => { if (EVQ.promoLater && VIDA.job) { EVQ.promoLater = false; vidaPromote() } })
+function promoApply(ev, bonus) {
+ let J = VIDA.job, d = ev.data
+ if (!J || J.e !== d.e) return 'Você não está mais nesse emprego'
+ J.ti = d.ti; J.title = d.title; J.sal = Math.round(d.sal * (bonus || 1)); J.sh = d.sh.slice()
+ VIDA.humor = Math.min(100, VIDA.humor + 15); sfx('ok')
+ big('PROMOÇÃO!', 'Agora você é ' + d.title + ' · ' + money(J.sal) + ' por mês')
+ vidaNote('Aceitou a promoção: ' + d.title + ' (' + money(J.sal) + '/mês, ' + clockTxt(J.sh[0]) + '–' + clockTxt(J.sh[1]) + ').')
+ for (let r in VIDA.rel) if (POP.rJob[r] === J.e) respAdd(+r, 5)
+ // a família reage ao turno novo
+ if (temFamilia()) {
+  let late = J.sh[1] > 19 * 60 || J.sh[0] < 6 * 60, changed = J.sh[0] !== d.sh0[0] || J.sh[1] !== d.sh0[1]
+  let who = VIDA.spouse >= 0 ? evNm(VIDA.spouse) : 'As crianças'
+  if (changed && late) { vidaFam(-6); vidaNote(who + ' ficou preocupad' + (VIDA.spouse >= 0 && popName(VIDA.spouse).fem ? 'a' : 'o') + ' com o turno novo: menos tempo em casa.'); setTimeout(() => toast(who + ': "Esse horário novo vai apertar aqui em casa…"'), 2200) }
+  else { vidaFam(4); vidaNote(who + ' comemorou a promoção com você.'); setTimeout(() => toast(who + ': "Parabéns! Vamos comemorar!"'), 2200) }
+  if (VIDA.spouse >= 0) memAdd(VIDA.spouse, 'conquista', {t: 'Comemoraram sua promoção a ' + d.title, actor: 'voce'})
+ }
+ emit('PROMOTION_ACCEPTED', {title: d.title})
+ return 'Promovido a ' + d.title
+}
+evDef('promocao', {
+ imp: true, title: ev => 'Proposta de promoção: ' + ev.data.title,
+ txt: ev => { let d = ev.data; return 'A chefia oferece o cargo de ' + d.title + ' por ' + money(d.sal) + '/mês (hoje ' + money(VIDA.job ? VIDA.job.sal : 0) + '). Turno: ' + clockTxt(d.sh[0]) + '–' + clockTxt(d.sh[1]) + (d.sh[0] !== d.sh0[0] || d.sh[1] !== d.sh0[1] ? ' (muda do atual ' + clockTxt(d.sh0[0]) + '–' + clockTxt(d.sh0[1]) + ')' : ' (mesmo horário)') + '. Prazo: ' + whenTxt(ev.exp) + '.' + (ev.note ? ' ' + ev.note : '') },
+ opts: ev => [
+  {id: 'aceitar', t: 'Aceitar', fn: ev => promoApply(ev)},
+  ev.data.negFail ? null : {id: 'negociar', t: 'Negociar salário (sua negociação: ' + Math.floor(skLevel('negociacao')) + ')', fn: ev => {
+   let p = .3 + skLevel('negociacao') / 120 + VIDA.xp * .002
+   skGain('negociacao', 2, 'promoção')
+   if (srand('neg', ev.id) < p) return promoApply(ev, 1.08) + ' com 8% a mais (negociado)'
+   ev.data.negFail = true; vidaNote('Tentou negociar a promoção: a chefia manteve a proposta.')
+   return {keep: true, txt: 'A chefia não aumentou a oferta, mas ela continua de pé.'}
+  }},
+  {id: 'recusar', t: 'Recusar', decline: true, fn: ev => { vidaNote('Recusou a promoção para ' + ev.data.title + '.'); return 'Você preferiu continuar como ' + ev.data.from }}
+ ],
+ onExpire: ev => { vidaNote('A proposta de promoção para ' + ev.data.title + ' expirou.'); return 'A proposta expirou' }
+})
+
+// ---------- defeito no carro ----------
+evDef('defeito_carro', {
+ imp: true, w: 3, win: [7 * 60, 9 * 60], cd: 6,
+ pre: c => VIDA.car && (VIDA.car.dmg || 0) < .5,
+ gen: c => { let k = ['a embreagem patinando', 'um barulho estranho na suspensão', 'a bateria fraca', 'o radiador esquentando'][Math.floor(srand('def', c.day) * 4)]; VIDA.car.dmg = Math.min(1, (VIDA.car.dmg || 0) + .08); return {k, cost: 180 + Math.round(srand('defc', c.day) * 24) * 10} },
+ title: 'Defeito no carro', txt: ev => 'De manhã o carro apareceu com ' + ev.data.k + '. Na oficina sai ' + money(ev.data.cost) + '.',
+ exp: 16 * 60,
+ opts: ev => [
+  {id: 'oficina', t: 'Levar na oficina · ' + money(ev.data.cost), off: DI.money < ev.data.cost, fn: ev => { transact({id: 'ev:' + ev.id + ':oficina', amountCents: -ev.data.cost * 100, category: 'oficina', source: 'evento', note: 'Defeito: ' + ev.data.k}); if (VIDA.car) VIDA.car.dmg = Math.max(0, VIDA.car.dmg - .1); vidaNote('Consertou ' + ev.data.k + ' (' + money(ev.data.cost) + ').'); return 'Consertado na oficina' }},
+  {id: 'diagnosticar', t: 'Diagnosticar você mesmo · peças ' + money(40) + (skLevel('mecanica') < 25 ? ' (pede mecânica 25)' : ''), off: skLevel('mecanica') < 25, fn: ev => {
+   transact({id: 'ev:' + ev.id + ':pecas', amountCents: -4000, category: 'oficina', source: 'evento', note: 'Peças'})
+   skGain('mecanica', 2, 'diagnóstico')
+   if (srand('diag', ev.id) < .45 + skLevel('mecanica') / 150) { if (VIDA.car) VIDA.car.dmg = Math.max(0, VIDA.car.dmg - .1); vidaNote('Você mesmo resolveu ' + ev.data.k + '.'); return 'Você achou o problema e resolveu' }
+   vidaNote('Tentou consertar ' + ev.data.k + ', mas não resolveu.'); return 'Não deu: vai precisar da oficina'
+  }},
+  {id: 'onibus', t: 'Ir de ônibus hoje e ver depois', decline: true, fn: ev => { vidaNote('Deixou o carro com ' + ev.data.k + ' para depois.'); return 'O defeito continua (avaria maior)' }}
+ ],
+ onExpire: ev => { if (VIDA.car) VIDA.car.dmg = Math.min(1, VIDA.car.dmg + .04); return 'O defeito piorou' }
+})
+
+// ---------- amigo pede dinheiro: emprestar, ajudar sem volta ou recusar ----------
+evDef('amigo_emprestimo', {
+ imp: true, w: 2, win: [13 * 60, 18 * 60], cd: 5,
+ pre: c => evFriends(40).length && DI.money > 400,
+ gen: c => { let r = evPickFriend(40, 1); if (r < 0) return null; return {r, v: 150 + Math.round(srand('loanv', c.day, r) * 7) * 50, why: ['pagar o aluguel atrasado', 'consertar a moto de trabalho', 'comprar remédio para a mãe', 'fechar o mês'][Math.floor(srand('loanw', r) * 4)]} },
+ title: ev => evNm(ev.r) + ' pede dinheiro emprestado',
+ txt: ev => evNm(ev.r) + ' precisa de ' + money(ev.data.v) + ' para ' + ev.data.why + '. Promete devolver em uma semana.',
+ opts: ev => [
+  {id: 'emprestar', t: 'Emprestar ' + money(ev.data.v), off: DI.money < ev.data.v, fn: ev => {
+   transact({id: 'ev:' + ev.id + ':emp', amountCents: -ev.data.v * 100, category: 'social', source: 'evento', note: 'Empréstimo a ' + evNm(ev.r)})
+   EVQ.debts.push({id: ev.id, r: ev.r, v: ev.data.v, due: CLK.day + 7, tries: 0}); trustAdd(ev.r, 8, 'emprestou'); vidaAff(ev.r, 6, true); memAdd(ev.r, 'emprestou', {v: ev.data.v * 100})
+   vidaNote('Emprestou ' + money(ev.data.v) + ' para ' + VIDA.rel[ev.r].n + ' (devolve até ' + DOW_TXT[(CLK.day + 7) % 7].toLowerCase() + ').'); return 'Emprestado: devolve em 7 dias'
+  }},
+  {id: 'ajudar', t: 'Dar ' + money(Math.round(ev.data.v / 3)) + ' sem precisar devolver', off: DI.money < ev.data.v / 3, fn: ev => {
+   let v = Math.round(ev.data.v / 3); transact({id: 'ev:' + ev.id + ':dar', amountCents: -v * 100, category: 'social', source: 'evento', note: 'Ajuda a ' + evNm(ev.r)})
+   trustAdd(ev.r, 6); vidaAff(ev.r, 8, true); memAdd(ev.r, 'ajudou', {com: 'com ' + money(v)}); return 'Ajudou com ' + money(v)
+  }},
+  {id: 'recusar', t: 'Recusar', decline: true, fn: ev => { vidaAff(ev.r, -2, true); memAdd(ev.r, 'recusou', {o: 'emprestar dinheiro'}); return 'Você recusou' }}
+ ],
+ onExpire: ev => { memAdd(ev.r, 'recusou', {o: 'emprestar dinheiro'}); return 'Você não respondeu' }
+})
+// devolução: depende da confiança e da prudência da pessoa (sorteio reprodutível)
+subscribe('DAY_STARTED', () => {
+ for (let d of EVQ.debts) if (!d.done && CLK.day >= d.due) {
+  let tr = npcTrust(d.r), pru = npcTraits(d.r).pru
+  if (srand('repay', d.id, d.tries) < .45 + tr / 200 + pru / 250) {
+   d.done = 'pago'; transact({id: 'debt:' + d.id, amountCents: d.v * 100, category: 'social', source: 'evento', note: evNm(d.r) + ' devolveu'})
+   memAdd(d.r, 'pagou', {}); trustAdd(d.r, 4); vidaNote(VIDA.rel[d.r].n + ' devolveu os ' + money(d.v) + '.'); toast(evNm(d.r) + ' devolveu ' + money(d.v))
+  } else if (d.tries++ < 1) { d.due = CLK.day + 4; vidaNote(evNm(d.r) + ' pediu mais 4 dias para devolver os ' + money(d.v) + '.') }
+  else { d.done = 'calote'; memAdd(d.r, 'calote', {actor: 'npc'}); vidaAff(d.r, -6, true); vidaNote(VIDA.rel[d.r].n + ' não devolveu os ' + money(d.v) + '.') }
+ }
+ EVQ.debts = EVQ.debts.filter(d => !d.done || CLK.day - d.due < 14)
+})
+function debtForgive(d) { if (d.done) return; d.done = 'perdoado'; memAdd(d.r, 'perdoou', {}); trustAdd(d.r, 10); vidaAff(d.r, 8, true); vidaNote('Perdoou a dívida de ' + VIDA.rel[d.r].n + ' (' + money(d.v) + ').') }
+
+// ---------- feira do bairro precisa de ajuda (sábado de manhã) ----------
+evDef('feira_ajuda', {
+ imp: true, w: 3, win: [8 * 60, 18 * 60], cd: 6,
+ pre: c => (c.dow === 3 || c.dow === 4) && !playerBusy(absAt(c.day + 5 - c.dow, 7 * 60), 180),
+ gen: c => { let F = funList().find(f => f.id === 'feira'); return F ? {at: absAt(c.day + 5 - c.dow, 7 * 60), X: F.X, Z: F.Z} : null },
+ title: 'A feira do Jardim Guanabara precisa de ajuda',
+ txt: ev => 'A associação de moradores pede voluntários para montar as barracas ' + whenTxt(ev.data.at) + ' (3 horas). Quem ajuda fica conhecido no bairro.',
+ exp: 36 * 60,
+ opts: ev => [
+  {id: 'ajudar', t: 'Topo ajudar', off: !!playerBusy(ev.data.at, 180), fn: ev => { agAdd({kind: 'feira', label: 'Montar a feira do Jardim Guanabara', lugar: 'a feira', X: ev.data.X, Z: ev.data.Z, at: ev.data.at, dur: 180, ref: ev.id}); return 'Marcado na agenda' }},
+  {id: 'recusar', t: 'Não posso', decline: true, fn: () => 'Você recusou'}
+ ]
+})
+subscribe('APPT_ATTENDED', e => { if (e.kind === 'feira') { repAdd('Jardim Guanabara', null, 6); skGain('comunicacao', 2, 'feira'); vidaNote('A feira ficou pronta. O pessoal do Jardim Guanabara agradeceu.') } })
+subscribe('APPT_MISSED', e => { if (e.kind === 'feira') repAdd('Jardim Guanabara', null, -4) })
+
+// ---------- compromissos concorrentes: hora extra × jantar em família ----------
+evDef('compromisso_concorrente', {
+ imp: true, w: 3, win: [8 * 60, 13 * 60], cd: 5,
+ pre: c => c.J && temFamilia() && trabalhaDia(c.J, c.day) && c.J.sh[1] <= 18 * 60 && c.J.sh[1] > c.min,
+ gen: c => { let J = c.J, [hx, hz] = homeDoor(), [jx, jz] = jobDoor(); return {pay: Math.round(J.sal / 25 * .45), hx, hz, jx, jz, at: absAt(c.day, J.sh[1]), din: absAt(c.day, 19 * 60 + 30)} },
+ title: 'Hora extra ou jantar em família?',
+ txt: ev => 'A chefia pede 2 horas extras hoje depois do turno (+' + money(ev.data.pay) + '). Mas ' + (VIDA.spouse >= 0 ? evNm(VIDA.spouse) : 'a família') + ' marcou um jantar em casa às 19h30.',
+ exp: 6 * 60,
+ opts: ev => [
+  {id: 'extra', t: 'Fazer a hora extra (+' + money(ev.data.pay) + ')', fn: ev => { agAdd({kind: 'horaextra', label: 'Hora extra', lugar: 'o trabalho', X: ev.data.jx, Z: ev.data.jz, at: ev.data.at, dur: 120, pay: ev.data.pay, ref: ev.id, grace: 20}); vidaFam(-6); if (VIDA.spouse >= 0) memAdd(VIDA.spouse, 'recusou', {o: 'o jantar em família'}); return 'Hora extra marcada; a família ficou chateada' }},
+  {id: 'jantar', t: 'Ir ao jantar em família', fn: ev => { agAdd({kind: 'jantar', label: 'Jantar em família', lugar: 'a casa', X: ev.data.hx, Z: ev.data.hz, at: ev.data.din, dur: 90, ref: ev.id, r: VIDA.spouse >= 0 ? VIDA.spouse : -1, noNpc: true}); return 'Jantar marcado; a chefia entendeu' }},
+  skLevel('negociacao') >= 25 ? {id: 'os_dois', t: 'Negociar: só 1 hora extra e jantar às 20h30', fn: ev => { agAdd({kind: 'horaextra', label: 'Hora extra (1h)', lugar: 'o trabalho', X: ev.data.jx, Z: ev.data.jz, at: ev.data.at, dur: 60, pay: Math.round(ev.data.pay / 2), ref: ev.id, grace: 20}); agAdd({kind: 'jantar', label: 'Jantar em família', lugar: 'a casa', X: ev.data.hx, Z: ev.data.hz, at: ev.data.din + 60, dur: 90, ref: ev.id, r: VIDA.spouse >= 0 ? VIDA.spouse : -1, noNpc: true}); skGain('negociacao', 1); return 'Deu para conciliar os dois' }} : null
+ ]
+})
+subscribe('APPT_ATTENDED', e => {
+ let a = AG.list.find(q => q.id === e.id); if (!a) return
+ if (a.kind === 'horaextra' && a.pay) { transact({id: 'ag:pay:' + a.id, amountCents: a.pay * 100, category: 'salario', source: 'agenda', note: 'Hora extra'}); if (VIDA.job) VIDA.job.extra = (VIDA.job.extra || 0) + 1 }
+ if (a.kind === 'jantar') { vidaFam(12); vidaNote('Jantar em família: todo mundo gostou.') }
+})
+subscribe('APPT_MISSED', e => { let a = AG.list.find(q => q.id === e.id); if (a && a.kind === 'jantar') { vidaFam(-10); vidaNote('Você não apareceu no jantar em família.') } })
+
+// ---------- convite de um amigo para sair ----------
+evDef('convite_saida', {
+ imp: false, w: 4, win: [8 * 60, 18 * 60], cd: 2,
+ pre: c => evFriends(25).length,
+ gen: c => {
+  let r = evPickFriend(25, 2); if (r < 0) return null
+  let soc = npcTraits(r).soc, l = funList().filter(F => soc > 55 ? F.k === 'social' || F.k === 'diversao' : F.k !== 'social')
+  let F = l[Math.floor(srand('convF', r, c.day) * l.length)]; if (!F) return null
+  let a = agFirstFree(r, 120, 2, F, [10, 15, 18, 19, 20], 7); if (a == null) return null
+  return {r, f: F.id, at: a}
+ },
+ title: ev => evNm(ev.r) + ' te chamou para sair',
+ txt: ev => { let F = FUN.find(f => f.id === ev.data.f); return '"Bora no ' + F.ic + ' ' + F.n + ' ' + whenTxt(ev.data.at) + '?"' + (playerBusy(ev.data.at, 120) ? ' · conflito: ' + playerBusy(ev.data.at, 120) : '') },
+ exp: 10 * 60,
+ opts: ev => [
+  {id: 'aceitar', t: 'Combinado!', off: !!playerBusy(ev.data.at, 120), fn: ev => { let F = FUN.find(f => f.id === ev.data.f); agAdd({kind: 'encontro', r: ev.r, label: F.n + ' com ' + evNm(ev.r), lugar: F.n, X: F.X, Z: F.Z, at: ev.data.at, dur: 120, cost: F.a[0][2], ref: ev.id}); return 'Marcado' }},
+  {id: 'recusar', t: 'Não vai dar', decline: true, fn: ev => { trustAdd(ev.r, -1); memAdd(ev.r, 'recusou', {o: 'sair'}); return 'Você recusou' }}
+ ]
+})
+
+// ---------- pessoa com compromisso em conflito (mudou de emprego ou de turno) ----------
+evDef('remarcar', {
+ imp: false, title: ev => evNm(ev.r) + ' precisa remarcar',
+ txt: ev => { let a = AG.list.find(q => q.id === ev.data.ag); return evNm(ev.r) + ': "Não vou conseguir ' + (a ? whenTxt(a.at) : '') + ', agora estou ' + ev.data.why + '. Remarca?"' },
+ exp: 20 * 60,
+ opts: ev => {
+  let a = AG.list.find(q => q.id === ev.data.ag); if (!a) return [{id: 'ok', t: 'Ok', fn: () => 'Ok'}]
+  let F = FUN.find(f => f.n === a.lugar), na = ev.data.na ?? (ev.data.na = agFirstFree(ev.r, a.dur, 3, F, null, 9))
+  return [
+   na != null ? {id: 'remarcar', t: 'Remarcar para ' + whenTxt(na), fn: ev => { let c = Object.assign({}, a, {st: 'marcado', at: na, made: absNow()}); delete c.id; let b = agAdd(c); a.st = 'remarcado'; return 'Remarcado para ' + whenTxt(b.at) }} : null,
+   {id: 'cancelar', t: 'Cancelar (sem problema)', decline: true, fn: ev => { a.st = 'cancelado'; vidaNote('Encontro com ' + evNm(ev.r) + ' cancelado: ' + ev.data.why + '.'); return 'Cancelado' }}
+  ]
+ },
+ onExpire: ev => { let a = AG.list.find(q => q.id === ev.data.ag); if (a) a.st = 'cancelado'; return 'Cancelado' }
+})
+
+// ===================== história: o mecânico do Cocotá que quer a própria oficina =====================
+// Etapas (EVQ.story.mec): conhecer → contato → galpão (ajuda marcada) → ajudou | faltou | recusou →
+// sociedade (sócio | outro) → aberta. Toda escolha deixa rastro: memória, confiança, diário, notícia.
+function mecPick() {
+ let S = EVQ.story
+ if (S.mecR !== undefined && S.mecR >= 0) return S.mecR
+ let P = POP, l = []
+ for (let r of P.workers) { let T = TT[P.rTitle[r]]; if (T && /^Mecânico$/.test(T.n) && P.rAge[r] >= 25 && P.rAge[r] <= 55) l.push(r) }
+ if (!l.length) for (let r of P.workers) { let T = TT[P.rTitle[r]]; if (T && /mecân/i.test(T.n)) l.push(r) }
+ let pref = l.filter(r => /Cocot/i.test(npcBairro(r))); if (pref.length) l = pref
+ l.sort((a, b) => a - b)
+ return S.mecR = l.length ? l[Math.floor(srand('mec') * l.length)] : -1
+}
+function mecShopName() { let r = EVQ.story.mecR; return 'Oficina d' + (popName(r).fem ? 'a ' : 'o ') + popName(r).first }
+function mecStage(s) { EVQ.story.mec = s; EVQ.story.t = CLK.day; emit('STORY_STEP', {story: 'mec', stage: s}) }
+evDef('mec_conhecer', {
+ story: true, imp: false,
+ pre: c => !EVQ.story.mec && c.slot === 13 * 60 && mecPick() >= 0 && (EVQ.story.retry || 0) <= c.day,
+ gen: c => ({r: mecPick()}),
+ title: ev => 'Um mecânico do Cocotá',
+ txt: ev => 'No grupo do bairro, ' + popName(ev.r).full + ', ' + lc1(jobInfo(ev.r).txt) + ', se ofereceu para olhar carros de vizinhos. Dizem que ' + evEle(ev.r) + ' sonha abrir a própria oficina.',
+ exp: 30 * 60,
+ opts: ev => [
+  {id: 'contato', t: 'Salvar o contato', fn: ev => {
+   let R = vidaRel(ev.r); if (R.st < 1) R.st = 1; vidaAff(ev.r, 8, true); memAdd(ev.r, 'conheceu', {lugar: 'grupo do bairro'})
+   npcX(ev.r).goal = 'abrir a própria oficina'; mecStage('contato')
+   vidaNote('Salvou o contato de ' + R.n + ', mecânic' + (popName(ev.r).fem ? 'a' : 'o') + ' do Cocotá.'); return evNm(ev.r) + ' está nos seus contatos'
+  }},
+  {id: 'depois', t: 'Agora não', decline: true, fn: () => { EVQ.story.retry = CLK.day + 2; return 'Fica para outra hora' }}
+ ],
+ onExpire: () => { EVQ.story.retry = CLK.day + 2 }
+})
+evDef('mec_galpao', {
+ story: true, imp: true,
+ pre: c => EVQ.story.mec === 'contato' && c.day >= EVQ.story.t + 1 && c.slot !== 18 * 60 && !EVQ.list.some(e => e.def === 'mec_galpao' && e.st === 'available') && evImpToday() < EV_MAX_IMP,
+ gen: c => { let r = mecPick(), a = agFirstFree(r, 150, 3, null, [9, 10, 15, 17, 19], 'first'); if (a == null) return null; let [X, Z] = doorOf(homeOf(r)); return {r, at: a, X, Z} },
+ title: ev => evNm(ev.r) + ' pede uma força',
+ txt: ev => evNm(ev.r) + ': "Achei um galpão perto de casa para a oficina! Me ajuda a arrumar ' + whenTxt(ev.data.at) + '? Umas duas horas e meia."' + (playerBusy(ev.data.at, 150) ? ' · conflito: ' + playerBusy(ev.data.at, 150) : ''),
+ exp: 12 * 60,
+ opts: ev => [
+  {id: 'aceitar', t: 'Prometo que vou', off: !!playerBusy(ev.data.at, 150), fn: ev => { agAdd({kind: 'ajuda', r: ev.r, label: 'Ajudar ' + evNm(ev.r) + ' no galpão', com: 'a arrumar o galpão', lugar: 'o galpão', X: ev.data.X, Z: ev.data.Z, at: ev.data.at, dur: 150, ref: 'mec'}); mecStage('galpao'); return 'Prometido: está na agenda' }},
+  {id: 'recusar', t: 'Não vou poder', decline: true, fn: ev => { memAdd(ev.r, 'recusou', {o: 'ajudar no galpão'}); trustAdd(ev.r, -3); mecStage('recusou'); EVQ.story.open = CLK.day + 4; return evNm(ev.r) + ' vai procurar outra pessoa' }}
+ ],
+ onExpire: ev => { mecStage('recusou'); EVQ.story.open = CLK.day + 4; return 'Ficou sem resposta' }
+})
+subscribe('APPT_ATTENDED', e => { if (e.ref === 'mec' && EVQ.story.mec === 'galpao') { skGain('mecanica', 3, 'galpão'); mecStage('ajudou'); vidaNote('O galpão de ' + evNm(e.r) + ' ficou pronto para virar oficina.') } })
+subscribe('APPT_MISSED', e => { if (e.ref === 'mec' && EVQ.story.mec === 'galpao') { mecStage('faltou'); EVQ.story.open = CLK.day + 4; vidaNote(evNm(e.r) + ' arrumou o galpão sem você e vai buscar outro sócio.') } })
+subscribe('APPT_CANCELLED', e => { if (e.ref === 'mec' && EVQ.story.mec === 'galpao') { mecStage('recusou'); EVQ.story.open = CLK.day + 4 } })
+evDef('mec_sociedade', {
+ story: true, imp: true,
+ pre: c => EVQ.story.mec === 'ajudou' && c.day >= EVQ.story.t + 1 && npcTrust(mecPick()) >= 20 && !EVQ.list.some(e => e.def === 'mec_sociedade' && e.st === 'available') && evImpToday() < EV_MAX_IMP,
+ gen: c => ({r: mecPick(), v: skLevel('negociacao') >= 75 ? 1200 : 1500}),
+ title: ev => evNm(ev.r) + ' quer você de sócio',
+ txt: ev => evNm(ev.r) + ': "Depois daquela ajuda, confio em você. Entra comigo na ' + mecShopName() + '? Preciso de ' + money(ev.data.v) + ' para as ferramentas; você fica com 30% do lucro."',
+ exp: 3 * 1440,
+ opts: ev => [
+  {id: 'socio', t: 'Entrar como sócio · ' + money(ev.data.v), off: DI.money < ev.data.v, fn: ev => {
+   transact({id: 'ev:' + ev.id + ':socio', amountCents: -ev.data.v * 100, category: 'negocio', source: 'evento', note: 'Sociedade na ' + mecShopName()})
+   memAdd(ev.r, 'sociedade', {o: 'a ' + mecShopName()}); trustAdd(ev.r, 10); respAdd(ev.r, 8); mecStage('socio'); EVQ.story.open = CLK.day + 3; EVQ.story.cota = .3
+   vidaNote('Virou sócio de ' + VIDA.rel[ev.r].n + ' na ' + mecShopName() + ' (' + money(ev.data.v) + ').'); return 'Sociedade fechada: inauguração em 3 dias'
+  }},
+  {id: 'socio_menor', t: 'Entrar com ' + money(500) + ' (10% do lucro)', off: DI.money < 500, fn: ev => {
+   transact({id: 'ev:' + ev.id + ':socio', amountCents: -50000, category: 'negocio', source: 'evento', note: 'Cota pequena na ' + mecShopName()})
+   memAdd(ev.r, 'sociedade', {o: 'a ' + mecShopName()}); trustAdd(ev.r, 6); respAdd(ev.r, 4); mecStage('socio'); EVQ.story.open = CLK.day + 3; EVQ.story.cota = .1
+   vidaNote('Entrou com uma cota pequena na ' + mecShopName() + ' (' + money(500) + ').'); return 'Sociedade fechada (10%): inauguração em 3 dias'
+  }},
+  {id: 'nao', t: 'Não, obrigado', decline: true, fn: ev => { memAdd(ev.r, 'sem_socio', {}); mecStage('outro'); EVQ.story.open = CLK.day + 4; return evNm(ev.r) + ' vai buscar outro sócio' }}
+ ],
+ onExpire: ev => { memAdd(ev.r, 'sem_socio', {}); mecStage('outro'); EVQ.story.open = CLK.day + 4; return 'Sem resposta: ' + evNm(ev.r) + ' buscou outro sócio' }
+})
+// inauguração: notícia, lugar no mapa, lembrança; sócio recebe a parte do lucro toda segunda
+subscribe('DAY_STARTED', () => {
+ let S = EVQ.story, r = S.mecR
+ if (r === undefined || r < 0 || S.open === undefined || CLK.day < S.open || S.opened) return
+ if (!['socio', 'outro', 'recusou', 'faltou'].includes(S.mec)) return
+ S.opened = CLK.day; let sock = S.mec === 'socio'
+ let [X, Z] = doorOf(homeOf(r)); S.places = (S.places || []).filter(p => p.id !== 'mec').concat([{id: 'mec', ic: '🔧', n: mecShopName(), X, Z}])
+ let txt = 'Inaugurada a ' + mecShopName() + ' no ' + npcBairro(r) + '. ' + popName(r).full + ' realizou o sonho' + (sock ? ' em sociedade com você' : ' com um sócio do bairro') + '.'
+ POP.news = [{day: CLK.day, txt}].concat(POP.news || []).slice(0, 60)
+ memAdd(r, 'conquista', {t: 'Abriu a ' + mecShopName(), actor: 'npc'})
+ vidaNote(txt); mecStage(sock ? 'aberta' : 'aberta_outro')
+ setTimeout(() => toast('📰 ' + txt), 600)
+})
+subscribe('DAY_STARTED', () => {
+ let S = EVQ.story; if (S.mec !== 'aberta' || CLK.day % 7 !== 0) return
+ let wk = Math.floor(CLK.day / 7), lucro = 500 + Math.round(srand('mecLucro', wk) * 60) * 10, parte = Math.round(lucro * (S.cota || .3) * (skLevel('administracao') >= 75 ? 1.1 : 1))
+ if (transact({id: 'mec:div:' + wk, amountCents: parte * 100, category: 'negocio', source: 'oficina', note: Math.round((S.cota || .3) * 100) + '% do lucro da ' + mecShopName()})) { vidaNote('Sua parte na ' + mecShopName() + ': ' + money(parte) + '.'); S.lucro = (S.lucro || 0) + parte }
+})
+
+// ===== módulo: ui/agenda.js =====
+// ===================== P1 · celular: Agenda, ficha do contato, convites =====================
+PH_ICON.agenda = '📌'
+var CONT_SEL = null
+const TALK_EXT = []            // (w, opções) → acrescenta opções na conversa cara a cara
+
+function agRowTxt(a) {
+ let K = AG_KIND[a.kind] || {ic: '📌'}, d = Math.hypot(a.X - x, a.Z - t)
+ return K.ic + ' <b>' + a.label + '</b><br><small>' + whenTxt(a.at) + ' · ' + (a.dur >= 60 ? Math.round(a.dur / 6) / 10 + ' h' : a.dur + ' min') + ' · ' + kmTxt(d) + (a.cost ? ' · ' + money(a.cost) : '') + (a.pay ? ' · +' + money(a.pay) : '') + '</small>'
+}
+const AG_ST = {feito: '✓ foi', faltou: '✗ faltou', desmarcado: 'desmarcou', cancelado: 'cancelado', remarcado: 'remarcado', conflito: 'aguardando remarcar'}
+
+PH_EXT.push((tab, h, {btn, acts, row}) => {
+ if (tab !== 'agenda' || !VIDA.on) return h
+ let pend = evPending(), ag = AG.list.filter(a => a.st === 'marcado').sort((a, b) => a.at - b.at)
+ h += '<h3>Agenda</h3><p><small>Convites, propostas e compromissos. Nada acontece sem você escolher; quem tem prazo expira. No dia e na hora, vá até o lugar e aperte F (ou o botão de ação). Faltar sem avisar quebra a confiança; desmarcar antes custa pouco.</small></p>'
+ h += '<h4>Convites e propostas (' + pend.length + ')</h4>'
+ if (!pend.length) h += '<p>Nenhum convite agora. Eles chegam às 8h, 13h e 18h, conforme sua vida e a dos seus contatos.</p>'
+ pend.forEach((ev, k) => {
+  let r = ev.r
+  h += '<div class=card>' + (r >= 0 ? npcPortrait(r, 56) : '') + '<b>' + evTitle(ev) + '</b><br><small>' + evText(ev) + '<br>Prazo: ' + whenTxt(ev.exp) + '</small>'
+  evOpts(ev).forEach((o, j) => { h += btn('ev' + k + '_' + j, o.t, o.off ? 'dim' : o.decline ? 'warn' : ''); acts['ev' + k + '_' + j] = () => { if (o.off) return toast('Não dá agora: ' + o.t); let res = evResolve(ev.id, o.id); if (res) toast(res); vidaTabs() } })
+  h += '</div>'
+ })
+ h += '<h4>Compromissos (' + ag.length + ')</h4>'
+ if (!ag.length) h += '<p>Nenhum compromisso marcado. Convide alguém pela ficha do contato (aba Contatos).</p>'
+ ag.forEach((a, k) => {
+  let now = absNow(), here = now >= a.at - 20 && now <= a.at + (a.grace || 60)
+  h += '<div class=card>' + (a.r >= 0 && !a.noNpc ? npcPortrait(a.r, 56) : '') + agRowTxt(a) + (here ? '<small class=where>É agora! Vá até o lugar e aperte F.</small>' : '') + btn('agG' + k, '🧭 GPS') + (here && Math.hypot(a.X - x, a.Z - t) < 25 ? btn('agF' + k, 'Cheguei') : '') + btn('agX' + k, 'Desmarcar', 'warn') + '</div>'
+  acts['agG' + k] = () => gpsSet(a.X, a.Z, a.label)
+  acts['agF' + k] = () => { vidaPhone(false); agAttend(a) }
+  acts['agX' + k] = () => vidaAsk('Desmarcar?', a.label + ' · ' + whenTxt(a.at) + '. ' + (a.at - absNow() < 180 ? 'Em cima da hora: a confiança cai mais.' : 'Com antecedência: a pessoa entende.'), [{t: 'Desmarcar', fn: () => { agCancel(a); vidaPhone(true) }}, {t: 'Manter', fn: () => vidaPhone(true)}])
+ })
+ let deb = EVQ.debts.filter(d => !d.done)
+ if (deb.length) {
+  h += '<h4>Dinheiro a receber</h4>'
+  deb.forEach((d, k) => { h += '<div class=card>' + npcPortrait(d.r, 56) + '<b>' + VIDA.rel[d.r].n + '</b> · ' + money(d.v) + '<br><small>devolve até ' + DOW_TXT[d.due % 7].toLowerCase() + (d.tries ? ' (já pediu mais prazo)' : '') + '</small>' + btn('dbF' + k, 'Perdoar a dívida') + '</div>'; acts['dbF' + k] = () => { debtForgive(d); vidaTabs() } })
+ }
+ let S = EVQ.story
+ if (S.mec && S.mecR >= 0) {
+  const ST = {contato: 'Você tem o contato. Converse para se aproximar.', galpao: 'Você prometeu ajudar no galpão.', ajudou: 'Você ajudou a arrumar o galpão.', faltou: 'Você faltou à ajuda no galpão.', recusou: 'Você não pôde ajudar no galpão.', socio: 'Vocês são sócios: inauguração em breve.', outro: 'Buscou outro sócio.', aberta: 'Oficina aberta: você é sócio (' + Math.round((S.cota || .3) * 100) + '% do lucro, toda segunda).', aberta_outro: 'Oficina aberta com outro sócio.'}
+  h += '<h4>Histórias</h4><div class=card>' + npcPortrait(S.mecR, 56) + '<b>🔧 O sonho d' + (popName(S.mecR).fem ? 'a ' : 'o ') + popName(S.mecR).first + '</b><br><small>' + (ST[S.mec] || '') + (S.lucro ? ' · já rendeu ' + money(S.lucro) : '') + '</small></div>'
+ }
+ let hist = EVQ.list.filter(e => e.st !== 'available').slice(0, 10), agH = AG.list.filter(a => a.st !== 'marcado').slice(0, 10)
+ if (hist.length || agH.length) {
+  h += '<h4>Histórico</h4><ul class=log>' + hist.map(e => '<li><i>D' + (e.day + 1) + '</i> ' + evTitle(e) + ': ' + (e.st === 'expired' ? 'expirou' : '') + (e.res && e.st !== 'expired' ? e.res : e.st === 'expired' && e.res !== 'Passou do prazo' ? ' · ' + e.res : '') + '</li>').join('') +
+   agH.map(a => '<li><i>D' + (dayOf(a.at) + 1) + ' ' + clockTxt(minOf(a.at)) + '</i> ' + a.label + ': ' + (AG_ST[a.st] || a.st) + '</li>').join('') + '</ul>'
+ }
+ return h
+})
+// Hoje: próximo compromisso e convites pendentes
+PH_EXT.push((tab, h, {btn, acts}) => {
+ if (tab !== 'hoje' || !VIDA.on) return h
+ let nx = agNext(), n = evPending().length
+ if (!nx && !n) return h
+ let b = '<p>📌 ' + (nx ? '<b>Próximo:</b> ' + nx.label + ' · ' + whenTxt(nx.at) : '') + (n ? (nx ? '<br>' : '') + '<b>' + n + ' convite' + (n > 1 ? 's' : '') + ' esperando resposta</b>' : '') + '</p>' + btn('goAg', 'Abrir agenda')
+ acts.goAg = () => { vTab = 'agenda'; vidaTabs() }
+ let i = h.indexOf('<h4>Diário'); return i >= 0 ? h.slice(0, i) + b + h.slice(i) : h + b
+})
+
+// ---------- ficha do contato ----------
+PH_EXT.push((tab, h, {btn, acts, row}) => {
+ if (tab !== 'cont' || !VIDA.on || CONT_SEL === null) return h
+ let r = CONT_SEL, R = VIDA.rel[r]; if (!R) { CONT_SEL = null; return h }
+ let X = npcX(r), wn = ondeEsta(r), d = Math.hypot(wn.X - x, wn.Z - t), nm = popName(r), sb = sabeTxt(r), know = (R.know || []).length
+ let H = '<h3>' + R.n + '</h3>' + btn('cBack', '◀ Contatos')
+ acts.cBack = () => { CONT_SEL = null; vidaTabs() }
+ H += '<div class="card ficha">' + npcPortrait(r, 120) + '<b>' + R.n + '</b> · ' + POP.rAge[r] + ' anos<br><small>' + npcBond(r) + ' · mora no ' + npcBairro(r) + '</small><small class=where>📍 ' + wn.txt + ' · ' + kmTxt(d) + '</small></div>'
+ const pc = (v, lo, hi) => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100))
+ H += '<div class=kv>' + row('Afinidade ' + Math.round(R.a), bar(pc(R.a, -100, 100))) + row('Confiança ' + Math.round(X.tr), bar(pc(X.tr, -100, 100))) + row('Respeito ' + Math.round(X.rs), bar(pc(X.rs, -100, 100))) + '</div>'
+ H += '<p><small><span class=lb>Rotina:</span> ' + npcRoutineTxt(r) + '<br><span class=lb>Jeito:</span> ' + (know >= 2 || R.a >= 40 ? traitTxt(r) : 'converse mais para descobrir') +
+  (X.goal && (know >= 1 || EVQ.story.mecR === r) ? '<br><span class=lb>Sonho:</span> ' + X.goal : '') + '</small></p>'
+ H += sb ? '<p><small class=know>Você sabe: ' + sb + '</small></p>' : ''
+ // ações
+ let busyNow = npcBusy(r, CLK.day, CLK.min)
+ H += btn('cTalk', d < 8 ? '💬 Conversar' : '📍 Ir conversar') + (R.st >= 1 ? btn('cCall', '📞 Telefonar' + (busyNow ? ' (' + busyNow.split(' até')[0] + ')' : ''), busyNow || R.called === CLK.day ? 'dim' : '') : '') +
+  (R.st >= 1 ? btn('cInv', '🎉 Convidar') + btn('cMeet', '☕ Marcar encontro') + btn('cHelp', '🤝 Oferecer ajuda') : '<p><small>Peça o telefone numa conversa para poder ligar e convidar.</small></p>') + btn('cHome', '🏠 GPS: onde mora') + btn('cMap', '🗺 Ver no mapa')
+ acts.cTalk = () => { if (d < 8) { let w = walkers.find(q => q.res === r); if (w) { vidaPhone(false); vidaTalk(w, [[nm.first, 'Oi!']], 'Tudo bem?'); return } } vidaSeguir(r, false) }
+ acts.cCall = () => {
+  if (R.called === CLK.day) return toast('Vocês já se falaram hoje.')
+  if (busyNow) return toast(nm.first + ' não atende: está ' + busyNow + '.')
+  R.called = CLK.day; TALKING = r; vidaAff(r, 3); TALKING = null; VIDA.humor = Math.min(100, VIDA.humor + 2); skGain('comunicacao', .5, 'ligação')
+  let rm = npcRemember(r); toast('📞 ' + nm.first + ': "' + (rm || 'Que bom que ligou!') + '"'); vidaTabs()
+ }
+ acts.cInv = () => invFlow(r, 'convite'); acts.cMeet = () => invFlow(r, 'encontro'); acts.cHelp = () => helpFlow(r)
+ acts.cHome = () => { let [hx, hz] = doorOf(homeOf(r)); gpsSet(hx, hz, 'Casa de ' + R.n) }
+ acts.cMap = () => vidaSeguir(r, true)
+ // compromissos com essa pessoa
+ let ag = AG.list.filter(a => a.r === r && a.st === 'marcado')
+ if (ag.length) H += '<h4>Marcado com ' + nm.first + '</h4>' + ag.map(a => '<div class=card>' + agRowTxt(a) + '</div>').join('')
+ // memórias
+ H += '<h4>Lembranças (' + X.mem.length + ')</h4>' + (X.mem.length ? '<ul class=log>' + X.mem.slice(0, 10).map(m => '<li><i>D' + (m.day + 1) + '</i> ' + (m.impact > 0 ? '🙂 ' : m.impact < 0 ? '🙁 ' : '') + memText(m) + '</li>').join('') + '</ul>' : '<p><small>Ainda não há lembranças marcantes.</small></p>')
+ return H
+})
+// convite: escolher lugar e horário vendo quem está livre
+function invFlow(r, kind) {
+ let nm = popName(r), R = VIDA.rel[r]
+ if (AG.list.some(a => a.r === r && a.st === 'marcado')) return toast('Vocês já têm algo marcado. Veja na Agenda.')
+ let places
+ if (kind === 'encontro') { let [hx, hz] = doorOf(homeOf(r)); places = [{n: 'a praça perto da casa ' + (nm.fem ? 'dela' : 'dele'), X: hx, Z: hz, cost: 0, dur: 60}] }
+ else {
+  let [hx, hz] = doorOf(homeOf(r))
+  places = funList().map(F => ({F, n: F.n, ic: F.ic, X: F.X, Z: F.Z, cost: F.a[0][2], dur: Math.max(60, Math.min(150, F.a[0][1])), d: Math.hypot(F.X - hx, F.Z - hz)})).sort((a, b) => a.d - b.d).slice(0, 6)
+ }
+ const pick = P => {
+  let sl = agSlots(r, P.dur, 2, P.F, [10, 12, 15, 18, 19, 20]).slice(0, 12)
+  vidaAsk((P.ic || '☕') + ' ' + P.n + ' com ' + nm.first, 'Escolha o horário. ✓ = vocês dois livres.', sl.map(s => ({
+   t: (s.ok ? '✓ ' : '✗ ') + whenTxt(s.a) + (s.ok ? '' : ' · ' + (s.cl || (s.nb ? nm.first + ' ' + s.nb : 'você: ' + s.pb))),
+   fn: () => {
+    if (!s.ok) { toast(s.nb ? nm.first + ' não pode: ' + s.nb + '.' : s.cl ? 'Fechado nesse horário.' : 'Você não pode: ' + s.pb + '.'); return pick(P) }
+    let tr = npcX(r).tr, tt = npcTraits(r), p = .2 + R.a / 140 + tr / 220 + tt.soc / 350 + (skLevel('comunicacao') >= 75 ? .25 : 0)
+    if (srand('inv', r, s.a, CLK.day) < p) {
+     agAdd({kind: 'encontro', r, label: (kind === 'encontro' ? 'Encontro com ' : P.n + ' com ') + nm.first, lugar: P.n, X: P.X, Z: P.Z, at: s.a, dur: P.dur, cost: P.cost})
+     say([[nm.first, ['Fechado! ', 'Bora! ', 'Combinado! '][Math.floor(srand('ok', r, s.a) * 3)] + whenTxt(s.a) + ', n' + P.n.replace(/^(o|a) /, '') + '. Não vai me dar bolo, hein!']])
+    } else say([[nm.first, ['Ah, nesse dia não vai rolar… quem sabe outra vez.', 'Tô meio sem grana e sem tempo, fica pra próxima.', 'Melhor não, valeu pelo convite!'][Math.floor(srand('no', r, s.a) * 3)]]])
+   }
+  })).concat([{t: 'Voltar', fn: () => vidaPhone(true)}]))
+ }
+ if (places.length === 1) return pick(places[0])
+ vidaAsk('Convidar ' + nm.first, 'Para onde?', places.map(P => ({t: P.ic + ' ' + P.n + (P.cost ? ' · ' + money(P.cost) : ' · grátis'), fn: () => pick(P)})).concat([{t: 'Voltar', fn: () => vidaPhone(true)}]))
+}
+// ajudar: a pessoa diz no que precisa (sem inventar segredos) e quando pode
+function helpFlow(r) {
+ let nm = popName(r)
+ if (AG.list.some(a => a.r === r && a.st === 'marcado')) return toast('Vocês já têm algo marcado. Veja na Agenda.')
+ let X = npcX(r)
+ if (X.helped !== undefined && CLK.day - X.helped < 4) return say([[nm.first, 'Valeu, mas por enquanto tá tudo certo aqui!']])
+ let com = ['com a mudança dos móveis', 'a consertar o portão', 'com as compras do mês', 'a pintar a sala', 'a montar um armário'][Math.floor(srand('help', r, Math.floor(CLK.day / 4)) * 5)]
+ if (npcX(r).goal && EVQ.story.mecR === r && EVQ.story.mec === 'contato') com = 'a pensar na oficina'
+ let a = agFirstFree(r, 120, 3, null, [9, 10, 15, 17, 19], 5)
+ if (a == null) return say([[nm.first, 'Essa semana tá corrida, não consigo marcar nada. Mas obrigado!']])
+ let [hx, hz] = doorOf(homeOf(r))
+ vidaAsk('Ajudar ' + nm.first, nm.first + ': "Se puder me ajudar ' + com + ', ' + whenTxt(a) + ' seria ótimo (2 horas)."', [
+  {t: 'Combinado', fn: () => { X.helped = CLK.day; agAdd({kind: 'ajuda', r, label: 'Ajudar ' + nm.first, com, lugar: 'a casa ' + (nm.fem ? 'dela' : 'dele'), X: hx, Z: hz, at: a, dur: 120}); vidaPhone(true) }},
+  {t: 'Outro dia', fn: () => vidaPhone(true)}])
+}
+// conversa cara a cara: convidar dali mesmo
+TALK_EXT.push((w, o) => {
+ let r = w.res, R = VIDA.rel[r]; if (!R || R.st < 1) return
+ o.push({t: '🎉 Convidar para sair', fn: () => invFlow(r, 'convite')})
+ if (EVQ.story.mecR === r && EVQ.story.mec === 'contato' && !npcX(r).goalTold) o.push({t: 'Perguntar sobre a oficina', fn: () => { npcX(r).goalTold = true; vidaAff(r, 3, true); say([[popName(r).first, 'Meu sonho é ter a minha própria oficina. Já tenho cliente, falta espaço e ferramenta. Um dia sai!']]) }})
+})
+// botão "Ficha" em cada contato
+{
+ let st = document.createElement('style')
+ st.textContent = '#vPhone .card.ficha{padding-left:12px!important;min-height:124px}#vPhone .card.ficha>.spr.pt{float:left;margin:0 12px 4px 0}#vBody .lb{color:#E5B85B;font-weight:bold}'
+ document.head.appendChild(st)
 }
 T.DefaultLoadingManager.onLoad=()=>{frame(performance.now());$('loading').remove();window.ready=true}
 

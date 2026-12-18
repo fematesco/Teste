@@ -2,6 +2,12 @@
 
 Jogo de gerenciamento de vida em mundo aberto (Three.js) na Ilha do Governador, Rio de Janeiro, com ruas e prédios do OpenStreetMap. Abra `index.html` no navegador.
 
+## Versão 14: o destino não some
+
+- Ao chegar perto do destino, o feixe de luz e o círculo no chão continuam no lugar. Um círculo pulsante marca o ponto exato e o GPS mostra "Você chegou ✓".
+- O marcador só sai quando você cancela a rota (CELULAR → GPS → Cancelar rota) ou escolhe outro destino.
+- Ao seguir uma pessoa, o marcador continua acompanhando-a mesmo depois de você encontrá-la.
+
 ## Versão 13: celular sem rolagem
 
 - O celular agora ocupa a tela em duas colunas: todos os menus ficam fixos à esquerda (com ícones; no celular deitado, em duas colunas) e os detalhes abrem à direita.

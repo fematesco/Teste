@@ -7,6 +7,15 @@ var RIDE = null, RIDE_MODO = null
 const TAXI_KIND = 2, TAXI_COLOR = 0xf2c230, TAXI_BAND = 5.8, TAXI_100 = .32   // bandeirada e cada 100 m
 const RIDE_ACC = 1.6, RIDE_BRK = 2.8
 var RIDE_SEQ = 0
+// passageiro não atropela: quem está na frente do ônibus/táxi pula para a calçada
+function rideDodge(o) {
+ if (!RIDE) return false
+ let h = Math.atan2(vx, vt), sx = Math.cos(h), sz = -Math.sin(h)
+ let side = ((o.X - x) * sx + (o.Z - t) * sz) >= 0 ? 1 : -1
+ o.X += sx * side * 2.4; o.Z += sz * side * 2.4
+ o.scared = 2.5; o.speed = (o.speed < 0 ? -1 : 1) * 2.6
+ return true
+}
 const moneyC = v => 'R$ ' + (Math.round(v * 100) / 100).toFixed(2).replace('.', ',')
 
 // ---------- caminho com faixa, limites e perfil de velocidade ----------
@@ -119,10 +128,25 @@ function rideStep(dt) {
     if (Math.cos(o.a - Math.atan2(hx, hz)) < .6) continue
     R.block = true; break
    }
+   // pedestre na frente: o motorista freia (e o pedestre sai da frente)
+   if (!R.block && typeof walkers !== 'undefined') for (let o of walkers) {
+    if (o.gone || o.down > 0) continue
+    let dx = o.X - p0.X, dz = o.Z - p0.Z, fw = dx * hx + dz * hz, sd = Math.abs(dx * hz - dz * hx)
+    if (fw < 1.5 || fw > 9 || sd > 1.7) continue
+    R.block = true; R.ped = o; break
+   }
+   // semáforo vermelho logo à frente: espera (não conta como trânsito travado)
+   R.red = false
+   if (!R.block && typeof SIG !== 'undefined' && SIG.near) for (let S of SIG.near) {
+    let dx = S.X - p0.X, dz = S.Z - p0.Z, fw = dx * hx + dz * hz, sd = Math.abs(dx * hz - dz * hx)
+    if (fw < 4 || fw > 18 || sd > 7) continue
+    if (sigState(S, {s: hx, c: hz}) === 'r') { R.red = true; break }
+   }
    if (R.block) { R.blockT = (was ? R.blockT || 0 : 0) + .15 } else R.blockT = 0
    if (R.blockT > 5) R.block = false            // trânsito parado demais: segue devagar
   }
   if (R.block) tgt = Math.min(tgt, 0)
+  if (R.red) tgt = Math.min(tgt, 0)
   R.v += Math.max(-RIDE_BRK * d2 * 1.4, Math.min(RIDE_ACC * d2, tgt - R.v))
   if (R.v < 0) R.v = 0
   R.d += R.v * d2

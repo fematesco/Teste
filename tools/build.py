@@ -36,6 +36,7 @@ STEPS = [
     # Viagem real: ônibus e táxi
     ('patch', 'patches/ride.py'),
     ('js', 'transit/ride.js'),
+    ('js', 'transit/transito.js'),
     # Ilha Viva AI (ai/gemini.js só entra na versão com IA)
     ('patch', 'patches/ai.py'),
     ('js', 'ai/config.js'),
@@ -43,6 +44,7 @@ STEPS = [
     ('js-ia', 'ai/gemini.js'),
     ('js', 'ai/eventlog.js'),
     ('js', 'ai/memory.js'),
+    ('js', 'ai/conversa.js'),
     ('js', 'ai/dialog.js'),
     ('js', 'ai/chat.js'),
     ('js', 'ai/director.js'),
@@ -51,6 +53,11 @@ STEPS = [
     ('js', 'ai/interview.js'),
     ('js', 'ai/apps.js'),
     ('js', 'ai/settings.js'),
+    # v19 · correções do jogador, conversa em árvore, trânsito inteligente, empresas
+    ('patch', 'patches/v19.py'),
+    ('js', 'fix/compra.js'),
+    ('js', 'fix/rolagem.js'),
+    ('js', 'economy/empresas.js'),
 ]
 # duas saídas: index.html (com IA, versão principal) e vida-na-ilha-sem-ia.html (referência
 # sem API para compartilhar: mesmo jogo, tudo no modo local, sem código do provedor)

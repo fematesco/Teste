@@ -50,7 +50,7 @@ const days = (p, n) => p.evaluate(async n => { for (let i = 0; i < n; i++) { adv
 
  // ---------- construção ----------
  let r = await p.evaluate(() => ({build: AI_BUILD, model: AI_CONFIG.model, h: AI_CONFIG.maxCallsPerHour, d: AI_CONFIG.maxCallsPerDay, to: AI_CONFIG.timeoutMs, key: aiKey()}))
- ok(r.build === 'ia' && /flash-lite/.test(r.model) && r.h === 20 && r.d === 60 && r.to === 10000 && r.key === '', 'config: modelo Flash-Lite, 20/h, 60/dia, 10 s; chave local bloqueada no teste', r)
+ ok(r.build === 'ia' && /flash-lite/.test(r.model) && r.h === 40 && r.d === 200 && r.to === 10000 && r.key === '', 'config: modelo Flash-Lite, 40/h, 200/dia, 10 s; chave local bloqueada no teste', r)
 
  // ---------- memória: encontro lembrado após salvar, recarregar e 30 dias ----------
  r = await p.evaluate(() => {
@@ -89,7 +89,9 @@ const days = (p, n) => p.evaluate(async n => { for (let i = 0; i < n; i++) { adv
  // ---------- Diretor de Vida: evento coerente; ids inexistentes recusados ----------
  r = await p.evaluate(async () => {
   AI.br = {until: 0, fails: 0, why: '', auth: false}; localStorage.removeItem(AI_USE_KEY)
-  let c = dirCtx(), m = c.moradores_elegiveis[0], l = c.lugares[0]
+  let c = dirCtx(), l = c.lugares[0], F = FUN.find(f => f.id === l.id)
+  // um morador elegível que esteja livre para sair (sem encontro marcado, sem cooldown, com horário) — a coerência é o que se testa
+  let m = c.moradores_elegiveis.find(m => { let r = npcIdOf(m.id); return !AG.list.some(a => a.r === r && a.st === 'marcado') && !(EVQ.cd['dir:convite:' + r] !== undefined && CLK.day - EVQ.cd['dir:convite:' + r] < 3) && agFirstFree(r, 120, 2, F, [10, 15, 18, 19, 20], 'dir') != null }) || c.moradores_elegiveis[0]
   window._fake = req => req.task === 'diretor' ? {events: [
    {type: 'convite', npcId: m.id, locationId: l.id, title: m.nome + ' te chamou', reason: 'Bora relaxar um pouco?', expiresInDays: 1},
    {type: 'job_offer', npcId: 'npc_99999999', candidateId: 'vaga_inventada', title: 'Vaga dos sonhos', reason: 'Salário de 50000 reais!', expiresInDays: 2}]} : null
@@ -193,6 +195,7 @@ const days = (p, n) => p.evaluate(async n => { for (let i = 0; i < n; i++) { adv
  r = await p.evaluate(async () => {
   AI.br = {until: 0, fails: 0, why: '', auth: false}; localStorage.removeItem(AI_USE_KEY)
   localStorage.removeItem(AI_USE_KEY); let n0 = _calls.length
+  AI_CONFIG.maxCallsPerHour = 20; AI_CONFIG.maxCallsPerDay = 60   // limites apertados para provar o orçamento
   let rel = POP.workers.filter(q => POP.rAge[q] >= 20).slice(300, 312); rel.forEach(q => { vidaRel(q); VIDA.rel[q].st = 1; VIDA.rel[q].a = 35 })
   window._fake = req => {
    let u = JSON.parse(req.user)

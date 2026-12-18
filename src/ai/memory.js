@@ -67,10 +67,13 @@ function aiNpcCtx(r, said) {
   memorias: aiMemories(r, said),
   fatos_que_sabe: factsKnownBy(r, 6).map(f => ({id: f.id, dia: f.day, fato: f.txt})),
   resumo_conversas_antigas: X.sum || '',
-  ultimas_falas: (X.conv || []).slice(-4).map(q => ({quem: q.w === 'p' ? 'jogador' : nm.first, fala: q.t})),
+  ultimas_falas: (X.conv || []).slice(-8).map(q => ({quem: q.w === 'p' ? 'jogador' : nm.first, fala: q.t})),
+  frases_ja_ditas: (X.conv || []).filter(q => q.w === 'n').slice(-8).map(q => q.t.replace(/^\S+\s/, '').slice(0, 140)),
+  assunto_atual: typeof PAPO !== 'undefined' && PAPO && PAPO.r === r && PAPO.topic ? PAPO_NOME[PAPO.topic] : '',
   jogador: {nome: VIDA.name || 'você', trabalho: VIDA.job ? VIDA.job.title : 'sem emprego', dia: CLK.day, hora: clockTxt(CLK.min), dia_da_semana: DOW_TXT[CLK.day % 7]},
   lugares_para_convite: funList().slice(0, 8).map(F => ({id: F.id, nome: F.n}))
  }
+ if (typeof persona === 'function') { let C = persona(r); c.morador.gostos = {time: C.team, comida: C.comida[0], lugar_preferido: C.lugar, hobby: C.hobby[0], musica: C.musica, bicho: C.pet ? C.pet.k + ' chamado ' + C.pet.n : 'nenhum', origem: C.origem.t === 'ilha' ? 'nasceu na Ilha' : C.origem.t === 'uf' ? 'veio ' + C.origem.uf[0] : C.origem.t === 'rj' ? 'veio ' + C.origem.de[0] : 'família portuguesa', irmaos: C.irmaos, lembranca_da_ilha: C.lembra, preocupacao: C.preocupa, sonho: C.sonho} }
  if (tr >= SECRET_TRUST) c.morador.segredo_pode_contar = npcSecret(r)
  return c
 }

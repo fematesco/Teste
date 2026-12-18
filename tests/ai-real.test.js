@@ -43,6 +43,15 @@ if (!key) { console.log('pulado: sem ai.config.local.js (a IA real fica pendente
   return {src: res.src, why: res.why, n: res.data && res.data.events.length, ok: res.data && res.data.events.every(e => (!e.npcId || ids.has(e.npcId)) && (!e.locationId || ids.has(e.locationId))), ev: res.data && res.data.events.map(e => e.type + ': ' + e.title), rej: DIR.rej}
  })
  ok(r.src === 'gemini' && r.ok, 'Gemini: Diretor de Vida só usa ids que existem', r)
+ // notícias das empresas: Gemini redige, o jogo confere ids e números contra os fatos do dia
+ r = await p.evaluate(async () => {
+  for (let k = 0; k < 8; k++) advanceTime(1440, 'teste')
+  AI_CONFIG.economy = false; let day = EMP.day; delete EMP.ed[day]
+  let ed = await empEdicao(day); AI_CONFIG.economy = true
+  let ids = new Set((EMP.fx[day] || []).map(f => f.id))
+  return {src: ed.src, n: ed.items.length, ok: ed.items.every(it => it.f.every(id => ids.has(id))), h: ed.items.map(i => i.h).slice(0, 4)}
+ })
+ ok(r.src === 'gemini' && r.n >= 2 && r.ok, 'Gemini: notícias das empresas só com fatos do dia (validadas)', r)
  r = await p.evaluate(() => ({log: JSON.stringify(AI.log), m: AI.m, save: JSON.stringify(saveEnvelope({v: 1, x: 0, t: 0}))}))
  ok(!r.log.includes(key) && !r.save.includes(key), 'a chave não aparece no registro de uso nem no save', {calls: r.m.calls, ok: r.m.ok, tin: r.m.tin, tout: r.m.tout, ms: Math.round(r.m.ms / Math.max(1, r.m.ok))})
  ok(!errs.length, 'sem erros de página', errs.slice(0, 3))

@@ -15,10 +15,10 @@ const AI_CONFIG = {
  // modelo mais econômico estável com saída estruturada (validado em dez/2026);
  // gemini-2.5-flash-lite não está mais disponível para chaves novas
  model: 'gemini-3.5-flash-lite',
- fallbackModels: ['gemini-3.1-flash-lite'],
+ fallbackModels: ['gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-2.5-flash-lite'],
  endpoint: '',                 // URL do Worker (ex.: https://vida-ia.SEU.workers.dev/api/ai)
- maxCallsPerHour: 20,
- maxCallsPerDay: 60,
+ maxCallsPerHour: 40,
+ maxCallsPerDay: 200,
  maxConcurrent: 2,
  timeoutMs: 10000,
  retries: 1,
@@ -41,10 +41,12 @@ function aiApplyPref() {
  if (typeof p.endpoint === 'string') AI_CONFIG.endpoint = p.endpoint
  if (p.priceIn != null) AI_CONFIG.price.inUSD = +p.priceIn
  if (p.priceOut != null) AI_CONFIG.price.outUSD = +p.priceOut
+ if (p.perDay >= 20 && p.perDay <= 1000) { AI_CONFIG.maxCallsPerDay = +p.perDay; AI_CONFIG.maxCallsPerHour = Math.max(20, Math.round(p.perDay / 5)) }
  if (AI_BUILD !== 'ia') AI_CONFIG.enabled = false
 }
 // onde o modo direto é permitido (nunca em página pública)
-function aiDirectAllowed() { try { let h = location.hostname; return location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' || h === '' } catch (e) { return false } }
+// file:// (computador), content:// (arquivo baixado aberto no Android), localhost
+function aiDirectAllowed() { try { let h = location.hostname, pr = location.protocol; return pr === 'file:' || pr === 'content:' || h === 'localhost' || h === '127.0.0.1' || (h === '' && pr !== 'https:' && pr !== 'http:') } catch (e) { return false } }
 function aiKey() {
  if (AI_BUILD !== 'ia' || !aiDirectAllowed()) return ''
  try { if (window.AI_LOCAL && typeof AI_LOCAL.apiKey === 'string' && AI_LOCAL.apiKey.length > 20) return AI_LOCAL.apiKey } catch (e) {}

@@ -13,9 +13,12 @@ function aiGeminiSchema(S) {
  return o
 }
 function aiGeminiBody(req) {
- let gc = {responseMimeType: 'application/json', responseSchema: aiGeminiSchema(req.schema), maxOutputTokens: req.maxOut, temperature: .8}
- if (/^gemini-3/.test(req.model)) gc.thinkingConfig = {thinkingLevel: 'minimal'}
- else if (/flash-lite/.test(req.model)) gc.thinkingConfig = {thinkingBudget: 0}
+ // folga: os modelos 3.x contam um pouco de raciocínio no limite; resposta cortada vira JSON inválido
+ let gc = {responseMimeType: 'application/json', responseSchema: aiGeminiSchema(req.schema), maxOutputTokens: Math.max(256, Math.round(req.maxOut * 1.5)), temperature: req.temp || .95}
+ // conversa pensa um pouco ("low"); o resto é mínimo para ficar rápido e barato
+ let think = req.think || 'minimal'
+ if (/^gemini-3/.test(req.model)) { gc.thinkingConfig = {thinkingLevel: think}; if (think !== 'minimal') gc.maxOutputTokens += 1200 }
+ else if (/flash-lite/.test(req.model)) gc.thinkingConfig = {thinkingBudget: think === 'minimal' ? 0 : 512}
  return {systemInstruction: {parts: [{text: req.system}]}, contents: [{role: 'user', parts: [{text: req.user}]}], generationConfig: gc}
 }
 const GeminiProvider = {
@@ -36,10 +39,16 @@ const GeminiProvider = {
   }
   let r = await fetch(url, {method: 'POST', headers, body, signal: req.signal, credentials: 'omit', referrerPolicy: 'no-referrer'})
   if (r.status === 401 && AI_CONFIG.endpoint) { AI_SESS = null; let e = new Error('sessão expirou'); e.status = 503; throw e }   // renova na próxima
-  if (!r.ok) { let e = new Error('HTTP ' + r.status); e.status = r.status; let ra = r.headers.get('Retry-After'); if (ra) e.retryAfter = +ra || 60; throw e }
+  if (!r.ok) {
+   let e = new Error('HTTP ' + r.status); e.status = r.status; let ra = r.headers.get('Retry-After'); if (ra) e.retryAfter = +ra || 60
+   // a API do Gemini responde 400 (não 401) para chave inválida: lê o motivo para explicar ao jogador
+   try { let j = await r.json(), er = j && j.error; if (er) { e.detail = String(er.message || '').slice(0, 200); let why = JSON.stringify(er.details || '') + ' ' + (er.status || ''); if (/API_KEY_INVALID|API key not valid|API_KEY_/.test(why + e.detail)) e.auth = true } } catch (x) {}
+   throw e
+  }
   let j = await r.json()
   let c = j.candidates && j.candidates[0], text = c && c.content && c.content.parts && c.content.parts.map(p => p.text || '').join('')
   if (!text) { let e = new Error('resposta vazia'); e.kind = 'json'; throw e }
+  if (c.finishReason === 'MAX_TOKENS') { let e = new Error('resposta cortada'); e.kind = 'json'; throw e }
   let u = j.usageMetadata || {}
   return {text, usage: {in: u.promptTokenCount | 0, out: (u.candidatesTokenCount | 0) + (u.thoughtsTokenCount | 0)}, model: j.modelVersion || req.model}
  }

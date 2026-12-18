@@ -13,9 +13,60 @@ Jogo de gerenciamento de vida em mundo aberto (Three.js) na Ilha do Governador, 
   - `node tests/p1.test.js`: moradores, memórias, agenda, acontecimentos e a fatia de 7 dias (duas escolhas).
   - `node tests/ride.test.js`: ônibus e táxi de verdade (esperar, subir, ver o trajeto, descer, taxímetro).
   - `node tests/ai.test.js`: testes de aceitação da IA com provedor simulado (memória, Diretor, jornal, autonomia, entrevistas, falhas da API, 100 dias, celular, build sem chave).
-  - `node tests/ai-real.test.js`: 4 chamadas reais ao Gemini (só roda com `ai.config.local.js`).
+  - `node tests/ai-real.test.js`: 5 chamadas reais ao Gemini, incluindo as notícias das empresas (só roda com `ai.config.local.js`).
+  - `node tests/conversa.test.js`: 60 conversas de 10 turnos no modo sem IA (sempre 3 respostas, sem repetição, encadeadas).
+  - `node tests/transito.test.js`: carro contorna obstáculo, ninguém fica preso, semáforos abrem e fecham.
+  - `node tests/empresas.test.js`: aba Empresas (busca, filtros, ordenação), consequências diárias, notícias, save e celular.
+  - Todos aceitam o arquivo como argumento, por exemplo `node tests/empresas.test.js $PWD/vida-na-ilha-sem-ia.html`.
   - `node tests/perf.test.js`: compara o desempenho com a v15.
 - **Documentos:** `docs/ETAPAS.md` traz o relatório de cada etapa do plano de evolução; `docs/AUDITORIA.md`, a auditoria do código; `assets/CREDITS.md`, os créditos da arte.
+
+## Versão 19: conversas de verdade, trânsito que anda e as empresas da Ilha
+
+- **Conversas (com e sem IA):**
+  - "💬 Bater papo" agora é uma conversa encadeada. A pessoa fala, e você sempre tem **3 respostas**: 💛 carinhosa, 😄 leve e 🎯 direta. Cada uma leva a outra fala.
+  - Há 17 assuntos (trabalho, sonhos, dinheiro, família, bicho, de onde veio, bairro, lembranças da Ilha, futebol, comida, música, fofoca, segredo…).
+  - Tudo sai do jeito de cada morador: o time, a comida, o lugar preferido, a preocupação, o sonho e o emprego dele.
+  - Centenas de frases. O jogo evita repetir o que a pessoa já te disse, inclusive em conversas de outros dias.
+  - Também dá para escrever do seu jeito.
+  - Na versão com IA, o Gemini responde com mais profundidade, sem repetir as próprias falas. Ele também propõe as 3 respostas.
+  - Um selo mostra de onde veio cada fala: ✨ Gemini, ✨ IA (cache) ou 💬 modo local, com o motivo.
+  - Se a IA falhar, a conversa continua na árvore local.
+- **Trânsito:**
+  - Os carros percebem quando estão travados:
+    - contornam carro parado pela contramão, quando ela está livre;
+    - dão ré quando ficam de frente com outro carro;
+    - desfazem impasses: o mais antigo passa primeiro;
+    - em último caso, somem longe da vista.
+  - **Semáforos** em cerca de 220 cruzamentos (ruas principais e cruzamentos de quatro vias). Ciclo de 36 s, com postes e luzes visíveis. Fila no vermelho não conta como travado.
+  - O ônibus em que você está para no vermelho e desvia de pedestre.
+- **Ônibus não tira ponto da sua carteira:** passageiro não leva multa nem pontos. O pedestre pula para o lado.
+- **Comprar sem ter o dinheiro todo** (ferro-velho e lojas):
+  - pagar usando o limite da conta;
+  - pegar o empréstimo que falta e pagar na hora;
+  - no ferro-velho, combinar com o Seu Lourival: metade agora e o resto em 4 semanas, sem juros.
+- **Rolagem em todas as telas:** celular, configuração da IA, conversas e entrevistas rolam com o dedo. No celular, o menu de abas vira uma faixa horizontal.
+- **IA no arquivo baixado:**
+  - a tela da IA mostra o estado em português (✅ funcionando, ❌ motivo, 🔑 falta a chave, 🔒 página pública);
+  - tem um "Como ligar a IA (2 minutos)" e um botão "Testar" que mostra o modelo usado e o tempo da resposta;
+  - funciona aberto do próprio arquivo, inclusive no Android.
+- **🏢 Empresas** (aba nova do celular):
+  - **Todas as 4.021 empresas da Ilha**, do mercadinho ao aeroporto.
+  - Para cada uma:
+    - faturamento (ou orçamento, no caso dos órgãos públicos);
+    - alta ou queda em 7 dias, com seta e %;
+    - minigráfico de 10 dias;
+    - valorização;
+    - funcionários de verdade (os moradores que trabalham lá) e vagas abertas.
+  - Busca, ordenação (faturamento, crescimento, queda, funcionários, valorização, nome) e filtros por setor e bairro. Funciona no celular.
+  - **Atualiza todo dia, com consequência:**
+    - empresa em crise demite: o morador fica desempregado de verdade;
+    - empresa crescendo abre vagas e contrata desempregados da vizinhança.
+  - **📰 Notícias das empresas:** feitas só com o que aconteceu no dia (quem demitiu, quem contratou, maiores altas e quedas, o melhor e o pior setor).
+    - Na versão com IA, o Gemini redige. O jogo confere ids, números e nomes antes de publicar.
+    - Sem IA, um redator local escreve.
+    - As duas principais também entram em Notícias. Cortes e contratações viram fatos do Jornal da Ilha.
+  - Tudo fica no save. Nomes fictícios ou de lugares, sem marcas reais.
 
 ## Versão 18: Ilha Viva AI e viagem de verdade
 
@@ -33,7 +84,7 @@ Voltar à Ilha depois de um tempo e descobrir o que aconteceu com as pessoas que
   - o taxímetro cobra bandeirada de R$ 5,80 e R$ 0,32 a cada 100 m, e o valor aparece ao vivo;
   - o taxista é um morador (taxista ou motorista de aplicativo) e dá para conversar com ele no caminho;
   - se o dinheiro acaba, ele encosta.
-- **Conversa livre com moradores** ("💬 Conversar livremente"):
+- **Conversa livre com moradores** (hoje dentro de "💬 Bater papo", escrevendo do seu jeito):
   - escreva o que quiser;
   - a pessoa responde do jeito dela, lembra do que vocês viveram, pode recusar, perguntar ou propor um encontro (que vira botão);
   - o segredo dela só aparece com confiança alta;

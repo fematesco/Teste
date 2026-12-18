@@ -250,3 +250,138 @@ As diferenças de quadros e de inicialização estão dentro da variação entre
 - Entregas manuais com GPS de 3 a 5 paradas: pagamento único, sobe direção, gasta tempo e combustível; bônus de até 20% sobre o turno automático.
 - Negócios (lanchonete, oficina, entregas) com estoque, capacidade e vagas, integrando a oficina do mecânico.
 - Painel de fluxo de caixa no Banco.
+
+---
+
+## v19 · Correções pedidas: conversas, trânsito, ônibus, ferro-velho, rolagem, IA no arquivo baixado e Empresas (versão 19)
+
+### O que funciona
+
+- **Conversa sem IA (árvore encadeada):**
+  - "💬 Bater papo" abre uma conversa com 17 assuntos e 3 estágios cada.
+  - Cada fala traz sempre 3 respostas (💛 carinhosa, 😄 leve, 🎯 direta), e cada resposta leva à próxima fala do mesmo assunto ou a um assunto ligado.
+  - As falas saem da persona do morador: time, comida, lugar, hobby, música, bicho, origem, irmãos, lembrança, preocupação, sonho, segredo e emprego.
+  - O jogo não repete frases já ditas, nem entre conversas (as últimas 160 ficam no save).
+  - Opções especiais aparecem quando fazem sentido: convite (com amizade), ajuda (com confiança), segredo (confiança 50+), despedida.
+  - Ganho de amizade e confiança limitado por dia.
+- **Conversa com IA:**
+  - o Gemini recebe os gostos do morador, as últimas 8 falas, as frases que não pode repetir e o assunto atual;
+  - devolve uma resposta mais longa e 3 opções para o jogador;
+  - repetição literal é recusada;
+  - um selo mostra a fonte da fala (✨ Gemini / ✨ cache / 💬 local e o motivo).
+- **Trânsito (`src/transit/transito.js`):**
+  - carro travado espera a contramão abrir e contorna o obstáculo parado;
+  - de frente com outro carro, dá ré;
+  - num impasse, um dos dois atravessa por 2,6 s;
+  - em último caso, some fora da vista;
+  - 218 semáforos de 2 fases (verde 15 s, amarelo 3 s) com postes e luzes;
+  - fila no vermelho não conta como travado.
+- **Ônibus:** como passageiro, você não leva multa nem pontos. O pedestre pula para o lado, e o ônibus para no vermelho.
+- **Compra sem dinheiro suficiente:**
+  - limite da conta;
+  - empréstimo exato do que falta;
+  - no ferro-velho, fiado do Seu Lourival (metade agora, 4 parcelas sem juros).
+- **Rolagem com o dedo:** celular, IA, conversa e entrevista. No celular, as abas ficam numa faixa horizontal.
+- **IA no arquivo baixado:**
+  - cartão de estado em português e botão Testar (1 chamada real, mostra modelo e tempo);
+  - troca de modelo em caso de 404;
+  - detecção de resposta cortada (`MAX_TOKENS`, que antes fazia o teste falhar sempre com "formato inválido");
+  - chave inválida reconhecida (HTTP 400 `API_KEY_INVALID`);
+  - funciona em `file://` e em `content://` (Android).
+- **🏢 Empresas (`src/economy/empresas.js`):**
+  - as 4.021 empregadoras da Ilha, com faturamento ou orçamento mensal, variação de 1, 3, 7 e 9 dias (seta e %), minigráfico, valorização, valor estimado, funcionários (`POP.empUsed`, os moradores que trabalham lá), vagas e cargos;
+  - busca, 6 ordenações e filtros por setor e bairro.
+  - Todo dia o faturamento anda (tendência própria + setor + bairro + quadro de funcionários), com consequência:
+    - queda de mais de 9% na semana, ainda caindo → demite (o morador fica sem emprego de verdade);
+    - alta de mais de 9% com a casa cheia → abre vagas e contrata desempregados próximos.
+  - Notícias das empresas só com fatos do dia. Na versão com IA, o Gemini redige, e o jogo confere ids, números e nomes. Sem IA, há um redator local.
+  - Cortes e contratações viram fatos do Jornal da Ilha. Apps → Empresas tem atalho para a aba.
+  - Tudo no save (parte `empresas`, cerca de 170 KB).
+
+### Arquivos
+
+- **Novos:**
+  - `src/ai/conversa.js`
+  - `src/transit/transito.js`
+  - `src/economy/empresas.js`
+  - `src/fix/compra.js`, `src/fix/rolagem.js`
+  - `src/patches/v19.py`
+  - `tests/conversa.test.js`, `tests/transito.test.js`, `tests/empresas.test.js`
+- **Alterados:**
+  - `src/ai/config.js`, `service.js`, `gemini.js`, `settings.js`, `dialog.js`, `memory.js`, `apps.js`
+  - `src/transit/ride.js`
+  - `tests/ai.test.js`, `tests/ai-real.test.js`
+  - `tools/build.py`
+  - `index.html` e `vida-na-ilha-sem-ia.html` (gerados)
+  - `README.md`, `docs/IA.md`, `docs/ETAPAS.md`
+
+### Como rodar e testar
+
+- Montar: `python3 tools/build.py` (aborta se algo parecido com chave aparecer no resultado).
+- Testes: `node tests/<nome>.test.js [arquivo.html]`. Sem argumento, usam o `index.html`.
+
+### Testes executados (Chromium sem GPU, 1100×650 e Pixel 7 emulado)
+
+- **`conversa.test.js`** (sem IA e com IA sem chave): 60 conversas, 473 turnos, sempre 3 opções. Resultado:
+  - 0 frases repetidas e 0 incoerências;
+  - 440 frases e 173 respostas diferentes, 16 assuntos;
+  - 24 conversas terminaram em convite ou ajuda;
+  - repetição entre conversas: 0. Tudo ok.
+- **`transito.test.js`:** tudo ok.
+  - Carro quebrado a 14 m: o de trás contorna pela contramão.
+  - 1 minuto de tráfego: 0 carros parados há mais de 20 s (máximo de 2 s).
+  - 218 semáforos, 14 luzes desenhadas perto do jogador.
+  - Num cruzamento, uma direção vermelha e outra verde.
+  - 96 leituras de carro parado no vermelho e 16 passando no verde.
+  - Na 1ª rodada, só havia 52 semáforos e nenhum perto da parada do teste: o critério foi ampliado (rua principal cruzando outra rua, ou cruzamento de 4 vias).
+- **`empresas.test.js`** (sem IA e com IA): 17 verificações, tudo ok.
+  - Lista as 4.021 empresas; 30 tipos, do mercadinho ao aeroporto.
+  - Funcionários do aeroporto = moradores que trabalham lá (28.297).
+  - Busca, filtros por setor e bairro e ordenações funcionam.
+  - Em 20 dias: 50 demissões por crise e 70 contratações por crescimento, todas coerentes.
+  - As notícias citam só fatos do dia.
+  - O save guarda tudo (ao recarregar, mesmos valores).
+  - No celular, sem rolagem lateral.
+  - Na 1ª rodada, o save "falhou" porque o teste chamava a virada de dia direto e deixava a hora negativa. O teste passou a usar `advanceTime`.
+- **`ai-real.test.js`** (5 chamadas reais ao Gemini): tudo ok.
+  - A conversa respondeu em 2,6 s com a persona.
+  - Injeção recusada.
+  - O Diretor usou só ids válidos.
+  - As notícias das empresas vieram do Gemini, 6 notas, todas validadas.
+  - A chave não aparece no registro nem no save.
+- **Teste de ponta a ponta da IA em `file://`, com a chave digitada no formulário e nunca impressa:**
+  - 🔑 falta a chave;
+  - ❌ chave inválida;
+  - 🟡 chave encontrada;
+  - ✅ IA funcionando (`gemini-3.5-flash-lite`, 518 ms).
+- **`ai.test.js`** (provedor simulado): 34 verificações, tudo ok.
+  - Na 1ª rodada, o teste do Diretor falhou: escolhia o 1º morador elegível, que depois de 30 dias simulados estava com o horário ocupado.
+  - O jogo recusou o convite corretamente. O teste passou a escolher um morador livre.
+- **`ride.test.js`, `p0.test.js`, `p1.test.js`, `regressao.test.js`:** tudo ok.
+- **Ferro-velho:** com R$ 250 e um empréstimo, o fiado do Seu Lourival compra o carro.
+- **Rolagem** (Pixel 7, toque real via CDP): a tela da IA rola até o fim. Na v18, ficava parada.
+- **Conferência visual** (Pixel 7): aba Empresas com notícias, filtros e cartões; detalhe com cargos e GPS.
+
+### Medições (`tests/perf.test.js`, Chromium sem GPU)
+
+| | v15 | v19 |
+|---|---|---|
+| Inicialização | 5,8 s | 6,3 s |
+| Quadros/s parado / andando | 3,2 / 3,4 | 3,0 / 3,2 |
+| Memória JS | 125 MB | 133 MB |
+| Draw calls | 143 | 146 |
+
+Os semáforos usam 2 malhas instanciadas (+2 draw calls). A virada de dia das empresas percorre 4.021 empresas em poucos milissegundos.
+
+### Limitações
+
+- Os semáforos não têm faixa de pedestre própria. Os pedestres não esperam o verde.
+- O "contornar" usa a contramão. Em rua estreita de mão única, o último recurso ainda é o carro sumir fora da vista.
+- O faturamento das empresas é uma estimativa fictícia por tipo e tamanho. O dinheiro que o jogador gasta numa loja ainda não entra no faturamento dela.
+- A árvore de conversa local é grande, mas finita. Depois de muitas conversas com a mesma pessoa, os assuntos se repetem (com frases diferentes enquanto houver variações).
+
+### Próximos passos
+
+- Ligar as compras do jogador ao faturamento da loja.
+- Pedestres respeitando os semáforos.
+- Investir em empresas e abrir o próprio negócio (P2).

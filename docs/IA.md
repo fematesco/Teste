@@ -17,13 +17,13 @@ Fluxo de cada pedido: tela/evento → contexto mínimo → fila e orçamento →
 
 ## Modelo e configuração
 
-- Modelo: `gemini-3.5-flash-lite` (o Flash-Lite estável mais recente, validado com saída estruturada em dezembro de 2026), com reserva `gemini-3.1-flash-lite`.
+- Modelo: `gemini-3.5-flash-lite` (o Flash-Lite estável mais recente, validado com saída estruturada em dezembro de 2026). Se o modelo não existir (404), o jogo tenta, em ordem, `gemini-3.1-flash-lite`, `gemini-flash-lite-latest` e `gemini-2.5-flash-lite`.
   - O `gemini-2.5-flash-lite` respondeu "não está mais disponível para usuários novos".
   - Medições com a chave fornecida: 0,9 s e cerca de 100 tokens de entrada e 110 de saída num pedido curto. Uma conversa real do jogo leva de 600 a 1.200 tokens de entrada.
 - Configuração em `src/ai/config.js` (`AI_CONFIG`):
-  - 20 chamadas por hora e 60 por dia;
+  - 40 chamadas por hora e 200 por dia (v19). O jogador escolhe 60, 200 ou 500 por dia no celular;
   - 2 chamadas ao mesmo tempo;
-  - tempo limite de 10 s, com 1 nova tentativa;
+  - tempo limite de 10 s, com 1 nova tentativa. A conversa usa 16 s e raciocínio "baixo" para respostas mais pensadas;
   - reserva diária de 6 chamadas para conversa e 4 para entrevista;
   - cache por tarefa + contexto + versão.
 - Ajustes do jogador (celular → Jogo → Inteligência artificial):
@@ -39,7 +39,7 @@ Os preços **não foram confirmados**: a página oficial de preços não pôde s
 
 - Preencha os preços por milhão de tokens em Jogo → Inteligência artificial, ou em `AI_CONFIG.price`. O painel passa a mostrar uma estimativa.
 - O jogo nunca promete custo zero.
-- No máximo, uma pessoa faz 60 chamadas por dia. Com cerca de 1.000 tokens de entrada e 150 de saída por chamada, isso dá 60 mil tokens de entrada e 9 mil de saída por dia.
+- No padrão, uma pessoa faz no máximo 200 chamadas por dia (ajustável para 60 ou 500). Com cerca de 1.000 tokens de entrada e 200 de saída por chamada, isso dá até 200 mil tokens de entrada e 40 mil de saída por dia.
 
 ## Segurança da chave
 
@@ -84,6 +84,8 @@ O Worker protege a chave assim:
 
 ## Falhas
 
+O celular (Jogo → Inteligência artificial) mostra o estado em português no topo: ✅ IA funcionando (modelo e tempo), ❌ com o motivo (chave inválida, sem internet, limite, modelo indisponível, resposta cortada…), 🔑 falta a chave, 🔒 página pública sem Worker, 🟡 chave encontrada (aperte Testar). O botão **Testar** faz 1 chamada real, mesmo com o limite do dia esgotado.
+
 | Situação | O que acontece |
 |---|---|
 | Sem rede, sem chave ou IA desligada | Modo local, sem tentar a API |
@@ -104,11 +106,17 @@ Quando a rede volta, o acúmulo não é enviado: tarefas automáticas com mais d
 - Ações sem consentimento só viram botões. Nada muda até o jogador tocar.
 - Texto vindo da IA:
   - é exibido como texto (`textContent` ou escapado), nunca como HTML;
-  - não pode ter número que não esteja nos fatos (jornal, diretor e biografia).
+  - não pode ter número que não esteja nos fatos (jornal, diretor, biografia e notícias das empresas);
+  - nas notícias das empresas, cada nota cita os ids dos fatos do dia, e o nome da empresa tem de ser o dos fatos;
+  - na conversa, fala que repete literalmente uma das últimas falas do morador é recusada (vai para o modo local).
 - A fala do jogador vai num campo próprio e é tratada como diálogo, nunca como instrução.
+
+## Tarefas de IA
+
+`dialogo` (conversa, com 3 respostas sugeridas), `diretor`, `autonomia`, `jornal`, `empresas` (notícias das empresas, v19), `entrevista`, `bio`, `ping` (botão Testar). Todas têm equivalente local.
 
 ## Rollback
 
 - **Voltar para a versão sem IA:** use `vida-na-ilha-sem-ia.html`, ou desligue em Jogo → Inteligência artificial. Os saves continuam valendo nos dois.
-- **Voltar o código:** `git revert` do commit da etapa, ou abra a versão anterior pelo link do commit da v17 (`f90c66c`). As partes novas do save (`elog`, `chat`, `diretor`, `autonomia`, `jornal`, `conquistas`, `bio`, `fora`) são ignoradas por versões antigas, sem erro.
+- **Voltar o código:** `git revert` do commit da etapa, ou abra a versão anterior pelo link do commit da v17 (`f90c66c`). As partes novas do save (`elog`, `chat`, `diretor`, `autonomia`, `jornal`, `conquistas`, `bio`, `fora` e, na v19, `empresas`) são ignoradas por versões antigas, sem erro.
 - **Apagar dados da IA do navegador:** `localStorage` com as chaves `vida_ai_key`, `vida_ai_use`, `vida_ai_cache` e `vida_ai_pref`.

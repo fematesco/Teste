@@ -198,9 +198,10 @@ function appView(id, btn, acts) {
   }
   case 'empresas': {
    let S = EVQ.story
+   h += '<button onclick="event.stopPropagation();vTab=\'empresas\';vidaTabs()">🏢 Ver todas as ' + POP.En.toLocaleString('pt-BR') + ' empresas da Ilha (faturamento, vagas e notícias)</button>'
    if (S.mec === 'inaugurada') h += '<div class=card>🔧 <b>' + aiEsc(mecShopName()) + '</b><br><small>sociedade com ' + aiEsc(popName(S.mecR).first) + (S.lucro ? ' · já rendeu ' + money(S.lucro) : '') + '</small></div>'
    let by = new Map(); for (let r of Object.keys(VIDA.rel).map(Number)) { let e = POP.rJob[r]; if (e >= 0) { if (!by.has(e)) by.set(e, []); by.get(e).push(r) } }
-   if (by.size) h += '<h4>Onde seus contatos trabalham</h4>' + [...by].slice(0, 10).map(([e, l]) => '<div class=card><b>' + aiEsc(placeName(POP.empP[e])) + '</b><br><small>' + l.map(r => aiEsc(popName(r).first)).join(', ') + ' · vagas ocupadas ' + POP.empUsed[e] + '/' + POP.empCap[e] + '</small></div>').join('')
+   if (by.size) h += '<h4>Onde seus contatos trabalham</h4>' + [...by].slice(0, 10).map(([e, l]) => '<div class=card><b>' + aiEsc(placeName(POP.empP[e])) + '</b><br><small>' + l.map(r => aiEsc(popName(r).first)).join(', ') + ' · vagas ocupadas ' + POP.empUsed[e] + '/' + POP.empCap[e] + (typeof empChg === 'function' && EMP.on ? ' · faturamento ' + empPct(empChg(e, 7)) + ' na semana' : '') + '</small></div>').join('')
    else h += '<p>Conheça pessoas para saber como estão as empresas da Ilha.</p>'
    break
   }

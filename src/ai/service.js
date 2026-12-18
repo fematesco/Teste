@@ -65,7 +65,7 @@ function aiRun(task, ctx, opt) {
   let d = null; try { d = T.offline(ctx) } catch (e) { console.error(e) }
   return {data: d, src: 'local', why}
  }
- let can = aiCanCall(task); if (!can.ok) return Promise.resolve(local(can.why))
+ let can = aiCanCall(task); if (!can.ok && !(opt.force && AI_CONFIG.enabled && aiProvider())) return Promise.resolve(local(can.why))   // force: botão Testar
  let ck = T.cacheKey ? task + ':' + aiHash(JSON.stringify(T.cacheKey(ctx))) + ':' + AI_CONFIG.version : null
  if (ck) { let c = aiCacheGet(ck); if (c !== undefined) { let v = aiCheck(T, c, ctx); if (v) { AI.m.cache++; return Promise.resolve({data: v, src: 'cache'}) } } }
  if (ck && AI.inflight.has(ck)) return AI.inflight.get(ck)
@@ -90,12 +90,28 @@ function aiPump() {
  }
 }
 function aiErrKind(e) { return e && e.status ? 'http' + e.status : e && e.name === 'AbortError' ? 'timeout' : e && e.kind || 'rede' }
+// explicação em português do último erro, para o jogador entender o que fazer
+function aiErrHuman(e) {
+ if (!e) return 'erro desconhecido'
+ let d = (e.detail || '').toLowerCase()
+ if (e.name === 'AbortError') return 'a IA demorou demais para responder (tempo esgotado)'
+ if (e.auth || /api_key_invalid|api key not valid/.test(d)) return 'chave inválida: confira se copiou a chave inteira, sem espaços'
+ if (e.status === 403) return 'chave sem permissão para o Gemini (crie a chave no Google AI Studio)'
+ if (e.status === 401) return e.message === 'sem chave' ? 'nenhuma chave guardada' : 'chave recusada (401)'
+ if (e.status === 429) return 'limite de uso da sua chave atingido: tente de novo mais tarde'
+ if (e.status === 404) return 'modelo indisponível para esta chave'
+ if (e.status === 400) return 'pedido recusado pela API (400)' + (e.detail ? ': ' + e.detail.slice(0, 90) : '')
+ if (e.status >= 500) return 'servidor da IA instável (' + e.status + '): tente de novo'
+ if (e.kind === 'json') return 'a IA respondeu num formato inválido'
+ if (e.kind === 'validacao') return 'a resposta da IA foi recusada pela checagem de fatos'
+ return 'sem conexão com a IA (internet ou bloqueio do navegador)'
+}
 async function aiCall(j) {
  let T = AI_TASKS[j.task], P = aiProvider(), t0 = AI.now(), tries = 0, err = null
- let req = {task: j.task, model: AI_CONFIG.model, system: T.system(j.ctx), user: JSON.stringify(T.user(j.ctx)), schema: T.schema, maxOut: T.maxOut || 400}
+ let req = {task: j.task, model: AI_CONFIG.model, system: T.system(j.ctx), user: JSON.stringify(T.user(j.ctx)), schema: T.schema, maxOut: T.maxOut || 400, think: T.think || 'minimal'}
  while (tries <= AI_CONFIG.retries) {
   if (j.opt.signal && j.opt.signal.aborted) return {data: null, src: 'local', why: 'cancelado', cancelled: true}
-  let ac = new AbortController(), to = setTimeout(() => ac.abort(), AI_CONFIG.timeoutMs)
+  let ac = new AbortController(), to = setTimeout(() => ac.abort(), T.timeoutMs || AI_CONFIG.timeoutMs)
   if (j.opt.signal) j.opt.signal.addEventListener('abort', () => ac.abort(), {once: true})
   aiUseAdd(); AI.m.calls++
   try {
@@ -107,17 +123,17 @@ async function aiCall(j) {
    let ms = AI.now() - t0, u = r.usage || {}
    AI.m.ok++; AI.m.ms += ms; AI.m.tin += u.in | 0; AI.m.tout += u.out | 0
    aiLog({task: j.task, ms, tin: u.in | 0, tout: u.out | 0, ok: 1, model: r.model || req.model})
-   AI.br.fails = 0
+   AI.br.fails = 0; AI.last = {ok: true, model: r.model || req.model, ms, at: Date.now(), task: j.task}
    if (j.ck) aiCachePut(j.ck, data)
    return {data: v, src: 'gemini'}
   } catch (e) {
    clearTimeout(to)
    if (j.opt.signal && j.opt.signal.aborted) return {data: null, src: 'local', why: 'cancelado', cancelled: true}
-   err = e; let k = aiErrKind(e); AI.m.err[k] = (AI.m.err[k] || 0) + 1
+   err = e; let k = aiErrKind(e); AI.m.err[k] = (AI.m.err[k] || 0) + 1; AI.last = {ok: false, why: aiErrHuman(e), at: Date.now(), task: j.task}
    aiLog({task: j.task, ms: AI.now() - t0, ok: 0, err: k})
-   if (e.status === 401 || e.status === 403) { AI.br.auth = true; AI.br.why = 'chave recusada (' + e.status + ')'; break }
+   if (e.status === 401 || e.status === 403 || e.auth) { AI.br.auth = true; AI.br.why = aiErrHuman(e); break }
    if (e.status === 429) { let ra = Math.min(3600, e.retryAfter || 60); AI.br.until = AI.now() + ra * 1000; AI.br.why = 'limite da API (429)'; break }
-   if (e.status === 404 && AI_CONFIG.fallbackModels.length && req.model === AI_CONFIG.model) { req.model = AI_CONFIG.fallbackModels[0]; continue }
+   if (e.status === 404) { (j.tried = j.tried || []).push(req.model); let nx = [AI_CONFIG.model].concat(AI_CONFIG.fallbackModels).find(m => !j.tried.includes(m)); if (nx) { req.model = nx; continue } }
    if (k === 'json' || k === 'validacao' || (e.status && e.status < 500)) break
    tries++
    if (tries <= AI_CONFIG.retries) await new Promise(r => setTimeout(r, 600 * Math.pow(2, tries)))

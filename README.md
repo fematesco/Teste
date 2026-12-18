@@ -2,6 +2,13 @@
 
 Jogo de gerenciamento de vida em mundo aberto (Three.js) na Ilha do Governador, Rio de Janeiro, com ruas e prédios do OpenStreetMap. Abra `index.html` no navegador.
 
+## Versão 13: celular sem rolagem
+
+- O celular agora ocupa a tela em duas colunas: todos os menus ficam fixos à esquerda (com ícones; no celular deitado, em duas colunas) e os detalhes abrem à direita.
+- Cada parte de uma aba (resumo, vagas, anúncios, lojas, dívidas…) vira uma sub-aba no topo, e só ela aparece.
+- Os cartões ficam lado a lado em grade, e as listas compridas (destinos do GPS, vagas, cursos, imóveis, contatos) viram páginas do tamanho da tela, com ◀ ▶, em vez de rolar.
+- As perguntas com muitas opções (como o financiamento) mostram as opções em colunas.
+
 ## Versão 12: bicicleta, conversas e nada some
 
 - **Bicicleta desde o começo**: a vida começa pedalando (22 km/h; segurando para correr, 32 km/h). Tecla **B** ou o botão 🚲 para descer e subir. Ela fica exatamente onde você a deixou, aparece no minimapa e no GPS ("Minha bicicleta"). Se você entra em casa, no carro ou no ônibus, ela fica estacionada no lugar; ao sair de casa, você pega a bicicleta de novo. Pedalar gasta calorias e o GPS calcula o tempo de bike.

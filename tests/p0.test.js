@@ -19,6 +19,7 @@ const skip = (p, m, sl) => p.evaluate(([m, sl]) => new Promise(res => vidaSkip(m
 ;(async () => {
  const b = await chromium.launch({args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']})
  const p = await b.newPage({viewport: {width: 1100, height: 650}})
+ await p.addInitScript(() => Object.defineProperty(window, 'AI_LOCAL', {value: null, writable: false}))   // testes nunca usam a chave real
  const errs = []
  p.on('pageerror', e => errs.push(e.message))
  await p.goto(URL, {timeout: 120000, waitUntil: 'domcontentloaded'})

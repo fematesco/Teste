@@ -1,0 +1,17 @@
+# Proxy da IA do Vida na Ilha. Antes de publicar:
+#   wrangler secret put GEMINI_API_KEY
+#   wrangler secret put SESSION_SECRET
+name = "vida-ilha-ia"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://SEU-USUARIO.github.io,https://raw.githack.com"
+MAX_HOUR = "20"
+MAX_DAY = "60"
+GLOBAL_DAY = "2000"
+
+# Recomendado: limites que valem entre instâncias
+# [[kv_namespaces]]
+# binding = "RL"
+# id = "COLE_O_ID_DO_KV"

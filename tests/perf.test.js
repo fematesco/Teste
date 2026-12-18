@@ -9,6 +9,7 @@ const FILES = {'v15 (referência)': '../src/base/vida-v15.html', 'atual': '../in
 
 async function measure(b, file) {
  const p = await b.newPage({viewport: {width: 1100, height: 650}})
+ await p.addInitScript(() => Object.defineProperty(window, 'AI_LOCAL', {value: null, writable: false}))   // testes nunca usam a chave real
  const t0 = Date.now()
  await p.goto('file://' + path.resolve(__dirname, file), {timeout: 150000, waitUntil: 'domcontentloaded'})
  await p.waitForFunction(() => window.ready, null, {timeout: 150000})

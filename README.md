@@ -4,14 +4,66 @@ Jogo de gerenciamento de vida em mundo aberto (Three.js) na Ilha do Governador, 
 
 ## Como jogar, montar e testar
 
+- **Duas versões:** `index.html` é a versão principal, **com IA** (Gemini; sem chave ela cai no modo local). `vida-na-ilha-sem-ia.html` é a referência **sem IA** para compartilhar: o mesmo jogo, tudo no modo local. Instalação da IA, custo, segurança e rollback: `docs/IA.md`.
 - **Jogar:** abra `index.html` num navegador (Chrome, Edge, Firefox ou Safari). Para os retratos e ícones aparecerem, a pasta `assets/` precisa estar ao lado do `index.html`. Funciona do próprio computador, sem servidor, e também pelo GitHub Pages (todos os caminhos são relativos).
-- **Montar:** `python3 tools/build.py` gera o `index.html` a partir da release de referência `src/base/vida-v15.html` e dos módulos de `src/`. O mesmo `src/` gera sempre o mesmo arquivo.
+- **Montar:** `python3 tools/build.py` gera o `index.html` e o `vida-na-ilha-sem-ia.html` a partir da release de referência `src/base/vida-v15.html` e dos módulos de `src/`. O mesmo `src/` gera sempre o mesmo arquivo.
 - **Testar** (Node.js com Playwright e Chromium):
   - `node tests/regressao.test.js`: nova partida, andar, dirigir, trabalhar, comprar comida, celular, dormir, salvar e carregar, no computador e no celular (390 px).
   - `node tests/p0.test.js`: relógio, extrato, salvamentos, eventos e sprites.
   - `node tests/p1.test.js`: moradores, memórias, agenda, acontecimentos e a fatia de 7 dias (duas escolhas).
+  - `node tests/ride.test.js`: ônibus e táxi de verdade (esperar, subir, ver o trajeto, descer, taxímetro).
+  - `node tests/ai.test.js`: testes de aceitação da IA com provedor simulado (memória, Diretor, jornal, autonomia, entrevistas, falhas da API, 100 dias, celular, build sem chave).
+  - `node tests/ai-real.test.js`: 4 chamadas reais ao Gemini (só roda com `ai.config.local.js`).
   - `node tests/perf.test.js`: compara o desempenho com a v15.
 - **Documentos:** `docs/ETAPAS.md` traz o relatório de cada etapa do plano de evolução; `docs/AUDITORIA.md`, a auditoria do código; `assets/CREDITS.md`, os créditos da arte.
+
+## Versão 18: Ilha Viva AI e viagem de verdade
+
+Voltar à Ilha depois de um tempo e descobrir o que aconteceu com as pessoas que você conheceu.
+
+- **Ônibus de verdade:**
+  - no ponto, o ônibus da linha vem pela rua e para;
+  - você sobe e paga (com bilhete único);
+  - você assiste ao trajeto: o ônibus anda na faixa, respeita o limite, freia nas curvas e para em cada ponto;
+  - ao chegar, você desce no ponto. Dá para pedir parada (🔔), acelerar a viagem (3x) ou pular até o destino;
+  - o painel mostra a linha, a velocidade, o próximo ponto e quanto falta.
+- **Táxi:**
+  - botão 🚕 TÁXI (ou a opção "Táxi" no "Como ir"): você espera, e o primeiro táxi que passa encosta;
+  - você entra e escolhe o destino tocando numa rua do mapa, com o preço estimado no botão;
+  - o taxímetro cobra bandeirada de R$ 5,80 e R$ 0,32 a cada 100 m, e o valor aparece ao vivo;
+  - o taxista é um morador (taxista ou motorista de aplicativo) e dá para conversar com ele no caminho;
+  - se o dinheiro acaba, ele encosta.
+- **Conversa livre com moradores** ("💬 Conversar livremente"):
+  - escreva o que quiser;
+  - a pessoa responde do jeito dela, lembra do que vocês viveram, pode recusar, perguntar ou propor um encontro (que vira botão);
+  - o segredo dela só aparece com confiança alta;
+  - o painel mostra retrato, profissão, humor, amizade, confiança e o histórico.
+- **IlhaChat** (💬 no celular):
+  - conversas com retrato, mensagens não lidas, hora do jogo e grupo do trabalho;
+  - os moradores escrevem quando acontece algo de verdade e respondem depois se estiverem dormindo ou trabalhando;
+  - convites com aceitar, recusar ou propor outro horário.
+- **Diretor de Vida:** todo dia, olha a vida real da Ilha e propõe até 2 acontecimentos coerentes, conferidos pelo jogo:
+  - indicação para vaga real;
+  - convite;
+  - pedido de ajuda;
+  - mutirão no bairro.
+- **Moradores com vida própria:** trocam de emprego (as vagas da empresa batem), estudam, namoram, se mudam, se aposentam, vendem o carro, e a oficina do sócio contrata. Tudo vira fato, aparece no jornal e no mural, e quem você conhece conta no IlhaChat.
+- **Jornal da Ilha** (Apps → Jornal):
+  - uma edição por dia, só com fatos que aconteceram, cada nota com o número do fato;
+  - **Rádio** lê as notícias com a voz do aparelho;
+  - **Mural** mostra os posts dos moradores.
+- **Entrevistas de emprego:**
+  - a recrutadora faz perguntas sobre a vaga e você responde por escrito;
+  - nota = 50% qualificação + 30% experiência + 20% entrevista;
+  - requisito obrigatório não se vence com conversa.
+- **Apps:** Jornal, Rádio, Mural, Vagas, Negociar (aumento de até 6%, conforme seu desempenho), Diário (capítulos da semana), Educação, Família, Empresas, Passeios, Restaurantes, Comunidade, Recordações, Conquistas e Novidades.
+- **Conquistas que valem algo:**
+  - passagem 20% mais barata;
+  - desconto no táxi;
+  - mais alívio do estresse;
+  - mais pontos nas entrevistas;
+  - moradores que já te recebem com mais confiança.
+- **Enquanto você esteve fora:** ao voltar depois de horas, seus contatos seguiram a vida, e um resumo mostra o que mudou.
 
 ## Versão 17 (etapa P1): a Ilha viva
 

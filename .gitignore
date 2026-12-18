@@ -1,2 +1,5 @@
 tests/out/
 node_modules/
+ai.config.local.js
+*.local.js
+.env

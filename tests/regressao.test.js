@@ -9,6 +9,7 @@ const ok = (c, msg, extra) => { console.log((c ? 'ok   ' : 'FALHA') + ' ' + msg 
 
 async function run(b, label, ctxOpts) {
  const ctx = await b.newContext(ctxOpts), p = await ctx.newPage(), errs = []
+ await p.addInitScript(() => Object.defineProperty(window, 'AI_LOCAL', {value: null, writable: false}))   // testes nunca usam a chave real
  p.on('pageerror', e => errs.push(e.message))
  const t0 = Date.now()
  await p.goto(URL, {timeout: 150000, waitUntil: 'domcontentloaded'})

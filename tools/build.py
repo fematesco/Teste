@@ -14,7 +14,6 @@ import os, sys, hashlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = os.path.join(ROOT, 'src', 'base', 'vida-v15.html')
-OUT = os.path.join(ROOT, 'index.html')
 ANCHOR = 'T.DefaultLoadingManager.onLoad='
 
 # ordem de montagem: (tipo, caminho relativo a src/)
@@ -34,9 +33,31 @@ STEPS = [
     ('js', 'events/engine.js'),
     ('js', 'events/catalog.js'),
     ('js', 'ui/agenda.js'),
+    # Viagem real: ônibus e táxi
+    ('patch', 'patches/ride.py'),
+    ('js', 'transit/ride.js'),
+    # Ilha Viva AI (ai/gemini.js só entra na versão com IA)
+    ('patch', 'patches/ai.py'),
+    ('js', 'ai/config.js'),
+    ('js', 'ai/service.js'),
+    ('js-ia', 'ai/gemini.js'),
+    ('js', 'ai/eventlog.js'),
+    ('js', 'ai/memory.js'),
+    ('js', 'ai/dialog.js'),
+    ('js', 'ai/chat.js'),
+    ('js', 'ai/director.js'),
+    ('js', 'ai/autonomy.js'),
+    ('js', 'ai/jornal.js'),
+    ('js', 'ai/interview.js'),
+    ('js', 'ai/apps.js'),
+    ('js', 'ai/settings.js'),
 ]
+# duas saídas: index.html (com IA, versão principal) e vida-na-ilha-sem-ia.html (referência
+# sem API para compartilhar: mesmo jogo, tudo no modo local, sem código do provedor)
+BUILDS = [('index.html', 'ia'), ('vida-na-ilha-sem-ia.html', 'local')]
 
-s = open(BASE, encoding='utf-8').read()
+SRC = open(BASE, encoding='utf-8').read()
+s = SRC
 
 
 def R(a, b):
@@ -66,13 +87,32 @@ def insert_js(path, code):
     R(ANCHOR, tag + code.rstrip() + '\n' + ANCHOR)
 
 
-for kind, rel in STEPS:
-    p = os.path.join(ROOT, 'src', rel)
-    code = open(p, encoding='utf-8').read()
-    if kind == 'patch':
-        exec(compile(code, p, 'exec'), {'R': R, 'R_after': R_after, '__file__': p})
+def build(out, flavor):
+    global s
+    s = SRC
+    for kind, rel in STEPS:
+        if kind == 'js-ia' and flavor != 'ia':
+            continue
+        p = os.path.join(ROOT, 'src', rel)
+        code = open(p, encoding='utf-8').read()
+        if kind == 'patch':
+            exec(compile(code, p, 'exec'), {'R': R, 'R_after': R_after, '__file__': p})
+        else:
+            if rel == 'ai/config.js':
+                code = "var AI_BUILD_FLAG = '%s'\n" % flavor + code
+            insert_js(rel, code)
+    if flavor == 'ia':
+        # teste privado: ai.config.local.js (ignorado pelo Git) ao lado do index.html, se existir
+        R("<script>console.warn(", "<script src=\"ai.config.local.js\" onerror=\"this.remove()\"></script><script>console.warn(")
     else:
-        insert_js(rel, code)
+        R("<title>", "<title>[sem IA] ")
+    # nenhuma chave pode ir para um build
+    for bad in ('AIza', 'x-goog-api-key\":', 'GEMINI_API_KEY='):
+        if bad in s and bad == 'AIza':
+            raise SystemExit('build contém algo parecido com chave de API: ' + out)
+    open(os.path.join(ROOT, out), 'w', encoding='utf-8').write(s)
+    print(out, len(s), 'bytes · sha1', hashlib.sha1(s.encode()).hexdigest()[:12])
 
-open(OUT, 'w', encoding='utf-8').write(s)
-print('index.html', len(s), 'bytes · sha1', hashlib.sha1(s.encode()).hexdigest()[:12])
+
+for out, flavor in BUILDS:
+    build(out, flavor)

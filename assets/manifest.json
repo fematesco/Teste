@@ -1,0 +1,356 @@
+{
+  "formatVersion": 1,
+  "description": "Sprites originais para Vida na Ilha; arte 2D, IDs propostos, sem associação a NPCs reais.",
+  "items": {
+    "groceries": {
+      "src": "assets/sprites/items/groceries.png",
+      "label": "Compras de mercado",
+      "width": 384,
+      "height": 384,
+      "atlasRect": {
+        "x": 0,
+        "y": 0,
+        "w": 315,
+        "h": 317
+      }
+    },
+    "water_bottle": {
+      "src": "assets/sprites/items/water_bottle.png",
+      "label": "Garrafa de água",
+      "width": 384,
+      "height": 384,
+      "atlasRect": {
+        "x": 315,
+        "y": 0,
+        "w": 307,
+        "h": 317
+      }
+    },
+    "meal_plate": {
+      "src": "assets/sprites/items/meal_plate.png",
+      "label": "Prato feito",
+      "width": 384,
+      "height": 384,
+      "atlasRect": {
+        "x": 622,
+        "y": 0,
+        "w": 328,
+        "h": 317
+      }
+    },
+    "coffee_mug": {
+      "src": "assets/sprites/items/coffee_mug.png",
+      "label": "Caneca de café",
+      "width": 384,
+      "height": 384,
+      "atlasRect": {
+        "x": 950,
+        "y": 0,
+        "w": 304,
+        "h": 317
+      }
+    },
+    "toolbox": {
+      "src": "assets/sprites/items/toolbox.png",
+      "label": "Caixa de ferramentas",
+      "width": 384,
+      "height": 384,
+      "atlasRect": {
+        "x": 0,
+        "y": 317,
+        "w": 315,
+        "h": 304
+      }
+    },
+    "delivery_box": {
+      "src": "assets/sprites/items/delivery_box.png",
+      "label": "Caixa de entrega",
+      "width": 384,
+      "height": 384,
+      "atlasRect": {
+        "x": 315,
+        "y": 317,
+        "w": 307,
+        "h": 304
+      }
+    },
+    "potted_plant": {
+      "src": "assets/sprites/items/potted_plant.png",
+      "label": "Planta em vaso",
+      "width": 384,
+      "height": 384,
+      "atlasRect": {
+        "x": 622,
+        "y": 317,
+        "w": 328,
+        "h": 304
+      }
+    },
+    "bike_helmet": {
+      "src": "assets/sprites/items/bike_helmet.png",
+      "label": "Capacete de bicicleta",
+      "width": 384,
+      "height": 384,
+      "atlasRect": {
+        "x": 950,
+        "y": 317,
+        "w": 304,
+        "h": 304
+      }
+    },
+    "laptop": {
+      "src": "assets/sprites/items/laptop.png",
+      "label": "Notebook",
+      "width": 384,
+      "height": 384,
+      "atlasRect": {
+        "x": 0,
+        "y": 621,
+        "w": 315,
+        "h": 314
+      }
+    },
+    "textbooks": {
+      "src": "assets/sprites/items/textbooks.png",
+      "label": "Livros de estudo",
+      "width": 384,
+      "height": 384,
+      "atlasRect": {
+        "x": 315,
+        "y": 621,
+        "w": 307,
+        "h": 314
+      }
+    },
+    "house_key": {
+      "src": "assets/sprites/items/house_key.png",
+      "label": "Chave de casa",
+      "width": 384,
+      "height": 384,
+      "atlasRect": {
+        "x": 622,
+        "y": 621,
+        "w": 328,
+        "h": 314
+      }
+    },
+    "wallet": {
+      "src": "assets/sprites/items/wallet.png",
+      "label": "Carteira",
+      "width": 384,
+      "height": 384,
+      "atlasRect": {
+        "x": 950,
+        "y": 621,
+        "w": 304,
+        "h": 314
+      }
+    },
+    "football": {
+      "src": "assets/sprites/items/football.png",
+      "label": "Bola de futebol",
+      "width": 384,
+      "height": 384,
+      "atlasRect": {
+        "x": 0,
+        "y": 935,
+        "w": 315,
+        "h": 319
+      }
+    },
+    "fishing_kit": {
+      "src": "assets/sprites/items/fishing_kit.png",
+      "label": "Kit de pesca",
+      "width": 384,
+      "height": 384,
+      "atlasRect": {
+        "x": 315,
+        "y": 935,
+        "w": 307,
+        "h": 319
+      }
+    },
+    "pet_leash": {
+      "src": "assets/sprites/items/pet_leash.png",
+      "label": "Coleira e guia",
+      "width": 384,
+      "height": 384,
+      "atlasRect": {
+        "x": 622,
+        "y": 935,
+        "w": 328,
+        "h": 319
+      }
+    },
+    "gift_box": {
+      "src": "assets/sprites/items/gift_box.png",
+      "label": "Presente",
+      "width": 384,
+      "height": 384,
+      "atlasRect": {
+        "x": 950,
+        "y": 935,
+        "w": 304,
+        "h": 319
+      }
+    }
+  },
+  "portraits": {
+    "student_f": {
+      "src": "assets/sprites/portraits/student_f.png",
+      "label": "Estudante",
+      "width": 448,
+      "height": 448,
+      "atlasRect": {
+        "x": 0,
+        "y": 0,
+        "w": 362,
+        "h": 362
+      }
+    },
+    "mechanic_m": {
+      "src": "assets/sprites/portraits/mechanic_m.png",
+      "label": "Mecânico",
+      "width": 448,
+      "height": 448,
+      "atlasRect": {
+        "x": 362,
+        "y": 0,
+        "w": 362,
+        "h": 362
+      }
+    },
+    "shopkeeper_f": {
+      "src": "assets/sprites/portraits/shopkeeper_f.png",
+      "label": "Comerciante",
+      "width": 448,
+      "height": 448,
+      "atlasRect": {
+        "x": 724,
+        "y": 0,
+        "w": 362,
+        "h": 362
+      }
+    },
+    "office_worker_m": {
+      "src": "assets/sprites/portraits/office_worker_m.png",
+      "label": "Trabalhador de escritório",
+      "width": 448,
+      "height": 448,
+      "atlasRect": {
+        "x": 1086,
+        "y": 0,
+        "w": 362,
+        "h": 362
+      }
+    },
+    "bus_driver_f": {
+      "src": "assets/sprites/portraits/bus_driver_f.png",
+      "label": "Motorista de ônibus",
+      "width": 448,
+      "height": 448,
+      "atlasRect": {
+        "x": 0,
+        "y": 362,
+        "w": 362,
+        "h": 361
+      }
+    },
+    "fisherman_m": {
+      "src": "assets/sprites/portraits/fisherman_m.png",
+      "label": "Pescador",
+      "width": 448,
+      "height": 448,
+      "atlasRect": {
+        "x": 362,
+        "y": 362,
+        "w": 362,
+        "h": 361
+      }
+    },
+    "athlete_f": {
+      "src": "assets/sprites/portraits/athlete_f.png",
+      "label": "Atleta",
+      "width": 448,
+      "height": 448,
+      "atlasRect": {
+        "x": 724,
+        "y": 362,
+        "w": 362,
+        "h": 361
+      }
+    },
+    "retiree_m": {
+      "src": "assets/sprites/portraits/retiree_m.png",
+      "label": "Aposentado",
+      "width": 448,
+      "height": 448,
+      "atlasRect": {
+        "x": 1086,
+        "y": 362,
+        "w": 362,
+        "h": 361
+      }
+    },
+    "manager_f": {
+      "src": "assets/sprites/portraits/manager_f.png",
+      "label": "Gestora",
+      "width": 448,
+      "height": 448,
+      "atlasRect": {
+        "x": 0,
+        "y": 723,
+        "w": 362,
+        "h": 363
+      }
+    },
+    "cook_m": {
+      "src": "assets/sprites/portraits/cook_m.png",
+      "label": "Cozinheiro",
+      "width": 448,
+      "height": 448,
+      "atlasRect": {
+        "x": 362,
+        "y": 723,
+        "w": 362,
+        "h": 363
+      }
+    },
+    "courier_m": {
+      "src": "assets/sprites/portraits/courier_m.png",
+      "label": "Entregador",
+      "width": 448,
+      "height": 448,
+      "atlasRect": {
+        "x": 724,
+        "y": 723,
+        "w": 362,
+        "h": 363
+      }
+    },
+    "health_worker_f": {
+      "src": "assets/sprites/portraits/health_worker_f.png",
+      "label": "Profissional de saúde",
+      "width": 448,
+      "height": 448,
+      "atlasRect": {
+        "x": 1086,
+        "y": 723,
+        "w": 362,
+        "h": 363
+      }
+    }
+  },
+  "atlases": {
+    "items": {
+      "src": "assets/atlases/items.png",
+      "width": 1254,
+      "height": 1254
+    },
+    "portraits": {
+      "src": "assets/atlases/portraits.png",
+      "width": 1448,
+      "height": 1086
+    }
+  }
+}

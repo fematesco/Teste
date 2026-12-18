@@ -2,6 +2,36 @@
 
 Jogo de gerenciamento de vida em mundo aberto (Three.js) na Ilha do Governador, Rio de Janeiro, com ruas e prédios do OpenStreetMap. Abra `index.html` no navegador.
 
+## Como jogar, montar e testar
+
+- **Jogar:** abra `index.html` num navegador (Chrome, Edge, Firefox ou Safari). Para os retratos e ícones aparecerem, a pasta `assets/` precisa estar ao lado do `index.html`. Funciona do próprio computador, sem servidor, e também pelo GitHub Pages (todos os caminhos são relativos).
+- **Montar:** `python3 tools/build.py` gera o `index.html` a partir da release de referência `src/base/vida-v15.html` e dos módulos de `src/`. O mesmo `src/` gera sempre o mesmo arquivo.
+- **Testar** (Node.js com Playwright e Chromium):
+  - `node tests/regressao.test.js`: nova partida, andar, dirigir, trabalhar, comprar comida, celular, dormir, salvar e carregar, no computador e no celular (390 px).
+  - `node tests/p0.test.js`: relógio, extrato, salvamentos, eventos e sprites.
+  - `node tests/perf.test.js`: compara o desempenho com a v15.
+- **Documentos:** `docs/ETAPAS.md` traz o relatório de cada etapa do plano de evolução; `docs/AUDITORIA.md`, a auditoria do código; `assets/CREDITS.md`, os créditos da arte.
+
+## Versão 16 (etapa P0): fundação
+
+Esta etapa não muda o jeito de jogar. Ela deixa o jogo pronto para crescer sem perder nada.
+
+- **Retratos e ícones:** a arte original do pacote de recursos visuais (16 itens e 12 retratos) já aparece no jogo:
+  - cada contato tem um retrato fixo, escolhido pela idade, pelo gênero e pelo trabalho, que também aparece quando a pessoa fala com você;
+  - bicos, cursos, imóveis, destinos do GPS, lugares de diversão e o banco ganharam ícones;
+  - as perguntas (mercado, oficina, banco…) mostram a ilustração do assunto;
+  - se uma imagem não carregar, aparece um ícone simples no lugar.
+- **Extrato no Banco:** todo real que entra ou sai fica registrado com dia, hora e categoria: salário, bicos, contas, alimentação, ônibus, carro, oficina, imóveis, estudo, lazer, presentes, empréstimos, juros. CELULAR → Banco → Extrato mostra o resumo da semana, os últimos lançamentos e a conferência do saldo ("Saldo conferido ✓").
+- **Aba Jogo no celular (⚙️):**
+  - salvar agora;
+  - exportar a partida para um arquivo, ou copiá-la como texto;
+  - importar um arquivo ou um texto colado;
+  - restaurar o backup automático, guardado a cada virada de dia.
+- **Salvamentos mais seguros:**
+  - saves antigos são atualizados para o formato novo sem perder dinheiro, casa, emprego, carro, família e contatos;
+  - um save com problema não é mais apagado em silêncio: o jogo avisa, guarda o arquivo e usa o backup.
+- **Um relógio só:** andar na rua, dormir, trabalhar pulando o tempo e andar de ônibus passam pela mesma virada de meia-noite. As contas de domingo são cobradas uma única vez, e o resultado é o mesmo pelos dois caminhos.
+
 ## Versão 15: ônibus, estresse e diversão
 
 - **Rede de ônibus:** 14 linhas (901 a 914) cobrem a Ilha inteira: Bica, Cocotá, Cacuia, Ribeira, Zumbi, Pitangueiras, Bandeira, Jardim Guanabara, Portuguesa, Ilha Plaza, Dendê, Tauá, Moneró, Bancários, Freguesia e o Galeão. São mais de 120 pontos com abrigo, placa e banco, e os ônibus que você vê na rua rodam as mesmas linhas e horários.

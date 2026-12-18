@@ -4798,10 +4798,9 @@ function popGone(o){
 function popClear(){if(!POP)return;POP.active.clear();POP.firstPass=true}
 // ---------- relógio ----------
 function popClock(dt){
- CLK.min+=dt*(typeof clkRate==='function'?clkRate():CLK.scale)/60
+ advanceTime(dt*(typeof clkRate==='function'?clkRate():CLK.scale)/60,'rua')
  // salva sozinho a cada 30 s de jogo
  if(dt>0){if(!CLK.started){CLK.started=true;saveUI()}CLK.saveT=(CLK.saveT||0)+dt;if(CLK.saveT>30){CLK.saveT=0;gameSave(false)}}
- if(CLK.min>=1440){CLK.min-=1440;CLK.day++;if(POP){POP.done.clear();POP.lent.clear();popDay()}if(typeof vidaDay==='function')vidaDay()}
  let el=$('clk');if(el){let m=floor(CLK.min),s=String(floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');if(el.textContent!==s)el.textContent=s}
 }
 function clockTxt(m){m=floor(m)%1440;return floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'')}
@@ -5252,7 +5251,7 @@ function popDay(){
  let day=CLK.day,news=[],hired=0,fired=0,prom=0,cars=0
  const hood=r=>{let h=city.homes[homeOf(r)];return districts[h[6]]?.[0]||'Ilha'}
  const note=(r,txt)=>{if(news.length<14&&hh(r,day,301)<.25)news.push({day,txt:popName(r).full+' ('+hood(r)+') '+txt})}
- const change=r=>{P.changes.set(r,{j:P.rJob[r],ti:P.rTitle[r],sal:P.rSal[r],sh:P.rShift[r]});replan(r)}
+ const change=r=>{P.changes.set(r,{j:P.rJob[r],ti:P.rTitle[r],sal:P.rSal[r],sh:P.rShift[r]});replan(r);emit('NPC_JOB_CHANGED',{r,j:P.rJob[r],ti:P.rTitle[r]})}
  for(let r of P.workers){
   if(P.rRole[r]!==3||(typeof VIDA!=='undefined'&&VIDA.on&&VIDA.spouse===r&&false))continue
   let j=P.rJob[r],u=hh(r,day,300)
@@ -5310,13 +5309,14 @@ function gameSave(manual){
   park:DI.park?{x:DI.park.x,t:DI.park.t,yaw:DI.park.yaw,kind:DI.park.kind,color:DI.park.color}:null,
   energy:DI.energy,tank:DI.tank,gun:DI.gun,lent:POP?[...POP.lent]:[],where:locationLabel||'',pop:popSaveState()}
  if(typeof vidaSave==='function')st.vida=vidaSave()
- try{localStorage.setItem(SAVE_KEY,JSON.stringify(st));save()}catch(e){if(manual)toast('Não deu para salvar neste navegador.');return}
+ try{st=saveEnvelope(st);localStorage.setItem(SAVE_KEY,JSON.stringify(st));save()}catch(e){console.error(e);if(manual)toast('Não deu para salvar neste navegador.');return}
  if(manual)toast('Jogo salvo · dia '+(CLK.day+1)+' · '+clockTxt(CLK.min)+(st.where?' · '+st.where:''))
  saveUI()
 }
-function savedGame(){try{let s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');return s&&s.v===1?s:null}catch(e){return null}}
+function savedGame(){return saveRead()}
 function gameLoad(){
  let st=savedGame();if(!st)return false
+ LG.live=false
  CLK.min=st.min;CLK.day=st.day||0
  popInit();POP.done.clear();POP.active.clear();POP.lent=new Set(st.lent||[]);POP.firstPass=true;POP.groups&&POP.groups.clear()
  if(st.pop&&!POP.loaded){POP.loaded=true;popLoadState(st.pop)}
@@ -5330,7 +5330,7 @@ function gameLoad(){
  }
  lastSpot={X:x,Z:t,a:yaw}
  clearTraffic();popClock(0)
- vidaLoad(st.vida,st)
+ vidaLoad(st.vida,st);saveRestore(st)
  document.querySelectorAll('#hourPick button').forEach(b=>b.classList.remove('on'))
  return true
 }
@@ -5449,7 +5449,7 @@ function vidaStart(load){
   let [X,Z]=homeDoor(),q=near(X,Z,true)
   lastSpot={X:q.X,Z:q.Z,a:atan2(q.s.sin,q.s.cos)}
   reset();vidaFoot(X,Z)
-  DI.money=VIDA.money
+  saveNewGame();ledgerOpen(VIDA.money);emit('GAME_NEW',{})
   if(POP){POP.done.clear();POP.active.clear();POP.firstPass=true}
   clearTraffic();CLK.started=true;saveUI();play()
   say([['Você','Mais um dia na Ilha. Barraco pequeno, mas é meu canto. O aluguel é '+money(VIDA.home.rent)+' por mês, e as contas vêm todo domingo.'],
@@ -5609,8 +5609,7 @@ function vidaSkip10(mins,txt,done,sleeping){
  let left=mins,t0=performance.now()
  const stepT=()=>{
   let k=min(left,90);left-=k
-  CLK.min+=k;vidaNeeds(k,sleeping)
-  if(CLK.min>=1440){CLK.min-=1440;CLK.day++;if(POP){POP.done.clear();POP.lent.clear();popDay()}vidaDay()}
+  advanceTime(k,'skip',()=>vidaNeeds(k,sleeping))
   vidaCheck()
   f.querySelector('i').textContent=DOW_TXT[CLK.day%7]+' · '+clockTxt(CLK.min)
   if(left>0)setTimeout(stepT,14)
@@ -6504,7 +6503,7 @@ function vidaPayWeek(){
  for(let it of b){
   let [what,val,tag]=it
   if(DI.money-val>=-lim){
-   DI.money-=val;tot+=val
+   LG.note=what;DI.money-=val;LG.note='';tot+=val
    if(tag&&tag.P!==undefined){let L=tag,i=L.P*L.rate;L.P=max(0,L.P+i-L.inst);L.left--;if(L.left<=0||L.P<1){L.left=0;L.P=0;vidaNote('Quitou: '+L.what+'.')}}
    if(tag==='fines')for(let f of V.fines)f.paid=true
   }else{
@@ -7088,7 +7087,7 @@ function vidaBar(){
 }
 // ---------- o celular ----------
 function vidaTabs11(){
- let V=VIDA,tabs=[['hoje','Hoje'],['ir','GPS'],['trab','Trabalho'],['bicos','Bicos'],['estudo','Estudo'],['banco','Banco'],['saude','Saúde'],['cont','Contatos'],['carros','Carros'],['imov','Imóveis'],['casa','Casa'],['news','Notícias']]
+ let V=VIDA,tabs=[['hoje','Hoje'],['ir','GPS'],['trab','Trabalho'],['bicos','Bicos'],['estudo','Estudo'],['banco','Banco'],['saude','Saúde'],['cont','Contatos'],['carros','Carros'],['imov','Imóveis'],['casa','Casa'],['news','Notícias']].concat(PH_TABS)
  $('vTabs').innerHTML=tabs.map(([k,n])=>'<button data-t='+k+(k===vTab?' class=on':'')+'>'+n+'</button>').join('')
  $('vTabs').querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();vTab=b.dataset.t;vidaTabs()})
  let B=$('vBody'),h='',P=POP,J=V.job
@@ -7161,7 +7160,7 @@ function vidaTabs11(){
  if(vTab==='cont'){
   let l=Object.entries(V.rel).sort((a,b)=>b[1].a-a[1].a)
   h+='<h3>Contatos e conhecidos</h3>'+(l.length?'':'<p>Converse com as pessoas na rua (F) para conhecer gente. Com afinidade, peça o telefone, dê presentes, vire amigo, namore, case. Amigos indicam vagas.</p>')
-  for(let [r,R] of l){r=+r;let wn=ondeEsta(r),sb=sabeTxt(r);h+='<div class=card><b>'+R.n+'</b> · '+REL_TXT[R.st]+' '+bar((R.a+100)/2)+'<br><small>'+P.rAge[r]+' anos · '+jobInfo(r).txt+'</small><small class=where>📍 Agora: '+wn.txt+' · '+kmTxt(hypot(wn.X-x,wn.Z-t))+'</small>'+(sb?'<small class=know>Você sabe: '+sb+'</small>':'<small class=know>Converse mais para conhecer melhor</small>')+btn('now'+r,'📍 Ir até '+(popName(r).fem?'ela':'ele')+' agora')+btn('map'+r,'🗺 Ver no mapa')+(R.st>=1?btn('call'+r,'Ligar'):'')+btn('find'+r,'GPS: onde mora')+'</div>'
+  for(let [r,R] of l){r=+r;let wn=ondeEsta(r),sb=sabeTxt(r);h+='<div class=card>'+npcPortrait(r,56)+'<b>'+R.n+'</b> · '+REL_TXT[R.st]+' '+bar((R.a+100)/2)+'<br><small>'+P.rAge[r]+' anos · '+jobInfo(r).txt+'</small><small class=where>📍 Agora: '+wn.txt+' · '+kmTxt(hypot(wn.X-x,wn.Z-t))+'</small>'+(sb?'<small class=know>Você sabe: '+sb+'</small>':'<small class=know>Converse mais para conhecer melhor</small>')+btn('now'+r,'📍 Ir até '+(popName(r).fem?'ela':'ele')+' agora')+btn('map'+r,'🗺 Ver no mapa')+(R.st>=1?btn('call'+r,'Ligar'):'')+btn('find'+r,'GPS: onde mora')+'</div>'
    acts['now'+r]=()=>vidaSeguir(r,false);acts['map'+r]=()=>vidaSeguir(r,true)
    acts['call'+r]=()=>{if(R.called===CLK.day)return toast('Vocês já se falaram hoje.');R.called=CLK.day;vidaAff(r,3);V.humor=min(100,V.humor+2);toast('Você ligou para '+R.n+' · afinidade +3');vidaTabs()}
    acts['find'+r]=()=>{let [X,Z]=doorOf(homeOf(r));gpsSet(X,Z,'Casa de '+R.n)}}
@@ -7196,6 +7195,7 @@ function vidaTabs11(){
   let n=(P.news||[]).slice(0,25);h+=n.length?n.map(q=>'<div class=card><small>Dia '+(q.day+1)+'</small><br>'+q.txt+'</div>').join(''):'<p>As notícias chegam a cada virada de dia: quem foi contratado, demitido, promovido, quem trocou de carro.</p>'
   if(P.stats)h+='<p>Desemprego na Ilha: '+(P.stats.unemp/P.workers.length*100).toFixed(1).replace('.',',')+'%</p>'
  }
+ for(let f of PH_EXT){try{h=f(vTab,h,{btn,acts,row})??h}catch(e){console.error(e)}}
  B.innerHTML=h
  B.querySelectorAll('button[data-a]').forEach(b=>b.onclick=e=>{e.stopPropagation();acts[b.dataset.a]&&acts[b.dataset.a]()})
 }
@@ -8139,6 +8139,548 @@ function busCands(P,now,cand){
  })
 }
 
+
+// ===== módulo: events/bus.js =====
+// ===================== P0 · eventos de domínio (emit/subscribe) =====================
+// Acontecimentos do mundo (não são telas). Os sistemas consumidores reagem sem
+// duplicar efeitos: quem emite não conhece quem escuta.
+// Tipos usados: GAME_NEW, GAME_LOADED, DAY_STARTED, WORK_COMPLETED, BILL_PAID,
+// NPC_JOB_CHANGED, RELATION_CHANGED, TX (movimento no extrato).
+const BUS = {subs: {}, log: [], count: {}, depth: 0}
+function subscribe(type, fn) {
+ (BUS.subs[type] = BUS.subs[type] || []).push(fn)
+ return () => { let l = BUS.subs[type]; let i = l.indexOf(fn); if (i >= 0) l.splice(i, 1) }
+}
+function emit(type, data) {
+ let ev = Object.assign({type, day: CLK.day, min: Math.floor(CLK.min)}, data || {})
+ BUS.log.unshift(ev); if (BUS.log.length > 80) BUS.log.length = 80
+ BUS.count[type] = (BUS.count[type] || 0) + 1
+ if (BUS.depth > 8) return ev            // proteção contra cascata infinita
+ BUS.depth++
+ try {
+  for (let fn of (BUS.subs[type] || []).concat(BUS.subs['*'] || [])) {
+   try { fn(ev) } catch (e) { console.error('[bus]', type, e) }
+  }
+ } finally { BUS.depth-- }
+ return ev
+}
+
+// ===== módulo: engine/clock.js =====
+// ===================== P0 · relógio único =====================
+// Toda passagem de tempo (andar na rua, dormir, trabalhar pulando o tempo,
+// viagens de ônibus) passa por advanceTime(). A virada do dia acontece em um
+// só lugar, dayRollover(), exatamente uma vez por meia-noite.
+const CLOCK = {rolls: 0, last: null, lastReason: ''}
+function dayRollover(reason) {
+ CLK.min -= 1440; CLK.day++
+ CLOCK.rolls++; CLOCK.last = CLK.day; CLOCK.lastReason = reason || ''
+ if (POP) { POP.done.clear(); POP.lent.clear(); popDay() }
+ if (typeof vidaDay === 'function') vidaDay()
+ emit('DAY_STARTED', {reason: reason || ''})
+}
+// minutes: minutos de jogo; reason: 'rua', 'skip', etc.;
+// during(): roda depois de somar os minutos e antes da virada (necessidades do trecho)
+function advanceTime(minutes, reason, during) {
+ if (!(minutes > 0)) { if (during) during(); return 0 }
+ CLK.min += minutes
+ if (during) during()
+ let n = 0
+ while (CLK.min >= 1440 && n < 30) { dayRollover(reason); n++ }
+ return n
+}
+
+// ===== módulo: economy/ledger.js =====
+// ===================== P0 · extrato único (ledger) =====================
+// DI.money continua sendo o saldo operacional do jogo. Toda mudança nele, no modo
+// vida, vira um lançamento em centavos inteiros com dia, hora, categoria e origem.
+// O código novo usa transact({id, amountCents, category, source, note}), que é
+// idempotente: o mesmo id nunca é lançado duas vezes (nem depois de recarregar).
+// Conferência: abertura + soma dos lançamentos = saldo atual, sempre.
+const TX_CAT = {
+ salario: 'Salário', bico: 'Bicos', renda: 'Aluguel recebido', contas: 'Contas da semana',
+ alimentacao: 'Alimentação', transporte: 'Ônibus', veiculo: 'Carro (compra e venda)',
+ oficina: 'Oficina e guincho', imovel: 'Imóveis', casa: 'Casa e móveis', estudo: 'Estudo',
+ emprestimo: 'Empréstimos', juros: 'Juros', lazer: 'Lazer', social: 'Amigos e presentes',
+ acidente: 'Batidas', financiamento: 'Entradas de financiamento', negocio: 'Negócios',
+ evento: 'Acontecimentos', ajuste: 'Ajuste de conferência', outros: 'Outros'
+}
+// função do jogo → categoria (lida da pilha de chamadas no momento do lançamento)
+const TX_FN = {
+ vidaClockOut: 'salario', vidaClockOut10: 'salario', vidaHoraExtra: 'salario', vidaBico: 'bico',
+ vidaDay10: 'contas', vidaPayWeek: 'contas', vidaEat: 'alimentacao', vidaCompra: 'alimentacao',
+ vidaComerFora: 'alimentacao', vidaAutoCome: 'alimentacao', vidaDoce: 'alimentacao', vidaContext10: 'alimentacao',
+ vidaBus: 'transporte', tripBoard: 'transporte', vidaBuyStock: 'veiculo', vidaDealer: 'veiculo',
+ vidaSeller: 'veiculo', vidaGetResidentCar: 'veiculo', vidaHomeDeal: 'imovel', vidaHomeDeal10: 'imovel',
+ vidaPropDay: 'imovel', vidaVendeProp: 'imovel', vidaInvest: 'imovel', casaBtn: 'casa', casaUse: 'lazer',
+ vidaMatricula: 'estudo', vidaAula: 'estudo', vidaLoan: 'emprestimo', vidaQuitar: 'emprestimo',
+ vidaJurosDia: 'juros', lazerOpts: 'lazer', funMenu: 'lazer', vidaPresente: 'social',
+ vidaTalkMenu: 'social', vidaTalkMenu10: 'social', vidaConserto: 'oficina', vidaGuincho: 'oficina',
+ vidaCrash: 'acidente', vidaAtropelo: 'acidente', finPrazo: 'financiamento', vidaStore: 'casa', vidaStoreBuy: 'casa'
+}
+const LG = {live: false, inTx: false, note: '', open: 0, sum: 0, seq: 0, e: [], days: {}, ids: []}
+const TXC = []            // categoria herdada por callbacks (botões de perguntas, fim de "pular tempo")
+const cents = v => Math.round((+v || 0) * 100)
+function txInfer() {
+ let st = (new Error().stack || '').split('\n')
+ for (let l of st) {
+  let m = l.match(/(?:at\s+(?:Object\.|window\.)?|^)([A-Za-z_$][\w$]*)\s*(?:\(|@)/)
+  if (m && TX_FN[m[1]]) return [TX_FN[m[1]], m[1]]
+ }
+ return null
+}
+function ledgerRecord(dc, cat, src, note, id) {
+ let e = {n: ++LG.seq, day: CLK.day, min: Math.floor(CLK.min), c: dc, cat, src: src || '', note: note || ''}
+ if (id) e.id = id
+ LG.e.unshift(e); if (LG.e.length > 400) LG.e.length = 400
+ LG.sum += dc
+ let d = LG.days[CLK.day] || (LG.days[CLK.day] = {})
+ d[cat] = (d[cat] || 0) + dc
+ let ks = Object.keys(LG.days); if (ks.length > 120) delete LG.days[Math.min(...ks.map(Number))]
+ emit('TX', {c: dc, cat, src})
+ return e
+}
+function ledgerInstall() {
+ if (typeof DI === 'undefined' || !DI || DI.__lg) return
+ let v = DI.money
+ Object.defineProperty(DI, '__lg', {value: true})
+ Object.defineProperty(DI, 'money', {
+  enumerable: true, configurable: true,
+  get() { return v },
+  set(n) {
+   let oc = cents(v), nc = cents(n); v = n
+   if (!LG.live || LG.inTx || nc === oc || typeof VIDA === 'undefined' || !VIDA.on) return
+   let inf = txInfer(), cat = inf ? inf[0] : (TXC.length ? TXC[TXC.length - 1] : 'outros')
+   if (cat === 'contas' && nc > oc) cat = 'renda'
+   ledgerRecord(nc - oc, cat, inf ? inf[1] : '', LG.note || '')
+  }
+ })
+}
+// lançamento canônico do código novo: valores em centavos inteiros, id idempotente
+function transact(o) {
+ ledgerInstall()
+ let id = o.id || null
+ if (id && LG.ids.includes(id)) return false
+ let dc = Math.round(o.amountCents || 0); if (!dc) return false
+ LG.inTx = true
+ try { DI.money = (cents(DI.money) + dc) / 100 } finally { LG.inTx = false }
+ let e = ledgerRecord(dc, o.category || 'outros', o.source || '', o.note || '', id)
+ if (id) { LG.ids.push(id); if (LG.ids.length > 800) LG.ids.splice(0, LG.ids.length - 800) }
+ return e
+}
+function ledgerCheck() {
+ let exp = LG.open + LG.sum, act = cents(DI.money)
+ return {ok: exp === act, expected: exp, actual: act, diff: act - exp}
+}
+function ledgerOpen(money) {          // nova vida: abre o extrato com o saldo inicial
+ ledgerInstall()
+ LG.live = false; DI.money = money
+ Object.assign(LG, {open: cents(money), sum: 0, seq: 0, e: [], days: {}, ids: []})
+ LG.live = true
+}
+function ledgerState() { return {open: LG.open, sum: LG.sum, seq: LG.seq, e: LG.e.slice(0, 400), days: LG.days, ids: LG.ids.slice(-800)} }
+function ledgerLoad(d) {
+ ledgerInstall(); LG.live = false
+ if (d && typeof d === 'object' && Number.isFinite(d.open) && Number.isFinite(d.sum)) {
+  Object.assign(LG, {open: d.open | 0, sum: d.sum | 0, seq: d.seq | 0, e: Array.isArray(d.e) ? d.e : [], days: d.days || {}, ids: Array.isArray(d.ids) ? d.ids : []})
+ } else Object.assign(LG, {open: cents(DI.money), sum: 0, seq: 0, e: [], days: {}, ids: []})
+ // dinheiro mexido fora do modo vida (ou save antigo): registra a diferença, sem esconder nada
+ let k = ledgerCheck()
+ if (!k.ok) { LG.live = true; ledgerRecord(k.diff, 'ajuste', 'carregar', 'Diferença encontrada ao carregar o jogo') }
+ LG.live = true
+}
+// semana do jogo (segunda a domingo) por categoria
+function ledgerWeek(day) {
+ let d0 = day - (day % 7), out = {}, inc = 0, exp = 0
+ for (let d = d0; d < d0 + 7; d++) for (let [c, v] of Object.entries(LG.days[d] || {})) { out[c] = (out[c] || 0) + v; if (v > 0) inc += v; else exp += v }
+ return {cats: out, inc, exp}
+}
+// callbacks herdam a categoria de quem os criou (o botão "À vista" de uma compra de carro é "Carro")
+{
+ let ask = vidaAsk
+ vidaAsk = function (title, txt, opts) {
+  let inf = txInfer(), cat = inf ? inf[0] : (TXC.length ? TXC[TXC.length - 1] : null)
+  if (cat && Array.isArray(opts)) opts = opts.map(o => o && o.fn ? Object.assign({}, o, {fn: function () { TXC.push(cat); try { return o.fn.apply(this, arguments) } finally { TXC.pop() } }}) : o)
+  return ask.call(this, title, txt, opts)
+ }
+ let skip = vidaSkip
+ vidaSkip = function (mins, txt, done, sleeping) {
+  let inf = txInfer(), cat = inf ? inf[0] : (TXC.length ? TXC[TXC.length - 1] : null)
+  let d2 = done && cat ? function () { TXC.push(cat); try { return done.apply(this, arguments) } finally { TXC.pop() } } : done
+  return skip.call(this, mins, txt, d2, sleeping)
+ }
+}
+
+// ===== módulo: save/save.js =====
+// ===================== P0 · salvamento versionado =====================
+// O save continua no mesmo lugar (localStorage 'ilhagt-save') e mantém todas as
+// chaves antigas (v:1, vida, pop…), para que versões anteriores ainda o leiam.
+// Novas chaves: schemaVersion, seed, worldDay, player, ledger, npcDeltas, events,
+// progress. Cada sistema novo se registra em SAVE_PARTS com save/load/reset.
+const SAVE_SCHEMA = 2
+const SAVE_BAK = SAVE_KEY + '-backup'
+const SAVE_X = {seed: 0, err: null, lastOk: 0, migratedFrom: null}
+const SAVE_PARTS = []
+function savePart(key, save, load, reset) { SAVE_PARTS.push({key, save, load, reset}) }
+savePart('ledger', () => ledgerState(), d => ledgerLoad(d), () => {})
+
+function hashSeed(n) { let h = 2166136261 ^ (n | 0); h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return (h ^ (h >>> 16)) >>> 0 }
+// número pseudoaleatório reprodutível a partir da semente da partida
+function srand(...k) { let h = SAVE_X.seed >>> 0; for (let v of k) h = hashSeed(h ^ (typeof v === 'string' ? [...v].reduce((a, c) => Math.imul(a, 31) + c.charCodeAt(0) | 0, 7) : v | 0)); return h / 4294967296 }
+
+// ---------- migração: funções puras (não tocam no jogo) ----------
+const SAVE_MIGRATIONS = {
+ 1: st => {
+  let o = JSON.parse(JSON.stringify(st))
+  o.schemaVersion = 2
+  o.seed = Number.isFinite(o.seed) ? o.seed >>> 0 : hashSeed(o.at || 1)
+  o.worldDay = o.day | 0
+  o.ledger = o.ledger || null                 // criado na carga a partir do saldo salvo
+  o.npcDeltas = o.npcDeltas || {}
+  o.events = o.events || {}
+  o.progress = o.progress || {}
+  if (o.vida && !o.player) o.player = {money: Math.round((+o.vida.money || 0) * 100), job: o.vida.job ? {title: o.vida.job.title} : null}
+  return o
+ }
+}
+function saveMigrate(st) {
+ let v = st.schemaVersion || 1, from = v
+ while (v < SAVE_SCHEMA) { let f = SAVE_MIGRATIONS[v]; if (!f) throw new Error('sem migração de ' + v); st = f(st); v = st.schemaVersion }
+ return {st, from}
+}
+// validação de tipos e limites; devolve a lista de problemas (vazia = ok)
+function saveValidate(st) {
+ let p = []
+ const num = (v, a, b) => typeof v === 'number' && Number.isFinite(v) && v >= a && v <= b
+ if (!st || typeof st !== 'object') return ['não é um objeto']
+ if (st.v !== 1) p.push('versão base desconhecida')
+ if (!num(st.min, 0, 1440)) p.push('hora inválida')
+ if (!num(st.day || 0, 0, 1e6)) p.push('dia inválido')
+ if (!num(st.x, -1e5, 1e5) || !num(st.t, -1e5, 1e5)) p.push('posição inválida')
+ if (st.vida) {
+  if (!num(st.vida.money, -1e9, 1e10)) p.push('dinheiro inválido')
+  if (st.vida.rel && typeof st.vida.rel !== 'object') p.push('contatos inválidos')
+ }
+ if (st.events && typeof st.events !== 'object') p.push('eventos inválidos')
+ return p
+}
+function saveParse(raw) {
+ let st = JSON.parse(raw)
+ let m = saveMigrate(st), probs = saveValidate(m.st)
+ return {st: m.st, from: m.from, probs}
+}
+// leitura usada pelo menu ("Continuar") e pelo carregamento
+function saveRead() {
+ // chamado também pela tela inicial antes deste módulo terminar de carregar: leitura simples
+ if (typeof SAVE_READY === 'undefined' || !SAVE_READY) { try { let s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); return s && s.v === 1 ? s : null } catch (e) { return null } }
+ let raw = null
+ try { raw = localStorage.getItem(SAVE_KEY) } catch (e) { return null }
+ if (!raw) return null
+ try {
+  let r = saveParse(raw)
+  if (r.probs.length) throw new Error(r.probs.join(', '))
+  SAVE_X.err = null; SAVE_X.migratedFrom = r.from < SAVE_SCHEMA ? r.from : null
+  return r.st
+ } catch (e) {
+  // nunca descarta em silêncio: o save com problema fica guardado e o jogo avisa
+  SAVE_X.err = 'O salvamento principal está com problema (' + e.message + '). Ele foi mantido; use CELULAR → Jogo para restaurar o backup ou importar um arquivo.'
+  try { localStorage.setItem(SAVE_KEY + '-problema', raw) } catch (e2) {}
+  try { let b = localStorage.getItem(SAVE_BAK); if (b) { let r = saveParse(b); if (!r.probs.length) return r.st } } catch (e3) {}
+  return null
+ }
+}
+// acrescenta as chaves novas ao objeto que gameSave() monta
+function saveEnvelope(st) {
+ st.schemaVersion = SAVE_SCHEMA; st.seed = SAVE_X.seed >>> 0; st.worldDay = CLK.day
+ if (typeof VIDA !== 'undefined' && VIDA.on) {
+  let V = VIDA
+  st.player = {money: cents(DI.money), job: V.job ? {e: V.job.e, title: V.job.title, sal: V.job.sal} : null,
+   home: V.home ? {i: V.home.i, own: !!V.home.own} : null, car: V.car ? {kind: V.car.kind, year: V.car.year} : null,
+   contacts: Object.keys(V.rel || {}).length, kids: (V.kids || []).length}
+ }
+ for (let p of SAVE_PARTS) { try { st[p.key] = p.save() } catch (e) { console.error('[save]', p.key, e) } }
+ SAVE_X.lastOk = Date.now()
+ return st
+}
+// depois que gameLoad() terminou: restaura os sistemas novos
+function saveRestore(st) {
+ SAVE_X.seed = Number.isFinite(st.seed) ? st.seed >>> 0 : hashSeed(st.at || 1)
+ for (let p of SAVE_PARTS) { try { p.load(st[p.key], st) } catch (e) { console.error('[load]', p.key, e) } }
+ emit('GAME_LOADED', {from: SAVE_X.migratedFrom})
+ if (SAVE_X.migratedFrom) toast('Salvamento antigo atualizado para o formato novo · nada foi perdido', 5000)
+}
+function saveNewGame() {
+ SAVE_X.seed = (Math.random() * 4294967296) >>> 0
+ for (let p of SAVE_PARTS) { try { p.reset() } catch (e) { console.error('[new]', p.key, e) } }
+}
+// backup do slot: uma cópia por dia de jogo (na virada) e antes de importar
+function saveBackup(why) {
+ try { let raw = localStorage.getItem(SAVE_KEY); if (raw) { localStorage.setItem(SAVE_BAK, raw); localStorage.setItem(SAVE_BAK + '-info', JSON.stringify({at: Date.now(), why})) } } catch (e) {}
+}
+function saveBackupInfo() {
+ try { let i = JSON.parse(localStorage.getItem(SAVE_BAK + '-info') || 'null'), b = localStorage.getItem(SAVE_BAK); if (!b) return null; let s = JSON.parse(b); return {at: i && i.at, why: i && i.why, day: s.day | 0, min: s.min} } catch (e) { return null }
+}
+subscribe('DAY_STARTED', () => { if (typeof VIDA !== 'undefined' && VIDA.on) { gameSave(false); saveBackup('virada do dia') } })
+function saveExportText() { gameSave(false); return localStorage.getItem(SAVE_KEY) || '' }
+// importa um JSON (de arquivo ou colado): valida, guarda backup e recarrega o jogo
+function saveImport(text) {
+ let r
+ try { r = saveParse(text) } catch (e) { return 'Arquivo inválido: ' + e.message }
+ if (r.probs.length) return 'Arquivo com problema: ' + r.probs.join(', ')
+ saveBackup('antes de importar')
+ try { localStorage.setItem(SAVE_KEY, JSON.stringify(r.st)) } catch (e) { return 'Não deu para gravar neste navegador.' }
+ return null
+}
+function saveRestoreBackup() {
+ try {
+  let b = localStorage.getItem(SAVE_BAK); if (!b) return 'Não há backup.'
+  let r = saveParse(b); if (r.probs.length) return 'O backup também tem problema: ' + r.probs.join(', ')
+  let cur = localStorage.getItem(SAVE_KEY); if (cur) localStorage.setItem(SAVE_KEY + '-antes-do-backup', cur)
+  localStorage.setItem(SAVE_KEY, b); return null
+ } catch (e) { return 'Erro: ' + e.message }
+}
+
+var SAVE_READY = true
+
+// ===== módulo: events/hooks.js =====
+// ===================== P0 · eventos de domínio emitidos pelos sistemas existentes =====================
+{
+ let co = vidaClockOut
+ vidaClockOut = function (early) {
+  let J = VIDA.job, w0 = J ? J.worked : 0, m0 = cents(DI.money)
+  let r = co.apply(this, arguments)
+  if (J && J.worked > w0) emit('WORK_COMPLETED', {job: J.title, e: J.e, pay: cents(DI.money) - m0, early: !!early})
+  return r
+ }
+ let pw = vidaPayWeek
+ vidaPayWeek = function () {
+  let m0 = cents(DI.money), r = pw.apply(this, arguments)
+  emit('BILL_PAID', {total: m0 - cents(DI.money), unpaid: !!VIDA.sujo})
+  return r
+ }
+ let af = vidaAff
+ vidaAff = function (r, d, quiet) {
+  let R0 = VIDA.rel && VIDA.rel[r], a0 = R0 ? R0.a : 0, st0 = R0 ? R0.st : null
+  let out = af.apply(this, arguments)
+  let R1 = VIDA.rel && VIDA.rel[r]
+  if (R1 && (R1.a !== a0 || R1.st !== st0)) emit('RELATION_CHANGED', {r, d: R1.a - a0, st: R1.st, st0})
+  return out
+ }
+}
+
+// ===== módulo: ui/sprites.js =====
+// ===================== P0 · sprites 2D (itens e retratos) =====================
+// Arte original do pacote "Vida na Ilha · Recursos visuais" (assets/manifest.json).
+// Listas usam a miniatura WebP de 192 px (assets/sprites/thumb); detalhes usam o PNG
+// original. Se a imagem não carregar, aparece um ícone simples no lugar.
+const SPR = {
+ base: 'assets/sprites/',
+ items: {
+  groceries: ['Compras de mercado', '🛒'], water_bottle: ['Garrafa de água', '💧'], meal_plate: ['Prato feito', '🍽'],
+  coffee_mug: ['Caneca de café', '☕'], toolbox: ['Caixa de ferramentas', '🧰'], delivery_box: ['Caixa de entrega', '📦'],
+  potted_plant: ['Planta em vaso', '🪴'], bike_helmet: ['Capacete de bicicleta', '🚲'], laptop: ['Notebook', '💻'],
+  textbooks: ['Livros de estudo', '📚'], house_key: ['Chave de casa', '🔑'], wallet: ['Carteira', '👛'],
+  football: ['Bola de futebol', '⚽'], fishing_kit: ['Kit de pesca', '🎣'], pet_leash: ['Coleira', '🐾'], gift_box: ['Presente', '🎁']
+ },
+ portraits: {
+  student_f: 'f', mechanic_m: 'm', shopkeeper_f: 'f', office_worker_m: 'm', bus_driver_f: 'f', fisherman_m: 'm',
+  athlete_f: 'f', retiree_m: 'm', manager_f: 'f', cook_m: 'm', courier_m: 'm', health_worker_f: 'f'
+ },
+ pick: {}            // retrato escolhido por morador (estável, salvo)
+}
+function sprSrc(id, big) {
+ let k = SPR.items[id] ? 'items' : SPR.portraits[id] ? 'portraits' : null
+ if (!k) return null
+ return SPR.base + (big ? k + '/' + id + '.png' : 'thumb/' + k + '/' + id + '.webp')
+}
+// troca a miniatura pelo PNG e, se nada carregar, mostra o ícone de texto
+function sprFail(img) {
+ if (!img.dataset.png) { img.dataset.png = 1; let s = img.getAttribute('data-full'); if (s) { img.src = s; return } }
+ img.parentNode.classList.add('fail')
+}
+function sprImg(id, size, cls) {
+ let src = sprSrc(id, size > 120), full = sprSrc(id, true)
+ let meta = SPR.items[id], alt = meta ? meta[0] : 'Retrato', em = meta ? meta[1] : '🙂'
+ if (!src) return ''
+ return '<span class="spr' + (cls ? ' ' + cls : '') + '" style="--s:' + (size || 48) + 'px"><img src="' + src + '" data-full="' + full + '" alt="' + alt + '" loading="lazy" decoding="async" draggable="false" onerror="sprFail(this)"><i aria-hidden="true">' + em + '</i></span>'
+}
+// retrato estável por morador: escolhido uma vez (gênero, idade e trabalho na época) e guardado
+function npcPortraitId(r) {
+ if (SPR.pick[r]) return SPR.pick[r]
+ let nm = popName(r), fem = !!nm.fem, age = POP.rAge[r] | 0, job = ''
+ try { job = (jobInfo(r).txt || '').toLowerCase() } catch (e) {}
+ const has = (...w) => w.some(k => job.includes(k))
+ let id = null
+ if (age >= 62 && !fem) id = 'retiree_m'
+ else if (has('mecânic', 'oficina', 'borrach')) id = fem ? null : 'mechanic_m'
+ else if (has('motorista', 'ônibus', 'cobrador')) id = fem ? 'bus_driver_f' : 'courier_m'
+ else if (has('pesca', 'pescador', 'barca', 'marinh')) id = fem ? null : 'fisherman_m'
+ else if (has('cozinh', 'chapeiro', 'padeir', 'pizzai', 'churrasq')) id = fem ? 'shopkeeper_f' : 'cook_m'
+ else if (has('entreg', 'motoboy', 'estoqu', 'logíst', 'carga')) id = fem ? null : 'courier_m'
+ else if (has('enferm', 'médic', 'saúde', 'farmác', 'dentist', 'cuidador')) id = fem ? 'health_worker_f' : null
+ else if (has('gerente', 'diretor', 'coorden', 'supervis', 'advog', 'engenh')) id = fem ? 'manager_f' : 'office_worker_m'
+ else if (has('vend', 'caixa', 'atend', 'balcon', 'repositor', 'feirant', 'comerci')) id = fem ? 'shopkeeper_f' : null
+ else if (has('professor de educação física', 'personal', 'instrutor', 'salva-vidas')) id = fem ? 'athlete_f' : null
+ else if (has('assistente', 'analista', 'auxiliar admin', 'recepcion', 'escritório', 'programad', 'técnico')) id = fem ? 'manager_f' : 'office_worker_m'
+ else if (age < 24) id = fem ? 'student_f' : null
+ if (!id) {
+  let l = Object.keys(SPR.portraits).filter(k => SPR.portraits[k] === (fem ? 'f' : 'm'))
+  if (age < 50) l = l.filter(k => k !== 'retiree_m')
+  id = l[Math.floor(hh(r, 4242) * l.length)]
+ }
+ SPR.pick[r] = id
+ return id
+}
+function npcPortrait(r, size) { try { return sprImg(npcPortraitId(r), size || 56, 'pt') } catch (e) { return '' } }
+savePart('portraits', () => ({...SPR.pick}), d => { SPR.pick = d && typeof d === 'object' ? {...d} : {} }, () => { SPR.pick = {} })
+
+// ícones nas telas do celular: título do cartão → sprite (só quando há correspondência clara)
+const SPR_CARD = [
+ [/Entregas|mudança|Caixa de entrega/i, 'delivery_box'], [/Consert|Mecânic|oficina|Técnico em mecânica/i, 'toolbox'],
+ [/Freela|informática|sistemas|computador|notebook/i, 'laptop'], [/aulas particulares|Ensino médio|Faculdade|Escola de|Curso|Biblioteca/i, 'textbooks'],
+ [/feira livre|Supermercado|mercado|Hortifruti|Feira de artesanato/i, 'groceries'], [/Garçom|Restaurante|lanchonete|Churrasc/i, 'meal_plate'],
+ [/Padaria|Bar mais perto|café/i, 'coffee_mug'], [/Lavar carros/i, 'water_bottle'], [/Píer|pesca/i, 'fishing_kit'],
+ [/Quadra|skate|Futevôlei|Academia|Caiaque|Clube|Estádio|futebol|Pelada|vôlei/i, 'football'],
+ [/bicicleta|Autoescola/i, 'bike_helmet'], [/Casa de |^Casa$|Imóve|aluguel|Apartamento|Barraco|Kitnet|Onde moro/i, 'house_key'],
+ [/Banco|Empréstimo|Financeira|Agiota|Financiamento|Cheque/i, 'wallet'], [/Presente|presentes|Magazine/i, 'gift_box'],
+ [/[Pp]lanta|vaso|jardim/i, 'potted_plant']
+]
+function sprForText(t) { for (let [re, id] of SPR_CARD) if (re.test(t)) return id; return null }
+function sprDecorate(root) {
+ if (!root) return
+ for (let c of root.querySelectorAll('.card')) {
+  if (c.querySelector('.spr')) continue
+  let b = c.querySelector('b'); if (!b) continue
+  let id = sprForText(b.textContent); if (!id) continue
+  c.classList.add('hasSpr'); c.insertAdjacentHTML('afterbegin', sprImg(id, 44, 'ic'))
+ }
+}
+// cabeçalho das perguntas (mercado, oficina, banco…) ganha a ilustração do assunto
+{
+ let ask = vidaAsk
+ vidaAsk = function (title, txt, opts) {
+  let r = ask.apply(this, arguments)
+  try {
+   let T = $('vAskT'), old = $('vAsk').querySelector('.askSpr'); if (old) old.remove()
+   let id = SPR_ASK_NPC !== null ? null : sprForText(String(title || ''))
+   let html = SPR_ASK_NPC !== null ? npcPortrait(SPR_ASK_NPC, 72) : id ? sprImg(id, 64, 'ic') : ''
+   if (html && T) { T.insertAdjacentHTML('beforebegin', '<div class=askSpr>' + html + '</div>') }
+  } catch (e) {}
+  return r
+ }
+}
+var SPR_ASK_NPC = null            // morador da conversa atual (retrato na pergunta)
+{
+ let st = document.createElement('style'); st.textContent = `
+.spr{position:relative;display:inline-flex;align-items:center;justify-content:center;width:var(--s);height:var(--s);aspect-ratio:1;flex:none;vertical-align:middle}
+.spr img{width:100%;height:100%;object-fit:contain;display:block}
+.spr i{display:none;font-style:normal;font-size:calc(var(--s)*.62);line-height:1}
+.spr.fail img{display:none}.spr.fail i{display:block}
+.spr.pt{border-radius:50%;overflow:hidden;background:#F5EAD6;box-shadow:0 0 0 2px #E5B85B}
+.spr.pt img{object-fit:cover;object-position:50% 18%}
+#vPhone .card.hasSpr,.card.hasSpr{position:relative;padding-left:62px!important;min-height:56px}
+#vPhone .card.hasSpr>.spr.ic,.card.hasSpr>.spr.ic{position:absolute;left:9px;top:9px}
+.card>.spr.pt{float:left;margin:0 10px 4px 0}
+.askSpr{display:flex;justify-content:center;margin:-4px 0 6px}
+`; document.head.appendChild(st)
+}
+
+// ===== módulo: ui/sistema.js =====
+// ===================== P0 · celular: aba Jogo, extrato no Banco, retratos =====================
+const PH_TABS = [['jogo', 'Jogo']]
+PH_ICON.jogo = '⚙️'
+const PH_EXT = []      // (tab, html, ctx) → html: módulos acrescentam conteúdo às abas
+
+// ---------- aba Jogo: salvamento, backup, exportar/importar, conferência ----------
+PH_EXT.push((tab, h, {btn, acts, row}) => {
+ if (tab !== 'jogo') return h
+ let bi = saveBackupInfo(), k = ledgerCheck()
+ h += '<h3>Jogo e salvamento</h3>'
+ if (SAVE_X.err) h += '<p style="color:#ff8b8b">' + SAVE_X.err + '</p>'
+ h += '<div class=kv>' + row('Formato do save', 'versão ' + SAVE_SCHEMA) + row('Semente da partida', String(SAVE_X.seed >>> 0)) +
+  row('Dia de jogo', (CLK.day + 1) + ' · ' + clockTxt(CLK.min)) +
+  row('Último salvamento', SAVE_X.lastOk ? new Date(SAVE_X.lastOk).toLocaleTimeString('pt-BR') : 'ainda não') +
+  row('Backup', bi ? 'dia ' + (bi.day + 1) + ' · ' + clockTxt(bi.min) + (bi.why ? ' (' + bi.why + ')' : '') : 'ainda não') +
+  row('Extrato conferido', k.ok ? '✓ saldo bate com os lançamentos' : '✗ diferença de ' + money(k.diff / 100)) + '</div>'
+ h += '<p><small>O jogo salva sozinho a cada 30 segundos e guarda um backup a cada virada de dia. Exportar gera um arquivo JSON com toda a partida, que pode ser importado em outro navegador.</small></p>'
+ h += btn('jSave', '💾 Salvar agora') + btn('jExp', '⬇️ Exportar arquivo') + btn('jCopy', '📋 Copiar save') + btn('jImp', '⬆️ Importar arquivo') + btn('jPaste', '📥 Colar save') + (bi ? btn('jBak', '↩️ Restaurar backup', 'warn') : '')
+ acts.jSave = () => { gameSave(true); vidaTabs() }
+ acts.jExp = () => {
+  let txt = saveExportText(), a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([txt], {type: 'application/json'}))
+  a.download = 'vida-na-ilha-dia' + (CLK.day + 1) + '.json'; document.body.appendChild(a); a.click(); a.remove()
+  toast('Arquivo gerado. Se o download não começar, use "Copiar save".')
+ }
+ acts.jCopy = () => { let txt = saveExportText(); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('Save copiado (' + Math.round(txt.length / 1024) + ' KB). Cole num arquivo de texto para guardar.'), () => saveShowText(txt)) }
+ acts.jImp = () => {
+  let inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/json,.json,text/plain'
+  inp.onchange = () => { let f = inp.files[0]; if (!f) return; f.text().then(saveImportAsk) }; inp.click()
+ }
+ acts.jPaste = () => saveShowText('', true)
+ acts.jBak = () => vidaAsk('Restaurar o backup?', 'O jogo volta para o backup (' + (bi ? 'dia ' + (bi.day + 1) : '') + '). O save atual fica guardado à parte, e a página recarrega.', [
+  {t: 'Restaurar e recarregar', fn: () => { let e = saveRestoreBackup(); if (e) toast(e); else location.reload() }}, {t: 'Cancelar', fn: () => vidaPhone(true)}])
+ return h
+})
+function saveImportAsk(text) {
+ let e = null, info = ''
+ try { let r = saveParse(text); if (r.probs.length) e = r.probs.join(', '); else info = 'Dia ' + ((r.st.day | 0) + 1) + (r.st.vida ? ' · ' + money(r.st.vida.money) : '') }
+ catch (x) { e = x.message }
+ if (e) { vidaAsk('Não deu para importar', 'Arquivo inválido: ' + e + '. Nada foi alterado.', [{t: 'Ok', fn: () => {}}]); return }
+ vidaAsk('Importar este save?', info + '. O save atual vira backup e a página recarrega.', [
+  {t: 'Importar e recarregar', fn: () => { let er = saveImport(text); if (er) toast(er); else location.reload() }}, {t: 'Cancelar', fn: () => {}}])
+}
+function saveShowText(txt, paste) {
+ let w = $('saveTxt')
+ if (!w) { document.body.insertAdjacentHTML('beforeend', '<div id=saveTxt><div><b></b><textarea spellcheck=false></textarea><p><button class=ok>Importar</button> <button class=x>Fechar</button></p></div></div>'); w = $('saveTxt')
+  w.querySelector('.x').onclick = () => w.hidden = true
+  w.querySelector('.ok').onclick = () => { let t = w.querySelector('textarea').value.trim(); if (!t) return; w.hidden = true; saveImportAsk(t) } }
+ w.hidden = false; w.querySelector('b').textContent = paste ? 'Cole aqui o save (JSON):' : 'Copie o texto abaixo e guarde num arquivo:'
+ let ta = w.querySelector('textarea'); ta.value = txt; ta.readOnly = !paste; w.querySelector('.ok').hidden = !paste
+ ta.focus(); if (!paste) ta.select()
+}
+
+// ---------- Banco: extrato com categorias e conferência ----------
+PH_EXT.push((tab, h, {row}) => {
+ if (tab !== 'banco' || !VIDA.on) return h
+ let w = ledgerWeek(CLK.day), k = ledgerCheck(), cats = Object.entries(w.cats).sort((a, b) => a[1] - b[1])
+ const m = c => money(c / 100)
+ h += '<h4>Extrato</h4><p>' + sprImg('wallet', 44, 'ic') + ' Esta semana: entrou <b style="color:#8ff0a4">' + m(w.inc) + '</b>, saiu <b style="color:#ff8b8b">' + m(-w.exp) + '</b>. ' + (k.ok ? 'Saldo conferido ✓' : 'Diferença de ' + m(k.diff)) + '</p>'
+ if (cats.length) h += '<div class=kv>' + cats.map(([c, v]) => row(TX_CAT[c] || c, (v > 0 ? '+' : '') + m(v))).join('') + '</div>'
+ let last = LG.e.slice(0, 14)
+ h += last.length ? '<ul class=log>' + last.map(e => '<li><i>D' + (e.day + 1) + ' ' + clockTxt(e.min) + '</i> ' + (TX_CAT[e.cat] || e.cat) + (e.note ? ' · ' + e.note : '') + ' <b style="color:' + (e.c > 0 ? '#8ff0a4' : '#ffb3b3') + '">' + (e.c > 0 ? '+' : '') + m(e.c) + '</b></li>').join('') + '</ul>' : '<p><small>Os lançamentos aparecem aqui a partir de agora.</small></p>'
+ return h
+})
+
+// ---------- conversa: retrato de quem fala ----------
+const SAY_FACE = {}
+{
+ let tm = vidaTalkMenu
+ vidaTalkMenu = function (w) { let r = w && w.res; if (r >= 0) SAY_FACE[popName(r).first] = r; SPR_ASK_NPC = r >= 0 ? r : null; try { return tm.apply(this, arguments) } finally { SPR_ASK_NPC = null } }
+ let tk = vidaTalk
+ vidaTalk = function (w) { let r = w && w.res; for (let k in SAY_FACE) delete SAY_FACE[k]; if (r >= 0) SAY_FACE[popName(r).first] = r; return tk.apply(this, arguments) }
+ let nl = nextLine
+ nextLine = function () {
+  let r = nl.apply(this, arguments)
+  try { let l = DI.line, e = DI.ui.say; if (l && SAY_FACE[l.who] !== undefined && typeof VIDA !== 'undefined' && VIDA.on) { e.insertAdjacentHTML('afterbegin', npcPortrait(SAY_FACE[l.who], 64)); e.classList.add('face') } else if (e) e.classList.remove('face') } catch (x) {}
+  return r
+ }
+}
+// ---------- vidaTabs: ícones dos sprites nos cartões ----------
+{
+ let vt = vidaTabs
+ vidaTabs = function () { let r = vt.apply(this, arguments); try { sprDecorate($('vBody')) } catch (e) {} return r }
+}
+{
+ let st = document.createElement('style'); st.textContent = `
+#saveTxt{position:fixed;inset:0;z-index:60;background:#000a;display:flex;align-items:center;justify-content:center}
+#saveTxt[hidden]{display:none}
+#saveTxt>div{background:#173B45;color:#fff;border-radius:14px;padding:14px;width:min(92vw,640px);box-shadow:0 10px 40px #000a}
+#saveTxt textarea{width:100%;height:min(50vh,320px);margin:8px 0;font:12px monospace;border-radius:8px;border:1px solid #E5B85B;background:#0b1f25;color:#F5EAD6}
+#saveTxt button{min-height:44px;min-width:110px;border-radius:10px;border:0;font-weight:700;background:#E5B85B;color:#173B45}
+#saveTxt button.x{background:#F5EAD6}
+.face{padding-left:86px!important;min-height:76px}
+.face>.spr.pt{position:absolute;left:10px;top:50%;transform:translateY(-50%)}
+`; document.head.appendChild(st)
+}
 T.DefaultLoadingManager.onLoad=()=>{frame(performance.now());$('loading').remove();window.ready=true}
 
 $('dataLink').onclick=()=>{let {names,roads,homes,coast,real}=city;$('dataLink').href=URL.createObjectURL(new Blob([JSON.stringify({credit:'OpenStreetMap contributors, ODbL 1.0 via BBBike, adapted for Ilha GT',projection:'Local metres: x=(longitude+43.2)*102620, z=(latitude+22.81)*110740',names,roads,homes,coast,real})],{type:'application/json'}))}

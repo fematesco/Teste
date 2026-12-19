@@ -13,7 +13,11 @@ Uso (na raiz do repositório):  python3 tools/build.py
 import os, re, sys, hashlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = os.path.join(ROOT, 'src', 'base', 'vida-v15.html')
+# v23: a base passou a ser a versão evoluída em outra IA (v22 + visual, trânsito, teclado), já com
+# os patches de src/patches aplicados. A release v15 continua em src/base/vida-v15.html para referência;
+# para montar a partir dela, troque BASE e ponha PATCHES_NA_BASE = False.
+BASE = os.path.join(ROOT, 'src', 'base', 'vida-v23.html')
+PATCHES_NA_BASE = True
 ANCHOR = 'T.DefaultLoadingManager.onLoad='
 
 # ordem de montagem: (tipo, caminho relativo a src/)
@@ -79,6 +83,8 @@ STEPS = [
     ('js', 'ui/acessibilidade.js'),
     ('js', 'audio/ambiente.js'),
     ('js', 'pwa/pwa.js'),
+    # v23: teclado e interface (vindos da evolução feita em outra IA)
+    ('js', 'ui/teclado.js'),
 ]
 # duas saídas: index.html (com IA, versão principal) e vida-na-ilha-sem-ia.html (referência
 # sem API para compartilhar: mesmo jogo, tudo no modo local, sem código do provedor)
@@ -120,6 +126,8 @@ def build(out, flavor):
     s = SRC
     for kind, rel in STEPS:
         if kind == 'js-ia' and flavor != 'ia':
+            continue
+        if kind == 'patch' and PATCHES_NA_BASE:
             continue
         p = os.path.join(ROOT, 'src', rel)
         code = open(p, encoding='utf-8').read()

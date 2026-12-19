@@ -53,6 +53,7 @@ function trAhead(o) {
  return best ? {q: best, f: bf} : null
 }
 function trOncomingClear(o, dist) {
+ if(RIDE?.ph==='ride'&&!onFoot&&hypot(x-o.x,t-o.z)<dist+20&&cos(yaw-o.a)<-.35)return false
  let S = Math.sin(o.a), K = Math.cos(o.a)
  for (let q of flow) {
   if (q === o || q.static || q.x === undefined) continue
@@ -73,6 +74,12 @@ v6car = function (o, goal, dt, d) {
  if (N && o.next && !o.ghost) {
   let dist = r.len - o.u, st = sigState(N, o.e)
   if (dist > 3 && dist < 40 && (st === 'r' || st === 'y' && dist > 9)) { goal = Math.min(goal, Math.max(0, (dist - 4.5) * .75)); o.redWait = true }
+ }
+ // Não iniciar ou manter uma ultrapassagem na frente do ônibus.
+ if(RIDE?.ph==='ride'&&!onFoot&&d<42&&cos(o.a-yaw)<-.5){
+  if(o.dodge||o.curb<0){o.dodge=null;o.curb=min(0,(o.curb||0)+dt*2.2)}
+  o.ghost=0;o.jam=0
+  return goal
  }
  // estado de travado
  if (o.ghost > 0) { o.ghost -= dt; goal = Math.max(goal, Math.min(5, goal + 3)) }
@@ -153,7 +160,7 @@ v6skip = function (o, q) {
 var SIGM = null
 function sigMeshes() {
  if (SIGM) return SIGM
- SIGM = {pole: pool('sigPole', brick, new T.MeshLambertMaterial({color: 0xffffff}), 140), lamp: pool('sigLamp', brick, new T.MeshBasicMaterial({color: 0xffffff}), 140)}
+ SIGM = {pole: pool('sigPole', brick, new T.MeshLambertMaterial({color: 0xffffff}), 140), lamp: pool('sigLamp', brick, new T.MeshBasicMaterial({color: 0xffffff}), 280)}
  SIGM.pole.castShadow = false; SIGM.lamp.castShadow = false
  return SIGM
 }
@@ -166,10 +173,68 @@ function sigNear() {
  return SIG.near
 }
 const SIG_COL = {g: 0x2bff6a, y: 0xffc21a, r: 0xff2a1a}
+// A calçada segue a máscara do terreno, inclusive os arcos das esquinas.
+// Reutiliza uma janela de 64 m. Só as posições finais ficam guardadas no cruzamento.
+let sigCtx
+const sigBases = []
+function sigSidewalk(S) {
+ if (!sigCtx) {
+  const cv = document.createElement('canvas')
+  cv.width = cv.height = 256
+  sigCtx = cv.getContext('2d', {willReadFrequently:true})
+ }
+ const b = sigCtx, roads = new Set()
+ region(S.X,S.Z,64,c=>{ for(const r of c.paths) roads.add(r) })
+ const list = [...roads], corners = filletArms(list)
+ b.setTransform(4,0,0,4,128-4*S.X,128-4*S.Z)
+ b.fillStyle = '#000'
+ b.fillRect(S.X-33,S.Z-33,66,66)
+ b.lineCap = 'round'
+ for(const [offset,color] of [[2.075,'#fff'],[.35,'#000'],[0,'#000']]) {
+  strokeBatch(b,list.map(r=>[color,2*(r.w+offset),r.x,r.z,r.X,r.Z]))
+  fillets(b,corners,offset,()=>color)
+ }
+ const pixels = b.getImageData(0,0,256,256).data
+ return (X,Z)=>{
+  const u=(X-S.X)*4+128, v=(Z-S.Z)*4+128, i=floor(u), j=floor(v)
+  if(i<3||i>252||j<3||j>252)return false
+  // Exige espaço ao redor do poste e rejeita pixels misturados com a pista.
+  if(pixels[4*(j*256+i)]<248)return false
+  // Margem de 60 cm para a resolução mais baixa da textura no celular.
+  for(let row=j-3;row<=j+3;row++)for(let col=i-3;col<=i+3;col++)
+   if((row+.5-v)**2+(col+.5-u)**2<=2.4**2 && pixels[4*(row*256+col)]<248)return false
+  return true
+ }
+}
+function sigLayout(S) {
+ if(S.posts)return S.posts
+ const sidewalk = sigSidewalk(S), posts = []
+ const used = sigBases.filter(p=>abs(p.X-S.X)<34 && abs(p.Z-S.Z)<34)
+ for(const e of S.ins) {
+  let best = null, score = Infinity
+  // Procura primeiro à direita, recuando na via de chegada até sair do cruzamento.
+  for(const side of [1,-1]) {
+   for(let back=3;back<=22;back+=.5) {
+    for(const margin of [1.2,1.05,1.35,1.55,1.8,2,2.5,3,3.5,4,4.5,5,6,7]) {
+     const cost=abs(back-7)+abs(margin-1.2)*1.6+max(0,back-e.r.len)*1.6
+     if(cost>=score)continue
+     const [X,Z] = pointOn(e,e.r.len-back,side*(e.r.w+margin))
+     if(!sidewalk(X,Z)||base(X,Z)<.1||used.some(p=>(p.X-X)**2+(p.Z-Z)**2<2.25))continue
+     if(homesNear(X,Z,1,null).some(h=>inHome(h,X,Z,.55)))continue
+     best = {e,X,Z,Y:base(X,Z),a:atan2(e.s,e.c)}
+     score = cost
+    }
+   }
+   if(best)break
+  }
+  if(best){posts.push(best);used.push(best);sigBases.push(best)}
+ }
+ return S.posts = posts
+}
 function sigDraw() {
  let M = sigMeshes(); M.pole.count = 0; M.lamp.count = 0
- for (let S of sigNear()) for (let e of S.ins) {
-  let r = e.r, u = Math.max(1, r.len - 3.2), [X, Z] = pointOn(e, u, r.w + .7), Y = base(X, Z), st = sigState(S, e), a = Math.atan2(e.s, e.c)
+ for (let S of sigNear()) for (let {e,X,Z,Y,a} of sigLayout(S)) {
+  let st = sigState(S, e)
   put(M.pole, 0x3a3f44, X, Y + 1.6, Z, .14, 3.2, .14, -a)
   put(M.lamp, 0x15181b, X, Y + 3.25, Z, .42, 1.05, .32, -a)
   let k = st === 'r' ? .35 : st === 'y' ? 0 : -.35
@@ -183,7 +248,7 @@ let traffic19 = traffic
 traffic = function (dt) {
  sigInit()
  traffic19(dt)
- try { sigDraw() } catch (e) { console.error(e) }
+ if(!trafficSubstep)try { sigDraw() } catch (e) { console.error(e) }
 }
 
 // ---------- pedestres esperam o sinal ----------

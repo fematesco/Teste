@@ -27,7 +27,8 @@ Você começa uma vida nova na Ilha do Governador. As ruas, os bairros, as praia
 | R | reposicionar o carro |
 | N | som liga ou desliga |
 | Espaço ou Q (segurar) | esguicho de água, uma brincadeira de praia |
-| 1 a 9 | escolher a opção numa pergunta |
+| H ou ? | guia de controles (mostra as teclas da tela aberta) |
+| letra no botão | cada botão mostra a sua tecla; no celular, Tab navega e Enter confirma |
 | Enter | pular a fala |
 
 Todas essas teclas podem ser trocadas em ☰ → Jogo → Acessibilidade → Teclas.
@@ -39,7 +40,7 @@ Todas essas teclas podem ser trocadas em ☰ → Jogo → Acessibilidade → Tec
 
 ## 3. O dia a dia
 
-- **Relógio:** o dia tem manhã, tarde e noite. Andar, dirigir, dormir e trabalhar passam o tempo.
+- **Relógio:** o dia tem manhã, tarde e noite. Andar, dirigir, dormir e trabalhar passam o tempo. **O celular não pausa o jogo**: para parar o tempo, use a pausa (P ou o botão ⏸).
 - **Necessidades:** fome, energia, estresse e diversão.
   - Coma em casa ou fora, durma na sua cama e descanse.
   - Com estresse alto você rende menos.
@@ -108,7 +109,7 @@ Todas essas teclas podem ser trocadas em ☰ → Jogo → Acessibilidade → Tec
   - **Legendas de sons:** "[💰 moedas]", "[🌊 ondas do mar]", "[🥁 batucada e conversa]", "[🌧️ chuva]" e outras;
   - **Avisos mais longos e lidos pelo leitor de tela:** região aria-live;
   - **Teclas:** troque qualquer comando por outra tecla;
-  - perguntas aceitam 1–9 e começam com o foco no primeiro botão.
+  - perguntas começam com o foco no primeiro botão, e cada opção mostra a sua tecla.
 - **Som ambiente:** mar perto da orla, cidade e gente, pássaros de dia, grilos à noite e batucada nos eventos festivos. Volume 0, 30, 60 ou 100%.
 - **Clima e noite:** chuva simples ou desligada em aparelhos fracos.
 - **Save:** exportar, importar e restaurar o backup.

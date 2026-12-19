@@ -57,13 +57,6 @@ setInterval(() => { try { a11yRotulos() } catch (e) {} }, 4000)
  let b0 = big
  big = function (a, b, ms) { if (A11Y.avisos) ms = Math.max(ms || 2600, 6000); try { a11yFala(a + (b ? '. ' + b : '')) } catch (e) {} return b0.call(this, a, b, ms) }
 }
-// perguntas: números 1 a 9 escolhem a opção (e o foco vai para a primeira)
-addEventListener('keydown', e => {
- let box = document.getElementById('vAsk'); if (!box || box.hidden) return
- let n = +e.key; if (!(n >= 1 && n <= 9)) return
- let bs = [...document.querySelectorAll('#vAskO button')].filter(b => !b.disabled)
- if (bs[n - 1]) { e.preventDefault(); e.stopPropagation(); bs[n - 1].click() }
-}, true)
 new MutationObserver(() => {
  let box = document.getElementById('vAsk'); if (!box || box.hidden) return
  let t = document.getElementById('vAskT'); if (t) a11yFala(t.textContent)
@@ -84,30 +77,9 @@ function a11yLegenda(txt, ms) {
 { let s0 = sfx; sfx = function (type) { try { if (A11Y_SONS[type]) a11yLegenda(A11Y_SONS[type]) } catch (e) {} return s0.apply(this, arguments) } }
 // ---------- teclas remapeáveis ----------
 // A11Y.teclas: tecla nova → tecla original. Traduz antes dos controles do jogo.
-const A11Y_ACOES = [['w', 'Acelerar / andar para a frente'], ['s', 'Frear / ré'], ['a', 'Virar à esquerda'], ['d', 'Virar à direita'], ['f', 'Ação / interagir'], ['v', 'Celular'], ['m', 'Mapa'], ['p', 'Pausa'], ['c', 'Câmera'], ['n', 'Som liga/desliga']]
+const A11Y_ACOES = [['w', 'Acelerar / andar para a frente'], ['s', 'Frear / ré'], ['a', 'Virar à esquerda'], ['d', 'Virar à direita'], ['f', 'Ação / interagir'], ['v', 'Celular'], ['m', 'Mapa'], ['p', 'Pausa'], ['c', 'Câmera'], ['n', 'Som liga/desliga'],['b','Bicicleta'],['l','Corrida contínua'],['t','Táxi'],['g','Garagem'],['r','Reposicionar veículo'],['x','Abrir GPS'],['o','Zerar trecho'],['j','Olhar à esquerda'],['k','Olhar à direita']]
 let a11yCaptura = null
 function a11yTeclaDe(orig) { for (let k in A11Y.teclas) if (A11Y.teclas[k] === orig) return k; return orig }
-for (let tipo of ['keydown', 'keyup']) addEventListener(tipo, e => {
- if (e.__a11y) return
- let k = (e.key || '').toLowerCase()
- if (a11yCaptura && tipo === 'keydown') {
-  e.preventDefault(); e.stopImmediatePropagation()
-  let orig = a11yCaptura; a11yCaptura = null
-  if (k !== 'escape' && k.length >= 1) {
-   for (let q in A11Y.teclas) if (A11Y.teclas[q] === orig || q === k) delete A11Y.teclas[q]
-   if (k !== orig) A11Y.teclas[k] = orig
-   a11ySalva(); toast('Tecla de "' + A11Y_ACOES.find(q => q[0] === orig)[1] + '": ' + k.toUpperCase())
-  }
-  try { vidaTabs() } catch (er) {}
-  return
- }
- let orig = A11Y.teclas[k]
- if (!orig) return
- let tg = e.target; if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA')) return
- e.preventDefault(); e.stopImmediatePropagation()
- let ev = new KeyboardEvent(tipo, {key: orig, code: 'Key' + orig.toUpperCase(), bubbles: true, cancelable: true, repeat: e.repeat})
- ev.__a11y = true; (tg || window).dispatchEvent(ev)
-}, true)
 a11yAplica()
 
 // ---------- celular: Jogo → Acessibilidade ----------

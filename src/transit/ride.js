@@ -105,62 +105,151 @@ function rideCurb(R) {
 }
 
 // ---------- passo da simulação (no lugar da física do carro) ----------
+// Separação entre dois retângulos orientados, incluindo a posição visual após impactos.
+// Um valor negativo indica sobreposição. A mesma regra vale nos dois sentidos.
+function rideSeparation(X,Z,a,o) {
+ const dx=o.x+(o.kx||0)-X, dz=o.z+(o.kz||0)-Z
+ if(abs(dx)>15||abs(dz)>15)return 1e3
+ const g=fleet[o.kind], b=o.a+(o.ks||0), s=abs(sin(a-b)),c=abs(cos(a-b))
+ return max(abs(dx*sin(a)+dz*cos(a))-spec.l-g.l*c-g.w*s,
+            abs(dx*cos(a)-dz*sin(a))-spec.w-g.w*c-g.l*s,
+            abs(dx*sin(b)+dz*cos(b))-g.l-spec.l*c-spec.w*s,
+            abs(dx*cos(b)-dz*sin(b))-g.w-spec.w*c-spec.l*s)
+}
+function rideClear(X,Z,a) {
+ for(const o of flow){
+  if(o.gone||o.x===undefined||abs(o.x-x)>20||abs(o.z-t)>20)continue
+  const gap=rideSeparation(X,Z,a,o)
+  if(gap<.08&&gap<rideSeparation(x,t,yaw,o)-1e-6)return false
+ }
+ return true
+}
+function rideTraffic(R,dt,tgt) {
+ const p=rideAt(R,R.d),q=rideAt(R,R.d+5)
+ const a=hypot(q.X-p.X,q.Z-p.Z)>.1?atan2(q.X-p.X,q.Z-p.Z):yaw
+ const s=sin(a),c=cos(a),brake=RIDE_BRK,range=spec.l+12+R.v*R.v/(2*brake)
+ let off=R.offset||0,desired=0
+ // Ao passar por carros junto ao meio-fio, abrir espaço antes de chegar a eles.
+ // Nunca usar o tempo de espera para liberar uma passagem bloqueada.
+ for(const o of flow){
+  if(!o.static||o.gone||o.x===undefined)continue
+  const dx=o.x+(o.kx||0)-p.X,dz=o.z+(o.kz||0)-p.Z,f=dx*s+dz*c,lat=dx*c-dz*s
+  if(f< -spec.l-o.len-1||f>spec.l+o.len+17||lat<.55||lat>3.5||abs(cos(o.a-a))<.85)continue
+  const clearance=spec.w+fleet[o.kind].w+.45+abs(sin(o.a-a))*o.len
+  desired=min(desired,max(-2.4,lat-clearance))
+ }
+ if(desired<off){
+  for(const o of flow){
+   if(o.static||o.gone||o.x===undefined)continue
+   const dx=o.x-p.X,dz=o.z-p.Z,f=dx*s+dz*c,lat=dx*c-dz*s
+   if(f< -spec.l-o.len-2||f>spec.l+o.len+max(15,o.v*2.5)||lat>=off-.3)continue
+   if(lat>desired-spec.w-fleet[o.kind].w-.35){desired=off;break}
+  }
+ }
+ // Dar passagem pela direita quando o trânsito oposto invade a faixa.
+ for(const o of flow){
+  if(o.static||o.gone||o.x===undefined||cos(o.a-a)>-.6)continue
+  const dx=o.x-p.X,dz=o.z-p.Z,f=dx*s+dz*c,lat=dx*c-dz*s
+  if(f< -spec.l-o.len||f>spec.l+o.len+18||abs(lat-off)>3.4)continue
+  const gap=spec.w+fleet[o.kind].w+.36+abs(sin(o.a-a))*o.len
+  if(lat>off+.25)desired=min(desired,max(-3.5,lat-gap))
+  else desired=max(desired,min(3.5,lat+gap))
+ }
+ let newOff=off+cl(desired-off,-1.45*dt,1.1*dt)
+ if(abs(newOff)>abs(off)&&near(p.X+c*newOff,p.Z-s*newOff).edge> -spec.w)newOff=off
+ R.block=R.red=false
+ let room=Infinity
+ function limit(gap,v,buffer,light=false){
+  const free=max(0,gap-buffer)
+  room=min(room,max(0,gap-.25))
+  const safe=min(sqrt(v*v+2*brake*free),v+free*.85)
+  if(safe<tgt){tgt=safe;R.red=light;R.block=!light}
+ }
+ for(const o of flow){
+  if(o.gone||o.x===undefined)continue
+  const dx=o.x+(o.kx||0)-x,dz=o.z+(o.kz||0)-t,f=dx*s+dz*c
+  if(f<=0||f>range)continue
+  const g=fleet[o.kind],ang=o.a+(o.ks||0)-a,co=cos(ang),sn=abs(sin(ang))
+  const lat=abs(dx*c-dz*s)
+  if(lat>spec.w+g.w*abs(co)+g.l*sn+.16)continue
+  const gap=f-spec.l-g.l*abs(co)-g.w*sn
+  const lead=o.static?0:max(0,o.v*co)
+  limit(gap,lead,1.25+R.v*.65)
+ }
+ for(const w of walkers){
+  if(w.gone||w.down>0||w.X===undefined)continue
+  const dx=w.X-x,dz=w.Z-t,f=dx*s+dz*c
+  if(f>0&&f<range&&abs(dx*c-dz*s)<spec.w+.36)limit(f-spec.l-.3,0,1)
+ }
+ for(const S of SIG.near){
+  const dx=S.X-x,dz=S.Z-t,f=dx*s+dz*c
+  if(f<spec.l+2||f>range||abs(dx*c-dz*s)>6.5)continue
+  const state=sigState(S,{s,c}),gap=f-spec.l-3
+  if(state==='r'||state==='y'&&gap>R.v*R.v/(2*brake))limit(gap,0,1.4,true)
+ }
+ if(abs(desired-off)>.2)tgt=min(tgt,6)
+ R.braking=tgt<R.v-.15||tgt<.3
+ R.v=max(0,R.v+cl(tgt-R.v,-brake*dt*1.4,RIDE_ACC*dt))
+ const stepD=min(room,R.v*dt),d=min(R.path.len,R.d+stepD)
+ const at=rideAt(R,d)
+ const angle=yaw+atan2(sin(a-yaw),cos(a-yaw))*min(1,dt*5)
+ // Testar o próximo movimento antes de comprometer a distância, inclusive em curvas.
+ let X=at.X+c*newOff,Z=at.Z-s*newOff
+ // Em curvas fechadas a traseira pode varrer a vaga ao lado.
+ // Reduzir a rotação antes de avançar, sem girar o ônibus parado.
+ const turn=atan2(sin(angle-yaw),cos(angle-yaw))
+ let heading=yaw+cl(turn,-stepD/6,stepD/6)
+ let clear=rideClear(X,Z,heading)
+ if(!clear&&stepD>0&&abs(turn)>.0001){
+  for(const factor of [.5,0]){
+   const partial=yaw+(heading-yaw)*factor
+   if(rideClear(X,Z,partial)){heading=partial;clear=true;break}
+  }
+ }
+ // Se outro carro encostou na lateral, ceder alguns centímetros dentro da pista.
+ // A frente continua livre só quando os dois retângulos têm folga.
+ let finalOff=newOff
+ if(!clear&&stepD>0){
+  for(const side of [1,-1]){
+   const drift=off+side*min(dt*.95,stepD*.8)
+   if(abs(drift)>2.5)continue
+   const xx=at.X+c*drift,zz=at.Z-s*drift
+   if(near(xx,zz).edge> -spec.w||!rideClear(xx,zz,yaw))continue
+   X=xx;Z=zz;heading=yaw;finalOff=drift;clear=true;break
+  }
+ }
+ if(clear){
+  R.offset=finalOff;R.d=d;x=X;t=Z;yaw=heading
+  if(stepD+1e-7<R.v*dt)R.v=stepD/dt
+ }else{
+  R.block=R.braking=true;R.v=0
+  if(off!==newOff&&rideClear(p.X+c*newOff,p.Z-s*newOff,yaw)){
+   R.offset=newOff;x=p.X+c*newOff;t=p.Z-s*newOff
+  }
+ }
+}
 function rideStep(dt) {
  let R = RIDE
  elapsed += dt
  if (!R || R.ph !== 'ride') { vx = vt = 0; return }
- let m = R.fast || 1, d2 = dt * m
- if (R.dwell > 0) { R.dwell -= d2; R.v = 0; if (R.dwell <= 0) rideDepart(R) }
+
+ if (R.dwell > 0) { R.dwell -= dt; R.v = 0; R.braking = true; if (R.dwell <= 0) rideDepart(R) }
  else {
   let pr = rideAt(R, R.d), tgt = pr.v, ns = R.stops && R.stops[R.si]
   let stopD = ns ? ns.d : R.path.len
   tgt = Math.min(tgt, Math.sqrt(Math.max(0, 2 * RIDE_BRK * (stopD - R.d - .3))))
-  // não atropela: freia atrás de carro parado na frente
-  if ((R.ahT = (R.ahT || 0) - dt) <= 0) {
-   R.ahT = .15; let was = R.block; R.block = false
-   // só freia atrás de carro andando na mesma faixa e no mesmo sentido (estacionado não conta)
-   let p0 = rideAt(R, R.d), p1 = rideAt(R, R.d + 4), hx = p1.X - p0.X, hz = p1.Z - p0.Z, hl = Math.hypot(hx, hz) || 1
-   hx /= hl; hz /= hl
-   for (let o of flow) {
-    if (o.x === undefined || o.static || o.gone) continue
-    let dx = o.x - p0.X, dz = o.z - p0.Z, fw = dx * hx + dz * hz, sd = Math.abs(dx * hz - dz * hx)
-    if (fw < 2 || fw > 11 || sd > 1.6 || (o.v || 0) > 3) continue
-    if (Math.cos(o.a - Math.atan2(hx, hz)) < .6) continue
-    R.block = true; break
-   }
-   // pedestre na frente: o motorista freia (e o pedestre sai da frente)
-   if (!R.block && typeof walkers !== 'undefined') for (let o of walkers) {
-    if (o.gone || o.down > 0) continue
-    let dx = o.X - p0.X, dz = o.Z - p0.Z, fw = dx * hx + dz * hz, sd = Math.abs(dx * hz - dz * hx)
-    if (fw < 1.5 || fw > 9 || sd > 1.7) continue
-    R.block = true; R.ped = o; break
-   }
-   // semáforo vermelho logo à frente: espera (não conta como trânsito travado)
-   R.red = false
-   if (!R.block && typeof SIG !== 'undefined' && SIG.near) for (let S of SIG.near) {
-    let dx = S.X - p0.X, dz = S.Z - p0.Z, fw = dx * hx + dz * hz, sd = Math.abs(dx * hz - dz * hx)
-    if (fw < 4 || fw > 18 || sd > 7) continue
-    if (sigState(S, {s: hx, c: hz}) === 'r') { R.red = true; break }
-   }
-   if (R.block) { R.blockT = (was ? R.blockT || 0 : 0) + .15 } else R.blockT = 0
-   if (R.blockT > 5) R.block = false            // trânsito parado demais: segue devagar
+  rideTraffic(R,dt,tgt)
+  if (R.d >= stopD - .4 && R.v < .9) {
+   R.v = 0; rideReachStop(R)
+   if (RIDE!==R || R.ph!=='ride')return
   }
-  if (R.block) tgt = Math.min(tgt, 0)
-  if (R.red) tgt = Math.min(tgt, 0)
-  R.v += Math.max(-RIDE_BRK * d2 * 1.4, Math.min(RIDE_ACC * d2, tgt - R.v))
-  if (R.v < 0) R.v = 0
-  R.d += R.v * d2
-  if (R.d >= stopD - .4 && R.v < .9) { R.d = Math.min(stopD, R.path.len); R.v = 0; rideReachStop(R) }
   if (R.kind === 'taxi') {
    let m100 = Math.floor(R.d / 100); if (m100 !== R.m100) { R.m100 = m100; R.fare = Math.min(R.broke ? R.fare : 1e9, Math.round((TAXI_BAND + m100 * TAXI_100) * 100) / 100); if (R.fare >= R.budget && R.ph === 'ride' && !R.broke) { R.fare = Math.floor(R.budget * 100) / 100; toast('🚕 "O dinheiro deu até aqui, tá? Vou encostar."'); R.stops = [{d: Math.min(R.path.len, R.d + 25), end: true}]; R.si = 0; R.broke = true } }
   }
  }
- // posição, direção suave e inclinação do terreno
- let p = rideAt(R, R.d), q = rideAt(R, Math.min(R.path.len, R.d + 5)), ty = Math.atan2(q.X - p.X, q.Z - p.Z)
- if (Math.hypot(q.X - p.X, q.Z - p.Z) > .3) { let dy = ((ty - yaw + 3 * Math.PI) % (2 * Math.PI)) - Math.PI; yaw += dy * Math.min(1, dt * 5) }
- x = p.X; t = p.Z; seat()
- vx = R.v * Math.sin(yaw) * m; vt = R.v * Math.cos(yaw) * m
- if (m > 1 && typeof advanceTime === 'function') { let gm = dt * (m - 1) * clkRate() / 60; advanceTime(gm, 'viagem', () => vidaNeeds(gm, false)) }
+ seat()
+ vx = R.v * sin(yaw); vt = R.v * cos(yaw)
+ spin -= R.v*dt/spec.r
  if ((R.hudT = (R.hudT || 0) - dt) <= 0) { R.hudT = .25; rideHud() }
 }
 {
@@ -266,6 +355,9 @@ function busBoard(o) {
  let st = [], idx = []; if (R.j > R.i) for (let k = R.i + 1; k <= R.j; k++) idx.push(k); else for (let k = R.i - 1; k >= R.j; k--) idx.push(k)
  for (let k of idx) st.push({d: Math.abs(S[k].d - dS) * (R.path.len / Math.max(1, Math.abs(S[R.j].d - dS))), name: nodeTxt(N.nodes[S[k].n]), node: S[k].n, end: k === R.j})
  R.stops = st
+ const origin=rideAt(R,0),dir=rideAt(R,5)
+ x=origin.X;t=origin.Z;yaw=atan2(dir.X-x,dir.Z-t);seat()
+ CAMO.a=0;cam.position.set(x-14*sin(yaw),y+6.7,-t+14*cos(yaw))
  vidaNote('🚌 Pegou a ' + L.num + ' (' + L.name + ')' + (R.free ? ' com bilhete único.' : ' · ' + fareTxt() + '.'))
  toast('🚌 Subiu na ' + L.num + (R.free ? ' · bilhete único' : ' · ' + fareTxt()) + ' · desce no ' + nodeTxt(N.nodes[S[R.j].n]))
  emit('RIDE_STARTED', {kind: 'bus', line: L.num})
@@ -368,11 +460,17 @@ function rideCancel() {
  if (R.kind === 'bus' && R.ph === 'ride' && R.dwell > 0 && R.si >= 0) { R.alight = true; R.dwell = 0; return rideArrive(R) }
  if (R.kind === 'bus' && R.ph === 'ride') { R.alight = true; let nx = R.stops[R.si] || R.stops[R.stops.length - 1]; toast('🔔 Parada solicitada: desce no ' + (nx.name || 'próximo ponto')) }
 }
+function rideToggleRate(R){
+ if(R!==RIDE||R.ph!=='ride')return
+ R.fast=R.fast===3?1:3
+ rideHud()
+ phoneClock(true)
+}
 function rideMenu() {
  let R = RIDE; if (!R) return
  let o = []
  if (R.kind === 'taxi' && R.ph === 'pick') o.push({t: '🗺 Escolher o destino no mapa', fn: taxiPickMap})
- if (R.ph === 'ride') o.push({t: (R.fast > 1 ? '▶ Velocidade normal' : '⏩ Acelerar a viagem (3x)'), fn: () => { R.fast = R.fast > 1 ? 1 : 3 }}, {t: '⏭ Pular até o destino', fn: rideSkip})
+ if (R.ph === 'ride') o.push({t: (R.fast > 1 ? '▶ Velocidade normal' : '⏩ Acelerar o mundo (3×)'), fn: () => rideToggleRate(R)}, {t: '⏭ Pular até o destino', fn: rideSkip})
  if (R.kind === 'taxi' && R.driver !== undefined) o.push({t: '💬 Conversar com ' + popName(R.driver).first, fn: () => rideTalk(R.driver)})
  o.push({t: R.kind === 'bus' ? '🔔 Descer no próximo ponto' : R.ph === 'pick' ? 'Descer do táxi (paga a bandeirada)' : '✋ Parar aqui', fn: rideCancel})
  vidaAsk(R.kind === 'bus' ? '🚌 ' + R.line : '🚕 Táxi de ' + popName(R.driver).first, R.kind === 'taxi' ? 'Taxímetro: ' + moneyC(R.fare || TAXI_BAND) + ' · ' + moneyC(TAXI_100) + ' a cada 100 m' : 'Próximo ponto: ' + ((R.stops[R.si] || {}).name || '—'), o)
@@ -391,7 +489,7 @@ function rideHud() {
   for (let el of [h, $('vTaxi')]) { el.addEventListener('pointerdown', e => e.stopPropagation()); el.addEventListener('touchstart', e => e.stopPropagation(), {passive: true}) }
   $('vTaxi').onclick = e => { e.stopPropagation(); e.preventDefault(); if (VIDA.target && Math.hypot(VIDA.target.X - x, VIDA.target.Z - t) > 300) vidaAsk('🚕 Chamar um táxi', 'Bandeirada ' + moneyC(TAXI_BAND) + ' + ' + moneyC(TAXI_100) + ' a cada 100 m. O primeiro que passar encosta para você.', [{t: 'Ir para ' + VIDA.target.label, fn: taxiToTarget}, {t: 'Escolher o destino no mapa depois de entrar', fn: () => taxiCall(null)}, {t: 'Cancelar', fn: () => {}}]); else taxiCall(null) }
   h.querySelector('.rb').onclick = e => { let b = e.target.closest('button'); if (!b) return; e.stopPropagation(); let a = b.dataset.a, R = RIDE; if (!R) return
-   if (a === 'fast') R.fast = R.fast > 1 ? 1 : 3; else if (a === 'skip') rideSkip(); else if (a === 'talk') rideTalk(R.driver); else if (a === 'stop') rideCancel(); else if (a === 'map') taxiPickMap(); rideHud() }
+   if (a === 'fast') rideToggleRate(R); else if (a === 'skip') rideSkip(); else if (a === 'talk') rideTalk(R.driver); else if (a === 'stop') rideCancel(); else if (a === 'map') taxiPickMap(); rideHud() }
  }
  let R = RIDE
  h.hidden = !R || !VIDA.on
@@ -400,17 +498,19 @@ function rideHud() {
   if (R.ph === 'wait') { top = R.kind === 'bus' ? '🚌 Esperando a ' + R.line + ' chegar no ponto…' : '🚕 Esperando o primeiro táxi que passar…'; btns.push(['stop', 'Desistir']) }
   else if (R.kind === 'bus') {
    let nx = R.stops[Math.max(0, R.si)], left = R.path ? Math.max(0, (R.stops[R.stops.length - 1].d - R.d)) : 0
-   top = '🚌 <b>' + R.line + '</b> · ' + (R.dwell > 0 ? 'parado no ponto' : Math.round(R.v * 3.6) + ' km/h') + ' · próximo: ' + (nx ? nx.name : '—') + (R.alight ? ' 🔔' : '') + ' · faltam ' + kmTxt(left)
-   btns.push(['fast', R.fast > 1 ? '▶ Normal' : '⏩ 3x'], ['skip', '⏭ Pular'], ['stop', R.alight ? '🔔 Vai descer' : '🔔 Descer'])
+   top = '🚌 <b>' + R.line + '</b> · ' + (R.dwell > 0 ? 'parado no ponto' : R.v<.3&&R.red?'no semáforo':R.v<.3&&R.block?'aguardando passagem':Math.round(R.v * 3.6) + ' km/h') + ' · próximo: ' + (nx ? nx.name : '—') + (R.alight ? ' 🔔' : '') + ' · faltam ' + kmTxt(left)
+   btns.push(['fast', R.fast > 1 ? '▶ Normal' : '⏩ Tempo 3×'], ['skip', '⏭ Pular'], ['stop', R.alight ? '🔔 Vai descer' : '🔔 Descer'])
   } else {
    let nm = popName(R.driver).first
    top = '🚕 ' + nm + ' · taxímetro <b>' + moneyC(R.fare || TAXI_BAND) + '</b>' + (R.ph === 'ride' ? ' · ' + Math.round(R.v * 3.6) + ' km/h · ' + kmTxt(Math.max(0, R.path.len - R.d)) + ' até ' + (R.label || 'o destino') : ' · escolha o destino')
    if (R.ph === 'pick') btns.push(['map', '🗺 Destino'])
-   else btns.push(['fast', R.fast > 1 ? '▶ Normal' : '⏩ 3x'], ['skip', '⏭ Pular'])
+   else btns.push(['fast', R.fast > 1 ? '▶ Normal' : '⏩ Tempo 3×'], ['skip', '⏭ Pular'])
    btns.push(['talk', '💬 ' + nm], ['stop', R.ph === 'pick' ? 'Descer' : '✋ Parar'])
   }
-  let k = top + '|' + btns.map(b => b[1]).join()
-  if (h.dataset.k !== k) { h.dataset.k = k; h.querySelector('.rt').innerHTML = top; h.querySelector('.rb').innerHTML = btns.map(b => '<button data-a=' + b[0] + '>' + b[1] + '</button>').join('') }
+  if(R.fast===3&&R.ph==='ride')top='<b>Tempo 3×</b> · '+top
+  let k = btns.map(b => b[1]).join()
+  if(h.dataset.top!==top){h.dataset.top=top;h.querySelector('.rt').innerHTML=top}
+  if (h.dataset.k !== k) { h.dataset.k = k; h.querySelector('.rb').innerHTML = btns.map(b => '<button data-a=' + b[0] + '>' + b[1] + '</button>').join('') }
  } else h.dataset.k = ''
 }
 function taxiBtnTick() {

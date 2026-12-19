@@ -1,6 +1,6 @@
 // Vida na Ilha · service worker (gerado pelo tools/build.py; não edite o da raiz)
 // Guarda o jogo para abrir sem internet. Nunca guarda ai.config.local.js nem chamadas da IA.
-const CACHE = 'vida-na-ilha-7d5c1dd30f'
+const CACHE = 'vida-na-ilha-b5b0431f7f'
 const ARQS = ['./', 'index.html', 'vida-na-ilha-sem-ia.html', 'manifest.webmanifest', 'icons/icone-192.png', 'icons/icone-512.png']
 self.addEventListener('install', e => {
  e.waitUntil(caches.open(CACHE).then(c => Promise.all(ARQS.map(a => c.add(new Request(a, {cache: 'reload'})).catch(() => null)))).then(() => self.skipWaiting()))

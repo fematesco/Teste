@@ -151,7 +151,7 @@ const avancaDias = (p, dias) => p.evaluate(n => { let left = n * 1440; while (le
 
  // ---------- 6) animais ----------
  r = await p.evaluate(() => {
-  let o = petOpcoes(CLK.day); petAdotar(o.find(q => q.esp === 'cao') || o[0], 0); let pt = PET.list[PET.list.length - 1]
+  let o = petOpcoes(CLK.day); petAdotar(o.find(q => q.esp === 'cao') || Object.assign({}, o[0], {esp: 'cao', porte: 'medio', raca: 'vira-lata'}), 0); let pt = PET.list[PET.list.length - 1]
   let rac = PET.racao; advanceTime(1440, 'teste')
   return {nome: pt.nome, esp: pt.esp, comeu: PET.racao < rac, fome: Math.round(pt.fome), news: POP.news.some(q => /ganhou um lar/.test(q.txt))}
  })

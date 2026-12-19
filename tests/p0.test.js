@@ -111,9 +111,13 @@ const skip = (p, m, sl) => p.evaluate(([m, sl]) => new Promise(res => vidaSkip(m
  r = await p.evaluate(() => $('vBody').textContent)
  ok(/Formato do save/.test(r) && /conferido/.test(r), 'aba Jogo mostra save, backup e conferência')
  await p.screenshot({path: path.join(__dirname, 'out', 'p0_jogo.png')})
- // fallback: imagem ausente vira ícone de texto
- r = await p.evaluate(() => new Promise(res => { let d = document.createElement('div'); d.innerHTML = sprImg('wallet', 48).replace(/assets\//g, 'nao-existe/'); document.body.appendChild(d); setTimeout(() => res(d.firstChild.classList.contains('fail')), 1500) }))
- ok(r, 'sem a imagem, aparece o ícone de texto no lugar')
+ // v23: as ilustrações do celular são SVG embutidos (não dependem da pasta assets/); se mesmo assim a
+ // imagem falhar, o ícone de texto continua aparecendo no lugar
+ r = await p.evaluate(() => new Promise(res => {
+  let h = sprImg('wallet', 48), d = document.createElement('div'); d.innerHTML = h.replace(/src="[^"]*"/, 'src="nao-existe/x.png"'); document.body.appendChild(d)
+  setTimeout(() => res({embutida: /src="data:image\/svg\+xml/.test(h), retrato: /data:image\/svg/.test(sprImg('cook_m', 48)), fail: d.firstChild.classList.contains('fail')}), 1500)
+ }))
+ ok(r.embutida && r.retrato && r.fail, 'ilustrações embutidas no HTML; se uma imagem falhar, aparece o ícone de texto no lugar', r)
 
  // --- trabalho, contas e relações viram eventos de domínio ---
  await p.evaluate(() => vidaPhone(false))

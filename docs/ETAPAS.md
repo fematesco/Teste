@@ -902,3 +902,72 @@ cd dist/vida-na-ilha && python3 -m http.server   # http://localhost:8000 → ins
   3. configurar o endpoint.
 - **Desempenho:** medir num celular de verdade e ajustar os limites dos perfis.
 - **Mundo:** dar uso de móveis às visitas, deixar os filhos atravessarem na faixa e acrescentar som de chuva.
+
+---
+
+## v23 · Evolução feita em outra IA, trazida para o repositório
+
+### O que aconteceu
+
+- A v22 foi evoluída em outra IA e publicada na web para jogar no tablet.
+- O HTML resultante (≈ 10,5 MB) foi trazido de volta e virou a **nova base do build**, para que as próximas etapas partam dele.
+
+### Como foi integrado
+
+1. **Separação:** o HTML foi dividido pelos marcadores `// ===== módulo: … =====`:
+   - os **7 módulos alterados** voltaram para `src/`: `ui/sprites`, `transit/ride`, `transit/transito`, `world/clima`, `ui/graficos`, `ui/acessibilidade` e `pwa/pwa`;
+   - o acréscimo de 488 linhas no fim do `pwa.js` foi separado em **`src/ui/teclado.js`**;
+   - o restante (código-base com os patches da v15 já aplicados e as mudanças da outra IA) virou **`src/base/vida-v23.html`**.
+2. **Build:** `tools/build.py` usa a base nova com `PATCHES_NA_BASE = True`, isto é, os patches não rodam de novo. A v15 continua guardada para referência.
+3. **Conferência:** o `index.html` montado é **idêntico ao arquivo publicado**. As únicas diferenças são o marcador e o cabeçalho de comentário do módulo `ui/teclado.js`.
+4. **Chave:** o arquivo recebido não contém chave nenhuma (0 `AIza`, 0 ocorrências da chave local).
+
+### O que a outra IA mudou
+
+- **Visual:**
+  - céu e horizonte;
+  - janelas acesas à noite, postes e poças de luz;
+  - fachadas com entrada (moldura, soleira, toldo);
+  - lojas com vitrine e letreiro com nome fictício estável por endereço;
+  - detalhes dos carros (faróis, retrovisores, reflexo, cor só na lataria);
+  - bicicleta com pedais e mochila de entrega.
+- **Simulação:**
+  - relógio, trânsito e passageiros no mesmo tempo simulado;
+  - colisão entre carros com retângulos orientados;
+  - ultrapassagem e passagem por carros parados;
+  - ônibus em curvas fechadas;
+  - semáforos e postes posicionados pela máscara da calçada.
+- **Interface:**
+  - teclado por tela, com rótulos de tecla nos botões, guia de controles (H ou ?) e Tab/Enter no celular;
+  - ilustrações SVG próprias no celular;
+  - o celular **não pausa mais o jogo**.
+- **Acessibilidade:** a troca de teclas e a escolha por número nas perguntas passaram do `acessibilidade.js` para o módulo de teclado. Continuam funcionando, conferido pelo `p4`.
+
+### Testes executados (v23)
+
+- **Suíte completa, versão com IA:**
+  - `p1` (28), `p2` (24), `regressao` (18), `transito` (7), `empresas` (17), `conversa` (11), `ai` (34), `ride` (21), `perf`;
+  - `p0` (24) e `p3` (29) depois dos ajustes abaixo;
+  - todos ok.
+- **Suíte completa, versão sem IA:**
+  - `p4` (26), `p0` (24), `p2` (24), `p3` (29), `regressao` (18), `transito` (7), `conversa` (11), `empresas` (17), todos ok;
+  - `p1`: 27 de 28 na primeira rodada e 28 de 28 na segunda. A verificação que falhou foi pulada porque o sorteio não achou horário livre para o morador do teste.
+- **Tablet:** abertura no iPad emulado (paisagem), andar e celular, sem erros.
+- **Ajustes nos testes:**
+  - **`p0`:** as imagens do celular agora são SVG embutido e nunca faltam. O teste passou a conferir que são embutidas e que o ícone de texto continua aparecendo se uma imagem falhar;
+  - **`p3`:** a feira de adoção sorteia cinco espécies, e em cerca de 1/6 das vezes não havia cachorro para o teste do passeio. Era a falha intermitente registrada na P4. Agora o teste usa um cachorro quando o sorteio não traz nenhum.
+
+### Medições (`tests/perf.test.js`, Chromium sem GPU, perfil automático = Econômico)
+
+| | v22 | v23 |
+|---|---|---|
+| Inicialização | 5,8 s | 5,7 s |
+| Quadros/s parado / andando | 4,0 / 4,6 | 5,4 / 6,0 |
+| Memória JS | 133 MB | 133 MB |
+| Draw calls | 143 | 104 |
+
+### Limitações
+
+- **Base:** a base nova é um HTML grande, montado à mão. Mudanças futuras no código-base devem ir de preferência para módulos ou patches novos, não direto nela.
+- **Patches antigos:** os `src/patches/*.py` só valem para a base v15.
+- **Fonte das mudanças:** o código da outra IA foi incorporado como veio. Foi conferido pelos testes, mas não revisado linha a linha.

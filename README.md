@@ -26,6 +26,33 @@ Jogo de gerenciamento de vida em mundo aberto (Three.js) na Ilha do Governador, 
 - **Manuais:** `docs/MANUAL.md` (jogador) e `docs/DESENVOLVIMENTO.md` (arquitetura, build, módulos, eventos, save, desempenho, testes).
 - **Documentos:** `docs/ETAPAS.md` traz o relatório de cada etapa do plano de evolução; `docs/AUDITORIA.md`, a auditoria do código; `assets/CREDITS.md`, os créditos da arte.
 
+## Versão 23: a evolução feita em outra IA, de volta ao repositório
+
+A v22 foi evoluída fora daqui, em outra IA, e publicada para jogar no tablet. Esse HTML virou a nova base do build (`src/base/vida-v23.html`). Assim as próximas etapas partem dele, sem perder nada.
+
+- **🏙️ Visual:**
+  - céu e horizonte novos;
+  - janelas que acendem à noite e postes de luz;
+  - fachadas com moldura, soleira e toldo;
+  - lojas com vitrine e letreiro com nome próprio (fictício, estável por endereço);
+  - carros com faróis, retrovisores, reflexo no vidro e cor só na lataria;
+  - ciclista com os pés nos pedais e mochila de entrega.
+- **🚦 Trânsito e ônibus:**
+  - colisão entre carros com retângulos orientados;
+  - os carros abrem espaço ao passar por quem está parado no meio-fio e não ultrapassam na frente do ônibus;
+  - o ônibus contorna curvas fechadas sem varrer a vaga ao lado;
+  - o relógio, o trânsito e os passageiros andam no mesmo tempo simulado (a viagem acelerada em 3× fica coerente);
+  - os postes e os semáforos ficam sempre na calçada.
+- **⌨️ Teclado:**
+  - atalhos por tela, com a letra de cada botão aparecendo nele;
+  - guia de controles;
+  - navegação do celular com Tab e Enter;
+  - a troca de teclas continua em Jogo → Acessibilidade.
+- **📱 Celular:**
+  - ilustrações próprias desenhadas no próprio HTML (não precisam da pasta `assets/`);
+  - relógio com segundos;
+  - **abrir o celular não pausa mais o jogo** (o botão de pausa continua pausando).
+
 ## Versão 22 (P3+ e etapa P4): a família na rua e o polimento
 
 - **👧 Filhos pela cidade:**

@@ -137,6 +137,10 @@ function climaFrame(dt) {
  let gm = dt * (typeof clkRate === 'function' ? clkRate() : 1) / 60
  CLIMA.wet += ((rain > .05 ? Math.max(CLIMA.wet, rain) : 0) - CLIMA.wet) * Math.min(1, gm * (rain > .05 ? .2 : .012))
  CLU.wet.value = off ? 0 : Math.min(1, CLIMA.wet)
+ islandNight.value=1-d
+ streetLamps.emissiveIntensity=1.91*(1-d)
+ if(streetPool){streetPool.mat.visible=d<.94&&window.GFX_BLK!==180;streetPool.mat.opacity=(1-d)*.42}
+ skylineMesh.material.color.setRGB(.14+.86*d,.19+.81*d,.31+.69*d)
  let dusk = 4 * d * (1 - d)
  clTmp.copy(CL_NIGHT_TINT).lerp(new T.Color(1, 1, 1), d); if (dusk > 0) clTmp.lerp(CL_DUSK_TINT, dusk * .45 * (1 - cloud))
  clTmp.multiplyScalar(1 - .22 * cloud * d)

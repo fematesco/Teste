@@ -2,13 +2,17 @@
 
 ## 1. Visão geral
 
-- O jogo é **um arquivo HTML** (Three.js embutido) montado a partir da release de referência `src/base/vida-v15.html` e de **módulos** em `src/`.
+- O jogo é **um arquivo HTML** (Three.js embutido) montado a partir de uma base em `src/base/` e de **módulos** em `src/`.
+- **Base atual, desde a v23:** `src/base/vida-v23.html`, o HTML que foi evoluído em outra IA sem os módulos e com os patches já aplicados.
+- **Trazer de volta uma versão editada fora do repositório:** separe-a pelos marcadores `// ===== módulo: … =====`. Cada trecho volta para o seu arquivo em `src/`, e o resto vira a nova base. Retire a linha `<script src="ai.config.local.js" …>`, porque o build a acrescenta sozinho.
 - O build é determinístico: o mesmo `src/` gera sempre os mesmos bytes.
 - Não há bundler nem npm no jogo. Node e Playwright servem apenas para os testes.
 
 ```
-src/base/vida-v15.html     release de referência (não editar)
-src/patches/*.py           trocas exatas no código da v15 (R(a, b): a precisa existir uma única vez)
+src/base/vida-v23.html     base atual (v22 evoluída em outra IA, com os patches já aplicados; não editar à mão)
+src/base/vida-v15.html     release de referência antiga
+src/patches/*.py           trocas exatas no código da v15 (R(a, b): a precisa existir uma única vez);
+                           com a base v23 elas não rodam mais (PATCHES_NA_BASE = True)
 src/<área>/*.js            módulos inseridos antes do âncora, na ordem de STEPS
 tools/build.py             monta index.html (com IA) e vida-na-ilha-sem-ia.html (sem IA)
 tools/icones.py            gera icons/icone-192.png e icone-512.png

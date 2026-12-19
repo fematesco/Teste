@@ -58,7 +58,7 @@ function gfxVigia(dt) {
  }
 }
 let v6Draw40 = v6Draw
-v6Draw = function (dt) { let r = v6Draw40.apply(this, arguments); try { gfxVigia(dt) } catch (e) {} return r }
+v6Draw = function (dt) { let r = v6Draw40.apply(this, arguments); try { gfxVigia(dt>0?realFrameDt:0) } catch (e) {} return r }
 gfxAplica()
 
 PH_EXT.push((tab, h, {btn, acts}) => {
